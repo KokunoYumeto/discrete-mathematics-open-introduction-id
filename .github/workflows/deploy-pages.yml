@@ -95,7 +95,10 @@ jobs:
                   target.parent.mkdir(parents=True, exist_ok=True)
                   target.write_bytes(data)
 
-          files = sorted(path for path in site.rglob("*") if path.is_file())
+          files = sorted(
+              (path for path in site.rglob("*") if path.is_file()),
+              key=lambda path: path.relative_to(site).as_posix().casefold(),
+          )
           total = sum(path.stat().st_size for path in files)
           digest = hashlib.sha256()
           for path in files:
