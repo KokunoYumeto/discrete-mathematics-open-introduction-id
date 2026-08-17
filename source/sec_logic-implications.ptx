@@ -1,0 +1,1255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_logic-implications">
+	<title>Implikasi</title>
+
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+					 <li>
+				<p>
+					Menjelaskan kondisi yang membuat suatu implikasi bernilai benar.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Mengidentifikasi pernyataan yang ekuivalen dengan suatu implikasi atau konversnya.
+				</p>
+			</li> 
+			<li>
+				<p>
+					Menjelaskan hubungan antara nilai kebenaran suatu implikasi, konversnya, dan kontraposisinya.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	
+	<subsection xml:id="subsec-introduction">
+		<title>Pratinjau Bagian</title>
+		
+		<investigation>
+			<statement>
+				<p>
+					Ibu Timmy kecil berkata kepadanya, <q>Jika kamu tidak menghabiskan brokolimu, kamu tidak akan mendapat es krim.</q> Tentu saja, Timmy sangat menyukai es krim, sehingga ia segera menghabiskan semua brokolinya (yang ternyata cukup enak).
+				</p>
+				<p>
+					Setelah makan malam, ketika Timmy meminta es krimnya, permintaannya ditolak! Apakah Timmy berhak merasa kesal? Mengapa atau mengapa tidak?
+				</p>
+			</statement>
+		</investigation>
+
+
+
+		<p>
+			Sejauh ini, jenis pernyataan yang paling penting dalam matematika adalah implikasi. Implikasi juga merupakan jenis pernyataan majemuk dasar yang paling tidak intuitif. Tujuan kita dalam bagian ini adalah lebih mengenal konsep penting tersebut.
+		</p>
+
+		<p>
+			<idx><h>teorema Pythagoras</h></idx>
+			Untuk memahami mengapa bentuk pernyataan ini begitu umum, perhatikan <em>Teorema Pythagoras</em>. Terlepas dari apa yang mungkin diklaim media sosial, Teorema Pythagoras bukanlah <me>a^2 + b^2 = c^2</me>. Baiklah, persamaan itu memang memiliki variabel, jadi mungkin kita menggunakan konvensi dengan mengambil generalisasi universal,
+			<me>
+				\forall a,b,c \in \R \left( a^2 + b^2 = c^2 \right)
+			</me>.
+			 Jadi, <m>1^2 + 5^2 = 2^2</m>??? Baiklah. Persamaan tersebut benar selama <m>a</m> dan <m>b</m> adalah panjang sisi-sisi siku-siku suatu segitiga siku-siku dan <m>c</m> adalah panjang hipotenusanya. Dengan kata lain:
+		</p>
+			 <blockquote>
+				<p>
+					<em>Jika</em> <m>a</m> dan <m>b</m> adalah panjang sisi-sisi siku-siku suatu segitiga siku-siku dengan hipotenusa sepanjang <m>c</m>, <em>maka</em> <m>a^2 + b^2 = c^2</m>.
+				</p>
+			 </blockquote>
+			 <p>
+				Matematika berkaitan dengan pembuatan klaim umum, tetapi suatu klaim jarang berlaku bagi benar-benar <em>setiap</em> objek matematika. Cara kita <em>membatasi</em> klaim pada jenis objek tertentu adalah dengan implikasi: <q>Ambillah objek apa pun, <em>jika</em> objek itu berjenis tepat, <em>maka</em> hal ini benar tentang objek tersebut.</q>
+			 </p>
+
+			 <p>
+				Demikian pula, sebagaimana kita lihat pada subbagian <xref ref="subsec_logic-statements-quant" text="title"/>, ketika membuat klaim seperti <q>Setiap persegi adalah persegi panjang,</q> sebenarnya kita memiliki suatu implikasi: <q>Jika sesuatu merupakan persegi, maka sesuatu itu merupakan persegi panjang.</q>
+			 </p>
+
+			 <p>
+				Berikut adalah pengingat tentang apa yang dimaksud dengan implikasi.
+			 </p>
+		<definition>
+			<title>Implikasi</title>
+			<idx><h>implikasi</h></idx>
+			<idx><h>kondisional</h></idx>
+			<idx><h>anteseden</h><see>premis</see></idx>
+			<idx><h>konsekuen</h><see>kesimpulan</see></idx>
+			<idx>premis</idx>
+			<idx>kesimpulan</idx>
+			<statement>
+			<p>
+				Suatu <term>implikasi</term> (atau <term>kondisional</term>)
+				adalah pernyataan majemuk berbentuk
+				<me>
+					P \imp Q
+				</me>
+				dengan <m>P</m> dan <m>Q</m> merupakan pernyataan.
+				Kita mengatakan bahwa
+				<ul>
+					<li>
+						<m>P</m> adalah <term>premis</term>
+						(atau <term>anteseden</term>).
+					</li>
+
+					<li>
+						<m>Q</m> adalah <term>kesimpulan</term>
+						(atau <term>konsekuen</term>).
+					</li>
+				</ul>
+			</p>
+
+			<p>
+				Suatu implikasi bernilai <em>benar</em>
+				jika <m>P</m> salah atau <m>Q</m> benar
+				(atau keduanya),
+				dan bernilai <em>salah</em> dalam keadaan lainnya.
+				Secara khusus, satu-satunya cara agar
+				<m>P \imp Q</m> bernilai salah adalah ketika <m>P</m> benar
+				<em>dan</em> <m>Q</m> salah.
+			</p>
+		</statement>
+		</definition>
+
+		<p>
+			Definisi nilai kebenaran suatu implikasi juga dapat disajikan sebagai tabel kebenaran:
+		</p>
+
+		<figure xml:id="fig-implication-tt">
+			<caption>Tabel kebenaran untuk <m>P \imp Q</m>.</caption>
+			<tabular halign="center">
+				<col right="minor"/> <col right="major"/> <col/>
+				<row bottom="minor">
+					<cell><m>P</m></cell> <cell><m>Q</m></cell> <cell><m>P \imp Q</m></cell>
+				</row>
+			<row>
+				<cell>B</cell> <cell>B</cell> <cell>B</cell>
+			</row>
+			<row>
+				<cell>B</cell> <cell>S</cell> <cell>S</cell>
+			</row>
+			<row>
+				<cell>S</cell> <cell>B</cell> <cell>B</cell>
+			</row>
+			<row>
+				<cell>S</cell> <cell>S</cell> <cell>B</cell>
+			</row>
+		</tabular>
+	</figure>
+		
+	<p>
+		Apakah tabel kebenaran ini masuk akal? Haruskah kita memercayainya? Perhatikan khususnya baris ketiga: S, B, B, lalu pertimbangkan implikasi <q>Jika <m>5 \lt 3</m>, maka <m>5+3 = 8</m>.</q> Apakah pernyataan itu <em>
+		terasa</em> benar? Menurut tabel kebenaran, pernyataan tersebut memang benar (karena <m>5 \lt 3</m> salah dan <m>5+3 = 8</m> benar).
+	</p>
+
+	<p>
+		Sebagian besar pembahasan selanjutnya dalam bagian ini bertujuan meyakinkan kita bahwa tabel kebenaran ini masuk akal.
+	</p>
+
+<worksheet xml:id="ws-preview-implications">
+	<title>Aktivitas Pratinjau</title>
+	<!-- <introduction>
+		<p>
+			Sebelum melanjutkan ke isi utama bagian ini, selesaikan aktivitas pratinjau ini untuk mulai memikirkan jenis pertanyaan yang akan dibahas dalam bagian ini.
+		</p>
+	</introduction> -->
+
+		<exercise label="pa-sec-logic-implications-tommy">
+			<statement>
+				<p>
+					Perhatikan pernyataan <q>Jika Tommy tidak memakan brokolinya, maka ia tidak akan mendapat es krim.</q> Manakah di antara pernyataan berikut yang memiliki arti sama (yaitu, akan benar dalam situasi yang sama)? Pilih semua yang sesuai.
+				</p>
+			</statement>
+			<choices randomize="yes" multiple-correct="yes">
+				<choice>
+					<statement>
+						<p>
+							Jika Tommy memakan brokolinya, maka ia akan mendapat es krim.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Apakah Anda yakin? Apakah kita menyatakan apa yang terjadi ketika ia <em>memakan</em> brokolinya, atau hanya apa yang terjadi ketika ia tidak memakannya?
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Jika Tommy mendapat es krim, maka ia telah memakan brokolinya.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Jika ia mendapat es krim, ia pasti telah memakan brokolinya, sebab jika tidak, ia tidak akan mendapat es krim.
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Jika Tommy tidak mendapat es krim, maka ia tidak memakan brokolinya.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Mungkinkah ada alasan lain yang membuat Tommy tidak mendapat es krim meskipun ia telah memakan brokolinya?
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Tommy memakan brokolinya, tetapi tetap tidak mendapat es krim.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Ini merupakan kebalikan dari pernyataan semula (pernyataan ini salah tepat ketika pernyataan semula benar).
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa-sec-logic-implications-falseimp">
+		<statement>
+			<p>
+				Misalkan paman Anda yang mencurigakan menawarkan kesepakatan berikut: Jika Anda meminjamkan mobil kepadanya, maka ia akan membawakan Anda taco.
+				Dalam situasi manakah berikut ini wajar untuk mengatakan bahwa paman Anda berbohong (yaitu, pernyataannya salah)? Pilih semua yang sesuai.
+			</p>
+		</statement>
+		<choices randomize="yes" multiple-correct="yes">
+		<choice>
+		<statement>
+			<p>
+				Anda meminjamkan mobil kepadanya.
+				Ia membawakan Anda taco.
+			</p>
+		</statement>
+		</choice>
+		<choice correct="yes">
+		<statement>
+			<p>
+				Anda meminjamkan mobil kepadanya.
+				Ia tidak pernah membelikan Anda taco.
+			</p>
+		</statement>
+		</choice>
+		<choice>
+		<statement>
+			<p>
+				Anda tidak meminjamkan mobil kepadanya.
+				Ia tetap membawakan Anda taco.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Mungkin ia memang sangat suka memberi Anda taco.
+				Itu belum cukup untuk mengatakan bahwa ia berbohong, bukan?
+			</p>
+		</feedback>
+		</choice>
+		<choice>
+		<statement>
+			<p>
+				Anda tidak meminjamkan mobil kepadanya.
+				Ia tidak pernah membawakan Anda taco.
+			</p>
+		</statement>
+		</choice>
+		</choices>
+	</exercise>	
+
+	<exercise label="pa-sec-logic-implications-quant">
+		<statement>
+			<p>
+				Perhatikan <em>kalimat</em> <q>Jika <m>x \ge 10</m>, maka <m>x^2 \ge 25</m>.</q> Kalimat ini menjadi suatu pernyataan ketika kita mengganti <m>x</m> dengan sebuah nilai, atau <q>mengikat</q> <m>x</m> di dalam cakupan suatu kuantor. Manakah di antara klaim berikut yang benar (pilih semua yang sesuai)?
+			</p>
+		</statement>
+		<choices>
+			<choice correct="yes">
+				<statement>
+					<p>
+						Jika kita mengganti <m>x</m> dengan <m>15</m>, pernyataan yang dihasilkan bernilai benar. (Perhatikan bahwa <m>15^2 = 225</m>.)
+					</p>
+				</statement>
+			</choice>
+			<choice correct="yes">
+				<statement>
+					<p>
+						Jika kita mengganti <m>x</m> dengan <m>3</m>, pernyataan yang dihasilkan bernilai benar.
+					</p>
+				</statement>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Jika kita mengganti <m>x</m> dengan <m>6</m>, pernyataan yang dihasilkan bernilai benar.
+						</p>
+					</statement>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Generalisasi universal (<q>untuk semua <m>x</m>, jika <m>x \ge 10</m>, maka <m>x^2 \ge 25</m></q>) bernilai benar.
+						</p>
+					</statement>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Ada suatu bilangan yang dapat menggantikan <m>x</m> sehingga pernyataan tersebut bernilai salah.
+						</p>
+					</statement>
+				</choice>
+		</choices>
+	</exercise>
+
+	<exercise label="pa-sec-logic-implications-equiv">
+		<statement>
+			<p>
+				Perhatikan pernyataan <q>Jika saya menonton film, maka saya makan berondong jagung</q> (yang kebetulan benar).
+				Berdasarkan intuisi bahasa sehari-hari semata, manakah di antara pernyataan berikut yang memiliki arti sama? Pilih semua yang sesuai.
+			</p>
+		</statement>
+		<choices randomize="yes">
+		<choice>
+		<statement>
+			<p>
+				Jika saya makan berondong jagung, maka saya menonton film.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Pernyataan ini tidak ekuivalen dengan pernyataan semula.
+				Mungkin saya juga makan berondong jagung saat menonton televisi? Dalam hal itu, pernyataan semula benar, tetapi pernyataan ini salah.
+			</p>
+		</feedback>
+		</choice>
+		<choice correct="yes">
+		<statement>
+			<p>
+				Jika saya tidak makan berondong jagung, maka saya tidak menonton film.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Benar.
+			</p>
+		</feedback>
+		</choice>
+		<choice correct="yes">
+		<statement>
+			<p>
+				Makan berondong jagung merupakan syarat perlu ketika saya menonton film.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Pernyataan ini ekuivalen dengan pernyataan semula (meskipun kata <q>perlu</q> di sini digunakan dalam arti logis).
+			</p>
+		</feedback>
+		</choice>
+		<choice>
+		<statement>
+			<p>
+				Untuk menonton film, makan berondong jagung merupakan syarat cukup bagi saya.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Hanya karena saya makan berondong jagung tidak berarti saya menonton film.
+				Saya mungkin makan berondong jagung dalam situasi lain.
+				Jadi, pernyataan ini tidak ekuivalen dengan pernyataan semula.
+			</p>
+		</feedback>
+		</choice>
+		<choice correct="yes">
+		<statement>
+			<p>
+				Saya menonton film hanya jika saya makan berondong jagung.
+			</p>
+		</statement>
+
+		<feedback>
+			<p>
+				Cara lain untuk mengatakannya adalah, <q>Saya menonton film hanya jika saya makan berondong jagung.</q> Pernyataan ini ekuivalen dengan pernyataan semula.
+			</p>
+		</feedback>
+		</choice>
+		</choices>
+	</exercise>
+
+
+</worksheet>
+	</subsection>
+
+	<subsection xml:id="subsec_implications">
+		<title>Memahami Tabel Kebenaran</title>
+
+		<p>
+			Nilai kebenaran suatu implikasi ditentukan oleh nilai kebenaran kedua bagiannya.
+			Definisi kita mengenai syarat kebenaran implikasi menyatakan bahwa hanya ada satu cara agar implikasi bernilai salah: ketika premis benar dan kesimpulan salah.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Perhatikan pernyataan berikut:
+				</p>
+
+				<blockquote>
+					<p>
+						Jika Bob mendapat nilai 90 pada ujian akhir,
+						maka Bob akan lulus mata kuliah tersebut.
+					</p>
+				</blockquote>
+
+				<p>
+					Ini jelas merupakan implikasi:
+					<m>P</m> adalah pernyataan <q>Bob mendapat nilai 90 pada ujian akhir,</q>
+					dan <m>Q</m> adalah pernyataan <q>Bob akan lulus mata kuliah tersebut.</q>
+				</p>
+
+				<p>
+					Misalkan saya mengatakan pernyataan tersebut kepada Bob.
+					Dalam keadaan apa saya pantas disebut berbohong?
+					Bagaimana jika Bob benar-benar mendapat nilai 90 pada ujian akhir,
+					dan ia lulus mata kuliah tersebut?
+					Dalam hal itu, saya tidak berbohong; pernyataan saya benar.
+					Namun, jika Bob mendapat nilai 90 pada ujian akhir tetapi tidak lulus mata kuliah tersebut,
+					maka saya berbohong sehingga pernyataan itu salah.
+					Kasus yang rumit adalah ini: Bagaimana jika Bob tidak mendapat nilai 90 pada ujian akhir?
+					Mungkin ia lulus, mungkin juga tidak.
+					Apakah saya berbohong dalam salah satu kasus itu?
+					Menurut saya, tidak.
+					Dalam dua kasus terakhir ini,
+					<m>P</m> salah dan pernyataan <m>P \imp Q</m> benar.
+					Dalam kasus pertama, <m>Q</m> benar,
+					demikian pula <m>P \imp Q</m>.
+					Jadi, <m>P \imp Q</m> benar ketika <m>P</m> salah atau <m>Q</m> benar.
+				</p>
+			</statement>
+		</example>
+
+		<p>
+			Untuk memperjelas,
+			meskipun kadang-kadang kita membaca <m>P \imp Q</m> sebagai <q> <m>P</m>
+			<em>mengimplikasikan</em> <m>Q</m> </q>,
+			kita tidak mensyaratkan adanya hubungan <em>kausal</em> antara pernyataan <m>P</m> dan <m>Q</m> (meskipun hubungan itu mungkin ada).
+			<q>Jika <m>x \lt y</m>, maka <m>x+1 \lt y+1</m>,</q> merupakan pernyataan yang benar (atau setidaknya generalisasi universalnya benar). Kita tahu pernyataan itu benar karena memahami interaksi kedua bagiannya. Jika Anda menambahkan 1 pada dua bilangan <m>x</m> dan <m>y</m>, urutannya tidak berubah. Namun, pernyataan <q>jika <m>1 \lt 2</m>, maka Euklides mempelajari geometri</q> juga merupakan implikasi yang benar.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Tentukan manakah di antara pernyataan berikut yang benar dan manakah yang salah.
+					Jelaskan secara singkat.
+					<ol>
+						<li>
+							<p>
+								Jika <m>1=1</m>, maka sebagian besar kuda memiliki 4 kaki.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Jika <m>0=1</m>, maka <m>1=1</m>.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Jika 8 adalah bilangan prima, maka digit ke-7624 dari
+								<m>\pi</m> adalah 8.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Jika digit ke-7624 dari <m>\pi</m> adalah 8, maka <m>2+2 = 4</m>.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Keempat pernyataan tersebut benar.
+					Ingat, satu-satunya cara agar suatu implikasi bernilai salah adalah ketika bagian
+					<em>jika</em> benar dan bagian
+					<em>maka</em> salah.
+					<ol>
+						<li>
+							<p>
+								Di sini premis dan kesimpulan keduanya benar,
+								sehingga implikasinya benar.
+								Tidak menjadi masalah bahwa tidak ada hubungan bermakna antara fakta matematika yang benar dan fakta tentang kuda.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Di sini premis salah dan kesimpulan benar,
+								sehingga implikasinya benar.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Saya tidak tahu digit ke-7624 dari <m>\pi</m>,
+								tetapi hal itu tidak penting.
+								Karena premisnya salah,
+								implikasinya otomatis benar.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Terlepas dari nilai kebenaran premisnya,
+								kesimpulannya benar sehingga implikasinya benar.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Ini merupakan contoh yang aneh dan sebenarnya bukan cara kita menggunakan implikasi. Namun, keanehan ini bukan sekadar akibat matematikawan bersikap keras kepala. Syarat kebenaran implikasi <em>harus</em> demikian agar matematika masuk akal. Mari kita lihat alasannya.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Perhatikan pernyataan <q>Semua persegi adalah persegi panjang,</q> yang juga dapat dirumuskan sebagai <q>Untuk semua bangun, jika bangun tersebut adalah persegi, maka bangun tersebut adalah persegi panjang.</q> Apakah pernyataan ini benar atau salah? Apakah kita yakin? Bagaimana dengan tiga bangun berikut?
+				</p>
+				<image width="75%">
+					<shortdescription>tiga bangun: sebuah persegi, sebuah persegi panjang yang bukan persegi, dan sebuah segitiga.</shortdescription>
+					<latex-image label="img-squares">
+						\begin{tikzpicture}
+							\draw (0,0) rectangle (2,2);
+							\draw (3,0) rectangle (6,1.5);
+							\draw (7,0) -- (8,0) -- (9,2) -- cycle;
+						\end{tikzpicture}
+					</latex-image>
+				</image>
+			</statement>
+			<solution>
+				<p>
+					Tentu saja pernyataan itu benar. Persegi adalah bangun datar bersisi 4 dengan 4 sudut siku-siku dan 4 sisi yang sama panjang, sedangkan persegi panjang adalah bangun datar bersisi 4 dengan 4 sudut siku-siku.
+				</p>
+
+				<p>
+					Namun, ketika mempertimbangkan pernyataan universal seperti ini, yang kita maksud adalah bahwa apa pun yang kita <q>substitusikan</q> untuk variabel (<q>bangun tersebut</q> dalam kasus ini), pernyataan yang dihasilkan bernilai benar. Ketika pernyataan itu membahas suatu bangun tertentu, kita memiliki implikasi <m>P \imp Q</m>. Artinya, harus benar bahwa jika bangun di sebelah kiri merupakan persegi, maka bangun itu merupakan persegi panjang. Bagus. Bangun itu merupakan persegi (<m>P</m> benar) dan merupakan persegi panjang (<m>Q</m> benar), jadi implikasinya memang benar.
+				</p>
+
+				<p>
+					Apakah implikasi tersebut benar untuk persegi panjang di tengah? Bangun itu bukan persegi (<m>P</m> salah), dan bangun itu merupakan persegi panjang (<m>Q</m> benar). Namun, kita meyakini bahwa semua persegi adalah persegi panjang, sehingga pernyataan tersebut harus benar, bahkan untuk sebuah persegi panjang. Hal ini hanya mungkin jika <q>salah mengimplikasikan benar</q> bernilai benar!
+				</p>
+
+				<p>
+					Demikian pula, semua persegi adalah persegi panjang merupakan pernyataan yang benar, bahkan ketika kita melihat sebuah segitiga. <m>P</m> salah (segitiga bukan persegi), dan <m>Q</m> salah (segitiga bukan persegi panjang). Untungnya, kita mendefinisikan implikasi sebagai benar dalam kasus ini juga.
+				</p>
+
+				<p>
+					Kita telah memberikan bangun-bangun yang menggambarkan baris 1, 3, dan 4 pada tabel kebenaran implikasi (<xref ref="fig-implication-tt"/>). Bangun apa yang menggambarkan baris 2? Bangun itu harus merupakan persegi tetapi bukan persegi panjang.... Tentu saja kita tidak dapat menemukannya, tepat karena pernyataan tersebut benar!
+				</p>
+			</solution>
+		</example>
+
+	</subsection>
+<subsection xml:id="subsec-related-statements">
+	<title>Pernyataan yang Berkaitan</title>
+	
+		<p>
+			Implikasi merupakan salah satu cara untuk menyatakan hubungan antara dua pernyataan.
+			Sering kali menarik untuk menanyakan apakah terdapat hubungan lain antara kedua pernyataan tersebut.
+			Di sini kita memperkenalkan beberapa istilah umum untuk membahas pertanyaan ini.
+		</p>
+
+		<definition>
+			<title>Konvers, Kontraposisi, dan Invers</title>
+			<idx><h>konvers</h></idx>
+			<idx><h>kontraposisi</h></idx>
+			<idx><h>invers</h></idx>
+			<statement>
+				<p>
+					Untuk suatu implikasi <m>P \imp Q</m>, kita mengatakan bahwa
+					<ul>
+						<li>
+							<p><term>Konvers</term>-nya adalah pernyataan <m>Q \imp P</m>.</p>
+						</li>
+
+						<li>
+							<p><term>Kontraposisi</term>-nya adalah pernyataan <m>\neg Q \imp \neg P</m>.</p>
+						</li>
+						<li>
+							<p>
+								<term>Invers</term>-nya adalah pernyataan <m>\neg P \imp \neg Q</m>.
+							</p>
+						</li>
+					</ul>
+				</p>
+			</statement>
+		</definition>
+
+
+		<example>
+			<statement>
+				<p>
+					Perhatikan implikasi <q>Jika Anda membersihkan kamar, maka Anda boleh pergi ke pesta.</q> Berikan konvers, kontraposisi, dan invers dari pernyataan ini.
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Konversnya adalah <q>Jika Anda boleh pergi ke pesta, maka Anda membersihkan kamar.</q>
+				</p>
+				<p>
+					Kontraposisinya adalah <q>Jika Anda tidak boleh pergi ke pesta, maka Anda tidak membersihkan kamar.</q>
+				</p>
+				<p>
+					Inversnya adalah <q>Jika Anda tidak membersihkan kamar, maka Anda tidak boleh pergi ke pesta.</q>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Secara simbolis, konvers dan kontraposisi sama-sama <em>menukar</em> urutan kedua bagian pernyataan (atau, sebagai cara lain untuk membayangkannya, membalik arah panah). Kontraposisi dan invers mengambil <em>negasi</em> dari kedua pernyataan. Perhatikan bahwa jika Anda mengambil konvers (menukar urutan), lalu mengambil kontraposisi <em>dari</em> konvers tersebut (mengembalikan urutan dan menegasikan kedua bagian), Anda memperoleh invers. Jadi, invers tidak lain adalah kontraposisi dari konvers. Atau konvers dari kontraposisi, suatu fakta menarik untuk disebutkan di pesta.
+		</p>
+
+		<p>
+			Ketika mempertimbangkan pernyataan berkuantor, kita mengabaikan kuantor di bagian luar saat membentuk konvers, kontraposisi, dan invers.
+		</p>
+			
+		<assemblage xml:id="assemblage-converse-contrapositive-inverse-quantifiers">
+			<title>Kuantor serta Konvers, Kontraposisi, dan Invers</title>
+			<p>
+				Implikasi berkuantor <m>\forall x (P(x) \imp Q(x))</m> memiliki:
+				<dl width="wide">
+					<li>
+						<title>Konvers</title>
+						<p>
+							<m>\forall x (Q(x) \imp P(x))</m>
+						</p>
+					</li>
+					<li>
+						<title>Kontraposisi</title>
+						<p>
+							<m>\forall x (\neg Q(x) \imp \neg P(x))</m>
+						</p>
+					</li>
+					<li>
+						<title>Invers</title>
+						<p>
+							<m>\forall x (\neg P(x) \imp \neg Q(x))</m>
+						</p>
+					</li>
+				</dl>
+			</p>
+		</assemblage>
+		
+		<note>
+			<p>
+				Kita kecil kemungkinan menjumpai pernyataan berbentuk <m>\exists x (P(x) \imp Q(x))</m>, sebab pernyataan ini akan otomatis benar jika ada suatu <m>x</m> yang membuat <m>P(x)</m> salah. Namun, jika kita menjumpainya, aturan yang sama seperti di atas berlaku bagi konvers, kontraposisi, dan invers: abaikan saja kuantornya ketika menukar dan/atau menegasikan bagian-bagian implikasi.
+			</p>
+		</note>
+
+
+		<p>
+			Sebagai contoh, <q>Untuk semua bangun, jika bangun tersebut merupakan persegi, maka bangun tersebut merupakan persegi panjang</q> (yaitu, semua persegi adalah persegi panjang) memiliki konvers <q>Untuk semua bangun, jika bangun tersebut merupakan persegi panjang, maka bangun tersebut merupakan persegi</q> (jadi, semua persegi panjang adalah persegi).
+		</p>
+		
+		<p>
+			Nah, pernyataan itu tidak benar! Ada bangun yang merupakan persegi panjang tetapi BUKAN persegi. Ini memang merupakan contoh pernyataan benar dengan konvers yang salah. Banyak contoh seperti ini dijumpai di seluruh matematika. Ada pula contoh implikasi benar yang konversnya juga benar. Anda tidak dapat mengetahuinya hanya dari logikanya.<fn>
+				Ternyata Teorema Pythagoras merupakan salah satu pernyataan demikian. Juga benar bahwa <em>jika</em> <m>a^2 + b^2 = c^2</m>,
+				<em>maka</em> terdapat segitiga siku-siku dengan sisi-sisi siku-siku sepanjang <m>a</m> dan <m>b</m> serta hipotenusa sepanjang <m>c</m>.
+				Jadi, kita juga dapat menuliskan teorema tersebut sebagai bikondisional:
+				<q><m>a</m> dan <m>b</m> adalah panjang sisi-sisi siku-siku suatu segitiga siku-siku dengan hipotenusa sepanjang <m>c</m> <em>jika dan hanya jika</em>
+				<m>a^2 + b^2 = c^2</m>.</q>
+				</fn>
+		</p>
+
+		<p>
+			Kontraposisi dari <q>Untuk semua bangun, jika bangun tersebut merupakan persegi, maka bangun tersebut merupakan persegi panjang</q> adalah <q>Untuk semua bangun, jika bangun tersebut bukan persegi panjang, maka bangun tersebut bukan persegi.</q> Pernyataan ini benar. Bahkan, <alert>kontraposisi dari pernyataan yang benar selalu benar</alert>!
+		</p>
+
+		<p>
+			Karena kontraposisi suatu implikasi
+			selalu memiliki nilai kebenaran yang sama dengan implikasi asalnya, sering kali menganalisis kontraposisi dapat membantu menentukan apakah suatu implikasi benar.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Benar atau salah: Jika Anda mengambil sembilan kartu apa pun dari satu set kartu standar,
+					maka Anda akan memiliki setidaknya tiga kartu dengan jenis yang sama.
+					Apakah konversnya benar?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Benar.
+					Implikasi semula agak sulit dianalisis karena ada begitu banyak kombinasi sembilan kartu.
+					Namun, perhatikan kontraposisinya: jika Anda <em>tidak</em>
+					memiliki setidaknya tiga kartu dengan jenis yang sama,
+					maka Anda tidak memiliki sembilan kartu.
+					Alasan kebenarannya mudah dilihat.
+					Jika Anda tidak memiliki setidaknya tiga kartu dari satu jenis, Anda paling banyak memiliki dua kartu dari masing-masing keempat jenis,
+					sehingga jumlahnya paling banyak delapan kartu.
+				</p>
+
+				<p>
+					Konversnya: Jika Anda memiliki setidaknya tiga kartu dengan jenis yang sama,
+					maka Anda memiliki sembilan kartu.
+					Pernyataan ini salah.
+					Anda bisa saja hanya memiliki tiga sekop.
+					Perhatikan bahwa untuk menunjukkan bahwa konvers tersebut
+					(sebuah implikasi)
+					salah, kita memberikan contoh ketika premisnya benar
+					(Anda memang memiliki tiga kartu dengan jenis yang sama),
+					tetapi kesimpulannya salah
+					(Anda tidak memiliki sembilan kartu). Dengan kata lain, kita mencari contoh yang menempatkan kita pada baris 2 tabel kebenaran implikasi.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Memahami konvers dan kontraposisi dapat membantu kita memahami implikasi dan nilai kebenarannya:
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Misalkan saya memberi tahu Sue bahwa jika ia mendapat nilai 93% pada ujian akhirnya,
+					maka ia akan mendapat nilai A dalam mata kuliah tersebut.
+					Dengan mengasumsikan bahwa perkataan saya benar,
+					apa yang dapat Anda simpulkan dalam kasus-kasus berikut?
+				</p>
+
+				<p>
+					<ol>
+						<li>
+							<p>
+								Sue mendapat nilai 93% pada ujian akhirnya.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Sue mendapat nilai A dalam mata kuliah tersebut.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Sue tidak mendapat nilai 93% pada ujian akhirnya.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Sue tidak mendapat nilai A dalam mata kuliah tersebut.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Pertama-tama, perhatikan bahwa setiap kali
+					<m>P \imp Q</m> dan
+					<m>P</m> keduanya merupakan pernyataan yang benar,
+					<m>Q</m> juga harus benar.
+					Untuk soal ini, gunakan
+					<m>P</m> untuk menyatakan
+					<q>Sue mendapat nilai 93%
+					pada ujian akhirnya</q> dan
+					<m>Q</m> untuk menyatakan
+					<q>Sue akan mendapat nilai A dalam mata kuliah tersebut.</q>
+				</p>
+
+				<p>
+					<ol>
+						<li>
+							<p>
+								Kita memiliki <m>P \imp Q</m> dan <m>P</m>, sehingga <m>Q</m> mengikuti.
+								Sue mendapat nilai A.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Anda tidak dapat menyimpulkan apa pun.
+								Sebagai contoh, Sue mungkin mendapat nilai A karena mengerjakan tugas tambahan.
+								Perhatikan bahwa kita tidak mengetahui apakah, jika Sue mendapat nilai <m>A</m>,
+								maka ia mendapat nilai 93% pada ujian akhirnya.
+								Pernyataan tersebut adalah konvers dari implikasi semula,
+								sehingga bisa benar atau salah.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Kontraposisi dari konvers
+								<m>P \imp Q</m> adalah <m>\neg P \imp \neg Q</m>,
+								yang menyatakan bahwa jika Sue tidak mendapat nilai 93% pada ujian akhir,
+								maka ia tidak akan mendapat nilai A dalam mata kuliah tersebut.
+								Namun, hal ini tidak mengikuti implikasi semula.
+								Sekali lagi, kita tidak dapat menyimpulkan apa pun.
+								Sue mungkin saja mengerjakan tugas tambahan.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Apa yang akan terjadi jika Sue tidak mendapat nilai A tetapi <em>memang</em>
+								mendapat nilai 93% pada ujian akhir?
+								Dalam hal itu, <m>P</m> benar dan <m>Q</m> salah.
+								Ini membuat implikasi <m>P \imp Q</m> salah!
+								Jadi, Sue pasti tidak mendapat nilai 93% pada ujian akhir.
+								Perhatikan bahwa sekarang kita memiliki implikasi
+								<m>\neg Q \imp \neg P</m>, yaitu kontraposisi dari <m>P \imp Q</m>.
+								Karena <m>P \imp Q</m> diasumsikan benar,
+								kita tahu bahwa <m>\neg Q \imp \neg P</m> juga benar.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Seperti yang telah kita katakan di atas,
+			suatu implikasi tidak ekuivalen secara logis dengan konversnya,
+			tetapi implikasi dan konversnya mungkin sama-sama benar.
+			Dalam hal ini, ketika
+			<m>P \imp Q</m> dan
+			<m>Q \imp P</m> keduanya benar, kita mengatakan bahwa
+			<m>P</m> dan
+			<m>Q</m> ekuivalen dan menuliskan <m>P \iff Q</m>.
+			Ini merupakan bikondisional yang kita sebutkan dalam <xref ref="sec_logic-statements"/>.
+		</p>
+
+
+		<p>
+			Anda dapat memandang pernyataan <q>jika dan hanya jika</q>
+			sebagai pernyataan yang memiliki dua bagian:
+			suatu implikasi dan konversnya.
+			Kita dapat menyebut salah satunya sebagai bagian <q>jika</q>,
+			dan yang lain sebagai bagian <q>hanya jika</q>.
+			Kadang-kadang kita juga mengatakan bahwa pernyataan <q>jika dan hanya jika</q>
+			memiliki dua arah:
+			arah maju <m>(P \imp Q)</m> dan arah mundur
+			(<m>P \leftarrow Q</m>,
+			yang sebenarnya hanyalah notasi kurang cermat untuk <m>Q \imp P</m>).
+		</p>
+
+		<p>
+			Mari kita pikirkan sejenak bagian mana yang merupakan bagian yang mana.
+			Apakah <m>P \imp Q</m> merupakan bagian <q>jika</q>
+			atau bagian <q>hanya jika</q>?
+			Perhatikan contoh berikut.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Misalkan benar bahwa saya bernyanyi jika dan hanya jika saya sedang mandi.
+					Kita tahu bahwa ini berarti jika saya bernyanyi, maka saya sedang mandi,
+					dan juga konversnya, yaitu jika saya sedang mandi, maka saya bernyanyi.
+					Misalkan <m>P</m> adalah pernyataan
+					<q>Saya bernyanyi,</q> dan <m>Q</m> adalah
+					<q>Saya sedang mandi.</q> Dengan demikian,
+					<m>P \imp Q</m> adalah pernyataan <q>jika saya bernyanyi,
+					maka saya sedang mandi.</q> Ini merupakan bagian mana dari pernyataan jika dan hanya jika?
+				</p>
+
+				<p>
+					Yang sebenarnya kita tanyakan adalah arti <q>Saya bernyanyi
+					<em>jika</em> saya sedang mandi</q>
+					dan <q>Saya bernyanyi <em>hanya jika</em>
+					saya sedang mandi.</q> Kapan pernyataan pertama
+					(bagian <q>jika</q>)
+					bernilai <em>salah</em>?
+					Ketika saya sedang mandi tetapi tidak bernyanyi.
+					Itu merupakan kondisi salah yang sama dengan pernyataan
+					<q>Jika saya sedang mandi,
+					maka saya bernyanyi.</q> Jadi, bagian <q>jika</q> adalah <m>Q \imp P</m>.
+					Di sisi lain, mengatakan
+					<q>Saya bernyanyi hanya jika saya sedang mandi</q>
+					ekuivalen dengan mengatakan <q>Jika saya bernyanyi,
+					maka saya sedang mandi,</q> sehingga bagian
+					<q>hanya jika</q> adalah <m>P \imp Q</m>.
+				</p>
+			</statement>
+		</example>
+
+		<p>
+			Mengetahui bagian mana yang merupakan bagian
+			<q>jika</q> atau <q>hanya jika</q> tidaklah terlalu penting,
+			tetapi hal ini menggambarkan sesuatu yang sangat penting:
+			<em>Ada banyak cara untuk menyatakan suatu implikasi!</em>
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Nyatakan kembali implikasi
+					<q>Jika saya bermimpi, maka saya sedang tidur</q>
+					dengan sebanyak mungkin cara.
+					Kemudian lakukan hal yang sama untuk konversnya.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Pernyataan-pernyataan berikut semuanya ekuivalen dengan implikasi semula:
+					<ol>
+						<li>
+							<p>
+								Saya sedang tidur jika saya bermimpi.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Saya bermimpi hanya jika saya sedang tidur.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Agar dapat bermimpi, saya harus sedang tidur.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Untuk bermimpi, keadaan sedang tidur merupakan syarat perlu.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Untuk berada dalam keadaan tidur, bermimpi merupakan syarat cukup.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Saya tidak bermimpi kecuali jika saya sedang tidur.
+							</p>
+						</li>
+					</ol>
+					Pernyataan-pernyataan berikut ekuivalen dengan konversnya (jika saya sedang tidur,
+					maka saya bermimpi):
+					<ol>
+						<li>
+							<p>
+								Saya bermimpi jika saya sedang tidur.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Saya sedang tidur hanya jika saya bermimpi.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Bermimpi merupakan syarat perlu untuk berada dalam keadaan tidur.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Berada dalam keadaan tidur merupakan syarat cukup untuk bermimpi.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Jika saya tidak bermimpi, maka saya tidak sedang tidur.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Semoga Anda setuju dengan contoh di atas.
+			Kita menyertakan versi
+			<q>perlu dan cukup</q>
+			karena istilah tersebut umum digunakan dalam pembahasan matematika.
+			Mari kita tetapkan maknanya secara tegas.
+		</p>
+
+		<definition>
+			<title>Syarat Perlu dan Syarat Cukup</title>
+			<idx><h>syarat perlu</h></idx>
+			<idx><h>syarat cukup</h></idx>
+			<statement>
+				<p>
+					<ul>
+						<li>
+							<q> <m>P</m> merupakan syarat perlu bagi <m>Q</m> </q> berarti <m>Q \imp P</m>.
+						</li>
+
+						<li>
+							<q> <m>P</m> merupakan syarat cukup bagi <m>Q</m> </q> berarti <m>P \imp Q</m>.
+						</li>
+
+						<li>
+							<p>
+								Jika <m>P</m> merupakan syarat perlu dan cukup bagi <m>Q</m>, maka <m>P \iff Q</m>.
+							</p>
+						</li>
+					</ul>
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Sejujurnya, saya mengalami kesulitan dengan istilah-istilah ini jika tidak sangat berhati-hati.
+			Menurut saya, memiliki sebuah contoh baku sebagai acuan sangat membantu.
+		</p>
+
+		<example>
+	<statement>
+		<p>
+			Dalam satu set kartu standar, jenis kartu berwarna merah adalah hati dan wajik. Jenis kartu berwarna hitam adalah keriting dan sekop. Jadi, setelah mengambil sebuah kartu, benar bahwa jika kartu saya adalah sekop, maka kartu saya berwarna hitam.
+		</p>
+
+		<p>
+			Nyatakan kembali fakta ini dengan menggunakan ungkapan syarat perlu dan syarat cukup.
+		</p>
+	</statement>
+	<solution>
+		<p>
+			Agar kartu saya merupakan sekop, kartu itu harus berwarna hitam; dengan kata lain, berwarna hitam merupakan syarat perlu. Namun, berwarna hitam bukan syarat cukup untuk menyatakan bahwa saya memegang sekop (karena kartu itu mungkin keriting).
+		</p>
+
+		<p>
+			Saya juga dapat mengatakan bahwa memiliki sekop merupakan syarat cukup untuk memiliki kartu hitam. Memiliki sekop bukan syarat perlu.
+		</p>
+
+		<p>
+			Akan membantu jika kita memikirkan banyaknya bukti yang diperlukan. Apakah mengetahui bahwa kartu tersebut merupakan sekop merupakan bukti yang cukup untuk menyimpulkan bahwa kartu itu berwarna hitam? Ya, itu cukup! Menjadi sekop merupakan syarat cukup agar kartu tersebut berwarna hitam.
+		</p>
+	</solution>
+		</example>
+
+		<p>
+			Memikirkan perlu dan cukupnya suatu syarat juga dapat membantu ketika menulis bukti dan memberikan pembenaran bagi kesimpulan.
+			Jika Anda ingin membuktikan suatu fakta matematika,
+			akan membantu untuk memikirkan fakta lain apa yang
+			<em>sudah memadai</em>
+			(cukup)
+			untuk membuktikan fakta tersebut.
+			Jika Anda memiliki suatu asumsi,
+			pikirkan apa yang juga harus menjadi syarat perlu jika premis itu benar.
+		</p>
+	</subsection>
+
+	<reading-questions xml:id="rqs-logic-implications">
+	
+		<exercise label="rq-logic-implications-rephrase">
+			<statement>
+				<p>
+					Kebetulan benar bahwa semua mamalia memiliki rambut. Manakah di antara pernyataan berikut yang juga benar?
+				</p>
+			</statement>
+			<choices randomize="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Memiliki rambut merupakan syarat perlu untuk menjadi mamalia.
+						</p>
+					</statement>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Memiliki rambut merupakan syarat cukup untuk menjadi mamalia.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Ini berarti bahwa begitu sesuatu memiliki rambut, sesuatu itu merupakan mamalia. Namun... tarantula!
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Jika seekor hewan tidak memiliki rambut, maka hewan itu bukan mamalia.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Ini merupakan kontraposisi dari pernyataan semula.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Seekor hewan merupakan mamalia hanya jika hewan itu memiliki rambut.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Ini sama dengan mengatakan bahwa jika seekor hewan merupakan mamalia, maka hewan itu memiliki rambut.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+	<exercise label="rq-logic-implications-false-converse">
+		<statement>
+			<p>
+				Berikan contoh suatu implikasi <em>benar</em> (dituliskan dengan kata-kata) yang memiliki konvers <em>salah</em>.
+				Jelaskan mengapa implikasi Anda benar dan mengapa konversnya salah.
+			</p>
+		</statement>
+		<response/>
+	</exercise>
+
+<!-- TODO: tambahkan pertanyaan bacaan -->
+
+	<exercise label="rq-logic-implications-q">
+		<statement>
+			<p>
+				Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan mengenai
+				isi bagian ini yang membuat Anda ingin tahu.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+	</reading-questions>
+	<!-- <xi:include href="practice/intro-statements.ptx"/> -->
+	<xi:include href="practice/logic-implications.ptx"/>
+	<xi:include href="exercises/logic-implications.ptx"/>
+	<!--
+	<conclusion>
+		<title>Proyek</title>
+		<project>
+			<statement>
+				<p>
+					Ini adalah proyek uji pertama.
+				</p>
+			</statement>
+		</project>
+
+
+		<project>
+			<introduction>
+				<p>
+					Perhatikan pernyataan <q>Untuk semua bilangan asli <m>n</m>, jika <m>n</m> prima, maka <m>n</m> soliter.</q> Untuk soal ini, Anda tidak perlu mengetahui arti <em>soliter</em>; cukup ketahui bahwa itu merupakan sifat yang dimiliki oleh sebagian bilangan dan tidak dimiliki oleh bilangan lainnya.
+				</p>
+			</introduction>
+
+
+			<task>
+				<statement>
+					<p>
+						Tuliskan konvers dan kontraposisi dari pernyataan tersebut, serta jelaskan mana yang merupakan konvers dan mana yang merupakan kontraposisi.
+						Catatan: pernyataan semula mengklaim bahwa suatu implikasi benar untuk semua <m>n</m>, dan implikasi itulah yang kita ambil konvers dan kontraposisinya.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Konvers: Untuk semua bilangan <m>n</m>, jika <m>n</m> soliter, maka <m>n</m> prima.
+						Kontraposisi: Untuk semua bilangan <m>n</m>, jika <m>n</m> tidak soliter, maka <m>n</m> tidak prima.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Tuliskan negasi dari pernyataan semula.
+						Apa yang perlu Anda tunjukkan untuk membuktikan bahwa pernyataan tersebut salah?
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Negasi: Terdapat bilangan asli <m>n</m> yang prima <em>dan</em> tidak soliter.
+						Jadi, untuk membuktikan bahwa pernyataan semula salah, kita perlu menemukan satu contoh bilangan yang prima tetapi tidak soliter.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Meskipun Anda tidak mengetahui apakah 10 soliter (sebenarnya, tidak seorang pun mengetahuinya), apakah pernyataan <q>jika 10 prima, maka 10 soliter</q> benar atau salah? Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Pernyataan ini benar.
+						Premis pernyataan tersebut salah (10 bukan bilangan prima), sehingga implikasinya otomatis benar.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Ternyata 8 adalah bilangan soliter.
+						Apakah ini memberi tahu Anda sesuatu tentang kebenaran atau kesalahan pernyataan semula, konversnya, atau kontraposisinya? Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Hal ini tidak memberi tahu Anda apa pun tentang implikasi semula atau kontraposisinya (karena kontraposisi ekuivalen dengan pernyataan semula).
+						Yang dapat kita katakan hanyalah bahwa terdapat bilangan yang tidak prima dan soliter.
+						Namun, contoh ini membuktikan bahwa konversnya salah karena terdapat bilangan (8) yang soliter sekaligus tidak prima.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Dengan mengasumsikan bahwa pernyataan semula benar, apa yang dapat Anda katakan mengenai hubungan antara <em>himpunan</em> bilangan prima <m>P</m> dan <em>himpunan</em> bilangan soliter <m>S</m>?
+						Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Kita dapat mengatakan bahwa <m>P \subseteq S</m>, sebab ini menyatakan bahwa setiap anggota himpunan bilangan prima juga merupakan anggota himpunan bilangan soliter.
+						Berkat informasi bahwa 8 soliter, kita mengetahui bahwa <m>P \ne S</m>, sehingga sebenarnya <m>P \subset S</m> juga benar.
+					</p>
+				</solution>
+			</task>
+		</project>
+	</conclusion>
+	-->
+</section>

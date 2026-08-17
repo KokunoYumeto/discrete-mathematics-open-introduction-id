@@ -1,0 +1,99 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(5)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+
+do {$k = random(12,23); } until ($k != 13); #number of students
+do {$n = random(5,15);} until ($n < $k-1); #number of gold stars
+
+#part a
+$b = $k-1; #bars
+$t = $n+$b; #total stars (n) and bars
+$ans1 = C($k,$n);
+
+#part b
+$next = 0;
+$j = 0;
+do
+{
+$next = $next + (-1)**($j)*C($k,$j)*C(($t - 2*$j), $b);
+$j = $j+1;
+} until (($t-2*$j) < $b);
+
+$ans2 = $next;
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Misalkan Anda hendak memberikan [$n] bintang emas kepada beberapa dari [$k] siswa berprestasi di kelas Anda. Setiap siswa dapat menerima paling banyak satu bintang. Ada berapa cara untuk melakukannya?
+a. Gunakan segitiga Pascal untuk memperoleh jawaban numeriknya.
+
+[_____]{$ans1}
+
+b. Gunakan prinsip inklusi–eksklusi.
+
+[_____]{$ans2} 
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.   [`{[$k] \choose [$n]} = [$ans1]`]. Karena setiap siswa dapat menerima paling banyak satu bintang, kita harus memilih [$n] dari [$k] siswa yang akan menerimanya.
+
+
+b. Tanpa pembatasan tersebut, terdapat [`{[$t]\choose [$b]}`] cara untuk membagikan bintang. Sekarang kita menggunakan prinsip inklusi–eksklusi (PIE) untuk menyingkirkan semua pembagian yang membuat sedikitnya satu siswa menerima lebih dari satu bintang:
+
+>> [``
+                {[$t] \choose [$b]} - \left[{[$k] \choose 1}{[$t-2*1] \choose [$b]} - {[$k]\choose 2}{[$t-2*2] \choose [$b]} + {[$k]\choose 3}{[$t-2*3] \choose [$b]} - \cdots \right] = [$ans2].
+              ``] <<
+
+
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

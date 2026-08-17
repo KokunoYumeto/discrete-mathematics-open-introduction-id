@@ -1,0 +1,1067 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xml:id="sec_gt-relations" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<title>Relasi dan Graf</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Menjelaskan hubungan antara graf dan relasi.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menentukan apakah suatu relasi bersifat refleksif, simetris, atau transitif.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menggunakan relasi ekuivalensi untuk mempartisi suatu himpunan dan menggunakan partisi untuk mendefinisikan relasi ekuivalensi.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <subsection xml:id="gt-relations-section-previw">
+    <title>Pratinjau Bagian</title>
+    <investigation>
+      <statement>
+        <p>
+          Perhatikan tiga roda putar di bawah ini.
+        </p>
+        <!-- TODO: make this picture more pretty -->
+        <image width="100%">
+          <shortdescription>Tiga roda putar</shortdescription>
+          <latex-image label="spinners">
+          <xi:include href="assets/spinners.tex" parse="text"/>
+          </latex-image>
+        </image>
+        <p>
+          Jika Anda dan seorang teman masing-masing memilih roda putar yang berbeda lalu memutarnya, kita dapat mempertimbangkan sembilan hasil yang mungkin. Sebagai contoh, untuk roda putar <m>A</m> dan <m>B</m>, hasilnya adalah <me>(2,1), (2,6), (2,8), (4,1), (4,6), (4,8), (9,1), (9,6), (9,8)</me>. Hal ini menunjukkan bahwa roda putar <m>A</m> akan menang lima dari sembilan kali.  
+        </p>
+
+        <p>
+          Bandingkan kombinasi roda putar lainnya. Roda putar manakah yang terbaik?
+        </p>
+      </statement>
+    </investigation>
+    <p>
+      Pada bagian ini, kita akan mempelajari generalisasi graf yang disebut <term>relasi</term>. Kita akan melihat bagaimana relasi dapat direpresentasikan oleh graf dan bagaimana graf dapat digunakan untuk merepresentasikan relasi. Kita juga akan mempertimbangkan beberapa sifat yang mungkin dimiliki relasi dan bagaimana sifat-sifat tersebut dapat digunakan untuk mengklasifikasikan relasi ke dalam berbagai jenis.
+    </p>
+    <worksheet xml:id="PA-gt-relations">
+      <title>Aktivitas Pratinjau</title>
+      <introduction>
+        <p>
+          Dalam suatu bulan, beberapa tanggal lebih mirip satu sama lain daripada tanggal lainnya. Sebagai contoh, tanggal 3 lebih menyerupai tanggal 24 daripada tanggal 15. Apa yang mungkin dimaksud dengan pernyataan ini? Kita akan mempelajari dua penafsiran yang membuatnya benar.
+        </p>
+      </introduction>
+      <exercise label="pa-gt-relations-1">
+        <webwork>
+          <pg-code>
+            $relationChkBx = CheckboxList(
+              [
+              "\(4\sim 14\)",
+              "\(7\sim 14\)",
+              "\(10 \sim 17\)",
+              "\(17\sim 24\)",
+              "\(10\sim 24\)",
+              "\(20 \sim 10\)",
+              "\(31 \sim 3\)",
+              "\(25 \sim 25\)"
+              ],
+              [1, 2, 3, 4, 6, 7]
+              );
+              $relationProps = CheckboxList(
+                [
+                "\(a \sim a\) untuk setiap bilangan \(a\)",
+                "\(a \not\sim a\) untuk setiap bilangan \(a\)",
+                "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\), maka \(b \sim a\)",
+                "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\) dan \(b \sim a\), maka \(a = b\)",
+                "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\) dan \(b \sim c\), maka \(a \sim c\)",
+                ],
+                [0, 2, 4]
+                );
+                $no = PopUp(["?","Ya", "Tidak"], "Tidak");
+            </pg-code>
+            <introduction>
+              <p>
+                Kita mengatakan bahwa dua bilangan antara 1 dan 31 <term>berelasi</term>, ditulis <m>a \sim b</m>, jika selisihnya merupakan kelipatan 7. Sebagai contoh, <m>3 \sim 24</m> karena <m>24-3 = 3\cdot 7</m>, tetapi <m>3 \not\sim 15</m> karena <m>15-3 = 12</m>, yang bukan kelipatan 7.  
+              </p>
+            </introduction>
+            
+            <task>
+              <statement>
+                <p>
+                  Manakah di antara pernyataan berikut yang benar? Dengan kata lain, pasangan bilangan manakah yang berelasi menurut definisi di atas?
+                </p>
+                <p>
+                  <var name="$relationChkBx" form="checkboxes" />
+                </p>
+              </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Manakah di antara pernyataan berikut yang benar tentang relasi <m>\sim</m> dalam kasus ini?
+              </p>
+              <p>
+                <var name="$relationProps" form="checkboxes" />
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Kita akan menulis <m>[a]</m> untuk himpunan semua bilangan yang berelasi dengan <m>a</m>. Sebagai contoh, <m>[7] = \{7, 14, 21, 28\}</m>. Tentukan masing-masing himpunan berikut:
+              </p>
+              <p>
+                <ul>
+                  <li>
+                    <p>
+                      <m>[1] = </m> <var name="List(1, 8, 15, 22, 29)" width="25"/>;      
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <m>[2] = </m> <var name="List(2, 9, 16, 23, 30)" width="25"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <m>[3] = </m> <var name="List(3, 10, 17, 24, 31)" width="25"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <m>[4] = </m> <var name="List(4, 11, 18, 25)"  width="25"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <m>[5] = </m> <var name="List(5, 12, 19, 26)" width="25" />; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <m>[6] = </m> <var name="List(6, 13, 20, 27)" width="25" />.
+                    </p>
+                  </li>
+                </ul>
+                
+              </p>
+              
+              <p>
+                Adakah bilangan yang berada dalam lebih dari satu himpunan <m>[a]</m> di atas? <var name="$no" form="popup" component="interactive"/>
+  
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+      
+      <exercise label="pa-gt-relations-2">
+        <introduction component="interactive">
+
+          <p>
+            Jika Anda membagi kelipatan 7 dengan 7, hasilnya adalah bilangan bulat. Jika membagi bilangan lain dengan 7, Anda dapat menuliskan hasilnya sebagai desimal atau sebagai hasil bagi dan sisa. Sebagai contoh, <m>19 \div 7</m> menghasilkan <m>2</m> dengan sisa 5 karena kita dapat menulis <m>19 = 2\cdot 7 + 5</m>. Sisa ini disebut <term>residu modulo</term>. Dalam pemrograman Python (dan banyak bahasa lain), operator modulo ditulis sebagai <c>%</c>. Sebagai contoh, <c>19 % 7</c> adalah <c>5</c>. Cobalah untuk beberapa bilangan.
+          </p>
+          <program interactive="activecode" language="python" label="mod7">
+            <input>
+              a = 19
+              print(a % 7)
+            </input>
+          </program>
+        </introduction>
+        <webwork>
+          <pg-code>
+            $relationChkBx = CheckboxList(
+              [
+              "\(4\sim 14\)",
+              "\(7\sim 14\)",
+              "\(10 \sim 17\)",
+              "\(17\sim 24\)",
+              "\(10\sim 24\)",
+              "\(20 \sim 10\)",
+              "\(31 \sim 3\)",
+              "\(25 \sim 25\)"
+              ],
+              [1, 2, 3, 4, 6, 7]
+              );
+          </pg-code>
+          <introduction component="static">
+            <p>
+                Jika Anda membagi kelipatan 7 dengan 7, hasilnya adalah bilangan bulat. Jika membagi bilangan lain dengan 7, Anda dapat menuliskan hasilnya sebagai desimal atau sebagai hasil bagi dan sisa. Sebagai contoh, <m>19 \div 7</m> menghasilkan <m>2</m> dengan sisa 5 karena kita dapat menulis <m>19 = 2\cdot 7 + 5</m>. Sisa ini disebut <term>residu modulo</term>. Dalam pemrograman Python (dan banyak bahasa lain), operator modulo ditulis sebagai <c>%</c>. Sebagai contoh, <c>19 % 7</c> adalah <c>5</c>. Cobalah untuk beberapa bilangan.
+            </p>
+          </introduction>
+          <task>
+          <statement>
+            <p>
+              Tentukan semua bilangan <m>a</m> antara 1 dan 31 yang kongruen dengan <m>5 \mod 7</m>. Artinya, tentukan semua <m>a</m> sedemikian sehingga <c>a % 7 = 5</c>.
+            </p>
+            <p>
+            <var name="List(5,12,19,26)" width="15"/>
+            </p>
+          </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Karena operasi modulo merupakan fungsi, setiap bilangan memiliki tepat satu residu modulo 7. Artinya, kelas-kelas residu <term>mempartisi</term> bilangan 1 sampai 31: setiap bilangan berada dalam tepat satu himpunan bilangan dengan residu tertentu. Kita telah menemukan himpunan untuk residu 5. Tentukan himpunan-himpunan lainnya.
+              </p>
+              <p>
+                <ul>
+                  <li>
+                    <p>
+                      <c>a % 7 = 0</c>: <var name="List(7,14,21,28)" width="15"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <c>a % 7 = 1</c>: <var name="List(1,8,15,22,29)" width="15"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <c>a % 7 = 2</c>: <var name="List(2,9,16,23,30)" width="15"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <c>a % 7 = 3</c>: <var name="List(3,10,17,24,31)" width="15"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <c>a % 7 = 4</c>: <var name="List(4,11,18,25)" width="15"/>; 
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      <c>a % 7 = 6</c>: <var name="List(6,13,20,27)" width="15"/>.
+                    </p>
+                  </li>
+                </ul>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Kita dapat menggunakan nilai-nilai residu modulo untuk mendefinisikan relasi pada bilangan 1 sampai 31. Kita mengatakan bahwa <m>a \sim b</m> jika <c>a % 7 = b % 7</c>. Dengan kata lain, dua bilangan berelasi jika keduanya berada dalam himpunan yang sama pada partisi yang ditemukan di atas.
+              </p>
+              <p>
+                Manakah di antara pernyataan berikut yang benar? Dengan kata lain, pasangan bilangan manakah yang berelasi menurut relasi modulus ini?
+              </p>
+              <p>
+                <var name="$relationChkBx" form="checkboxes" />
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+	<subsection xml:id="subsec-relations-generally">
+		<title>Relasi secara Umum</title>
+		<p>
+			Graf merupakan salah satu cara untuk merepresentasikan hubungan di antara berbagai objek.
+			Kita telah melihat cara menggunakan graf untuk merepresentasikan orang-orang yang berteman, kelas-kelas yang jadwalnya bertabrakan, atau stasiun radio yang terlalu berdekatan untuk menggunakan frekuensi yang sama.
+			Namun, tidak semua cara menghubungkan berbagai hal dapat direpresentasikan oleh graf.
+			Pada bagian ini, kita akan membahas konsep relasi yang lebih umum dan melihat hubungannya dengan graf.
+		</p>
+
+		<p>
+			Perhatikan contoh relasi antara mahasiswa dan mata kuliah yang berlaku ketika seorang mahasiswa mengikuti mata kuliah tersebut (pada semester tertentu).
+			Ini merupakan relasi antara dua himpunan berbeda (mahasiswa dan mata kuliah).
+			Jika kita menggunakan graf untuk menggambarkan relasi ini, graf tersebut bersifat <em>bipartit</em> karena dua mahasiswa tidak pernah saling berelasi dan dua mata kuliah juga tidak pernah saling berelasi.
+		</p>
+
+		<p>
+			Graf sebenarnya terdiri atas himpunan simpul dan himpunan sisi: <m>G = (V, E)</m>; setiap anggota himpunan <m>E</m> merupakan subhimpunan dua unsur dari <m>V</m>.
+			Jika kita ingin menonjolkan sifat bipartit graf, kita dapat membagi <m>V</m> menjadi dua himpunannya dan menulis <m>G = ((A, B), E)</m>.
+			Dalam notasi ini, agar graf bersifat bipartit, setiap sisi harus berupa pasangan <m>(a,b)</m>, dengan <m>a</m> anggota <m>A</m> dan <m>b</m> anggota <m>B</m>.
+			Dengan kata lain, setiap sisi merupakan anggota <term>hasil kali Kartesius</term> dari <m>A</m> dan <m>B</m>, yang ditulis
+			<me>
+				A \times B = \{(a,b) \st a \in A,~b \in B\}.
+			</me>
+			(Cara lain menyatakannya adalah bahwa <m>A \times B</m> merupakan <q>himpunan semua pasangan terurut yang terdiri atas anggota <m>A</m> dan <m>B</m>.</q>)
+		</p>
+
+		<note>
+			<p>
+				Ada satu hal halus yang perlu kita tunjukkan: graf bipartit yang telah dideskripsikan sebenarnya memiliki <em>sisi berarah</em> dari <m>A</m> ke <m>B</m> karena kita mempertimbangkan pasangan <em>terurut</em>.
+				Menurut definisi graf kita, sisi merupakan <em>subhimpunan</em> dua unsur dari himpunan simpul, sedangkan subhimpunan tidak terurut.
+				Selama <m>A</m> dan <m>B</m> saling lepas, tidak ada kerancuan. Namun, kita akan menjumpai relasi ketika <m>A</m> dan <m>B</m> berbagi beberapa anggota, sementara urutan tetap penting.
+				Kita akan segera membahasnya lebih lanjut.
+			</p>
+		</note>
+
+		<p>
+			Contoh ini menggambarkan dengan tepat apa yang dimaksud dengan relasi biner secara umum.
+			Berikut definisi cermatnya.
+		</p>
+
+		<definition xml:id="def-binary-relation">
+			<statement>
+				<p>
+					Sebuah <term>relasi biner</term> adalah himpunan pasangan terurut.
+					Kita mengatakan bahwa relasi biner tersebut merupakan <term>relasi pada himpunan <m>A</m> dan <m>B</m></term> jika pasangan-pasangan terurutnya membentuk subhimpunan dari <m>A \times B</m>.
+					Kita mengatakan bahwa relasi biner tersebut merupakan <term>relasi pada himpunan <m>A</m></term> jika pasangan-pasangan terurutnya membentuk subhimpunan dari <m>A \times A</m>.
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Perhatikan bahwa <m>A \times A</m> adalah himpunan semua pasangan terurut yang kedua koordinatnya merupakan anggota <m>A</m>.
+		</p>
+
+		<example xml:id="rel-in-class">
+			<statement>
+				<p>
+					Perhatikan himpunan mahasiswa <m>A</m> dan himpunan mata kuliah <m>B</m>.
+					Misalkan <m>A = \{\text{Al, Bob, Cat, Dirk, Eva}\}</m> dan <m>B = \{\text{Kalkulus, Matematika Diskret, Statistika}\}</m>.
+					Semua mahasiswa kecuali Dirk mengikuti Kalkulus, Bob dan Eva mengikuti Matematika Diskret, sedangkan Al, Cat, dan Dirk mengikuti Statistika.
+				</p>
+
+				<p>
+					Kita dapat mendefinisikan relasi <m>T</m> berupa <q>mengikuti</q> antara <m>A</m> dan <m>B</m>, yang berlaku bagi seorang mahasiswa dan suatu mata kuliah tepat ketika mahasiswa tersebut mengikuti mata kuliah itu.
+					Tuliskan relasi ini sebagai subhimpunan dari <m>A\times B</m> dan gambarlah graf bipartitnya.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Untuk menuliskan relasi tersebut secara tepat, kita cukup memberikan himpunan pasangan terurut:
+					<md>
+						<mrow>T = \{\amp (\text{Al}, \text{Kalkulus}), (\text{Al}, \text{Statistika}),</mrow>
+						<mrow>  \amp (\text{Bob}, \text{Kalkulus}), (\text{Bob}, \text{Matematika Diskret})</mrow>
+						<mrow> \amp (\text{Cat}, \text{Kalkulus}), (\text{Cat}, \text{Statistika})</mrow>
+						<mrow> \amp (\text{Dirk}, \text{Statistika})</mrow>
+						<mrow> \amp (\text{Eva}, \text{Kalkulus}), (\text{Eva}, \text{Matematika Diskret})\}</mrow>
+					</md>
+					Kita dapat menggambar relasi ini sebagai graf bipartit:
+				</p>
+
+				<image width="50%">
+					<shortdescription>Graf bipartit yang merepresentasikan relasi “mengikuti”.</shortdescription>
+					<latex-image label="class-relation">
+					<xi:include href="assets/class-relation.tex" parse="text"/>
+					</latex-image>
+				</image>
+			</solution>
+		</example>
+
+		<example xml:id="rel-multiple-of">
+			<statement>
+				<p>
+					Perhatikan relasi <m>M</m> berupa <q>merupakan kelipatan dari</q> pada himpunan <m>A = \{1,2,3,4,5,6\}</m>.
+					Tuliskan relasi ini sebagai himpunan pasangan terurut.
+					Apakah relasi ini membentuk graf?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Pertama, mari kita pikirkan anggota mana yang seharusnya berelasi dan mana yang tidak.
+					Kita mengetahui bahwa <m>6</m> merupakan kelipatan dari <m>2</m>, sehingga relasi berlaku bagi pasangan <m>(6,2)</m>. Namun, <m>6</m> bukan kelipatan dari <m>4</m>, sehingga pasangan <m>(6,4)</m> tidak memenuhi relasi tersebut.
+					Lebih tepatnya, kita mengatakan bahwa <m>(6,2) \in M</m>, tetapi <m>(6,4) \notin M</m>.
+				</p>
+
+				<p>
+					Mari kita cantumkan semua anggota <m>M</m>:
+					<md>
+						<mrow>M =  \{\amp(1,1), (2,1), (2,2), (3,1), (3,3), (4,1), (4,2), (4,4), </mrow>
+						<mrow> \amp (5,1), (5,5), (6,1), (6,2), (6,3), (6,6)\}</mrow>
+					</md>.
+					Relasi ini bukan graf karena dua alasan: pertama, anggota-anggota berelasi dengan dirinya sendiri; kedua, urutan anggota dalam relasi tidak simetris (misalnya, <m>6</m> berelasi dengan <m>2</m>, tetapi <m>2</m> tidak berelasi dengan <m>6</m>).
+				</p>
+
+				<p>
+					Namun, kita masih dapat menggambar sesuatu yang menyerupai graf untuk menggambarkan relasi ini. Karena arah relasi penting, kita akan memiliki sisi <em>berarah</em>.
+					Sifat ini saja akan menghasilkan <term>graf berarah</term>.
+					Karena simpul dapat memiliki sisi menuju dirinya sendiri, struktur tersebut kita sebut <term>multigraf</term>; jadi relasi ini dapat dipandang sebagai <term>multigraf berarah</term>.
+				</p>
+
+				<image width="35%">
+					<shortdescription>Multigraf berarah untuk relasi “merupakan kelipatan dari” pada himpunan 1, 2, 3, 4, 5, 6</shortdescription>
+					<latex-image label="dir-multigraph-relation">
+					<xi:include href="assets/dir-multigraph-relation.tex" parse="text" />
+					</latex-image>
+				</image>
+			</solution>
+		</example>
+
+		<p>
+			Relasi biner <m>R</m> pada himpunan <m>A</m> dan <m>B</m> selalu dapat <q>dibalik</q> untuk menghasilkan relasi pada himpunan <m>B</m> dan <m>A</m>.
+			Artinya, <m>R</m> menyatakan bagaimana anggota <m>A</m> berelasi dengan anggota <m>B</m>; anggota <m>B</m> tersebut berelasi dengan anggota <m>A</m>, hanya saja secara <em>invers</em> (terbalik).
+			Relasi baru ini kita sebut <term>invers</term> dari <m>R</m>.
+		</p>
+
+		<definition xml:id="def-relation-inverse">
+			<statement>
+				<p>
+					Diberikan relasi biner <m>R</m>, definisikan <m>R\inv</m> sebagai <term>invers</term> dari <m>R</m>, yaitu himpunan
+					<me>
+						R\inv = \{(b,a) \st (a,b) \in R\}
+					</me>.
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Relasi <m>T</m> dari <xref ref="rel-in-class"/> menyatakan bahwa seorang mahasiswa mengikuti mata kuliah tertentu.
+			Relasi invers <m>T\inv</m> menyatakan bahwa suatu mata kuliah diikuti oleh mahasiswa tertentu.
+			Sebagai contoh, <m>(\text{Kalkulus}, \text{Al})</m> merupakan anggota <m>T\inv</m>.
+			Secara grafis, gambarnya tidak akan berbeda, meskipun kita dapat menempatkan himpunan mata kuliah di atas dan mahasiswa di bawah.
+		</p>
+
+		<p>
+			Relasi <m>M</m> dari <xref ref="rel-multiple-of"/> menyatakan, misalnya, bahwa <m>6</m> merupakan kelipatan dari <m>2</m> karena <m>(6,2) \in M</m>.
+			Untuk inversnya, kita memiliki <m>(2,6) \in M\inv</m>, yang berarti <m>2</m> merupakan faktor dari <m>6</m>.
+			Dalam contoh ini, kita telah merepresentasikan relasi sebagai multigraf berarah.
+			Graf inversnya akan tampak persis sama, tetapi semua panah mengarah ke arah yang berlawanan.
+		</p>
+
+		<p>
+			Cara lain untuk membuat relasi baru adalah menggabungkan dua relasi.
+			Misalkan, selain relasi <q>mengikuti</q> dari <xref ref="rel-in-class"/>, kita mendefinisikan relasi <q>diajar oleh</q> yang memasangkan setiap mata kuliah dengan pengajarnya.
+			Misalkan Profesor X mengajar Kalkulus.
+			Dalam hal itu, karena Al mengikuti Kalkulus dan Kalkulus diajar oleh Profesor X, kita dapat menyimpulkan bahwa Al mengikuti mata kuliah yang diajar Profesor X.
+		</p>
+
+		<definition xml:id="def-relation-composition">
+			<statement>
+				<p>
+					Misalkan <m>R</m> merupakan relasi dari himpunan <m>A</m> ke <m>B</m> dan <m>S</m> merupakan relasi dari <m>B</m> ke <m>C</m>.
+					<term>Komposisi</term> <m>R</m> dan <m>S</m> adalah
+					<me>
+						S \circ R = \{(a,c) \in A \times C \st (a,b) \in R \text{ dan } (b,c) \in S \text{ untuk suatu } b \in B\}
+					</me>
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Perhatikan urutan penulisan kedua relasi: <m>S \circ R</m>, bukan <m>R \circ S</m>.
+			Alasan kita menulisnya demikian (yang mungkin tampak terbalik) adalah agar sesuai dengan notasi yang lazim untuk komposisi <em>fungsi</em>.
+			Sebenarnya, fungsi tidak lain adalah jenis relasi tertentu!
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Tuliskan relasi <m>P \circ T</m>, yaitu komposisi relasi dari <xref ref="rel-in-class"/> dan relasi
+					<md>
+						<mrow>P = \{(\text{Kalkulus}, \text{Prof. X}), (\text{Matematika Diskret}, \text{Prof. L}),</mrow>
+						<mrow>\qquad (\text{Statistika}, \text{Prof. X}), (\text{Statistika}, \text{Prof. S})\}.</mrow>
+					</md>
+					Perhatikan bahwa di sini kita menyatakan mata kuliah Statistika diajar bersama oleh Profesor X dan S.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Relasi yang kita cari adalah relasi antara mahasiswa dan profesor.
+					Kita dapat memulai dari setiap anggota <m>T</m> dan <em>memperluasnya</em> dengan mengikuti mata kuliah menuju profesornya melalui <m>P</m>.
+					Sebagai contoh, mulai dari Cat dan perhatikan bahwa <m>(\text{Cat}, \text{Kalkulus}) \in T</m>.
+					Sekarang perhatikan dengan apa Kalkulus berelasi melalui <m>P</m>: <m>(\text{Kalkulus}, \text{Prof. X}) \in P </m>.
+					Jadi, kita dapat menggabungkan keduanya untuk menyimpulkan bahwa <m>(\text{Cat}, \text{Prof. X}) \in P \circ T</m>.
+				</p>
+
+				<p>
+					Pendekatan alternatif adalah mempertimbangkan pasangan mahasiswa dan profesor yang dihubungkan oleh mata kuliah yang sama.
+					Apakah pasangan <m>(\text{Al}, \text{Prof. L})</m> merupakan anggota komposisi? Tidak, karena tidak ada mata kuliah yang sekaligus diikuti Al dan diajar Profesor L.
+					Di sisi lain, kita dapat menyimpulkan bahwa <m>(\text{Al}, \text{Prof. X}) \in P \circ T</m> karena terdapat mata kuliah yang sama.
+					Mata kuliah tersebut dapat berupa Kalkulus atau Statistika (banyaknya langkah perantara yang sama tidak menjadi persoalan, asalkan terdapat setidaknya satu).
+				</p>
+
+				<p>
+					Berikut relasi lengkapnya:
+					<md>
+						<mrow>P \circ T = \{\amp (\text{Al}, \text{Prof. X}), (\text{Al}, \text{Prof. S}), (\text{Bob}, \text{Prof. X}), (\text{Bob}, \text{Prof. L}), </mrow>
+						<mrow> \amp (\text{Cat}, \text{Prof. X}), (\text{Cat}, \text{Prof. S}), (\text{Dirk}, \text{Prof. X}), (\text{Dirk}, \text{Prof. S}),</mrow>
+						<mrow> \amp (\text{Eva}, \text{Prof. X}), (\text{Eva}, \text{Prof. L})\}</mrow>
+					</md>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Sesuatu yang menarik sering terjadi ketika suatu relasi dikomposisikan dengan inversnya.
+			Anda mungkin pernah melihat hal serupa untuk <em>fungsi</em>
+			dalam kalkulus atau aljabar: <m>f(x) = e^x</m> memiliki fungsi invers <m>f\inv(x) = \ln(x)</m>, dan kita mengetahui bahwa <m>f(f\inv(x)) = e^{\ln(x)} = x</m>.
+			Namun, fungsi adalah relasi yang setiap <q>masukan</q>-nya memiliki tepat satu <q>keluaran</q>, sehingga tidak mengherankan bahwa komposisi dengan invers hanya menghasilkan fungsi identitas.
+			Jika masukan dapat memiliki beberapa keluaran dan keluaran dapat memiliki beberapa masukan, kita memperoleh sesuatu yang lebih.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Deskripsikan relasi <m>T\inv \circ T</m> (menggunakan relasi <m>T</m> yang telah kita kenal dari <xref ref="rel-in-class"/>).
+					Apa yang dinyatakan relasi ini tentang mahasiswa dan mata kuliah?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Dengan mengikuti relasi tersebut, kita dapat memulai dengan menyatakan bahwa Al mengikuti Kalkulus dan Kalkulus diikuti oleh Al, sehingga Al berelasi dengan Al.
+					Namun, Kalkulus juga diikuti oleh Bob, sehingga kini Al juga berelasi dengan Bob.
+					Apakah Bob juga berelasi dengan Al? Ya, karena Bob mengikuti Kalkulus dan Kalkulus diikuti oleh Al.
+				</p>
+
+				<p>
+					Komposisi tersebut menyatakan pasangan mahasiswa mana yang mengikuti setidaknya satu mata kuliah yang sama.
+					Ini mencakup hampir semua pasangan mahasiswa, kecuali Dirk tidak berelasi dengan Bob atau Eva karena keduanya tidak mengikuti Statistika, sedangkan Statistika adalah satu-satunya mata kuliah yang diikuti Dirk.
+				</p>
+
+				<p>
+					Alih-alih menuliskan relasi tersebut (yang hampir mencakup seluruh <m>A \times A</m>), berikut representasi grafnya.
+				</p>
+
+				<image width="35%">
+					<shortdescription>Graf yang merepresentasikan komposisi T dan inversnya.</shortdescription>
+					<latex-image label="inv-relation">
+					<xi:include href="assets/dir-class-inv-relation.tex" parse="text"/>
+					</latex-image>
+				</image>
+
+				<p>
+					Meskipun di sini kita menggambar multigraf berarah, panah yang mengarah ke kedua arah berarti bahwa sebenarnya kita cukup menggambar multigraf.
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+	<subsection xml:id="subsec-properties-of-relations">
+		<title>Sifat-Sifat Relasi</title>
+		<p>
+			Mulai saat ini, kita hanya akan mempertimbangkan relasi pada satu himpunan (jadi, dari suatu himpunan ke dirinya sendiri).
+			Untuk membantu memahami relasi-relasi ini, mari kita perhatikan beberapa sifat dasar yang mungkin dimiliki atau tidak dimiliki suatu relasi.
+		</p>
+
+    <definition xml:id="def-relation-properties">
+      <title>Refleksif, Simetris, dan Transitif</title>
+      
+      <statement>
+        <p>
+          Misalkan <m>R</m> merupakan relasi pada himpunan <m>A</m>. Kita mengatakan bahwa
+          <ul>
+            <li>
+              <p>
+                <m>R</m> bersifat <term>refleksif</term> jika <m>(a,a) \in R</m> untuk semua <m>a \in A</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>R</m> bersifat <term>simetris</term> jika, untuk semua <m>a, b \in A</m>, apabila <m>(a,b) \in R</m>, maka <m>(b,a) \in R</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>R</m> bersifat <term>transitif</term> jika, untuk semua <m>a, b,c \in A</m>, apabila <m>(a,b) \in R</m> dan <m>(b,c) \in R</m>, maka <m>(a,c)\in R</m>. 
+              </p>
+            </li>
+          </ul>
+        </p>
+      </statement>
+    </definition>
+
+    <p>
+      Mari kita telaah setiap sifat ini dengan cermat.  
+      
+    </p>
+    
+    <p>
+      Akan membantu jika kita mempertimbangkan beberapa contoh standar relasi pada himpunan. Sebagian besar relasi di sini akan ditulis menggunakan notasi <em>infiks</em>, yang berarti simbol relasi ditempatkan di antara dua objek yang direlasikan. Sebagai contoh, relasi <em>kurang dari</em> hampir selalu ditulis sebagai <m>2 \lt 6</m>, bukan <m>(2,6) \in \lt</m>.  
+    </p>
+
+    <example>
+      <title>Relasi refleksif dan nonrefleksif</title>
+      <p>
+        Suatu relasi bersifat refleksif ketika setiap anggota berelasi dengan dirinya sendiri. Relasi-relasi berikut bersifat refleksif:
+        <ul>
+          <li>
+            <p>
+              Relasi <q>kurang dari atau sama dengan</q> pada setiap himpunan bilangan. Apakah <m>3 \le 3</m>? Lebih penting lagi, apakah setiap bilangan tidak lebih besar daripada dirinya sendiri? Karena jawabannya ya, relasi ini bersifat refleksif.
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>berselisih paling banyak 3</q>, yang berlaku bagi dua bilangan <m>a</m> dan <m>b</m> jika <m>|a-b| \le 3</m>. Untuk membuktikan bahwa relasi ini refleksif, cukup perhatikan bahwa <m>|a-a| = 0 \le 3</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>merupakan kelipatan dari</q> dari <xref ref="rel-multiple-of"/>. Perhatikan bahwa multigraf berarah untuk relasi ini memiliki gelang pada setiap simpul.
+            </p>
+          </li>
+        </ul>
+      </p>
+
+      <p>
+        Namun, relasi-relasi berikut tidak refleksif:
+        <ul>
+          <li>
+            <p>
+              Relasi <q>berjumlah nol</q>, yang berlaku bagi bilangan <m>a</m> dan <m>b</m> jika <m>a+b = 0</m>. Perhatikan bahwa meskipun <m>0 + 0 = 0</m>, sehingga <m>(0,0)</m> merupakan anggota relasi, setiap bilangan lainnya tidak berelasi dengan dirinya sendiri.
+            </p>
+          </li>
+          <li>
+            <p>
+              Setiap relasi yang dideskripsikan oleh graf. Ingat, graf tidak dapat memiliki sisi yang kembali membentuk gelang pada satu simpul, sehingga relasi sisi pada graf tidak refleksif. (Multigraf dapat bersifat refleksif ataupun tidak.)
+            </p>
+          </li>
+        </ul>
+      </p>
+    </example>
+
+    <p>
+      Jika tidak ada anggota yang berelasi dengan dirinya sendiri (seperti pada relasi sisi suatu graf), relasi tersebut disebut <term>irefleksif</term>. Tentu saja, beberapa relasi tidak refleksif maupun irefleksif.
+    </p>
+
+    <p>
+      Memeriksa bahwa suatu relasi refleksif relatif mudah. Dua sifat lainnya dirumuskan sebagai implikasi, sehingga sedikit lebih rumit.
+    </p>
+
+    <example>
+      <title>Relasi simetris dan nonsimetris</title>
+      <p>
+        Pada dasarnya, relasi simetris berlaku <q>dua arah.</q> Lebih tepatnya, jika <m>a</m> berelasi dengan <m>b</m>, maka <m>b</m> juga berelasi dengan <m>a</m>.
+      </p>
+
+      <p>
+        Relasi-relasi berikut bersifat simetris.
+        <ul>
+          <li>
+            <p>
+              Relasi <q>berselisih paling banyak 3</q>: jika <m>|a-b| \le 3</m>, maka <m>|b-a| \le 3</m>.  
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>berjumlah nol</q>: jika <m>a+b = 0</m>, tentu <m>b + a = 0</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Untuk setiap graf, relasi sisi bersifat simetris. Tentu saja, untuk graf <em>berarah</em>, hal ini biasanya tidak benar.
+            </p>
+          </li>
+        </ul>
+      </p>
+      <p>
+        Di sisi lain, relasi-relasi berikut tidak simetris.
+        <ul>
+          <li>
+            <p>
+              <m>\le</m> tidak simetris. Untuk membuktikan bahwa suatu relasi tidak simetris, kita cukup menemukan <m>a</m> dan <m>b</m> sedemikian sehingga <m>a \le b</m>, tetapi <m>b \not\le a</m>. Memang, <m>3 \le 4</m>, tetapi <m>4 \not\le 3</m>. Terbukti.
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>merupakan kelipatan dari</q> tidak simetris. <m>6</m> merupakan kelipatan dari <m>2</m>, tetapi <m>2</m> bukan kelipatan dari <m>6</m>.
+            </p>
+          </li>
+        </ul>
+      </p>
+    </example>
+
+    <p>
+      Relasi yang tidak simetris dapat bersifat <term>antisimetris</term>, yang berarti bahwa <em>satu-satunya</em> keadaan ketika <m>(a,b)</m> dan <m>(b,a)</m> keduanya berada dalam relasi adalah ketika <m>a = b</m>. Perhatikan bahwa terdapat relasi yang tidak simetris maupun antisimetris.
+    </p>
+
+    <p>
+      Dalam bahasa relasi invers, suatu relasi simetris jika dan hanya jika relasi tersebut sama dengan inversnya.
+    </p>
+
+    <example>
+      <title>Relasi transitif dan nontransitif</title>
+      <p>
+        Jika <m>a</m> berelasi dengan <m>b</m> dan <m>b</m> berelasi dengan <m>c</m>, apakah itu berarti <m>a</m> berelasi dengan <m>c</m>? Jika hal ini benar untuk semua <m>a</m>, <m>b</m>, dan <m>c</m>, relasi tersebut disebut transitif.
+      </p>
+
+      <p>
+        Berikut beberapa relasi transitif.
+        <ul>
+          <li>
+            <p>
+              <m>\le</m>. Misalkan <m>a \le b</m> dan <m>b \le c</m>. Jelas bahwa <m>a \le c</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>merupakan kelipatan dari</q>. Relasi ini cocok untuk dibuktikan: Misalkan <m>a</m> merupakan kelipatan dari <m>b</m> dan <m>b</m> merupakan kelipatan dari <m>c</m>. Maka <m>a = bk</m> untuk suatu bilangan bulat <m>k</m> dan <m>b = cj</m> untuk suatu bilangan bulat <m>j</m>. Dengan substitusi, <m>a = cjk</m>, sehingga <m>a</m> merupakan kelipatan dari <m>c</m>. 
+            </p>
+          </li>
+        </ul>
+      </p>
+      <p>
+        Namun, relasi-relasi berikut tidak transitif.
+        <ul>
+          <li>
+            <p>
+              Relasi <q>berselisih paling banyak 3</q> tidak transitif. Kita cukup menemukan tiga bilangan yang gagal memenuhi syarat tersebut. Bagaimana dengan <m>1</m>, <m>3</m>, dan <m>5</m>? Di sini selisih <m>1</m> dan <m>3</m> paling banyak 3, begitu pula selisih <m>3</m> dan <m>5</m>, tetapi <m>|1 - 5| = 4</m>, sehingga relasi tidak berlaku bagi <m>(1,5)</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Relasi <q>berjumlah nol</q> tidak transitif. Perhatikan bahwa kita tidak pernah menyatakan <m>a</m>, <m>b</m>, dan <m>c</m> harus berupa bilangan yang berbeda. Misalkan <m>a = 5</m>, <m>b = -5</m>, dan <m>c = 5</m>. Maka <m>a+b = 0</m> dan <m>b + c = 0</m>, sehingga relasi berlaku bagi <m>(a,b)</m> dan <m>(b,c)</m>. Namun, <m>a + c = 10</m>, sehingga relasi tidak berlaku bagi <m>(a,c)</m>.
+            </p>
+          </li>
+        </ul>
+      </p>
+      <p>
+        Relasi sisi suatu graf dapat bersifat transitif atau tidak. Bagaimanakah bentuk graf jika relasi sisinya transitif?
+      </p>
+    </example>
+  </subsection>
+    <subsection xml:id="subsec_equivalence-relations">
+      <title>Relasi Ekuivalensi</title>
+      <p>
+        Sekarang kita akan melakukan sesuatu yang sangat lazim dalam matematika: 
+        Kita akan mengamati jenis relasi yang paling umum, mempertimbangkan sifat-sifatnya, kemudian mengklasifikasikan relasi lain yang juga memiliki sifat-sifat tersebut sebagai kelas relasi tertentu.
+      </p>
+
+      <p>
+        Relasi yang paling kita kenal adalah <term>kesamaan</term>. Sifat relasi apa saja yang dimiliki relasi kesamaan? Tentu setiap objek sama dengan dirinya sendiri, sehingga kesamaan bersifat <em>refleksif</em>. Jika <m>a = b</m>, maka <m>b = a</m>, sehingga kesamaan bersifat <em>simetris</em>. Jika <m>a = b</m> dan <m>b = c</m>, maka <m>a = c</m>, sehingga kesamaan bersifat <em>transitif</em>.
+      </p>
+
+      <p>
+        Relasi lain apa yang bersifat <em>refleksif</em>, <em>simetris</em>, dan <em>transitif</em>? Tepat relasi-relasi yang berperilaku seperti kesamaan. Relasi demikian disebut <term>relasi ekuivalensi</term>.  
+      </p>
+
+      <definition xml:id="def-equivalence-relation">
+        <title>Relasi Ekuivalensi</title>
+        <statement>
+          <p>
+            Relasi yang refleksif, simetris, dan transitif disebut <term>relasi ekuivalensi</term>.            
+          </p>
+        </statement>
+      </definition>
+
+      <remark>
+        <p>
+          Contoh lain jenis relasi yang dimodelkan menurut relasi klasik adalah <term>urutan parsial</term>. Relasi ini refleksif, <em>antisimetris</em>, dan transitif, sama seperti relasi kurang dari atau sama dengan. Mungkin Anda telah memperhatikan bahwa relasi subhimpunan, yang ditulis <m>\subseteq</m>, terasa sangat mirip dengan <m>\le</m>. Hal ini karena <m>\subseteq</m> juga merupakan urutan parsial. Demikian pula relasi <q>merupakan kelipatan dari</q> yang kita lihat di atas.  
+        </p>
+        <p>
+          Ada banyak hal menarik yang dapat kita katakan tentang urutan parsial dan himpunan yang diurutkannya secara parsial, yang disebut <term>himpunan terurut parsial</term> atau <term>poset</term>. Pembahasan itu kita simpan untuk kesempatan lain.
+        </p>  
+      </remark>
+
+      <p>
+        Tidak satu pun contoh yang telah kita bahas sejauh ini dalam bagian ini merupakan relasi ekuivalensi, tetapi relasi ekuivalensi muncul di mana-mana dalam matematika. Relasi ini begitu umum sehingga mudah terlewatkan sebagai sesuatu yang layak dibahas. Mari kita lihat beberapa contoh.
+      </p>
+
+      <example xml:id="eg_cong-mod-2">
+        <statement>
+          <p>
+            Buktikan bahwa relasi <m>\equiv_2</m>, yang berlaku bagi dua bilangan bulat jika selisihnya genap, merupakan relasi ekuivalensi. Artinya, <m>a \equiv_2 b</m> jika dan hanya jika <m>b-a = 2k</m> untuk suatu bilangan bulat <m>k</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Kita cukup memeriksa tiga sifat yang disyaratkan.
+            <ol>
+              <li>
+                <p>
+                  <m>\equiv_2</m> bersifat refleksif: untuk setiap bilangan bulat <m>a</m>, kita memiliki <m>a - a = 0</m> dan <m>0 = 2k</m> untuk <m>k = 0</m>, sehingga <m>a \equiv_2 a</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <m>\equiv_2</m> bersifat simetris: Tetapkan sembarang bilangan bulat <m>a</m> dan <m>b</m>, lalu asumsikan <m>a \equiv_2 b</m>. Ini berarti <m>b-a = 2k</m> untuk suatu bilangan bulat <m>k</m>. Bagaimana dengan <m>a - b</m>? Kita memiliki <m>a-b = 2(-k)</m>, dan <m>-k</m> merupakan bilangan bulat, sehingga <m>b \equiv_2 a</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <m>\equiv_2</m> bersifat transitif: Tetapkan sembarang bilangan bulat <m>a</m>, <m>b</m>, dan <m>c</m>, lalu asumsikan <m>a \equiv_2 b</m> dan <m>b \equiv_2 c</m>. Ini berarti <m>b-a = 2k</m> dan <m>c-b = 2j</m> untuk beberapa bilangan bulat <m>k</m> dan <m>j</m>. Bagaimana dengan <m>c - a</m>? Kita memiliki <me>c - a = (c- b) + (b - a) = 2k+2j = 2(k+j)</me>.
+                  Karena <m>k+j</m> merupakan bilangan bulat, kita memperoleh <m>a \equiv_2 c</m> sebagaimana diperlukan.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </solution>
+      </example>
+
+      <example>
+        <statement>
+          <p>
+            Kita sebut dua graf <q>ekuivalen-barisan-derajat</q> jika keduanya memiliki barisan derajat yang sama. Apakah ini merupakan relasi ekuivalensi?
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Ya. Jelas bahwa setiap graf memiliki barisan derajat yang sama dengan dirinya sendiri, sehingga relasi ini refleksif. Jika <m>G_1</m> memiliki barisan derajat yang sama dengan <m>G_2</m>, maka <m>G_2</m> memiliki barisan derajat yang sama dengan <m>G_1</m>, sehingga relasi ini simetris. Terakhir, jika <m>G_1</m> memiliki barisan derajat yang sama dengan <m>G_2</m>, yang memiliki barisan derajat yang sama dengan <m>G_3</m>, ketiganya memiliki barisan derajat yang sama. Jadi, <m>G_1</m> memiliki barisan derajat yang sama dengan <m>G_3</m> (yakni, relasi ini transitif).
+          </p>
+
+        </solution>
+      </example>
+      
+      <p>
+        Contoh ini hampir terlalu jelas. Hal itu karena kita mengatakan dua objek berelasi jika suatu sifat yang terdefinisi dengan baik dari kedua objek tersebut <em>sama</em>, sedangkan kesamaan memenuhi sifat-sifat relasi ekuivalensi. Tujuan kita selanjutnya adalah memahami hal ini dengan lebih baik dan melihat bahwa sifat inilah yang tepatnya menghasilkan relasi ekuivalensi.
+      </p>
+
+    </subsection>
+    
+
+    <subsection xml:id="subsec-equivalence-classes-and-partitions">
+      <title>Kelas Ekuivalensi dan Partisi</title>
+      
+      <p>
+        Diberikan relasi <em>apa pun</em> <m>R</m>, kita dapat mengamati <em>himpunan</em> anggota yang berelasi dengan suatu anggota tertentu. Untuk relasi <q>mengikuti</q>, kita dapat menanyakan mata kuliah apa yang diikuti Al (yakni, mata kuliah yang berelasi dengan Al). Untuk relasi <q>merupakan kelipatan dari</q>, kita dapat menanyakan bilangan apa saja yang membagi 6. Salah satu cara mempelajari relasi adalah mempelajari himpunan objek yang berelasi dengan setiap anggota.
+      </p>
+
+      <definition xml:id="def-relation-classes">
+        <statement>
+          <p>
+            Misalkan <m>R</m> merupakan relasi pada himpunan <m>A</m>, dan <m>a</m> merupakan anggota <m>A</m>. <term>Kelas relasi</term> dari <m>a</m>, yang ditulis <m>[a]</m>, adalah himpunan semua anggota <m>b</m> sedemikian sehingga <m>(a,b) \in R</m> (himpunan <m>b</m> yang berelasi dengan <m>a</m> melalui <m>R</m>). Artinya,
+            <me>
+              [a] = \{b \in A \st (a,b) \in R\}
+            </me>.
+          </p>
+
+          <p>
+            Jika <m>R</m> merupakan relasi ekuivalensi, kelas-kelas relasinya disebut <term>kelas ekuivalensi</term>.
+          </p>
+        </statement>
+      </definition>
+
+      <example>
+        <statement>
+          <p>
+            Tentukan kelas-kelas relasi untuk relasi <q>merupakan kelipatan dari</q> pada himpunan <m>A = \{1,2,3,4,5,6\}</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Terdapat enam kelas relasi karena setiap anggota memiliki kelas relasi. Kelas-kelas tersebut adalah:
+            <md>
+              <mrow>[1] =  \amp \{1\}</mrow>
+              <mrow>[2] =  \amp \{1,2\}</mrow>
+              <mrow>[3] = \amp \{1,3\}</mrow>
+              <mrow>[4] = \amp \{1,2,4\}</mrow>
+              <mrow>[5] = \amp \{1,5\}</mrow>
+              <mrow>[6] = \amp \{1,2,3,6\}.</mrow>
+            </md>
+            Sebagai contoh, kita memperoleh <m>[4]</m> dengan mempertimbangkan semua pasangan <m>(4,b)</m> yang memenuhi relasi: 4 merupakan kelipatan dari 1, 2, dan 4, sehingga bilangan-bilangan tersebut merupakan nilai <m>b</m> yang mungkin.
+          </p>
+
+          <p>
+            Lihat kembali multigraf berarah untuk relasi ini yang ditunjukkan dalam penyelesaian <xref ref="rel-multiple-of"/>. Apakah kelas-kelas relasinya? Kelas-kelas itu tidak lain adalah tetangga setiap simpul (dengan tetangga ditentukan dengan mengikuti arah panah yang benar).
+          </p>
+        </solution>
+      </example>
+
+      <example>
+        <statement>
+          <p>
+            Tentukan kelas-kelas ekuivalensi untuk relasi <m>\equiv_2</m> pada bilangan bulat.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Oh tidak! Himpunan kita tak hingga, jadi apakah kita akan memiliki tak hingga banyak kelas relasi? Baiklah, sebaiknya kita mulai...
+          </p>
+
+          <p>
+            Bilangan apa saja yang berelasi dengan 1? Ingat, kita mencari bilangan bulat yang selisihnya dengan 1 merupakan kelipatan 2. Jadi, 3 pasti termasuk. Demikian pula 5, 7, -1, -3, dan seterusnya—semua bilangan ganjil? Ya, karena selisih setiap dua bilangan ganjil adalah genap. Kita juga dapat mengatakan bahwa selisih setiap dua bilangan genap adalah genap, sehingga kelas ekuivalensi 2 akan memuat semua bilangan genap. Sejauh ini kita memperoleh:
+            <md>
+              <mrow>[1] =  \amp \{\ldots, -3, -1, 1, 3, 5, \ldots\}</mrow>
+              <mrow>[2] =  \amp \{\ldots, -4, -2, 0, 2, 4, 6, \ldots\}</mrow>
+            </md>
+          </p>
+
+          <p>
+            Sebenarnya, tampaknya kita sudah selesai. Meskipun <m>[3]</m>, <m>[4]</m>, <m>[5]</m>, dan seterusnya semuanya merupakan kelas ekuivalensi yang sah, anggota-anggota yang berelasi dengan <m>3</m> tepat sama dengan anggota-anggota yang berelasi dengan <m>1</m> karena <m>1 \equiv_2 3</m>. Hal ini terjadi karena relasinya transitif! Jika <m>3 \equiv_2 b</m>, kita mengetahui bahwa <m>1 \equiv_2 b</m>.  
+          </p>
+
+          <p>
+            Jadi, kita memiliki tepat dua kelas ekuivalensi. Setiap bilangan bulat berada dalam tepat satu dari kedua kelas ekuivalensi ini, dan kelas ekuivalensi setiap bilangan bulat tepat merupakan kelas yang memuatnya.
+          </p>
+        </solution>
+      </example>
+
+      <p>
+        Cermati kedua contoh di atas. Untuk relasi <q>merupakan kelipatan dari</q>, yang BUKAN relasi ekuivalensi, beberapa anggota termasuk dalam lebih dari satu kelas relasi yang berbeda. Namun, untuk <m>\equiv_2</m>, yang merupakan relasi ekuivalensi, setiap anggota berada dalam tepat satu kelas ekuivalensi. Hal ini bukan kebetulan. Untuk memahaminya, kita akan mendefinisikan istilah baru.
+      </p>
+
+      <definition xml:id="def-partition">
+        <statement>
+          <p>
+            Diberikan himpunan tak kosong <m>A</m>, sebuah <term>partisi</term> dari <m>A</m> adalah himpunan <m>P</m> yang beranggotakan subhimpunan tak kosong dari <m>A</m> sedemikian sehingga setiap anggota <m>A</m> berada dalam tepat satu anggota <m>P</m>. 
+          </p>
+        </statement>
+      </definition>
+
+      <p>
+        Definisi tersebut melibatkan banyak simbol dan himpunan. Namun, sebenarnya tidak rumit: Partisi adalah cara memecah suatu himpunan menjadi subhimpunan <em>saling lepas</em> yang <em>menutupi</em> seluruh himpunan. Subhimpunan saling lepas berarti tidak ada anggota yang berada dalam <em>lebih dari satu</em> subhimpunan. Subhimpunan menutupi himpunan berarti setiap anggota berada dalam <em>setidaknya satu</em> subhimpunan. 
+      </p>
+
+      <example>
+        <statement>
+          <p>
+            Berikan beberapa partisi berbeda dari himpunan <m>A = \{1,2,3,4,5\}</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Ada begitu banyak pilihan! Salah satunya adalah:
+            <me>
+              P_1 = \{\{1,2,3\}, \{4,5\}\}
+            </me>.
+            Itu merupakan partisi <m>A</m> menjadi dua subhimpunan.
+            Partisi lainnya:
+            <me>
+              P_2 = \{\{1\}, \{2\}, \{3\}, \{4\}, \{5\}\}
+            </me>.
+            Contoh lainnya:
+            <me>P_3 = \{\{1,3,5\}, \{2,4\}\}</me>, yang merupakan partisi menjadi bilangan ganjil dan genap. Kita juga memiliki partisi trivial:
+            <me>P_4 = \{\{1,2,3,4,5\}\}</me>.  
+            Catatan: Di dalam himpunan <m>P_4</m> hanya terdapat satu himpunan.  
+          </p>
+        </solution>
+      </example>
+
+      <p>
+        Kadang-kadang agak membingungkan untuk memandang anggota partisi sebagai subhimpunan karena partisi sendiri merupakan himpunan, dan himpunan yang beranggotakan himpunan sulit dibicarakan. Kadang-kadang kita menyebut partisi sebagai <em>koleksi</em> dan setiap anggotanya sebagai <em>bagian</em> atau <em>blok</em>.
+      </p>
+
+      <p>
+        Sekarang gagasan utamanya: Untuk setiap relasi ekuivalensi, kelas-kelas ekuivalensinya membentuk partisi; dan untuk setiap partisi, kita dapat mendefinisikan relasi <q>berada dalam subhimpunan yang sama</q> yang merupakan relasi ekuivalensi. Kita telah melihat bahwa kelas-kelas ekuivalensi <m>\equiv_2</m> membentuk partisi. Sekarang mari kita meninjau arah sebaliknya.
+      </p>
+
+      <example>
+        <statement>
+          <p>
+            Definisikan relasi ekuivalensi <m>\sim</m> pada himpunan <m>A = \{1,2,3,4,5\}</m> dari partisi <m>P = \{\{1,4\}, \{2,3,5\}\}</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Katakan bahwa dua anggota <m>A</m> ekuivalen jika keduanya berada dalam anggota <m>P</m> yang sama. Jadi, <m>1 \sim 4</m> dan <m>4\sim 1</m>, serta <m>2 \sim 3</m>, <m>2 \sim 5</m>, <m>3 \sim 5</m>, <m>3\sim 2</m>, <m>5\sim 2</m>, dan <m>5\sim 3</m>. Tunggu. Kita juga memiliki <m>1\sim 1</m>, <m>2\sim 2</m>, dan seterusnya, karena setiap bilangan berada dalam subhimpunan yang sama dengan dirinya sendiri.
+          </p>
+          <p>
+            Dari pemeriksaan langsung, jelas bahwa relasi ini refleksif, simetris, dan transitif, sehingga merupakan relasi ekuivalensi.
+          </p>
+        </solution>
+      </example>
+
+      <theorem xml:id="thm-equivalence-partition">
+        <statement>
+          <p>
+            Diberikan relasi ekuivalensi <m>R</m> pada himpunan <m>A</m>, kelas-kelas ekuivalensinya membentuk partisi dari <m>A</m>.
+          </p>
+
+          <p>
+            Diberikan partisi <m>P = \{B_1, B_2, \ldots\}</m> dari himpunan <m>A</m>, relasi <m>\equiv_P</m> yang didefinisikan oleh <m>a \equiv_P b</m> jika dan hanya jika <m>a</m> dan <m>b</m> berada dalam blok <m>P</m> yang sama merupakan relasi ekuivalensi.
+          </p>
+
+          <p>
+            Selanjutnya, kelas-kelas ekuivalensi dari relasi ekuivalensi yang dibentuk oleh suatu partisi tepat sama dengan partisi semula, dan relasi ekuivalensi yang dibangun dari partisi kelas-kelas ekuivalensinya tepat sama dengan relasi ekuivalensi semula.
+          </p>
+        </statement>
+      </theorem>
+      
+    </subsection>
+
+    <reading-questions xml:id="rqs-gt-relations">
+      <exercise label="rq-gt-rel-prop">
+        <statement>
+          <p>
+            Perhatikan relasi <m>R</m> pada bilangan bulat yang berlaku bagi <m>a</m> dan <m>b</m> tepat ketika <m>b-a \ge 4</m>. Sebagai contoh, <m>(2,7) \in R</m>, tetapi <m>(8,6) \notin R</m>. Manakah di antara sifat relasi berikut yang dimiliki <m>R</m>?
+          </p>
+        </statement>
+        <choices>
+          <choice>
+            <statement>
+              <p>
+                <m>R</m> bersifat refleksif.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Jika <m>R</m> refleksif, khususnya (2,2) akan berada dalam <m>R</m>. Namun, <m>2-2 = 0</m>, yang tidak lebih besar dari atau sama dengan 4.
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="yes">
+            <statement>
+              <p>
+                <m>R</m> bersifat irefleksif.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Benar. Karena tidak ada bilangan bulat yang sekurang-kurangnya empat lebih besar daripada dirinya sendiri, relasi tersebut tidak berlaku bagi anggota mana pun dengan dirinya sendiri.
+              </p>
+            </feedback>
+          </choice>
+          <choice>
+            <statement>
+              <p>
+                <m>R</m> bersifat simetris.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Jika <m>R</m> simetris, untuk setiap <m>a</m> dan <m>b</m> sedemikian sehingga <m>b-a \ge 4</m>, kita juga akan memiliki <m>a-b \ge 4</m>. Namun, hal ini tidak benar. Sebagai contoh, <m>(2,10)</m> berada dalam <m>R</m>, tetapi <m>(10,2)</m> tidak. (Kita tidak menggunakan selisih <em>mutlak</em>.)
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="yes">
+            <statement>
+              <p>
+                <m>R</m> bersifat antisimetris.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Benar. Tidak ada bilangan <m>a</m> dan <m>b</m> sedemikian sehingga <m>b-a \ge 4</m> dan <m>a-b \ge 4</m> keduanya berlaku. Jadi, hipotesis dalam definisi antisimetris selalu salah, yang membuat seluruh pernyataan dalam definisi tersebut benar.
+              </p>
+            </feedback>
+          </choice>
+
+          <choice correct="yes">
+            <statement>
+              <p>
+                <m>R</m> bersifat transitif.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Benar. Jika <m>b-a \ge 4</m> dan <m>c-b \ge 4</m>, maka <m>c-a = (c-b) + (b-a) \ge 4+4 = 8</m>, sehingga <m>c-a \ge 4</m>.
+              </p>
+            </feedback>
+          </choice>
+        </choices>
+      </exercise>
+
+      <exercise label="rq-gt-rel-transgraph">
+        <statement>
+        <p>
+          Tidak semua graf memiliki relasi sisi yang transitif. Namun, adakah graf yang memilikinya? Jika ada, berikan contoh dan jelaskan mengapa relasi sisinya transitif. Jika tidak ada, jelaskan alasannya.
+        </p>
+      </statement>
+        <response />
+        
+      </exercise>
+
+      <exercise label="rq-gt-rel-q">
+        <statement>
+          <p>
+            Setelah membaca bagian ini, pertanyaan apa yang Anda miliki? Ajukan setidaknya satu pertanyaan tentang bagian ini yang membuat Anda ingin tahu lebih lanjut.
+          </p>
+        </statement>
+        <response />
+        
+      </exercise>
+    </reading-questions>
+
+    <xi:include href="practice/gt-relations.ptx" />
+    <xi:include href="exercises/gt-relations.ptx" />
+
+</section>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_intro-intro">
+	<title>Apa itu Matematika Diskret?</title>
+	<blockquote>
+		<p>
+			dis<midpoint/>kret / dis'kret.
+		</p>
+
+		<p>
+			<em>Adjektiva</em>: Terpisah satu per satu dan berbeda.
+		</p>
+
+		<p>
+			<em>Sinonim</em>: terpisah - lepas - berbeda - abstrak.
+		</p>
+	</blockquote>
+
+	<p>
+		Mendefinisikan <em>matematika diskret</em>
+		itu sulit karena mendefinisikan <em>matematika</em> juga sulit.
+		Apa itu matematika?
+		Ilmu tentang bilangan?
+		Sebagian memang demikian, tetapi Anda juga mempelajari fungsi, garis, segitiga, paralelepiped, vektor, dan
+		<ellipsis/>.
+		Atau mungkin Anda ingin mengatakan bahwa matematika adalah kumpulan alat yang memungkinkan Anda memecahkan masalah.
+		Masalah seperti apa?
+		Ya, masalah yang melibatkan bilangan,
+		fungsi, garis, segitiga,
+		<ellipsis/>.
+		Apa pun pemahaman Anda tentang matematika,
+		cobalah terapkan konsep <q>diskret</q> kepadanya, sebagaimana didefinisikan di atas.
+		Sebagian matematika pada dasarnya membahas <em>hal-hal</em>
+		yang terpisah satu per satu dan berbeda.
+	</p>
+
+	<p>
+		Dalam kuliah aljabar atau kalkulus,
+		Anda mungkin pernah menjumpai suatu himpunan bilangan tertentu
+		(mungkin himpunan tersebut merupakan daerah hasil suatu fungsi).
+		Anda akan menyatakan himpunan ini sebagai suatu interval:
+		<m>[0,\infty)</m> adalah daerah hasil <m>f(x) = x^2</m> karena himpunan
+		keluaran fungsi tersebut mencakup semua bilangan real yang lebih besar dari atau sama dengan 0.
+		Himpunan bilangan ini TIDAK diskret.
+		Bilangan-bilangan dalam himpunan tersebut sama sekali tidak benar-benar terpisah.
+		Bahkan, ambillah sembarang dua bilangan dalam himpunan itu; di antara keduanya terdapat tak terhingga banyak bilangan lain
+		yang juga termasuk dalam himpunan tersebut.
+	</p>
+
+	<p>
+		Matematika diskret tetap dapat mengajukan pertanyaan tentang daerah hasil suatu fungsi,
+		tetapi himpunannya bukan berupa interval.
+		Perhatikan fungsi yang memberikan jumlah anak dari setiap orang yang membaca ini.
+		Apa daerah hasilnya?
+		Saya menduga
+		kira-kira <m>\{0, 1, 2, 3, 4\}</m>.
+		Mungkin 5 atau 6 juga termasuk.<fn>Bahkan bilangan asli yang lebih besar untuk nenek tua yang tinggal di dalam sepatu.</fn>
+		Namun, tentu tidak seorang pun yang membaca ini memiliki 1.32419 anak.
+		Himpunan keluaran ini memang <em>diskret</em> karena unsur-unsurnya terpisah.
+		Masukan fungsi tersebut juga membentuk himpunan diskret karena setiap masukan adalah seorang individu.
+	</p>
+
+	<p>
+		Ada banyak objek matematika diskret selain himpunan bilangan; beberapa di antaranya akan kita perkenalkan dalam <xref ref="sec_intro-structures"/>.
+		Mempelajari <term>struktur</term> diskret ini merupakan fokus utama matematika diskret dan buku ini.
+		Namun, kita ingin mempelajari struktur-struktur ini karena struktur tersebut menyediakan cara untuk memodelkan masalah <q>dunia nyata</q>.<fn>Harus diakui bahwa banyak masalah yang dibahas dalam buku ini sengaja direkayasa dan jelas bersifat fiktif, tetapi semoga Anda dapat melihat bagaimana masalah-masalah sederhana ini dapat digeneralisasi sehingga benar-benar merepresentasikan masalah yang penting bagi orang-orang dalam kenyataan.</fn>
+	</p>
+
+	<p>
+		Untuk memperoleh gambaran tentang bidang ini, mari kita perhatikan jenis-jenis masalah yang Anda pecahkan dalam matematika diskret.
+		Berikut beberapa contoh sederhana:
+	</p>
+	<investigation>
+	<p>
+		<em>Catatan: Di sepanjang buku ini Anda akan menjumpai kegiatan <em>Selidiki!</em>
+		seperti kegiatan berikut.
+		Jawablah pertanyaan-pertanyaannya sebaik mungkin agar Anda memperoleh gambaran tentang materi yang akan dibahas selanjutnya.</em>
+	</p>
+
+	<p>
+		<ol>
+			<li>
+				<p>
+					Matematikawan paling populer di dunia mengadakan pesta untuk semua temannya.
+					Untuk membuka acara, mereka memutuskan bahwa semua orang harus berjabat tangan.
+					Dengan mengandaikan bahwa kesepuluh orang di pesta itu masing-masing berjabat tangan dengan setiap orang lain
+					(tetapi tentu saja tidak dengan dirinya sendiri)
+					tepat satu kali, berapa banyak jabat tangan yang terjadi?
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Dalam acara pemanasan Kontes Makan Hot Dog Para Bintang Oscar, Al memakan satu hot dog.
+					Bob kemudian mengunggulinya dengan memakan tiga hot dog.
+					Tidak mau kalah, Carl memakan lima.
+					Hal ini berlanjut dengan setiap peserta memakan dua hot dog lebih banyak daripada peserta sebelumnya.
+					Berapa banyak hot dog yang dimakan Zeno (peserta ke-26 sekaligus peserta terakhir)?
+					Berapa jumlah seluruh hot dog yang dimakan?
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Setelah menggali selama berminggu-minggu, akhirnya Anda tiba di ruang pemakaman.
+					Ruangan itu kosong kecuali dua peti besar.
+					Pada masing-masing peti terukir sebuah pesan (anehnya dalam bahasa Indonesia):
+				</p>
+
+				<sidebyside widths="40% 40%">
+					<p>
+						Tepat satu dari kedua peti ini berisi harta karun, sedangkan peti lainnya dipenuhi kalajengking abadi yang mematikan.
+					</p>
+
+					<p>
+						Untuk masing-masing peti, jika pesan pada peti itu benar, maka peti tersebut berisi harta karun.
+					</p>
+				</sidebyside>
+
+				<p>
+					Masalahnya, Anda tidak tahu apakah pesan-pesan tersebut benar atau salah.  Apa yang akan Anda lakukan?
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Pada zaman dahulu kala,
+					lima kota kecil memutuskan untuk membangun jalan yang langsung menghubungkan setiap pasangan kota.
+					Walaupun kota-kota itu memiliki banyak uang untuk membangun jalan sepanjang dan berkelok-kelok sesuka mereka,
+					sangatlah penting agar jalan-jalan itu tidak berpotongan
+					satu sama lain
+					(karena rambu berhenti belum ditemukan).
+					Selain itu, terowongan dan jembatan tidak diizinkan karena alasan moral.
+					Mungkinkah setiap kota tersebut membangun jalan menuju masing-masing dari keempat kota lainnya tanpa membuat satu pun perpotongan?
+				</p>
+			</li>
+		</ol>
+	</p>
+	</investigation>
+
+	<p>
+		Ketika mempertimbangkan masalah-masalah di atas, jangan khawatir jika penyelesaiannya belum tampak jelas bagi Anda.
+		Di sini kita lebih tertarik pada jenis informasi yang diperlukan agar dapat menjawab pertanyaan-pertanyaan tersebut.
+		Bagaimana kita dapat merepresentasikan situasi itu menggunakan objek-objek yang terpisah satu per satu dan berbeda?  Jangan lanjutkan membaca sebelum setidaknya memikirkan hal ini untuk setiap pertanyaan.
+	</p>
+
+	<p>
+		Siap?  Berikut beberapa hal yang mungkin telah Anda pikirkan:
+		<ol>
+			<li>
+				<p>
+					Orang-orang di pesta tersebut adalah individu-individu.
+					Kita dapat mempertimbangkan <em>himpunan</em> orang-orang itu.
+					Kita juga dapat mempertimbangkan himpunan pasangan orang, karena tepat dua orang diperlukan untuk berjabat tangan.
+					Jadi, pertanyaan sesungguhnya adalah: berapa banyak pasangan yang dapat dibuat menggunakan unsur-unsur dari himpunan beranggota 10?
+				</p>
+
+				<p>
+					Sebagai contoh, jika ada tiga orang di pesta tersebut, yang praktis saja kita beri nama <m>1</m>, <m>2</m>, dan <m>3</m>, maka pasangan-pasangannya adalah <m>(1,2)</m>, <m>(1,3)</m>, dan <m>(2,3)</m>.  Atau perlukah kita menyertakan pula <m>(2,1)</m>, <m>(3,1)</m>, dan <m>(3,2)</m>?
+				</p>
+			</li>
+      <li>
+        <p>
+          Untuk menghitung banyaknya hot dog yang dimakan, baik oleh seorang individu maupun secara keseluruhan, kita dapat menggunakan <term>barisan</term> bilangan bulat.  Suku ke-<m>n</m> dalam barisan tersebut dapat menyatakan banyaknya hot dog yang dimakan oleh peserta ke-<m>n</m>.  Kita dapat mempertimbangkan barisan kedua, yang juga terdiri atas bilangan bulat, yang memberikan jumlah keseluruhan hot dog yang dimakan bersama-sama oleh <m>n</m> peserta pertama.
+        </p>
+        <p>
+          Dengan demikian, penyelesaian masalah tersebut adalah nilai suku ke-26 dalam barisan.  Untuk membantu menemukannya, kita dapat mempertimbangkan laju pertumbuhan barisan-barisan tersebut serta bagaimana kedua barisan itu saling berhubungan.
+        </p>
+      </li>
+      <li>
+        <p>
+          Pertanyaan logika juga termasuk dalam cakupan matematika diskret: Setiap pernyataan dapat memiliki <em>nilai</em> Benar atau Salah (tanpa kemungkinan di antaranya).  Untuk menjawab pertanyaan seperti persoalan peti berisi kalajengking, kita harus memahami struktur pernyataan serta bagaimana nilai kebenaran bagian-bagian pernyataan saling berinteraksi untuk menentukan nilai kebenaran seluruh pernyataan.
+        </p>
+      </li>
+      <li>
+        <p>
+          Pertanyaan terakhir membahas struktur diskret yang disebut <term>graf</term>, yang tidak boleh disamakan dengan grafik suatu fungsi atau himpunan titik.  Kita dapat menggunakan graf untuk menyatakan unsur-unsur mana dalam suatu himpunan (atau kota-kota mana) yang saling berhubungan (atau terhubung oleh jalan).  Dalam kasus ini, pertanyaannya menjadi: dapatkah kita menggambar graf dengan lima simpul (kota) dan sepuluh sisi (jalan) sedemikian sehingga tidak ada dua sisi yang berpotongan?  
+        </p>
+      </li>
+		</ol>
+	</p>
+
+	<p>
+		Keempat masalah di atas menggambarkan empat topik utama buku ini:
+		<term>kombinatorika</term>
+		(teori tentang cara berbagai hal <em>dikombinasikan</em>;
+		khususnya, cara menghitung kemungkinan-kemungkinan tersebut),
+		<term>barisan</term>, <term>logika simbolik</term>,
+		dan <term>teori graf</term>.
+		Namun, ada topik-topik lain yang juga dianggap sebagai bagian dari matematika diskret, 
+		termasuk ilmu komputer, aljabar abstrak,
+		teori bilangan, teori permainan,
+		probabilitas, dan geometri
+		(beberapa di antaranya, terutama dua yang terakhir,
+		memiliki versi diskret maupun nondiskret).
+	</p>
+
+	<p>
+		Pada akhirnya, cara terbaik untuk mempelajari matematika diskret adalah dengan <em>mengerjakannya</em>.
+		Mari kita mulai!
+		Sebelum mulai menjawab masalah-masalah yang lebih rumit
+		(dan menyenangkan),
+		kita akan meninjau secara sangat singkat jenis-jenis struktur diskret yang akan kita gunakan.
+	</p>
+	<reading-questions xml:id="rqs-intro-intro">
+	<introduction>
+		<p>
+			Setiap bagian buku ini akan diakhiri dengan beberapa <em>Pertanyaan Bacaan</em> seperti yang terdapat di bawah ini.
+			Pertanyaan-pertanyaan tersebut dirancang untuk membantu Anda merenungkan apa yang telah Anda baca.
+			Secara khusus, pertanyaan bacaan terakhir meminta Anda mengajukan pertanyaan Anda sendiri.
+			Memikirkan apa yang belum Anda ketahui merupakan cara yang sangat baik untuk memperdalam pemahaman atas apa yang sudah Anda ketahui.
+		</p>
+	</introduction>
+
+	<exercise label="rq-intro-intro-about">
+		<statement>
+			<p>
+				Saat ini, bagaimana Anda akan menjelaskan pokok bahasan matematika <term>diskret</term> jika Anda sedang menceritakan mata kuliah yang Anda ikuti kepada teman-teman?  Tulislah satu atau dua kalimat.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+
+	<exercise label="rq-intro-intro-q">
+		<statement>
+			<p>
+				Pertanyaan apa yang Anda miliki setelah membaca bagian ini?  Tulislah setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda penasaran.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+	</reading-questions>
+</section>

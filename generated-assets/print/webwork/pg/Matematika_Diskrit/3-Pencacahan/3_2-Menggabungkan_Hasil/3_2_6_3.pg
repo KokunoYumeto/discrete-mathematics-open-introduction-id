@@ -1,0 +1,112 @@
+
+      #######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:02-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting',' multiplicative principle', 'additive principle','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$a = random(3,6);
+do {$b = random(3,6);} until ($b !=$a);
+do{$c = random(2,6);} until ($c !=$a) and ($c !=$b);
+$a1 = $a -1; #remaining digits after first letter picked as E or F
+$inter= 16**$a1;
+$ansa = 2*$inter;
+$b1 = $b-1;
+$b2 = $b - 2; #remaining digits after first digit is a letter and last digit is number
+$ansb = 6*16**$b2*10;
+$c1 = $c-1; #remaining digits after placing letter in first digit; also remaining after placing number in final digit
+$c2 = $c-2; #remaining digits after placing both letter in first and number in final
+$first = 6*16**$c1; #number of ways to place letter in first digit
+$last = 16**$c1*10; #number of ways to place number in last digit
+$both = 6*16**$c2*10; #number of ways to place both
+$ansc = $first + $last -$both;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Biasanya kita menulis bilangan dalam bentuk desimal (atau basis 10), sehingga bilangan dibentuk menggunakan 10 "digit" berbeda, yaitu [`\{0,1,\ldots, 9\}\text{.}`] Namun, kadang-kadang berguna untuk menulis bilangan dalam bentuk heksadesimal atau basis 16. Dalam sistem ini terdapat 16 digit berbeda yang dapat digunakan: [`\{0, 1, \ldots, 9, \mathrm{A, B, C, D, E, F}\}\text{.}`] Sebagai contoh, salah satu bilangan heksadesimal tiga digit adalah 2B8.
+
+a.  Ada berapa bilangan heksadesimal [$a] digit yang digit pertamanya E atau F?
+
+    [_____]{$ansa}
+
+
+b.  Ada berapa bilangan heksadesimal [$b] digit yang diawali huruf (A–F) dan diakhiri angka (0–9)?
+
+    [_____]{$ansb}
+
+c.  Ada berapa bilangan heksadesimal [$c] digit yang diawali huruf (A–F), diakhiri angka (0–9), atau memenuhi keduanya?
+
+    [_____]{$ansc} 
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Terdapat [$inter] bilangan heksadesimal [$a] digit yang digit pertamanya E, satu untuk setiap pilihan digit sisanya. Demikian pula, terdapat [$inter] bilangan heksadesimal yang digit pertamanya F. Kita mencari gabungan dua himpunan yang saling lepas ini, sehingga terdapat [`[$inter] + [$inter] = 2\cdot[$inter]=[$ansa]`] bilangan heksadesimal [$a] digit yang digit pertamanya E atau F.
+
+
+
+b.  Digit pertama dapat dipilih dengan 6 cara, masing-masing digit ke-2 sampai ke-[$b1] dengan 16 cara, dan digit terakhir dengan 10 cara. Jadi, terdapat [`6\cdot 16^{[$b2]} \cdot 10 = [$ansb]`] bilangan heksadesimal yang memenuhi syarat tersebut.
+
+
+c.  Banyaknya bilangan heksadesimal [$c] digit yang diawali huruf adalah [`6 \cdot 16^[$c1] = [$first]\text{.}`] Banyaknya bilangan heksadesimal [$c] digit yang diakhiri angka adalah [`16^{[$c1]}  \cdot 10 = [$last]\text{.}`] Kita menginginkan semua anggota dari kedua himpunan ini. Akan tetapi, keduanya sama-sama memuat bilangan heksadesimal [$c] digit yang sekaligus diawali huruf dan diakhiri angka, sebanyak [`6\cdot16^{[$c2]}\cdot 10=[$both]`], sehingga banyaknya harus dikurangi satu kali. Jadi, banyaknya bilangan heksadesimal [$c] digit yang diawali huruf atau diakhiri angka adalah:
+
+    >> [``
+                      [$first] + [$last] - [$both] = [$ansc]
+                    ``] <<
+
+
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

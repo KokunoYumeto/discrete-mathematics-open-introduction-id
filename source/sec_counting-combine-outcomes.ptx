@@ -1,0 +1,979 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_counting-combine-outcomes">
+	<title>Menggabungkan Hasil</title>
+	<idx><h>prinsip penjumlahan</h></idx>
+	<idx><h>prinsip perkalian</h></idx>
+	<idx><h>prinsip aditif</h><see>prinsip penjumlahan</see></idx>
+	<idx><h>prinsip multiplikatif</h><see>prinsip perkalian</see></idx>
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menerapkan prinsip penjumlahan dan prinsip perkalian untuk mencacah banyaknya hasil suatu kejadian.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menyelesaikan persoalan pencacahan dengan menggabungkan prinsip penjumlahan dan prinsip perkalian.
+				</p>
+			</li> 
+			<li>
+				<p>
+					Menjustifikasi prinsip perkalian berdasarkan prinsip penjumlahan.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	<subsection>
+		<title>Pratinjau Bagian</title>
+		<investigation>
+			<idx><h>kartu</h></idx>
+			<idx><h>kartu remi</h></idx>
+			<statement>
+				<p>
+					Satu set kartu remi standar memuat 52 kartu. Terdapat empat jenis: keriting, wajik, hati, dan sekop. Setiap jenis memuat kartu dengan 13 nilai: As, 2, 3, ..., 10, Jack, Ratu, dan Raja.  
+				</p>
+				<p>
+					Kartu hati dan wajik disebut <term>kartu merah</term> (sedangkan kartu keriting dan sekop disebut <term>kartu hitam</term>). Pada setiap jenis, Jack, Ratu, dan Raja disebut <term>kartu bergambar</term> (kartu lainnya disebut <term>kartu angka</term>).
+				</p>
+
+				<p>
+					Misalkan Anda mengambil dua kartu dari satu set kartu. Ada berapa kombinasi berbeda dengan kartu pertama berupa kartu merah dan kartu kedua berupa kartu bergambar?
+				</p>
+			</statement>
+	
+		</investigation>
+
+		<p>
+			<em>Kombinatorika</em> membahas pencacahan, tetapi jika memperhatikan namanya, kita melihat bahwa bidang ini sebenarnya membahas cara berbagai hal <em>dikombinasikan</em>.
+			Dalam bagian ini, kita akan menelaah dua cara yang sangat berbeda untuk menggabungkan hasil-hasil yang dicacah dalam persoalan kombinatorika.
+		</p>
+		<worksheet xml:id="PA-counting-combine">
+			<title>Kegiatan Pratinjau</title>
+			<exercise label="pa-counting-combine-1">
+				<webwork>
+					<statement>
+						<p>
+							Sebuah restoran menawarkan 8 hidangan pembuka dan 14 hidangan utama.
+							Ada berapa pilihan jika:
+							<ol>
+								<li>
+									<p>
+										Anda akan menyantap satu hidangan, berupa hidangan pembuka atau hidangan utama? 
+									</p>
+									<p>
+										<var name="22" width="5"/>
+									</p>
+								</li>
+								<li>
+									<p>
+										Anda sangat lapar dan ingin menyantap hidangan pembuka sekaligus hidangan utama?  
+									</p>
+									<p>
+										<var name="Compute(8*14)" width="7"/>
+									</p>
+								</li>
+							</ol>
+						</p>
+					</statement>
+				</webwork>
+			</exercise>
+
+			<exercise label="pa-counting-combine-2">
+				<statement>
+					<p>
+						Pikirkan metode yang Anda gunakan untuk menyelesaikan pertanyaan tentang hidangan pembuka dan hidangan utama. Dapatkah metode tersebut dirumuskan sebagai aturan untuk menggabungkan dua banyak objek dalam pencacahan?
+						Tuliskan aturan-aturan bagi metode tersebut.
+					</p>
+				</statement>
+				<response />
+			</exercise>
+			<exercise label="pa-counting-combine-3">
+				<webwork>
+			
+					<introduction>
+						<p>
+							Apakah aturan Anda berlaku? Untuk memeriksanya, mari terapkan aturan tersebut pada persoalan pencacahan lain. Dengan mengetahui bahwa satu set kartu remi standar memiliki 12 kartu bergambar dan 26 kartu merah, jawablah pertanyaan berikut.
+							
+						</p>
+					</introduction>
+					<task>
+						<statement>
+							<p>
+								Ada berapa cara memilih kartu yang merupakan kartu bergambar <em>atau</em> kartu merah?
+							</p>
+							
+							<p>
+								<var name="32" width="5"/>
+							</p>
+						</statement>
+					</task>
+					<task>
+						<statement>
+							<p>
+								Ada berapa cara memilih kartu yang sekaligus merupakan kartu bergambar <em>dan</em> kartu merah?
+							</p>
+							<p>
+								<var name="6" width="5"/>
+							</p>
+						</statement>
+					</task>
+				</webwork>
+			</exercise>
+		</worksheet>
+	</subsection>
+
+		<subsection>
+			<title>Apa yang Dimaksud dengan <em>Hasil</em>?</title>
+			
+		<p>
+			<idx><h>kejadian (pencacahan)</h></idx>
+			<idx><h>hasil (pencacahan)</h></idx>
+			Sebelum mulai mencacah, mari kita perhatikan sejenak cara persoalan pencacahan diajukan.
+			Persoalan pencacahan sering kali menanyakan berapa banyak cara sesuatu dapat terjadi.
+			Artinya, terdapat suatu <term>kejadian</term> yang dapat memberikan berbagai <term>hasil</term>, dan hasil-hasil yang berbeda itulah yang dicacah.
+			Sebagai alternatif, kita dapat mengambil sudut pandang yang kurang <q>aktif</q> dengan menanyakan banyaknya elemen dalam suatu himpunan, misalnya himpunan string bit dengan panjang dan bobot tertentu.
+			Namun, pertanyaan ini pun dapat dirumuskan kembali sebagai pertanyaan tentang suatu kejadian: jika Anda memilih secara acak salah satu string bit (dari himpunan string bit), ada berapa hal yang dapat terjadi?
+		</p>
+
+		<p>
+			Jadi, mencacah elemen dalam suatu himpunan sebenarnya tidak berbeda dengan mencacah banyaknya hasil suatu kejadian. Mari kita pandang setiap persoalan pencacahan sebagai pertanyaan tentang banyaknya elemen dalam suatu <em>himpunan</em> <em>hasil</em>.
+		</p>
+			
+		<p>
+			Pada tingkat paling dasar, pencacahan sama sekali tidak sulit: tuliskan semua hasil dalam daftar bernomor dan lihat berapa banyak nomor yang digunakan.
+			Mari saya ceritakan koleksi dasi kupu-kupu saya.
+			Saya memiliki
+			<ol>
+				<li>
+					<p>
+						Sebuah dasi kupu-kupu ungu.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Sebuah dasi kupu-kupu hijau.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Sebuah dasi kupu-kupu bergaris.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Sebuah dasi kupu-kupu bermotif paisley.
+					</p>
+				</li>
+			</ol>
+			Berapa banyak dasi kupu-kupu yang saya miliki (ada berapa cara saya dapat memilih sebuah dasi kupu-kupu)? Bilangan terbesar dalam daftar bernomor saya adalah 4, jadi saya memiliki empat dasi kupu-kupu.<fn>Jelas bahwa contoh ini sudah cukup usang; hanya empat dasi kupu-kupu? Anda mengira saya matematikawan macam apa?</fn> Tentu saja, seperti yang kita lihat pada bagian sebelumnya, kita dapat menggunakan jalan pintas agar tidak perlu menuliskan semua hasil, misalnya menggunakan segitiga Pascal untuk menentukan banyaknya objek dalam daftar.
+		</p>
+
+		<p>
+			Pencacahan mulai menarik ketika kita ingin membuat daftar baru yang menggabungkan dua atau lebih daftar yang telah kita cacah.
+			Sebagai contoh, misalkan selain daftar empat dasi kupu-kupu, saya memiliki daftar tujuh pasang kaus kaki unik. Saya dapat menanyakan banyaknya pilihan jika saya ingin mengenakan sebuah dasi kupu-kupu keren atau sepasang kaus kaki unik.
+			Gabungkan kedua daftar tersebut untuk membuat daftar baru dengan 11 objek: mungkin kita menuliskan empat dasi kupu-kupu terlebih dahulu, lalu melanjutkan pencacahan (dimulai dengan nomor 5 untuk pasangan kaus kaki pertama) hingga tujuh objek tambahan selesai dituliskan dan daftar berakhir pada nomor 11.
+		</p>
+
+		<p>
+			Dalam contoh ini, kita telah menggabungkan dua himpunan hasil (memilih dasi kupu-kupu dan memilih sepasang kaus kaki) untuk memperoleh himpunan hasil baru (memilih dasi kupu-kupu atau sepasang kaus kaki).
+			Himpunan hasil yang terbentuk memuat 11 elemen.
+		</p>
+
+		<p>
+			Sekarang perhatikan pertanyaan berikut: ada berapa pilihan jika saya ingin mengenakan dasi kupu-kupu sekaligus sepasang kaus kaki unik? Sekali lagi, saya perlu menggabungkan dua himpunan hasil untuk memperoleh himpunan hasil baru.
+			Namun, himpunan hasil baru ini akan memuat 28 elemen.
+			Bagaimana saya mengetahui bahwa banyaknya elemen dalam kedua himpunan asal harus dikalikan, bukan dijumlahkan? Sekali lagi kita menggabungkan hasil: himpunan hasil yang terbentuk memuat 28 elemen yang masing-masing terdiri atas sebuah dasi kupu-kupu dan sepasang kaus kaki.
+			Sekarang bacalah kembali paragraf sebelumnya! Keduanya terdengar sangat mirip!
+		</p>
+
+		<p>
+		  Perbedaan antara kedua skenario tersebut cukup halus.
+			Terdapat dua cara untuk memandang penggabungan hasil:
+			<ol>
+				<li>
+					<p>
+						Kita dapat menggabungkan <em>himpunan-himpunan</em> hasil.
+					</p>
+				</li>
+				<li>
+					<p>
+						Kita dapat menggabungkan <em>hasil-hasil</em> di dalam himpunan.
+					</p>
+				</li>
+			</ol> 
+			Kemampuan membedakan kedua operasi ini merupakan keterampilan penting dalam kombinatorika.
+		</p>
+
+		<example xml:id="eg-counting-magnets">
+			<statement>
+				<p>
+					Misalkan pada pintu lemari es Anda terdapat beberapa magnet berbentuk huruf dan angka: ada lima huruf (A, B, C, D, dan E) serta tiga angka (1, 2, dan 3).
+					Saudara laki-laki Anda mengatakan bahwa jika kedua himpunan magnet ini digabungkan, akan diperoleh koleksi 8 magnet.
+					Saudara perempuan Anda mengatakan bahwa magnet-magnet ini dapat digabungkan dengan 15 cara.
+				</p>
+        <p>
+          Himpunan hasil apa yang dipikirkan oleh kedua saudara Anda?
+        </p>
+			</statement>
+
+			<solution>
+				<p>
+					Saudara laki-laki Anda memikirkan penggabungan himpunan-himpunan hasil.
+					Himpunan hasil untuk huruf adalah <m>\{A, B, C, D, E\}</m>, sedangkan himpunan hasil untuk angka adalah <m>\{1, 2, 3\}</m>.
+					Himpunan hasil untuk gabungan kedua himpunan magnet adalah <m>\{A, B, C, D, E, 1, 2, 3\}</m>, yang memuat 8 elemen.
+        </p>
+        
+        <p>
+					Saudara perempuan Anda memikirkan penggabungan hasil-hasil itu sendiri.
+					Himpunan hasilnya adalah
+					<md>
+						<mrow>\{A1, A2, A3, B1, B2, B3, C1, C2,</mrow>
+						<mrow>\qquad C3, D1, D2, D3, E1, E2, E3\},</mrow>
+					</md>
+					yang memuat 15 elemen.
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+	<subsection>
+		<title>Prinsip Penjumlahan dan Prinsip Perkalian</title>
+		<p>
+			Mari kita tuliskan dengan cermat aturan-aturan yang dapat digunakan untuk menggabungkan himpunan-himpunan hasil dan hasil-hasil di dalam himpunan.
+		</p>
+
+
+		<principle xml:id="principle-sum">
+			<title>Prinsip Penjumlahan</title>
+			<idx><h>prinsip penjumlahan</h></idx>
+			<statement>
+				<p>
+					Jika kejadian <m>A</m> memberikan <m>m</m> hasil dan kejadian <m>B</m> memberikan <m>n</m> hasil yang <em>saling lepas</em> dari hasil kejadian pertama, maka kejadian <q><m>A</m> atau <m>B</m></q> memberikan <m>m + n</m> hasil.
+				</p>
+			</statement>
+		</principle>
+
+		<p>
+			<idx><h>kejadian saling lepas</h></idx>
+			Penting bahwa kedua kejadian tersebut <term>saling lepas</term>,
+			yaitu tidak mungkin <m>A</m> dan <m>B</m> terjadi secara bersamaan.
+			Sebagai contoh,
+			satu set kartu remi standar yang terdiri atas 52 kartu memuat <m>26</m> kartu merah dan <m>12</m> kartu bergambar.
+			Namun, banyaknya cara memilih kartu yang berwarna merah atau merupakan kartu bergambar bukanlah <m>26 + 12 = 38</m>.
+			Hal ini karena terdapat 6 kartu yang sekaligus berwarna merah dan merupakan kartu bergambar.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					<idx><h>kata (pencacahan)</h></idx>
+					Ada berapa <q>kata</q> dua huruf
+					yang diawali dengan A atau B? (Sebuah <term>kata</term>
+					di sini hanya merupakan barisan huruf;
+					kata itu tidak harus merupakan kata bahasa Inggris, bahkan tidak harus dapat dilafalkan.)
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Pertama, ada berapa kata dua huruf yang diawali dengan A? Kita hanya perlu memilih huruf kedua,
+					yang dapat dilakukan dengan 26 cara.
+					Jadi, terdapat 26 kata yang diawali dengan A.
+					Terdapat pula 26 kata yang diawali dengan B.
+					Untuk memilih kata yang diawali dengan A atau B, kita dapat memilihnya dari 26 kata pertama atau 26 kata kedua, sehingga seluruhnya terdapat 52 kata.
+				</p>
+
+				<p>
+					Kita memiliki dua himpunan hasil: kata-kata yang diawali dengan A dan kata-kata yang diawali dengan B.
+					Kita membuat himpunan hasil baru dengan menggabungkan kedua himpunan itu untuk memperoleh himpunan kata yang diawali dengan A atau B. Menurut prinsip penjumlahan, himpunan baru ini memuat 52 hasil.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Kita sering menggunakan prinsip ini ketika himpunan-himpunan hasil perlu dicacah dengan teknik pencacahan lain.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa string <m>10</m>-bit berbobot <m>6</m> yang diawali dengan <m>11</m> atau <m>00</m>?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Kita telah mempelajari cara mencacah string bit dengan panjang dan bobot tetap dalam <xref ref="sec_counting-pascal"/>. Jumlah seluruh string <m>10</m>-bit berbobot <m>6</m> adalah <m>\binom{10}{6} = 210</m> (nilai ini diperoleh menggunakan <xref ref="fig-pascal-large" text="custom">segitiga Pascal</xref>). Namun, kita hanya ingin mencacah string yang diawali dengan <m>11</m> atau <m>00</m> (bukan yang diawali dengan <m>10</m> atau <m>01</m>).
+				</p>
+
+				<p>
+					Karena tidak ada string bit yang sekaligus diawali dengan <m>11</m> dan <m>00</m>, kita dapat menerapkan prinsip penjumlahan. Kita akan menghitung ukuran setiap himpunan hasil, lalu menjumlahkan hasilnya.  
+				</p>
+
+				<p>
+					Ada berapa string <m>10</m>-bit berbobot <m>6</m> yang diawali dengan <m>11</m>? Jika string diawali dengan <m>11</m>, maka di antara delapan bit yang tersisa harus terdapat empat angka 1 agar bobot totalnya <m>6</m>. Ini sama dengan menanyakan banyaknya string <m>8</m>-bit berbobot 4, sehingga terdapat <m>\binom{8}{4} = 70</m> string semacam itu.	Demikian pula, terdapat <m>\binom{8}{6} = 28</m> string yang diawali dengan <m>00</m> (keenam angka 1 harus berada di antara 8 bit yang tersisa). Menurut prinsip penjumlahan, jumlah seluruh string yang ingin kita cacah adalah <m>70 + 28 = 98</m>. 
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Kita juga dapat menggunakan prinsip penjumlahan <em>secara tidak langsung</em> dengan cara yang mungkin saja disebut <em>prinsip pengurangan</em> (tetapi sebenarnya tidak demikian).
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa string <m>10</m>-bit berbobot <m>6</m> yang memiliki setidaknya satu angka 1 di antara tiga bit pertamanya?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Ada banyak cara berbeda bagi sebuah string untuk memiliki setidaknya satu angka 1 di antara tiga bit pertamanya: string itu dapat diawali dengan 100, 010, 001, 101, 110, 011, atau 111. Kita dapat mencacah banyaknya string untuk setiap awalan tersebut, lalu menerapkan prinsip penjumlahan berkali-kali. Namun, kita tidak akan melakukannya.
+				</p>
+
+				<p>
+					Misalkan banyaknya string yang ingin kita cacah adalah <m>x</m>. Misalkan <m>y</m> adalah banyaknya string <m>10</m>-bit berbobot 6 yang <em>tidak</em> memiliki angka 1 pada ketiga bit pertamanya. Berapakah <m>x + y</m>? Nilai ini adalah jumlah seluruh string <m>10</m>-bit berbobot 6, yaitu <m>\binom{10}{6} = 210</m>. Menentukan <m>y</m> juga mudah: string bit dengan panjang 10 dan bobot 6 yang diawali dengan 000 harus berakhir dengan string bit yang panjangnya 7 dan bobotnya 6. Terdapat <m>\binom{7}{6} = 7</m> string semacam itu.
+				</p>
+
+				<p>
+					Dengan demikian, kita memperoleh
+					<me>
+						x + 7 = 210
+					</me>,
+					sehingga <m>x = 210 - 7 = 203</m>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Meskipun kita tidak ingin menggunakan prinsip penjumlahan berulang kali dalam contoh sebelumnya, sebenarnya kita dapat melakukannya. Prinsip penjumlahan berlaku untuk lebih dari dua kejadian.
+			Misalkan, selain empat dasi kupu-kupu dan tujuh pasang kaus kaki,
+			Anda juga dapat memilih satu dari lima kepala ikat pinggang.
+			Sekarang ada berapa pilihan?
+			Anda memiliki <m>4+7+5 = 16</m> pilihan.
+		</p>
+
+		<example xml:id="eg-vowel-word-sum">
+			<statement>
+				<p>
+					Ada berapa kata dua huruf yang diawali dengan salah satu dari 5 huruf vokal?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Terdapat 26 kata dua huruf yang diawali dengan A, 26 lainnya yang diawali dengan E, dan seterusnya.
+					Menurut prinsip penjumlahan, jumlah seluruh kata adalah <m>26+26+26+26+26 = 130</m>.
+					Tentu saja, akan lebih mudah jika kita langsung menghitung <m>5\cdot 26</m>.
+				</p>
+			</solution>
+		</example>
+
+		<!-- <example>
+			<statement>
+				<p>
+					Suppose you are going for some fro-yo.
+					You can pick one of 6 yogurt choices, and one of 4 toppings.
+					How many choices do you have?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Break your choices up into disjoint sets of outcomes:
+					<m>A</m> are outcomes with the first topping,
+					<m>B</m> the outcomes featuring the second topping, and so on.
+					Each set of outcomes contain six desserts
+					(one for each yogurt flavor).
+					The events are disjoint,
+					so the total number of outcomes is <m>6 + 6 + 6 + 6 = 24</m>.
+				</p>
+			</solution>
+		</example> -->
+
+		<p>
+			Perhatikan bahwa dalam contoh sebelumnya,
+			ketika prinsip penjumlahan digunakan pada sejumlah himpunan hasil berukuran sama, perkalian memberikan cara yang lebih cepat.
+			Mari kita manfaatkan pengamatan ini dan menyatakannya sebagai prinsip baru.
+		</p>
+
+
+		<principle xml:id="principle-product">
+			<title>Prinsip Perkalian</title>
+			<idx><h>prinsip perkalian</h></idx>
+			<statement>
+				<p>
+					Jika kejadian <m>A</m> dapat terjadi dengan <m>m</m> cara,
+					dan setiap kemungkinan bagi <m>A</m> memungkinkan tepat <m>n</m> cara bagi kejadian <m>B</m>,
+					maka kejadian <q><m>A</m> dan <m>B</m></q>
+					dapat terjadi dengan <m>m \cdot n</m> cara.
+				</p>
+			</statement>
+		</principle>
+
+    <p>
+      Salah satu cara yang baik untuk menggambarkan prinsip perkalian adalah memandang hasil sebagai <q>tingkat</q> dalam suatu pohon. Sebagai ilustrasi, perhatikan persoalan pencacahan dalam <xref ref="eg-counting-magnets"/>: ada berapa cara memilih sebuah huruf dari <m>\{A, B, C, D, E\}</m>, kemudian sebuah angka dari <m>\{1, 2, 3\}</m>? Diagram pohon berikut menunjukkan prosesnya.
+    </p>
+
+    <image width="30%">
+      <shortdescription>Pohon hasil untuk barisan dua simbol dengan simbol pertama A–E dan simbol kedua 1–3.</shortdescription>
+      <latex-image label="img-counting-tree-strings">
+        \begin{tikzpicture}
+          \draw (0,0) \v -- (1,2) \vl{\tiny $A$} (0,0) -- (1,1) \vl{\tiny $B$} (0,0) -- (1,0) \vl{\tiny $C$} (0,0) -- (1,-1) \vl{\tiny $D$} (0,0) -- (1,-2) \vl{\tiny $E$};
+          \draw (1,2) -- (2,2.3) \vl{\tiny $1$} (1,2) -- (2,2) \vl{\tiny $2$} (1,2) -- (2,1.7) \vl{\tiny $3$};
+          \draw (1,1) -- (2,1.3) \vl{\tiny $1$} (1,1) -- (2,1) \vl{\tiny $2$} (1,1) -- (2,0.7) \vl{\tiny $3$};
+          \draw (1,0) -- (2,0.3) \vl{\tiny $1$} (1,0) -- (2,0) \vl{\tiny $2$} (1,0) -- (2,-0.3) \vl{\tiny $3$};
+          \draw (1,-1) -- (2,-0.7) \vl{\tiny $1$} (1,-1) -- (2,-1) \vl{\tiny $2$} (1,-1) -- (2,-1.3) \vl{\tiny $3$};
+          \draw (1,-2) -- (2,-1.7) \vl{\tiny $1$} (1,-2) -- (2,-2) \vl{\tiny $2$} (1,-2) -- (2,-2.3) \vl{\tiny $3$};
+          \draw (2.1,2.3) node[right]{\tiny $A1$} (2.1,2) node[right]{\tiny $A2$} (2.1,1.7) node[right]{\tiny $A3$} (2.1, 1.3) node[right]{\tiny $B1$} (2.1,1) node[right]{\tiny $B2$} (2.1,0.7) node[right]{\tiny $B3$} (2.1,0.3) node[right]{\tiny $C1$} (2.1,0) node[right]{\tiny $C2$} (2.1,-0.3) node[right]{\tiny $C3$} (2.1,-0.7) node[right]{\tiny $D1$} (2.1,-1) node[right]{\tiny $D2$} (2.1,-1.3) node[right]{\tiny $D3$} (2.1,-1.7) node[right]{\tiny $E1$} (2.1,-2) node[right]{\tiny $E2$} (2.1,-2.3) node[right]{\tiny $E3$};
+        \end{tikzpicture}
+      </latex-image>
+    </image>
+
+    <p>
+      Setiap daun pada pohon bersesuaian dengan satu hasil. Pohon tersebut menunjukkan bahwa ketiga hasil pada tingkat kedua diulang lima kali, masing-masing sekali untuk setiap hasil pada tingkat pertama.
+    </p>
+
+		<example xml:id="eg-vowel-word-product">
+			<statement>
+				<p>
+					Ada berapa kata dua huruf yang diawali dengan salah satu dari 5 huruf vokal? Kali ini gunakan prinsip perkalian untuk menjawab pertanyaan tersebut.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Bagaimana kita dapat memandang pemilihan kata dua huruf sebagai urutan dua kejadian yang keduanya terjadi? Kejadian <m>A</m> adalah <q>memilih huruf vokal yang mengawali kata.</q> Kejadian <m>B</m> adalah <q>memilih huruf kedua kata.</q> Menurut prinsip perkalian, terdapat <m>5 \cdot 26 = 130</m> cara bagi kejadian <q><m>A</m> dan <m>B</m></q> untuk terjadi.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Tentu saja, penyelesaian <xref ref="eg-vowel-word-sum"/> dan <xref ref="eg-vowel-word-product"/> memberikan hasil yang sama, tetapi hasil yang kita gabungkan dan cara menggabungkannya berbeda.
+		</p>
+
+		<p>
+			Ketika menerapkan prinsip penjumlahan, kita menggabungkan lima himpunan hasil yang saling lepas.
+			Salah satu himpunan hasil tersebut adalah
+			<me>
+				\{AA, AB, AC, AD,\ldots, AZ\}
+			</me>
+			dan himpunan lainnya adalah
+			<me>
+				\{EA, EB, EC, ED, \ldots, EZ\}
+			</me>.
+			Dengan kata lain, setiap himpunan hasil merupakan himpunan kata dua huruf yang diawali dengan huruf vokal berbeda.
+			Prinsip penjumlahan menggabungkan kelima himpunan ini untuk membentuk himpunan baru yang memuat tepat elemen-elemen yang sama dengan himpunan-himpunan asal, tetapi semuanya terkumpul dalam satu himpunan.
+		</p>
+
+		<p>
+			Sebaliknya, ketika menerapkan prinsip perkalian, kita menggabungkan hasil-hasil dalam dua himpunan.
+			Himpunan pertama adalah
+			<me>
+				\{A, E, I, O, U\}
+			</me>
+			dan himpunan kedua adalah
+			<me>
+				\{A, B, C, D, \ldots, Z\}
+			</me>.
+			Prinsip perkalian menggabungkan elemen-elemen dalam kedua himpunan tersebut untuk membentuk himpunan hasil baru (hasil-hasil yang tidak terdapat dalam himpunan mana pun yang digabungkan).
+		</p>
+
+		<p>
+			Seperti halnya prinsip penjumlahan, kita sering menggunakan prinsip perkalian untuk mendefinisikan himpunan-himpunan hasil yang terlebih dahulu perlu dicacah dengan cermat.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(10,10)</m> yang melalui titik <m>(4,7)</m>?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Kita dapat mencacah lintasan kisi dengan <xref ref="fig-pascal-large" text="custom">segitiga Pascal</xref>, tetapi bagaimana kita memastikan bahwa lintasan melalui suatu titik tertentu? Setiap lintasan yang melalui <m>(4,7)</m> harus terlebih dahulu bergerak dari <m>(0,0)</m> ke <m>(4,7)</m>, lalu menyelesaikan perjalanannya dengan lintasan dari <m>(4,7)</m> ke <m>(10,10)</m>. 
+				</p>
+				<p>
+					Banyaknya lintasan dari <m>(0,0)</m> ke <m>(4,7)</m> adalah <m>\binom{11}{4} = 330</m>.
+				</p>
+
+				<p>
+					Banyaknya lintasan dari <m>(4,7)</m> ke <m>(10,10)</m> adalah <m>\binom{9}{3} = 84</m>. (Lintasan-lintasan tersebut memiliki panjang 9 dengan 6 langkah dalam arah <m>x</m>.)
+				</p>
+
+				<p>
+					Sekarang gabungkan keduanya dengan... tunggu, prinsip yang mana? Untuk memperoleh lintasan dari <m>(0,0)</m> ke <m>(10,10)</m> yang melalui <m>(4,7)</m>, kita perlu terlebih dahulu memilih lintasan dari <m>(0,0)</m> ke <m>(4,7)</m>, kemudian <em>menyambungkan</em> lintasan dari <m>(4,7)</m> ke <m>(10,10)</m>. Jadi, apakah kita menggunakan prinsip penjumlahan?
+				</p>
+
+				<p>
+					Bukan! Ingat bahwa prinsip penjumlahan menggabungkan dua himpunan hasil. Jika menerapkan prinsip penjumlahan, kita akan memperoleh himpunan lebih besar yang memuat <m>330 + 84</m> lintasan dari kedua himpunan secara terpisah. Tidak satu pun merupakan lintasan lengkap yang ingin kita cacah. Kita ingin menggabungkan berbagai elemen dalam himpunan-himpunan hasil menurut setiap kombinasi yang mungkin. Karena itulah prinsip perkalian tepat digunakan di sini.
+				</p>
+
+				<p>
+					Dengan demikian, jumlah seluruh lintasan yang ingin kita cacah adalah <m>330 \cdot 84 = 27720</m>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Prinsip perkalian juga dapat diperumum untuk lebih dari dua kejadian.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa pelat nomor yang dapat dibuat dari tiga huruf yang diikuti tiga digit angka?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Di sini terdapat enam kejadian: huruf pertama, huruf kedua, huruf ketiga, digit pertama, digit kedua, dan digit ketiga.
+					Masing-masing dari tiga kejadian pertama dapat terjadi dengan 26 cara; masing-masing dari tiga kejadian terakhir dapat terjadi dengan 10 cara.
+					Jadi, menurut prinsip perkalian, jumlah seluruh pelat nomor adalah <m>26\cdot 26\cdot 26 \cdot 10 \cdot 10 \cdot 10</m>.
+				</p>
+
+				<p>
+					Apakah hal ini masuk akal? Pikirkan cara kita memilih sebuah pelat nomor.
+					Ada berapa pilihan? Pertama, kita harus memilih huruf pertama.
+					Terdapat 26 pilihan.
+					Untuk setiap pilihan tersebut, terdapat 26 pilihan bagi huruf kedua: 26 huruf kedua jika huruf pertama A, 26 huruf kedua jika huruf pertama B, dan seterusnya.
+					Kita menjumlahkan 26 dengan dirinya sendiri sebanyak 26 kali.
+					Atau, dengan lebih cepat: terdapat <m>26 \cdot 26</m> pilihan untuk dua huruf pertama.
+				</p>
+
+				<p>
+					Selanjutnya, untuk setiap pilihan dua huruf pertama, kita memiliki 26 pilihan bagi huruf ketiga.
+					Artinya, terdapat 26 pilihan huruf ketiga setelah dua huruf pertama AA, 26 pilihan huruf ketiga setelah awalan AB, dan seterusnya.
+					Terdapat <m>26 \cdot 26</m> kelompok pilihan yang masing-masing berisi <m>26</m> pilihan huruf ketiga, sehingga seluruhnya ada <m>(26\cdot26)\cdot 26</m> pilihan bagi tiga huruf pertama.
+					Untuk setiap dari <m>26\cdot26\cdot26</m> pilihan huruf ini, kita memiliki sejumlah pilihan bagi digit-digit yang tersisa.
+				</p>
+
+				<p>
+					Bahkan, terdapat tepat 1000 pilihan angka.
+					Kita dapat melihatnya karena terdapat 1000 bilangan tiga digit (000 hingga 999).
+					Terdapat 10 pilihan untuk digit pertama, 10 untuk digit kedua, dan 10 untuk digit ketiga.
+					Menurut prinsip perkalian, kita mengalikannya: <m>10\cdot 10 \cdot 10 = 1000</m>.
+				</p>
+
+				<p>
+					Secara keseluruhan, terdapat <m>26^3</m> pilihan bagi ketiga huruf dan <m>10^3</m> pilihan bagi ketiga angka, sehingga kita memiliki total <m>26^3 \cdot 10^3</m> pilihan pelat nomor.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Jawaban contoh sebelumnya menggunakan eksponen. Jadi, adakah <term>prinsip eksponensial</term> yang perlu kita pelajari? Kita tidak memisahkannya sebagai prinsip tersendiri karena tidak ada perbedaan dalam cara kita memikirkan pembentukan himpunan hasil. Namun, kita akan sering melihat prinsip perkalian diterapkan pada kejadian yang sama yang diulang beberapa kali. Berikut dua contohnya.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Misalkan Anda melempar dadu bersisi 12 sebanyak tujuh kali dan mencatat angka yang muncul setelah setiap lemparan. Ada berapa barisan tujuh hasil lemparan yang mungkin?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Setiap lemparan dapat memberikan 12 hasil berbeda, sehingga menurut prinsip perkalian, jumlah seluruh barisan adalah <m>12^7</m>.
+				</p>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa piza berbeda yang dapat dibuat jika tersedia 10 pilihan taburan dan Anda boleh menggunakan berapa pun banyaknya taburan pada piza?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Jika ingin menerapkan prinsip perkalian, kita harus memandang kejadian majemuk berupa pemilihan piza sebagai hasil penggabungan sejumlah kejadian individual menurut setiap kombinasi yang mungkin. Apa saja kejadian tersebut? Pertanyaan ini memiliki beberapa jawaban, tetapi jawaban berikut paling berguna.
+				</p>
+
+				<p>
+					Pertama, putuskan apakah Anda ingin menambahkan ikan teri pada piza. Kejadian ini dapat memberikan dua hasil (ya atau tidak untuk ikan teri). Kedua, putuskan apakah Anda ingin menambahkan zaitun hitam. Kemudian bacon Kanada, tomat potong dadu, dan seterusnya. Setiap kejadian memiliki dua hasil, dan kita harus menggabungkan hasil dari kesepuluh kejadian ini untuk membentuk satu hasil yang bersesuaian dengan satu piza. Jadi, menurut prinsip perkalian, terdapat <m>2^{10}</m> piza yang mungkin.
+				</p>
+
+				<p>
+					Sebagai catatan, pendekatan lain terhadap persoalan ini adalah <q>mengodekan</q> setiap piza sebagai string bit, dengan 1 berarti taburan disertakan dan 0 berarti tidak. Dengan demikian, banyaknya piza sama dengan banyaknya string bit yang panjangnya 10. Setiap bit dalam string memiliki dua nilai yang mungkin, sehingga terdapat <m>2^{10}</m> string 10-bit.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Hati-hati: <q>dan</q> tidak berarti <q>dikali</q>. Sebagai contoh, ada berapa kartu remi yang sekaligus berwarna merah dan merupakan kartu bergambar? Bukan <m>26 \cdot 12</m>.
+			Jawabannya adalah 6, dan kita perlu mengetahui sifat kartu remi untuk menjawab pertanyaan tersebut.
+		</p>
+
+
+
+		<example xml:id="example-counting-functions-all">
+			<title>Mencacah Fungsi</title>
+			<idx><h>fungsi</h><h>pencacahan</h></idx>
+			<idx><h>pencacahan</h><h>fungsi</h></idx>
+			<statement>
+				<p>
+					Ada berapa fungsi <m>f:\{1,2,3,4,5\} \to \{a,b,c,d\}</m>?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ingat bahwa fungsi memetakan setiap elemen domain ke tepat satu elemen kodomain.
+					Untuk menentukan sebuah fungsi,
+					kita hanya perlu menentukan citra setiap elemen domain.
+					Ke mana 1 dapat dipetakan?
+					Terdapat 4 pilihan.
+					Ke mana 2 dapat dipetakan?
+					Sekali lagi, terdapat 4 pilihan.
+					Di sini kita memiliki 5 <q>kejadian</q>
+					(memilih citra suatu elemen domain),
+					yang masing-masing dapat terjadi dengan 4 cara
+					(pilihan bagi citra tersebut).
+					Dengan demikian, terdapat <m>4 \cdot 4 \cdot 4 \cdot 4 \cdot 4 = 4^5</m> fungsi.
+				</p>
+
+				<p>
+					Ini bukan sekadar contoh penggunaan prinsip perkalian dalam suatu persoalan pencacahan tertentu.
+					Di sini kita memperoleh interpretasi umum bagi penerapan tertentu prinsip perkalian dengan menggunakan objek matematika yang didefinisikan secara ketat,
+					yaitu fungsi.
+					Setiap kali suatu persoalan pencacahan menanyakan banyaknya hasil dari kejadian yang diulang,
+					kita dapat menafsirkannya sebagai pertanyaan tentang banyaknya fungsi dari <m>\{1,2,\ldots, n\}</m>
+					(dengan <m>n</m> adalah banyaknya pengulangan kejadian)
+					ke <m>\{1,2,\ldots,k\}</m>
+					(dengan <m>k</m> adalah banyaknya cara kejadian tersebut dapat terjadi).
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+	<subsection xml:id="subsec-sum-product">
+		<title>Menggabungkan Prinsip</title>
+		
+		<p>
+			Mari kita kembali ke pertanyaan <em>Selidiki!</em> pada bagian ini: ada berapa cara memilih dua kartu dari satu set standar berisi 52 kartu sehingga kartu pertama berwarna merah dan kartu kedua merupakan kartu bergambar? 
+		</p>
+			
+		<p>
+			Persoalan ini agak menyerupai prinsip perkalian karena hasil-hasilnya terdiri atas pasangan kartu. Terdapat 26 kartu merah yang menjadi hasil bagi kejadian pertama dan 12 kartu bergambar yang menjadi hasil bagi kejadian kedua. Namun, jawabannya bukan <m>26 \cdot 12</m>.
+			Masalahnya, meskipun kartu pertama dapat dipilih dengan 26 cara, tidak benar bahwa <em>untuk setiap</em> pilihan tersebut terdapat 12 cara memilih kartu kedua.
+			Jika kartu pertama sekaligus berwarna merah dan merupakan kartu bergambar, hanya akan tersisa 11 pilihan bagi kartu kedua.  			
+		</p>
+
+		<p>
+			Dalam <xref ref="sec_counting-non-disjoint"/> kita akan mempelajari beberapa cara menyesuaikan pencacahan ketika kejadian-kejadian tidak saling lepas. Namun, dengan berhati-hati, kita dapat menyelesaikan persoalan kartu ini sekarang. Perhatikan seluruh himpunan hasil dua kartu. Dapatkah kita membagi hasil-hasil tersebut menjadi dua himpunan yang saling lepas (agar prinsip penjumlahan dapat diterapkan), sedemikian sehingga setiap himpunan dapat dibentuk menggunakan prinsip perkalian?
+		</p>
+
+		<p>
+			Dari semua hasil, pertama-tama kita cacah hasil yang diawali dengan kartu merah yang bukan kartu bergambar. Di antara 26 kartu merah, terdapat 6 kartu bergambar, sehingga terdapat 20 kartu merah yang bukan kartu bergambar. Untuk setiap kartu ini, terdapat 12 kartu bergambar yang dapat dipilih sebagai kartu kedua. Menurut prinsip perkalian, banyaknya hasil dua kartu yang diawali dengan kartu merah bukan bergambar adalah <m>20 \cdot 12 = 240</m>.
+		</p>
+
+		<p>
+			Sekarang, hasil mana yang belum kita cacah? Tepat hasil dua kartu yang diawali dengan kartu merah bergambar. Terdapat 6 pilihan kartu pertama, dan untuk setiap pilihan terdapat 11 pilihan kartu kedua. Jadi, banyaknya hasil dua kartu yang diawali dengan kartu merah bergambar adalah <m>6 \cdot 11 = 66</m>.
+		</p>
+
+		<p>
+			Terakhir, terapkan prinsip penjumlahan pada dua himpunan hasil yang saling lepas ini untuk memperoleh jumlah seluruh hasil dua kartu, yaitu <m>240 + 66 = 306</m>.
+		</p>
+		
+		<p>
+			Kita menutup bagian ini dengan dua contoh tambahan tentang penggunaan prinsip penjumlahan dan prinsip perkalian secara bersama-sama dalam satu persoalan pencacahan.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(9,9)</m> yang melalui <m>(2,6)</m> atau <m>(6,2)</m>?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Kita beruntung karena tidak ada lintasan dari <m>(0,0)</m> ke <m>(9,9)</m> yang melalui <m>(2,6)</m> sekaligus <m>(6,2)</m>. Artinya, kita dapat menerapkan prinsip penjumlahan pada dua himpunan hasil: lintasan yang melalui <m>(2,6)</m> dan lintasan yang melalui <m>(6,2)</m>. Kita akan menerapkan prinsip perkalian untuk menentukan banyaknya lintasan dalam masing-masing himpunan hasil yang saling lepas ini.
+				</p>
+
+				<p>
+					Setiap lintasan dari <m>(0,0)</m> ke <m>(9,9)</m> yang melalui <m>(2,6)</m> merupakan konkatenasi lintasan dari <m>(0,0)</m> ke <m>(2,6)</m> dan lintasan dari <m>(2,6)</m> ke <m>(9,9)</m>. Terdapat <m>\binom{8}{2} = 28</m> lintasan untuk bagian pertama dan <m>\binom{10}{7} = 120</m> lintasan untuk bagian kedua. Jadi, penerapan prinsip perkalian memberikan <m>28 \cdot 120 = 3360</m> lintasan yang melalui <m>(2,6)</m>.
+				</p>
+
+				<p>
+					Banyaknya lintasan dari <m>(0,0)</m> ke <m>(9,9)</m> yang melalui <m>(6,2)</m> dapat dihitung dengan cara serupa sebagai
+					<me>
+						\binom{8}{6} \cdot \binom{10}{3} = 28 \cdot 120 = 3360
+					</me>
+					(dan setelah dipikirkan, tidak mengherankan bahwa kedua bilangan ini sama karena setiap lintasan yang melalui <m>(2,6)</m> dapat dicerminkan untuk membentuk lintasan yang melalui <m>(6,2)</m>).
+				</p>
+				<p>
+					Dengan demikian, jumlah seluruh lintasan yang melalui <m>(2,6)</m> atau <m>(6,2)</m> adalah <m>3360 + 3360 = 6720</m>.
+				</p>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Ada berapa bilangan dua digit yang hanya menggunakan digit dari <m>\{1,2,3,4,5\}</m> dan memiliki <em>jumlah</em> digit genap?
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Pertama, pikirkan himpunan hasilnya. Beberapa bilangan dua digit dengan jumlah digit genap adalah <m>11, 13, 15, 22, 24, 31, \ldots</m>. Mungkin tidak terlalu sulit untuk menuliskan semuanya (dan itu merupakan cara yang baik untuk memeriksa pekerjaan kita). Meskipun demikian, mari kita mencoba menggunakan prinsip penjumlahan dan prinsip perkalian.
+				</p>
+
+				<p>
+					Apa yang kita perhatikan dari semua bilangan ini? Agar jumlahnya genap, tampaknya kedua digit harus genap atau keduanya harus ganjil. Kita dapat meninjau kedua kasus tersebut dan mencacah setiap kasus menggunakan prinsip perkalian.
+				</p>
+
+				<p>
+					Mencacah bilangan <q>ganjil-ganjil</q>: terdapat tiga pilihan untuk digit pertama dan tiga pilihan untuk digit kedua. Jadi, terdapat <m>3 \cdot 3 = 9</m> bilangan ganjil-ganjil.
+				</p>
+
+				<p>
+					Mencacah bilangan <q>genap-genap</q>: terdapat dua pilihan untuk digit pertama dan dua pilihan untuk digit kedua. Jadi, terdapat <m>2 \cdot 2 = 4</m> bilangan genap-genap.
+				</p>
+
+				<p>
+					Jika digabungkan, terdapat <m>9 + 4 = 13</m> bilangan dua digit dengan jumlah digit genap.
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+	<!-- <subsection xml:id="subsec_countingWithSets">
+		<title>Counting With Sets</title>
+		<p>
+			Do you believe the sum and product principles? How would you convince someone they are correct? This is surprisingly difficult.
+			They seem so simple, so obvious.
+			But why do they work?
+		</p>
+
+		<p>
+			To make things clearer, and more mathematically rigorous, we will use  sets.
+			Do not skip this section! It might seem like we are just trying to give a proof of these principles, but we are doing a lot more.
+			If we understand the sum and product principles rigorously, we will be better at applying them, and knowing when and when not to apply them at all.
+		</p>
+
+		<p>
+			We will look at the sum and product principles in a slightly different way.
+			Instead of thinking about event <m>A</m> and event <m>B</m>, we want to think of a set <m>A</m> and a set <m>B</m>.
+			The sets will contain all the different ways the event can happen.
+			(It will be helpful to be able to switch back and forth between these two models when checking that we have counted correctly.) Here's what we mean:
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Suppose you own 9 shirts and 5 pairs of pants.
+					<ol>
+						<li>
+							<p>
+								How many outfits can you make?
+							</p>
+						</li>
+
+						<li>
+							<p>
+								If today is half-naked-day, and you will wear only a shirt or only a pair of pants, how many choices do you have?
+							</p>
+						</li>
+					</ol>
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					By now you should agree that the answer to the first question is <m>9 \cdot 5 = 45</m> and the answer to the second question is <m>9 + 5 = 14</m>.
+					These are the product and sum principles.
+					There are two events: picking a shirt and picking a pair of pants.
+					The first event can happen in 9 ways and the second event can happen in 5 ways.
+					To get both a shirt and a pair of pants, you multiply.
+					To get just one article of clothing, you add.
+				</p>
+
+				<p>
+					Now look at this using sets.
+					There are two sets, call them <m>S</m> and <m>P</m>.
+					The set <m>S</m> contains all 9 shirts so <m>|S| = 9</m> while <m>|P| = 5</m>, since there are 5 elements in the set <m>P</m> (namely your 5 pairs of pants).
+					What are we asking in terms of these sets? Well in question 2, we really want <m>|S \cup P|</m>, the number of elements in the union of shirts and pants.
+					This is just <m>|S| + |P|</m> (since there is no overlap; <m>|S \cap P| = 0</m>).
+					Question 1 is slightly more complicated.
+					Your first guess might be to find <m>|S \cap P|</m>, but this is not right (there is nothing in the intersection).
+					We are not asking for how many clothing items are both a shirt and a pair of pants.
+					Instead, we want one of each.
+					We could think of this as asking how many pairs <m>(x,y)</m> there are, where <m>x</m> is a shirt and <m>y</m> is a pair of pants.
+					As we will soon verify, this number is <m>|S| \cdot |P|</m>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			From this example we can see right away how to rephrase our sum principle in terms of sets:
+		</p>
+
+
+		<principle>
+			<title>Sum Principle (with sets)</title>
+			<idx><h>sum principle</h><h>using sets</h></idx>
+			<idx><h>cardinality</h><h>of a union</h></idx>
+			<idx><h>union of sets</h><h>cardinality of</h></idx>
+			<statement>
+				<p>
+					Given two sets <m>A</m> and <m>B</m>, if <m>A \cap B = \emptyset</m>
+					(that is, if there is no element in common to both <m>A</m> and <m>B</m>),
+					then
+					<me>
+						\card{A \cup B} = \card{A} + \card{B}
+					</me>.
+				</p>
+			</statement>
+		</principle>
+
+		<p>
+			This hardly needs a proof.
+			To find <m>A \cup B</m>, you take everything in <m>A</m> and throw in everything in <m>B</m>.
+			Since there is no element in both sets already, you will have <m>\card{A}</m> things and add <m>\card{B}</m> new things to it.
+			This is what adding does! Of course, we can easily extend this to any number of disjoint sets.
+		</p>
+
+		<p>
+			From the example above, we see that in order to investigate the product principle carefully, we need to consider ordered pairs.
+			We should define this carefully:
+		</p>
+
+		<definition>
+			<title>Cartesian Product</title>
+			<idx><h>Cartesian product</h></idx>
+			<statement>
+				<p>
+					Given sets <m>A</m> and <m>B</m>, we can form the <em>set</em>
+					<me>
+						A \times B = \{(x,y) \st x \in A \wedge y \in B\}
+					</me>
+					to be the set of all ordered pairs <m>(x,y)</m> where <m>x</m> is an element of <m>A</m> and <m>y</m> is an element of <m>B</m>.
+					We call <m>A \times B</m> the <term>Cartesian product</term> of <m>A</m> and <m>B</m>.
+				</p>
+			</statement>
+		</definition>
+
+		<example>
+			<statement>
+				<p>
+					Let <m>A = \{1,2\}</m> and <m>B=\{3,4,5\}</m>.
+					Find <m>A \times B</m>.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					We want to find ordered pairs <m>(a,b)</m> where <m>a</m> can be either <m>1</m> or <m>2</m> and <m>b</m> can be either 3, 4, or 5.
+					<m>A \times B</m> is the set of all of these pairs:
+					<me>
+						A \times B = \{(1,3), (1,4), (1,5), (2,3), (2,4), (2,5)\}
+					</me>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			The question is, what is <m>\card{A \times B}</m>? To figure this out, write out <m>A \times B</m>.
+			Let <m>A = \{a_1,a_2, a_3, \ldots, a_m\}</m> and <m>B = \{b_1,b_2, b_3, \ldots, b_n\}</m> (so <m>\card{A} = m</m> and <m>\card{B} = n</m>).
+			The set <m>A \times B</m> contains all pairs with the first half of the pair being some <m>a_i \in A</m> and the second being one of the <m>b_j \in B</m>.
+			In other words:
+			<md>
+				<mrow>A \times B = \{ \amp (a_1, b_1), (a_1, b_2), (a_1, b_3), \ldots (a_1, b_n),</mrow>
+				<mrow>\amp (a_2, b_1), (a_2, b_2), (a_2, b_3), \ldots, (a_2, b_n),</mrow>
+				<mrow>\amp (a_3, b_1), (a_3, b_2), (a_3, b_3), \ldots, (a_3, b_n),</mrow>
+				<mrow>\amp \vdots</mrow>
+				<mrow>\amp (a_m, b_1), (a_m, b_2), (a_m, b_3), \ldots, (a_m, b_n)\}</mrow>
+			</md>.
+		</p>
+
+		<p>
+			Notice what we have done here: we made <m>m</m> rows of <m>n</m> pairs, for a total of <m>m \cdot n</m> pairs.
+		</p>
+
+		<p>
+			Each row above is really <m>\{a_i\} \times B</m> for some <m>a_i \in A</m>.
+			That is, we fixed the <m>A</m>-element.
+			Broken up this way, we have
+			<me>
+				A \times B = (\{a_1\} \times B) \cup (\{a_2\} \times B) \cup (\{a_3\}\times B) \cup \cdots \cup (\{a_m\} \times B)
+			</me>.
+		</p>
+
+		<p>
+			So <m>A \times B</m> is really the union of <m>m</m> disjoint sets.
+			Each of those sets has <m>n</m> elements in them.
+			The total (using the sum principle) is <m>n + n + n + \cdots + n = m \cdot n</m>.
+		</p>
+
+		<p>
+			To summarize:
+		</p>
+
+
+		<principle>
+			<title>Product Principle (with sets)</title>
+			<idx><h>product principle</h><h>using sets</h></idx>
+			<idx><h>cardinality</h><h>of Cartesian product</h></idx>
+			<idx><h>Cartesian product</h><h>cardinality of</h></idx>
+			<statement>
+				<p>
+					Given two sets <m>A</m> and <m>B</m>,
+					we have <m>\card{A \times B} = \card{A} \cdot \card{B}</m>.
+				</p>
+			</statement>
+		</principle>
+
+		<p>
+			Again, we can easily extend this to any number of sets.
+		</p>
+	</subsection> -->
+
+	<reading-questions xml:id="rqs-counting-addmult">
+	<exercise label="rq-counting-addmult-vs">
+		<statement>
+			<p>
+				Bagaimana Anda menentukan apakah harus menjumlahkan atau mengalikan ketika menggabungkan bilangan dalam suatu persoalan
+				pencacahan? Jelaskan cara Anda memikirkannya saat ini.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+
+	<exercise label="rq-counting-addmult-wrong">
+		<statement>
+			<p>
+				Sepupu Anda sedang mencoba menyelesaikan persoalan pencacahan tentang banyaknya rute berbeda yang dapat ia tempuh antara asrama dan ruang kuliahnya.
+				Ia memiliki 9 rute yang masuk akal untuk berangkat dan, demikian pula, terdapat 9 rute untuk pulang dari ruang kuliah ke asrama.
+			</p>
+
+			<p>
+				Ada berapa perjalanan pergi-pulang yang mungkin? Sepupu Anda mengatakan 18 karena setelah pergi dari asrama ke ruang kuliah, ia harus menyambungkan sebuah rute kembali ke asrama.
+				Apakah ia benar? Mengapa atau mengapa tidak?
+			</p>
+		</statement>
+		<response/>
+	</exercise>
+
+	<exercise label="rq-counting-addmult-q">
+		<statement>
+			<p>
+				Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang
+				isi bagian ini yang ingin Anda ketahui lebih lanjut.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+	</reading-questions>
+	<xi:include href="practice/counting-combine-outcomes.ptx"/>
+	<xi:include href="exercises/counting-combine-outcomes.ptx"/>
+</section>

@@ -1,0 +1,848 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_logic-conc">
+  <title>Tinjauan Bab</title>
+  <exercise xml:id="tt">
+    <statement>
+      <p>
+        Lengkapilah tabel kebenaran untuk pernyataan <m>\neg P \imp (Q \wedge R)</m>.
+      </p>
+    </statement>
+    <solution>
+
+        <tabular halign="center">
+          <col right="minor"/>
+          <col right="minor"/>
+          <col right="medium"/>
+          <col/>
+          <row bottom="minor">
+            <cell><m>P</m></cell>
+            <cell><m>Q</m></cell>
+            <cell><m>R</m></cell>
+            <cell><m>\neg P \imp (Q \wedge R)</m></cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+          </row>
+        </tabular>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda mengetahui bahwa pernyataan
+        <q>jika Peter tidak tinggi,
+        maka Quincy gemuk dan Robert kurus</q> bernilai <u>salah</u>.
+        Jika Anda mengetahui bahwa Quincy memang gemuk, apakah ada sesuatu
+        yang dapat Anda simpulkan tentang Peter dan Robert?
+        Jelaskan
+        (Anda dapat merujuk
+        <xref ref="tt">Pertanyaan</xref>).
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Peter tidak tinggi, dan Robert tidak kurus.
+        Keadaan ini harus bersesuaian dengan baris ke-6 pada tabel kebenaran di atas.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apakah pernyataan <m>P \imp (Q \vee R)</m> dan
+        <m>(P \imp Q) \vee (P \imp R)</m> ekuivalen secara logis?
+        Jelaskan jawaban Anda.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Ya.
+        Untuk melihatnya, buatlah tabel kebenaran bagi setiap pernyataan lalu bandingkan keduanya.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apakah berikut ini merupakan aturan deduksi yang sahih?
+        Jelaskan.
+      </p>
+
+
+        <tabular halign="center">
+          <row>
+            <cell/>
+            <cell><m>P \imp Q</m></cell>
+          </row>
+          <row bottom="minor">
+            <cell/>
+            <cell><m>P\imp R</m></cell>
+          </row>
+          <row>
+            <cell><m>\therefore</m></cell>
+            <cell><m>P \imp (Q \wedge R)</m>.</cell>
+          </row>
+        </tabular>
+
+    </statement>
+    <solution>
+      <p>
+        Buatlah
+        tabel kebenaran yang memuat ketiga pernyataan dalam argumen tersebut:
+      </p>
+
+
+        <tabular halign="center">
+          <col right="minor"/>
+          <col right="minor"/>
+          <col right="medium"/>
+          <col right="minor"/>
+          <col right="minor"/>
+          <col/>
+          <row bottom="minor">
+            <cell><m>P</m></cell>
+            <cell><m>Q</m></cell>
+            <cell><m>R</m></cell>
+            <cell><m>P \imp Q</m></cell>
+            <cell><m>P \imp R</m></cell>
+            <cell><m>P \imp (Q \wedge R)</m></cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+          <row>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>S</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+            <cell>B</cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        Perhatikan bahwa pada setiap baris yang membuat
+        <m>P \imp Q</m> dan <m>P \imp R</m> keduanya benar,
+        <m>P \imp (Q \wedge R)</m> juga benar.
+        Oleh karena itu, setiap kali premis-premis argumen tersebut benar,
+        kesimpulannya juga benar.
+        Dengan kata lain, aturan deduksi tersebut sahih.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tulislah negasi,
+        konvers, dan kontraposisi dari setiap pernyataan berikut.
+
+        <ol>
+          <li>
+            <p>
+              Jika listrik padam, maka makanan akan rusak.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika pintu tertutup, maka lampu padam.
+            </p>
+          </li>
+
+          <li><m>\forall x (x \lt 1 \imp x^2 \lt 1)</m>.</li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan asli <m>n</m>,
+              jika <m>n</m> prima, maka <m>n</m> soliter.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap fungsi <m>f</m>,
+              jika <m>f</m> dapat didiferensialkan,
+              maka <m>f</m> kontinu.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a\cdot b</m> genap, maka <m>a</m> dan <m>b</m> keduanya genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan bulat <m>x</m> dan setiap bilangan bulat <m>y</m>, terdapat bilangan bulat <m>n</m> sedemikian sehingga jika
+              <m>x &gt; 0</m>, maka <m>nx &gt; y</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan real <m>x</m> dan <m>y</m>,
+              jika <m>xy = 0</m>, maka <m>x = 0</m> atau <m>y = 0</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap mahasiswa dalam Matematika 228,
+              jika mahasiswa tersebut tidak memahami implikasi,
+              maka ia akan gagal dalam ujian.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Negasi: Listrik padam, dan makanan tidak rusak.
+            </p>
+
+            <p>
+              Konvers: Jika makanan rusak, maka listrik telah padam.
+            </p>
+
+            <p>
+              Kontraposisi: Jika makanan tidak rusak,
+              maka listrik tidak padam.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Pintu tertutup, dan lampu menyala.
+            </p>
+
+            <p>
+              Konvers: Jika lampu padam, maka pintu tertutup.
+            </p>
+
+            <p>
+              Kontraposisi: Jika lampu menyala, maka pintu terbuka.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: <m>\exists x (x \lt 1 \wedge x^2 \ge 1)</m>
+            </p>
+
+            <p>
+              Konvers: <m>\forall x( x^2 \lt 1 \imp x \lt 1)</m>
+            </p>
+
+            <p>
+              Kontraposisi: <m>\forall x (x^2 \ge 1 \imp x \ge 1)</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat bilangan asli <m>n</m> yang prima tetapi tidak soliter.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap bilangan asli <m>n</m>,
+              jika <m>n</m> soliter, maka <m>n</m> prima.
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap bilangan asli <m>n</m>,
+              jika <m>n</m> tidak soliter, maka <m>n</m> tidak prima.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat fungsi yang dapat didiferensialkan dan tidak kontinu.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap fungsi <m>f</m>,
+              jika <m>f</m> kontinu, maka <m>f</m> dapat didiferensialkan.
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap fungsi <m>f</m>,
+              jika <m>f</m> tidak kontinu, maka <m>f</m> tidak dapat didiferensialkan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat bilangan bulat <m>a</m> dan <m>b</m> sedemikian sehingga
+              <m>a\cdot b</m> genap tetapi <m>a</m> atau <m>b</m> ganjil.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a</m> dan <m>b</m> keduanya genap, maka <m>ab</m> genap.
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a</m> atau <m>b</m> ganjil, maka <m>ab</m> ganjil.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat bilangan bulat <m>x</m> dan <m>y</m> sedemikian sehingga untuk setiap bilangan bulat <m>n</m>,
+              <m>x \gt 0</m> dan <m>nx \le y</m>.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap bilangan bulat <m>x</m> dan setiap bilangan bulat <m>y</m>, terdapat bilangan bulat <m>n</m> sedemikian sehingga jika
+              <m>nx &gt;
+              y</m>, maka <m>x &gt; 0</m>.
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap bilangan bulat <m>x</m> dan setiap bilangan bulat <m>y</m>, terdapat bilangan bulat <m>n</m> sedemikian sehingga jika <m>nx \le y</m>, maka <m>x \le 0</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat bilangan real <m>x</m> dan <m>y</m> sedemikian sehingga <m>xy = 0</m>, tetapi <m>x \ne 0</m> dan <m>y \ne 0</m>.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap bilangan real <m>x</m> dan <m>y</m>,
+              jika <m>x = 0</m> atau <m>y = 0</m>, maka <m>xy = 0</m>
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap bilangan real <m>x</m> dan <m>y</m>,
+              jika <m>x \ne 0</m> dan <m>y \ne 0</m>, maka <m>xy \ne 0</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasi: Terdapat setidaknya seorang mahasiswa dalam Matematika 228 yang tidak memahami implikasi tetapi tetap akan lulus ujian.
+            </p>
+
+            <p>
+              Konvers: Untuk setiap mahasiswa dalam Matematika 228,
+              jika mahasiswa tersebut gagal dalam ujian, maka ia tidak memahami implikasi.
+            </p>
+
+            <p>
+              Kontraposisi: Untuk setiap mahasiswa dalam Matematika 228,
+              jika mahasiswa tersebut lulus ujian, maka ia memahami implikasi.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk setiap bilangan bulat <m>n</m>,
+        jika <m>n</m> genap dan <m>n \le 7</m>, maka <m>n</m> negatif atau <m>n \in \{0,2,4,6\}</m>.</q>
+
+        <ol>
+          <li>
+            <p>
+              Apakah pernyataan tersebut benar?
+              Jelaskan alasannya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tulislah negasi pernyataan tersebut.
+              Apakah negasinya benar?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Nyatakan kontraposisi pernyataan tersebut.
+              Apakah kontraposisinya benar?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Nyatakan konvers pernyataan tersebut.
+              Apakah konversnya benar?
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Pernyataan tersebut benar.
+              Jika <m>n</m> merupakan bilangan bulat genap yang kurang dari atau sama dengan 7, maka satu-satunya kemungkinan agar bilangan tersebut tidak negatif adalah <m>n</m> sama dengan 0, 2, 4, atau 6.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Terdapat bilangan bulat <m>n</m> sedemikian sehingga <m>n</m> genap dan <m>n \le 7</m>, tetapi <m>n</m> tidak negatif dan <m>n \not\in \{0,2,4,6\}</m>.
+              Pernyataan ini salah karena pernyataan asal benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan bulat <m>n</m>,
+              jika <m>n</m> tidak negatif dan
+              <m>n \not\in\{0,2,4,6\}</m>, maka <m>n</m> ganjil atau <m>n &gt; 7</m>.
+              Pernyataan ini benar
+              karena kontraposisi ekuivalen dengan pernyataan asal
+              (yang benar).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk setiap bilangan bulat <m>n</m>,
+              jika <m>n</m> negatif atau
+              <m>n \in \{0,2,4,6\}</m>, maka <m>n</m> genap dan <m>n \le 7</m>.
+              Pernyataan ini salah. <m>n = -3</m> merupakan contoh penyangkal.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut:
+        <m>\forall x (\forall y (x + y = y) \imp \forall z (x\cdot z = 0))</m>.
+
+        <ol>
+          <li>
+            <p>
+              Jelaskan makna pernyataan tersebut dengan kata-kata.
+              Apakah pernyataan ini benar?
+              Pastikan Anda menyatakan semesta pembicaraan yang digunakan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tulislah konvers pernyataan tersebut,
+              baik dengan kata-kata maupun simbol.
+              Apakah konversnya benar?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tulislah kontraposisi pernyataan tersebut,
+              baik dengan kata-kata maupun simbol.
+              Apakah kontraposisinya benar?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tulislah negasi pernyataan tersebut,
+              baik dengan kata-kata maupun simbol.
+              Apakah negasinya benar?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Untuk setiap bilangan <m>x</m>,
+              jika penambahan sembarang bilangan pada <m>x</m> menghasilkan kembali bilangan tersebut,
+              maka perkalian sembarang bilangan dengan <m>x</m> menghasilkan 0.
+              Pernyataan ini benar
+              (baik pada bilangan bulat maupun bilangan real).
+              Bagian <q>jika</q> hanya berlaku apabila <m>x = 0</m>,
+              dan dalam hal itu, hasil kali bilangan apa pun dengan <m>x</m> adalah 0.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Konversnya, dalam kata-kata, adalah:
+              Untuk setiap bilangan <m>x</m>,
+              jika hasil kali setiap bilangan dengan <m>x</m> adalah nol,
+              maka penambahan setiap bilangan pada <m>x</m> menghasilkan bilangan itu sendiri.
+              Dalam simbol:
+              <m>\forall x (\forall z (x \cdot z = 0) \imp \forall y (x + y = y))</m>.
+              Konvers tersebut benar:
+              Satu-satunya bilangan yang menghasilkan 0 ketika dikalikan dengan sembarang bilangan lain adalah <m>x = 0</m>.
+              Jika <m>x = 0</m>, maka <m>x + y = y</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Kontraposisinya, dalam kata-kata, adalah:
+              Untuk setiap bilangan <m>x</m>,
+              jika terdapat suatu bilangan yang tidak menghasilkan nol ketika dikalikan dengan <m>x</m>,
+              maka terdapat suatu bilangan yang tidak menghasilkan bilangan itu sendiri ketika ditambahkan pada <m>x</m>.
+              Dalam simbol: <m>\forall x (\exists z (x\cdot z \ne 0) \imp \exists y (x + y \ne y))</m>.
+              Kita mengetahui bahwa kontraposisi tersebut harus benar karena implikasi asal benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Negasinya adalah:
+              Terdapat bilangan <m>x</m> sedemikian sehingga penambahan sembarang bilangan pada <m>x</m> menghasilkan kembali bilangan tersebut,
+              tetapi terdapat bilangan yang dapat dikalikan dengan <m>x</m> tanpa menghasilkan 0.
+              Dalam simbol: <m>\exists x (\forall y (x + y = y) \wedge \exists z (x \cdot z \ne 0))</m>.
+              Tentu saja, karena implikasi asal benar, negasinya salah.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  
+
+  <exercise>
+    <statement>
+      <p>
+        Sederhanakan bentuk-bentuk berikut.
+
+        <ol>
+          <li>
+            <m>\neg (\neg (P \wedge \neg Q) \imp \neg(\neg R \vee \neg(P \imp R)))</m>.
+          </li>
+
+          <li>
+            <m>\neg \exists x \neg \forall y \neg \exists z (z = x + y \imp \exists w (x - y = w))</m>.
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <m>(\neg P \vee Q) \wedge (\neg R \vee (P \wedge \neg R))</m>.
+          </li>
+
+          <li>
+            <m>\forall x \forall y \forall z (z = x+y \wedge \forall w (x-y \ne w))</m>.
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk setiap bilangan bulat <m>n</m>,
+        jika <m>n</m> ganjil, maka <m>7n</m> ganjil.</q>
+
+        <ol>
+          <li>
+            <p>
+              Buktikan pernyataan tersebut.
+              Jenis pembuktian apa yang Anda gunakan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Buktikan konversnya.
+              Jenis pembuktian apa yang Anda gunakan?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Pembuktian langsung.
+
+              <proof>
+                <p>
+                  Misalkan <m>n</m> suatu bilangan bulat.
+                  Asumsikan <m>n</m> ganjil.
+                  Jadi, <m>n = 2k+1</m> untuk suatu bilangan bulat <m>k</m>.
+                  Maka
+                  <me>
+                    7n = 7(2k+1) = 14k + 7 = 2(7k +3) + 1
+                  </me>.
+                </p>
+
+                <p>
+                  Karena <m>7k + 3</m> merupakan bilangan bulat,
+                  kita melihat bahwa <m>7n</m> ganjil.
+                </p>
+              </proof>
+
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Konversnya adalah: Untuk setiap bilangan bulat <m>n</m>,
+              jika <m>7n</m> ganjil, maka <m>n</m> ganjil.
+              Kita akan membuktikannya melalui kontraposisi.
+
+              <proof>
+                <p>
+                  Misalkan <m>n</m> suatu bilangan bulat.
+                  Asumsikan <m>n</m> tidak ganjil.
+                  Maka <m>n = 2k</m> untuk suatu bilangan bulat <m>k</m>.
+                  Jadi <m>7n = 14k = 2(7k)</m>, yang berarti bahwa <m>7n</m> genap.
+                  Oleh karena itu, <m>7n</m> tidak ganjil.
+                </p>
+              </proof>
+
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda memecahkan celengan lalu mengambil segenggam 22 keping uang logam
+        (uang logam AS: penny bernilai 1 sen, nickel bernilai 5 sen, dime bernilai 10 sen, dan quarter bernilai 25 sen).
+
+        <ol>
+          <li>
+            <p>
+              Buktikan bahwa Anda pasti memiliki sedikitnya 6 keping dengan denominasi yang sama.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan Anda memiliki keping 1 sen dalam jumlah ganjil.
+              Buktikan bahwa sedikitnya salah satu jenis uang logam lainnya juga pasti berjumlah ganjil.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapa banyak keping yang perlu Anda ambil agar dapat dipastikan bahwa Anda memiliki empat keping yang semuanya sama atau empat keping yang semuanya berbeda?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Misalkan Anda hanya memiliki 5 keping untuk setiap denominasi.
+              Artinya, Anda memiliki 5 keping 1 sen, 5 keping 5 sen, 5 keping 10 sen, dan 5 keping 25 sen.
+              Jumlahnya 20 keping.
+              Namun, Anda memiliki lebih dari 20 keping,
+              sehingga sedikitnya satu jenis pasti berjumlah lebih dari 5 keping.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan Anda memiliki 22 keping,
+              yang mencakup <m>2k</m> keping 5 sen, <m>2j</m> keping 10 sen, dan <m>2l</m> keping 25 sen
+              (jadi, setiap jenis dari ketiga uang logam ini berjumlah genap).
+              Banyaknya keping 1 sen yang Anda miliki adalah
+              <me>
+                22 - 2k - 2j - 2l = 2(11-k-j-l)
+              </me>.
+              Namun, persamaan ini menyatakan bahwa banyaknya keping 1 sen juga genap
+              (karena sama dengan 2 kali suatu bilangan bulat).
+              Dengan demikian, kita telah membuktikan kontraposisi pernyataan tersebut,
+              <q>Jika Anda memiliki keping 1 sen dalam jumlah ganjil, maka sedikitnya satu jenis uang logam lain juga berjumlah ganjil.</q>
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Anda memerlukan 10 keping.
+              Anda dapat memiliki 3 keping 1 sen, 3 keping 5 sen, dan 3 keping 10 sen.
+              Keping ke-10 pasti merupakan keping 25 sen,
+              sehingga Anda memiliki empat keping yang semuanya berbeda,
+              atau merupakan keping keempat dari denominasi 1 sen, 5 sen, atau 10 sen.
+              Untuk membuktikannya,
+              asumsikan bahwa Anda tidak memiliki empat keping yang semuanya sama ataupun semuanya berbeda.
+              Secara khusus, ini berarti bahwa Anda hanya memiliki tiga jenis uang logam,
+              dan setiap jenis hanya dapat berisi tiga keping,
+              sehingga jumlah keseluruhannya 9 keping, kurang dari 10.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>kesatria dan penipu</h></idx>
+    <idx><h>teka-teki</h>kesatria dan penipu</idx>
+    <statement>
+      <p>
+        Anda menjumpai empat troll yang sedang bermain bridge.
+        Mereka menyatakan:
+      </p>
+
+      <blockquote>
+        <p>
+          Troll 1: Semua troll di sini melihat sedikitnya satu penipu.
+        </p>
+
+        <p>
+          Troll 2: Saya melihat sedikitnya satu troll yang hanya melihat para penipu.
+        </p>
+
+        <p>
+          Troll 3: Beberapa troll takut kepada kambing.
+        </p>
+
+        <p>
+          Troll 4: Semua troll takut kepada kambing.
+        </p>
+      </blockquote>
+
+      <p>
+        Apakah ada troll yang tidak takut kepada kambing?
+        Ingat bahwa setiap troll merupakan kesatria
+        (yang selalu berkata benar)
+        atau penipu
+        (yang selalu berbohong).
+      </p>
+    </statement>
+  </exercise>
+
+</exercises>

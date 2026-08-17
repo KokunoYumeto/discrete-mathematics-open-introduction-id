@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-trees">
+<title>Latihan Tambahan</title>
+
+<exercise>
+  <statement>
+    <p>
+      Manakah di antara graf-graf berikut yang merupakan pohon?
+      <ol>
+        <li>
+          <p>
+            <m>G = (V, E)</m> dengan <m>V = \{a, b, c, d, e\}</m> dan <m>E = \{\{a, b\}, \{a,e\}, \{b, c\}, \{c,d\}, \{d,e\} \}</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>G = (V, E)</m> dengan <m>V = \{a, b, c, d, e\}</m> dan <m>E = \{\{a, b\}, \{b, c\}, \{c,d\}, \{d,e\}\}</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>G = (V, E)</m> dengan <m>V = \{a, b, c, d, e\}</m> dan <m>E = \{\{a, b\}, \{a, c\}, \{a,d\}, \{a,e\}\}</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>G = (V, E)</m> dengan <m>V = \{a, b, c, d, e\}</m> dan <m>E = \{\{a, b\}, \{a, c\}, \{d,e\}\}</m>
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            Graf ini bukan pohon karena memuat siklus.
+            Perhatikan pula bahwa graf ini memiliki terlalu banyak sisi untuk menjadi pohon, sebab kita mengetahui bahwa setiap pohon dengan <m>v</m> simpul memiliki <m>v-1</m> sisi.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Graf ini merupakan pohon karena terhubung dan tidak memuat siklus (yang dapat Anda lihat dengan menggambar graf tersebut).
+            Setiap lintasan merupakan pohon.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Graf ini merupakan pohon karena terhubung dan tidak memuat siklus (gambarlah graf tersebut).
+            Setiap graf bintang merupakan pohon.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Graf ini bukan pohon karena tidak terhubung.
+            Perhatikan bahwa graf ini tidak memiliki cukup sisi untuk menjadi pohon.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise xml:id="ex-tree-deg-seq">
+  <statement>
+    <p>
+      Untuk setiap barisan derajat di bawah ini, tentukan apakah barisan tersebut selalu merupakan, tidak mungkin merupakan, atau mungkin merupakan barisan derajat suatu pohon.
+      Ingatlah bahwa barisan derajat mencantumkan derajat (banyaknya sisi yang berinsiden dengan simpul) dari semua simpul dalam graf menurut urutan tak naik.
+      <ol>
+        <li>
+          <p>
+            <m> (4,1,1,1,1)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(3,3,2,1,1)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m> (2,2,2,1,1)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(4, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1)</m>
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            Barisan ini pasti merupakan barisan derajat suatu pohon.
+            Alasannya, simpul berderajat 4 harus bertetangga dengan keempat simpul berderajat 1 (tidak ada simpul lain yang dapat menjadi tetangganya), sehingga kita memperoleh graf bintang.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Barisan ini tidak mungkin merupakan barisan derajat suatu pohon.
+            Setiap simpul berderajat 3 bertetangga dengan semua simpul dalam graf kecuali satu.
+            Dengan demikian, masing-masing harus bertetangga dengan salah satu simpul berderajat 1 (dan bukan dengan simpul berderajat 1 yang lain).
+            Artinya, kedua simpul berderajat 3 bertetangga dengan simpul berderajat 2 dan juga saling bertetangga, sehingga terdapat siklus.
+          </p>
+
+          <p>
+            Sebagai alternatif, hitunglah banyaknya sisi!
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Barisan ini mungkin merupakan barisan derajat pohon, tetapi mungkin juga bukan.
+            Lintasan dengan panjang 4 memiliki barisan derajat ini (dan merupakan pohon), tetapi gabungan suatu siklus-3 dan lintasan dengan panjang 1 juga memilikinya (graf ini tidak terhubung, sehingga bukan pohon).
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Barisan ini tidak mungkin merupakan barisan derajat suatu pohon.
+            Jumlah derajatnya adalah 28, sehingga terdapat 14 sisi.
+            Akan tetapi, terdapat pula 14 simpul, sehingga tidak berlaku <m>v = e+1</m>; jadi, graf ini tidak mungkin merupakan pohon.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Untuk setiap barisan derajat di bawah ini, tentukan apakah barisan tersebut selalu merupakan, tidak mungkin merupakan, atau mungkin merupakan barisan derajat suatu pohon.
+      Berikan alasan bagi jawaban Anda.
+      <ol>
+        <li>
+          <p>
+            <m>(3, 3, 2, 2, 2)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(3, 2, 2, 1, 1, 1)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(3, 3, 3, 1, 1, 1)</m>
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(4, 4, 1, 1, 1, 1, 1, 1)</m>
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Berhati-hatilah: graf-graf tersebut mungkin tidak terhubung.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Misalkan Anda memiliki graf dengan <m>v</m> simpul dan <m>e</m> sisi yang memenuhi <m>v = e+1</m>.
+      Apakah graf tersebut harus merupakan pohon? Buktikan jawaban Anda.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Cobalah gunakan <xref ref="ex-tree-deg-seq" />.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Buktikan bahwa sembarang graf (tidak harus berupa pohon) dengan <m>v</m> simpul dan <m>e</m> sisi yang memenuhi <m>v \gt e+1</m> TIDAK akan terhubung.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Cobalah bukti dengan kontradiksi dan tinjau suatu pohon merentang dari graf tersebut.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Jika graf <m>G</m> dengan <m>v</m> simpul dan <m>e</m> sisi terhubung serta memenuhi <m>v \lt e+1</m>, apakah graf tersebut harus memuat siklus? Buktikan jawaban Anda.
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      Ya.
+      Kita akan membuktikan kontraposisinya.
+      Andaikan <m>G</m> tidak memuat siklus.
+      Maka, <m>G</m> merupakan pohon sehingga harus memenuhi <m>v = e+1</m>, bertentangan dengan ketentuan.
+    </p>
+  </solution>
+</exercise>
+
+<exercise xml:id="ex-forest">
+  <statement>
+    <p>
+      Kita mendefinisikan <term>hutan</term> sebagai graf yang tidak memiliki siklus.
+      <ol>
+        <li>
+          <p>
+            Jelaskan mengapa istilah ini tepat.
+            Artinya, jelaskan mengapa hutan merupakan gabungan dari pohon-pohon.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Misalkan <m>F</m> adalah hutan yang terdiri atas <m>m</m> pohon dan <m>v</m> simpul.
+            Berapa banyak sisi yang dimiliki <m> F</m>? Jelaskan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Buktikan bahwa sembarang graf <m>G</m> dengan <m>v</m> simpul dan <m> e</m> sisi yang memenuhi <m>v \lt e+1</m> harus memuat siklus (yaitu, bukan hutan).
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Untuk bagian (b), mencoba beberapa contoh sederhana seharusnya membantu Anda menemukan rumusnya.
+      Setelah itu, Anda hanya perlu membuktikan bahwa rumus tersebut benar.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Berikan bukti yang cermat untuk <xref ref="cor-unique-paths-forests" />: Suatu graf merupakan hutan jika dan hanya jika terdapat paling banyak satu lintasan di antara setiap pasangan simpul.
+      Gunakan bukti melalui kontraposisi (bukan bukti dengan kontradiksi) untuk kedua arah.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Dengan mencermati bukti <xref ref="prop-unique-paths-trees" />, Anda akan memperoleh hampir semua hal yang diperlukan. Namun, pastikan Anda hanya memberikan bagian-bagian yang relevan dan berhati-hatilah agar tidak menggunakan bukti dengan kontradiksi.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Berikan bukti <em>penjahat minimal</em> yang cermat bahwa setiap pohon bersifat bipartit.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Minimalitas di sini harus dinyatakan dalam banyaknya simpul.
+      Jika Anda memiliki contoh penyangkal minimal dan menghapus suatu simpul daun, graf yang dihasilkan akan menjadi pohon yang lebih kecil, sehingga...
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Perhatikan pohon yang digambar di bawah ini.
+    </p>
+
+    <sidebyside width="30%">
+      <image xml:id="img-labeled-tree2">
+        <latex-image>
+            \begin{tikzpicture}
+            {\footnotesize
+            \coordinate (a) at (0,0);
+            \coordinate (b) at (1,0);
+            \coordinate (c) at (.5,1);
+            \coordinate (d) at (1.5,1);
+            \coordinate (e) at (2,0);
+            \coordinate (f) at (3,0);
+            \coordinate (g) at (2.5,1);
+            \coordinate (h) at (3.5,1);
+            \coordinate (i) at (4,0);
+            \draw (a) -- (b) -- (c) (b) -- (d) (b) -- (e) -- (f) -- (g) (f) -- (h) (f) -- (i);
+            \foreach \x in {a,...,i}{
+            \draw (\x) \vb{\footnotesize $\x$};
+            }
+            }
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Sebuah pohon berlabel dengan sembilan simpul yang diberi label a sampai i.
+          Simpul a, b, e, f, dan i terletak pada satu baris dan bertetangga sepanjang suatu lintasan dalam urutan tersebut dari kiri ke kanan.
+          Simpul b bertetangga dengan c dan d yang berada di atasnya.
+          Simpul f bertetangga dengan g dan h yang berada di atasnya.
+        </description>
+      </image>
+    </sidebyside>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Misalkan kita menetapkan simpul <m>e</m> sebagai akar.
+            Daftarkan anak, induk, dan saudara kandung dari setiap simpul.
+            Apakah ada simpul selain <m>e</m> yang memiliki cucu?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Misalkan <m>e</m> <em>tidak</em> dipilih sebagai akar.
+            Apakah pemilihan simpul akar mengubah <em>banyaknya</em> anak yang dimiliki <m>e</m>? Bagaimana dengan banyaknya cucu? Berapa banyak masing-masing?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Sebenarnya, pilihlah sembarang simpul pada pohon dan misalkan simpul tersebut bukan akar.
+            Jelaskan mengapa banyaknya anak dari simpul tersebut tidak bergantung pada simpul lain mana yang menjadi akar.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Apakah hasil pada bagian sebelumnya berlaku bagi pohon lain? Berikan contoh pohon berbeda yang memenuhi hasil tersebut.
+            Kemudian, buktikan bahwa hasil tersebut selalu berlaku atau berikan contoh pohon yang tidak memenuhinya.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Jika <m>e</m> merupakan akar, maka <m>b</m> akan memiliki tiga anak (<m>a</m>, <m>c</m>, dan <m>d</m>); ketiganya merupakan saudara kandung dan memiliki <m>b</m> sebagai induk.
+      <m>a</m> tidak akan memiliki anak.
+    </p>
+
+    <p>
+      Secara umum, bagaimana Anda dapat menentukan banyaknya anak yang dimiliki suatu simpul jika simpul tersebut bukan akar?
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Misalkan <m>T</m> adalah pohon berakar yang memuat simpul <m>u</m>, <m>v</m>, dan <m>w</m> (serta mungkin simpul-simpul lain).
+      Buktikan bahwa jika <m>w</m> merupakan keturunan dari <m>u</m> dan <m>v</m>, maka <m>u</m> merupakan keturunan dari <m>v</m> atau <m>v</m> merupakan keturunan dari <m>u</m>.
+    </p>
+  </statement>
+  <!--
+  <solution>
+    NNEDS SOLUTION
+  </solution>
+  -->
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Kecuali jika sudah berupa pohon, suatu graf <m>G</m> akan memiliki beberapa pohon merentang.
+      Seberapa mirip atau berbedakah pohon-pohon merentang tersebut?
+      <ol>
+        <li>
+          <p>
+            Apakah semua pohon merentang dari suatu graf harus saling isomorfik? Jelaskan alasannya atau berikan contoh penyangkal.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Apakah semua pohon merentang dari suatu graf harus memiliki jumlah sisi yang sama? Jelaskan alasannya atau berikan contoh penyangkal.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Apakah semua pohon merentang dari suatu graf harus memiliki jumlah daun (simpul berderajat 1) yang sama? Jelaskan alasannya atau berikan contoh penyangkal.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            Tidak, meskipun terdapat graf-graf yang memenuhi sifat tersebut.
+            Sebagai contoh, <m>K_4</m> memiliki pohon merentang berupa lintasan (dengan tiga sisi) dan juga pohon merentang berupa graf bintang (dengan simpul pusat berderajat 3).
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Ya.
+            Untuk suatu graf tertentu, banyaknya simpul <m>v</m> bersifat tetap.
+            Setiap pohon merentang dari graf tersebut juga memiliki <m>v</m> simpul, dan karena merupakan pohon, pohon merentang itu harus memiliki <m>v-1</m> sisi.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Tidak, meskipun terdapat graf-graf yang memenuhi sifat tersebut (perhatikan bahwa jika semua pohon merentang saling isomorfik, maka semuanya memiliki jumlah daun yang sama).
+            Sekali lagi, <m>K_4</m> merupakan contoh penyangkal.
+            Salah satu pohon merentangnya berupa lintasan yang hanya memiliki dua daun, sedangkan pohon merentang lainnya berupa graf bintang dengan 3 daun.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Carilah semua pohon merentang dari graf di bawah ini.
+      Berapa banyak pohon merentang berbeda yang ada? Berapa banyak pohon merentang berbeda <em>hingga isomorfisme</em> (artinya, jika Anda mengelompokkan semua pohon merentang berdasarkan keisomorfikannya, berapa banyak kelompok yang diperoleh)?
+    </p>
+
+    <sidebyside width="30%">
+      <image xml:id="img-gt-ex-fish">
+        <latex-image>
+            \begin{tikzpicture}
+            \footnotesize{
+            \draw (0,0) -- (-1,.75) \vl{$a$} -- (-1,-.75) \vl{$b$} -- (0,0) \vb{$c$} -- (1,1)
+            \vb{$d$} -- (2,0) \vr{$e$} -- (1,-1) \va{$f$} -- (0,0) -- (2,0);
+            }
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Sebuah graf dengan enam simpul yang diberi label a sampai f.
+          Simpul a, b, dan c membentuk segitiga (beserta sisi-sisinya), dengan a tepat di atas b dan c di sebelah kanan keduanya.
+          Simpul c bertetangga dengan simpul d, f, dan e, dengan d tepat di atas f dan e lebih jauh di sebelah kanan.
+          Simpul d dan f juga bertetangga dengan e.
+        </description>
+      </image>
+    </sidebyside>
+  </statement>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Berikan contoh graf yang memiliki tepat 7 pohon merentang berbeda.
+      Perhatikan bahwa beberapa atau semua pohon merentang tersebut boleh saling isomorfik.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Terdapat contoh dengan 7 sisi.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Buktikan bahwa setiap graf terhubung yang bukan merupakan pohon harus memiliki setidaknya tiga pohon merentang berbeda (meskipun mungkin saling isomorfik).
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Latihan sebelumnya akan membantu.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Perhatikan sisi-sisi yang harus terdapat dalam setiap pohon merentang suatu graf.
+      Apakah setiap graf harus memiliki sisi semacam itu? Berikan contoh graf yang memiliki tepat satu sisi semacam itu.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Perhatikan bahwa jika sisi semacam itu dihapus, graf akan menjadi tidak terhubung.
+      Graf yang memiliki sisi seperti ini disebut graf <term>terhubung-1</term>.
+    </p>
+  </hint>
+</exercise>
+</exercises>

@@ -1,0 +1,19 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/3_7-Penerapan_pada_Peluang.pg
+screenHeaderFile  = Matematika_Diskrit/header/3_7-Penerapan_pada_Peluang.pg
+description       = Penerapan pada Peluang
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/3-Pencacahan/3_7-Penerapan_pada_Peluang/3_7_1_1.pg
+problem_id = 1
+problem_end
+problem_start
+source_file = Matematika_Diskrit/3-Pencacahan/3_7-Penerapan_pada_Peluang/3_7_1_2.pg
+problem_id = 2
+problem_end
+problem_start
+source_file = Matematika_Diskrit/3-Pencacahan/3_7-Penerapan_pada_Peluang/3_7_1_3.pg
+problem_id = 3
+problem_end

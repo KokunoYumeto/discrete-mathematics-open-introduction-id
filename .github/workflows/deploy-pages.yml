@@ -1,0 +1,127 @@
+name: Deploy frozen Indonesian reader to Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v2026.08.17'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      RELEASE_TAG: v2026.08.17
+      READER_ASSET: MATEMATIKA_DISKRET_EDISI_KEEMPAT_ID_HTML.zip
+      READER_PREFIX: matematika-diskret-id-html
+      EXPECTED_FILES: "1228"
+      EXPECTED_BYTES: "30393585"
+      EXPECTED_TREE_SHA256: 62b91c7a314342fab5e1cb3123dbf08c8f971a4fc3ce18ec89964a2be83b574c
+
+    steps:
+      - name: Download the immutable release reader and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir incoming
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "$READER_ASSET" \
+            --pattern SHA256SUMS \
+            --dir incoming
+
+      - name: Verify and extract the exact reader
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv
+          import hashlib
+          import io
+          import os
+          import stat
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          incoming = Path("incoming")
+          asset = incoming / os.environ["READER_ASSET"]
+          sums = (incoming / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+          rows = [line.split("  ", 1) for line in sums if line.endswith("  " + asset.name)]
+          if len(rows) != 1:
+              raise SystemExit("release checksum row missing or ambiguous")
+          if hashlib.sha256(asset.read_bytes()).hexdigest() != rows[0][0]:
+              raise SystemExit("release asset checksum mismatch")
+
+          prefix = os.environ["READER_PREFIX"]
+          site = Path("site")
+          site.mkdir()
+          with zipfile.ZipFile(asset, "r") as archive:
+              infos = archive.infolist()
+              names = [info.filename for info in infos]
+              if len(names) != len(set(names)) or len(names) != len({name.casefold() for name in names}):
+                  raise SystemExit("duplicate archive member")
+              for info in infos:
+                  path = PurePosixPath(info.filename)
+                  if path.is_absolute() or ".." in path.parts or "\\" in info.filename:
+                      raise SystemExit("unsafe archive path")
+                  if not path.parts or path.parts[0] != prefix:
+                      raise SystemExit("unexpected archive wrapper")
+                  mode = (info.external_attr >> 16) & 0xFFFF
+                  if info.flag_bits & 1 or stat.S_ISLNK(mode):
+                      raise SystemExit("encrypted or linked archive member")
+
+              manifest_name = f"{prefix}/PACKAGE_MANIFEST.csv"
+              manifest = list(csv.DictReader(io.StringIO(archive.read(manifest_name).decode("utf-8"))))
+              expected = {row["relative_path"]: row for row in manifest}
+              if set(names) != set(expected) | {manifest_name}:
+                  raise SystemExit("package manifest member-set mismatch")
+              for name, row in expected.items():
+                  data = archive.read(name)
+                  if len(data) != int(row["bytes"]) or hashlib.sha256(data).hexdigest() != row["sha256"]:
+                      raise SystemExit(f"package member mismatch: {name}")
+                  relative = PurePosixPath(name).relative_to(prefix)
+                  target = site.joinpath(*relative.parts)
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+
+          files = sorted(path for path in site.rglob("*") if path.is_file())
+          total = sum(path.stat().st_size for path in files)
+          digest = hashlib.sha256()
+          for path in files:
+              relative = path.relative_to(site).as_posix().encode("utf-8")
+              data = path.read_bytes()
+              digest.update(len(relative).to_bytes(8, "big"))
+              digest.update(relative)
+              digest.update(len(data).to_bytes(8, "big"))
+              digest.update(hashlib.sha256(data).digest())
+          if len(files) != int(os.environ["EXPECTED_FILES"]):
+              raise SystemExit("reader file-count mismatch")
+          if total != int(os.environ["EXPECTED_BYTES"]):
+              raise SystemExit("reader byte-count mismatch")
+          if digest.hexdigest() != os.environ["EXPECTED_TREE_SHA256"]:
+              raise SystemExit("reader tree fingerprint mismatch")
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+          include-hidden-files: true
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

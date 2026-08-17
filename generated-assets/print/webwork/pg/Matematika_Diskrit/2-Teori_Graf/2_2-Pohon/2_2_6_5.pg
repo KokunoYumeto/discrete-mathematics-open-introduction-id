@@ -1,0 +1,78 @@
+
+      ## DBsubject(Graph theory)
+## DBchapter(Trees)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.2)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'trees','forest','exploration')
+
+##############################################################
+#  Initialization
+##############################################################
+
+DOCUMENT();      
+
+loadMacros(
+    "PGstandard.pl",
+    "MathObjects.pl",
+    "PGML.pl",
+);
+
+TEXT(beginproblem());
+
+##############################################################
+#  Problem Setup
+##############################################################
+
+Context("Numeric");
+
+# number of vertices
+
+do {
+    $v1 = random(5,10,1);
+    $v2 = random(3,7,1);
+    $v3 = random(2,5,1);
+    $v4 = random(2,4,1);
+} until ( ( $v2 <= $v1 && $v3 <= $v2) && ( $v4 <= $v3 && $v4 < $v1 ) );
+$insum = $v1+$v2+$v3+$v4;
+
+$ans = $insum-6;
+
+##############################################################
+#  Text
+##############################################################
+
+
+BEGIN_PGML
+Sebuah pohon memiliki sejumlah daun (simpul berderajat 1) dan empat simpul bukan daun. Derajat keempat simpul bukan daun tersebut adalah [$v1], [$v2], [$v3], dan [$v4]. Berapa banyak daun yang dimiliki pohon tersebut?
+
+Jumlah daun minimum yang mungkin: [_________]{$ans}
+
+Jumlah daun maksimum yang mungkin: [_________]{$ans}
+
+END_PGML
+
+
+##############################################################
+#  Answers and Solutions
+##############################################################
+
+BEGIN_PGML_SOLUTION
+
+Misalkan [`x`] adalah banyaknya daun. Jumlah derajatnya adalah [`x + [$v1] +[$v2] + [$v3] + [$v4] = x + [$insum]`]. Nilai ini sama dengan dua kali banyaknya sisi.
+Karena banyaknya sisi satu lebih sedikit daripada banyaknya simpul, yaitu [`x + 4`], kita juga mengetahui bahwa banyaknya sisi adalah [`x+3`].
+
+Dengan demikian, kita memperoleh [`2(x+3) = x+[$insum]`]. Menyelesaikan persamaan ini untuk [`x`] menghasilkan [`x = [$ans]`].
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();
+
+    

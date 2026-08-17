@@ -1,0 +1,62 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Xiang dan Omari sedang membahas matematikawan favorit mereka sepanjang sejarah.  Xiang memiliki daftar 7 matematikawan favorit, sedangkan Omari memiliki daftar 5 matematikawan.  Mereka mendapati bahwa 3 matematikawan terdapat dalam kedua daftar.  Berapa banyak matematikawan dalam daftar gabungan mereka?
+
+[_]{9}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

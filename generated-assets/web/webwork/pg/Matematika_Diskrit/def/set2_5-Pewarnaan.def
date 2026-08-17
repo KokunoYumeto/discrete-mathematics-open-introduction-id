@@ -1,0 +1,31 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/2_5-Pewarnaan.pg
+screenHeaderFile  = Matematika_Diskrit/header/2_5-Pewarnaan.pg
+description       = Pewarnaan
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/1.pg
+problem_id = 1
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/2.pg
+problem_id = 2
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/3.pg
+problem_id = 3
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/4.pg
+problem_id = 4
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/5.pg
+problem_id = 5
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_5-Pewarnaan/6.pg
+problem_id = 6
+problem_end

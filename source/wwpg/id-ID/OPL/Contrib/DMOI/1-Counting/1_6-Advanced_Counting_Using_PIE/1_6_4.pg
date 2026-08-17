@@ -1,0 +1,91 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {
+$n = random(16,30);
+$a = random(1,3);
+$b = random(5,7);
+} until ($n > 4*$a+1 && $n < 4*$b-1);
+
+
+$ba = $b-$a; #upper limit for each variable in modified problem
+$ba1 = $ba+1; #stars to distribute to make a variable go over max
+
+$rs = $n-4*$a; #remaining stars when distributing minimum to all 4 variables
+$bs = $rs + 3; #total bars and stars once first minimum are distributed
+$new = 0;
+for ($j = 1; $j <=int($rs/$ba1); $j++)
+{
+$new = $new +(-1)**($j+1)* C(4, $j)*C(($bs-$ba1*$j),3);
+}
+
+$ans = C($bs,$rs) - $new;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan persamaan [`x_1 + x_2 + x_3 + x_4 = [$n]\text{.}`] Ada berapa solusi yang memenuhi [`[$a] \le x_i \le [$b]`] untuk semua [`i \in \{1,2,3,4\}\text{?}`]
+
+[__________]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Cara termudah untuk menyelesaikan masalah ini adalah terlebih dahulu memberikan nilai minimum ([$a]) kepada setiap variabel, lalu mencacah solusi untuk [`y_1 + y_2 + y_3 + y_4 = [$rs]`] dengan [`0 \le y_i \le [$ba]\text{.}`] Dengan mengambil [`x_i = y_i+[$a]\text{,}`] setiap solusi persamaan baru ini berkorespondensi dengan tepat satu solusi persamaan semula.
+
+Sekarang, semua cara membagikan [$rs] satuan kepada empat variabel [`y_i`] dapat ditentukan dengan batang dan batu, tepatnya [$rs] batu dan 3 batang, sehingga terdapat [`{[$bs] \choose [$rs]}`] cara. Namun, hitungan ini mencakup cara-cara ketika satu atau lebih variabel [`y_i`] diberi lebih dari [$ba] satuan. Karena itu, kurangkan dengan prinsip inklusi–eksklusi untuk memperoleh
+>>[``
+                {[$bs] \choose 3} -\left( {4\choose 1} {[$bs-$ba1*1] \choose 3}-{4\choose 2} {[$bs-$ba1*2] \choose 3} + \dots \right)
+              ``]<<
+
+
+
+Koefisien [`{4 \choose 1}`] mencacah banyaknya cara memilih satu variabel yang diberi terlalu banyak satuan; koefisien [`{[$bs-$ba1] \choose 3}`] mencacah banyaknya cara membagikan satuan yang tersisa kepada 4 variabel, dan seterusnya.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

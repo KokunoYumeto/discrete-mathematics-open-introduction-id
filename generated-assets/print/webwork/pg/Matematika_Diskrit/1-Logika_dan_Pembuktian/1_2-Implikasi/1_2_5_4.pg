@@ -1,0 +1,87 @@
+
+      
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(3)
+## KEYWORDS('proposition','statement','converse','implication')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(9)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserPopUp.pl",
+  "PGcourse.pl",
+  "PGchoicemacros.pl"
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+$tf = new_pop_up_select_list();
+  # Specify choices presented to students
+ $tf -> ra_pop_up_list([No_answer => "?", 
+      "Original" => "Klaim semula", 
+      "Converse" => "Konvers",
+      "Neither" => "Bukan keduanya",] );
+
+
+$tf -> qa(
+  "Suatu graf bersifat viskos hanya jika graf tersebut memenuhi kondisi (V).", "Converse",
+  "Suatu graf bersifat viskos jika graf tersebut memenuhi kondisi (V).", "Original",
+  "Agar suatu graf bersifat viskos, graf tersebut harus memenuhi kondisi (V).", "Converse",  
+  "Terpenuhinya kondisi (V) merupakan syarat cukup bagi suatu graf untuk bersifat viskos.", "Original",
+    "Memenuhi kondisi (V) merupakan syarat cukup agar suatu graf bersifat viskos.", "Original",
+  "Memenuhi kondisi (V) merupakan syarat perlu agar suatu graf bersifat viskos.", "Converse",
+  "Setiap graf yang bersifat viskos memenuhi kondisi (V).", "Converse",
+  "Hanya graf yang bersifat viskos yang memenuhi kondisi (V).", "Original",
+);
+
+$tf -> choose(5);
+
+
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Anda menemukan sebuah makalah lama tentang teori graf yang membahas _viskositas_ suatu graf (sejauh yang Anda ketahui, istilah tersebut mungkin sepenuhnya diciptakan oleh penulisnya). Sebuah teorema dalam makalah itu menyatakan, "jika suatu graf memenuhi _kondisi (V)_, maka graf tersebut _bersifat viskos_." Manakah di antara pernyataan berikut yang ekuivalen dengan klaim tersebut? Manakah yang ekuivalen dengan _konvers_ klaim tersebut?
+
+[@ $tf -> print_q @]*
+
+
+
+
+END_PGML
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+
+    

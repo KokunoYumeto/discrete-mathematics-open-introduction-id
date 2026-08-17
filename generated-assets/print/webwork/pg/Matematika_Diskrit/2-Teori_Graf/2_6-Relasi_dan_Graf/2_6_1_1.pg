@@ -1,0 +1,149 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.6.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "parserPopUp.pl",
+  "parserCheckboxList.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$relationChkBx = CheckboxList(
+  [
+  "\(4\sim 14\)",
+  "\(7\sim 14\)",
+  "\(10 \sim 17\)",
+  "\(17\sim 24\)",
+  "\(10\sim 24\)",
+  "\(20 \sim 10\)",
+  "\(31 \sim 3\)",
+  "\(25 \sim 25\)"
+  ],
+  [1, 2, 3, 4, 6, 7]
+  );
+  $relationProps = CheckboxList(
+    [
+    "\(a \sim a\) untuk setiap bilangan \(a\)",
+    "\(a \not\sim a\) untuk setiap bilangan \(a\)",
+    "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\), maka \(b \sim a\)",
+    "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\) dan \(b \sim a\), maka \(a = b\)",
+    "Untuk setiap bilangan \(a\) dan \(b\), jika \(a \sim b\) dan \(b \sim c\), maka \(a \sim c\)",
+    ],
+    [0, 2, 4]
+    );
+    $no = PopUp(["?","Ya", "Tidak"], "Tidak");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Kita mengatakan bahwa dua bilangan antara 1 dan 31 berelasi, ditulis [`a \sim b\text{,}`] jika selisihnya merupakan kelipatan 7. Sebagai contoh, [`3 \sim 24`] karena [`24-3 = 3\cdot 7\text{,}`] tetapi [`3 \not\sim 15`] karena [`15-3 = 12\text{,}`] yang bukan kelipatan 7.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Manakah di antara pernyataan berikut yang benar? Dengan kata lain, pasangan bilangan manakah yang berelasi menurut definisi di atas?
+
+[_]{$relationChkBx}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Manakah di antara pernyataan berikut yang benar tentang relasi [`\sim`] dalam kasus ini?
+
+[_]{$relationProps}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Kita akan menulis [`[a]`] untuk himpunan semua bilangan yang berelasi dengan [`a\text{.}`] Sebagai contoh, [`[7] = \{7, 14, 21, 28\}\text{.}`] Tentukan masing-masing himpunan berikut:
+
+* [`[1] = `] [_]{List(1, 8, 15, 22, 29)}{25};
+
+* [`[2] = `] [_]{List(2, 9, 16, 23, 30)}{25};
+
+* [`[3] = `] [_]{List(3, 10, 17, 24, 31)}{25};
+
+* [`[4] = `] [_]{List(4, 11, 18, 25)}{25};
+
+* [`[5] = `] [_]{List(5, 12, 19, 26)}{25};
+
+* [`[6] = `] [_]{List(6, 13, 20, 27)}{25}.
+
+Adakah bilangan yang berada dalam lebih dari satu himpunan [`[a]`] di atas?
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ch_counting">
+  <title>Pencacahan</title>
+  <idx><h>pencacahan</h></idx>
+  <idx><h>enumerasi</h><see>pencacahan</see></idx>
+  <introduction>
+    <p>
+      Salah satu hal pertama yang Anda pelajari dalam matematika adalah cara menghitung.
+      Sekarang kita ingin mencacah kumpulan objek yang besar dengan cepat dan tepat.
+      Sebagai contoh:
+
+      <ul>
+        <li>
+          <p>
+            Dalam sekelompok <m>10</m> orang,
+            jika setiap orang berjabat tangan tepat sekali dengan setiap orang lainnya,
+            berapa banyak jabat tangan yang terjadi?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Dengan berapa banyak cara Anda dapat membagikan <m>10</m> kue kering Girl Scout kepada <m>7</m> anggota Boy Scout?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Berapa banyak anagram yang dapat dibentuk dari kata <q>anagram</q>?
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      Sebelum membahas pertanyaan-pertanyaan seperti ini,
+      mari kita pelajari dasar-dasar pencacahan.
+    </p>
+  </introduction>
+  <xi:include href="sec_counting-pascal.ptx"/>
+  <xi:include href="sec_counting-combine-outcomes.ptx"/>
+  <xi:include href="sec_counting-non-disjoint.ptx" />
+  <xi:include href="sec_counting-combperm.ptx"/>
+  <xi:include href="sec_counting-multisets.ptx"/>
+  <xi:include href="sec_counting-proofs.ptx"/>
+  <xi:include href="sec_counting-probability.ptx" />
+  <xi:include href="sec_counting-advPIE.ptx"/>
+  <xi:include href="sec_counting-conc.ptx"/>
+</chapter>

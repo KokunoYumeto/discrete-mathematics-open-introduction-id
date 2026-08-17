@@ -1,0 +1,92 @@
+
+      ## DBsubject('Set theory and logic')
+## DBchapter('First order logic')
+## DBsection('Predicates')
+## Level(3)
+## KEYWORDS('predicates','statement','truth-value','implication','quantifier')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(15)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+  "niceTables.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Lightly Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "T" => "Benar", 
+    "F" => "Salah",
+    "na" => "Informasi tidak cukup",] );
+
+
+$tf -> qa(
+    "\(\forall x \exists y P(x,y)\text{.}\)", "F",
+    "\(\forall y \exists x P(x,y)\text{.}\)", "T",
+    "\(\exists x \forall y P(x,y)\text{.}\)", "T",
+    "\(\exists y \forall x P(x,y)\text{.}\)", "F",
+);
+
+$tf -> choose(4);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Misalkan \(P(x,y)\) adalah suatu predikat biner yang didefinisikan pada semesta pembicaraan yang sangat kecil, yaitu bilangan bulat 1, 2, 3, dan 4.
+Untuk masing-masing dari 16 pasangan bilangan tersebut, \(P(x,y)\) bernilai benar atau salah menurut tabel berikut (nilai \(x\) terletak pada baris dan nilai \(y\) terletak pada kolom).
+
+$PAR
+\{
+DataTable(
+  [
+    [[' ', headerrow =>1,midrule => 1],'1','2',3,'4'],
+    ['1','B','S','S','S'],
+    ['2','S','B','B','S'],
+    [3,'B','B','B','B'],
+    ['4','S','S','S','S']
+  ], 
+  align => 'r | c c c c',
+  center => 0,
+);
+\}
+
+$PAR
+Sebagai contoh, \(P(1,3)\) bernilai salah, sebagaimana ditunjukkan oleh S pada baris pertama dan kolom ketiga.
+$PAR
+Gunakan tabel tersebut untuk menentukan apakah pernyataan-pernyataan berikut benar atau salah.
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

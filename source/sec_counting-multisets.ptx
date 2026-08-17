@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_counting-multisets">
+  <title>Menghitung Multihimpunan</title>
+
+  <idx> <h>batang dan batu</h> </idx>
+  <idx><h>multihimpunan (pencacahan)</h></idx>
+  <idx><h>bola dan kotak</h><see>batang dan batu</see></idx>
+  <idx><h>bintang dan batang</h><see>batang dan batu</see></idx>
+  <idx>distribusi (pencacahan)</idx>
+  <objectives>
+    <introduction>
+      <p>
+        Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+      </p>
+    </introduction>
+
+    <ol>
+      <li>
+        <p>
+          Mengidentifikasi masalah pencacahan yang hasilnya dapat direpresentasikan dengan multihimpunan.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Merepresentasikan hasil masalah pencacahan dengan multihimpunan dan diagram batang dan batu.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Menyelesaikan masalah pencacahan dengan batang dan batu.
+        </p>
+      </li>
+    </ol>
+  </objectives>
+
+
+  <subsection>
+    <title>Pratinjau Bagian</title>
+
+    <investigation xml:id="investigate-counting-multisets">
+      <p>
+        Skittles tersedia dalam lima <q>rasa</q>.
+        Ada berapa kemungkinan segenggam 8 Skittles yang berbeda?
+      </p>
+
+      <p>
+        Misalkan Anda telah memanggang 8 kue mangkuk identik untuk diberikan kepada lima dosen matematika diskret favorit Anda.
+        Ada berapa cara untuk membagikan kue mangkuk tersebut?
+      </p>
+
+      <p>
+        Mengapa jawaban kedua pertanyaan pencacahan di atas sama?
+      </p>
+    </investigation>
+
+    <p>
+      Sekarang kita telah mengetahui cara menyelesaikan berbagai jenis masalah pencacahan.
+      Jika setiap hasil dalam himpunan hasil yang kita cacah dapat direpresentasikan oleh suatu barisan, kita menghitungnya sebagai permutasi (jika suku-suku dalam barisan tidak berulang) atau menggunakan prinsip perkalian (jika berulang).
+      Jika kita mencacah hasil yang susunan suku-sukunya tidak dibedakan (jika urutan tidak penting), kita memandang hasil itu sebagai himpunan dan menghitungnya sebagai kombinasi.
+      Namun, himpunan tidak pernah mengizinkan suatu elemen berulang; setiap elemen berada dalam himpunan atau tidak.
+    </p>
+
+    <p>
+      Jadi, terdapat kekosongan yang mencolok dalam perangkat pencacahan kita.
+      Bagaimana jika kita ingin mencacah hasil berupa koleksi suku yang urutan kemunculannya tidak kita bedakan, tetapi dapat memuat suatu suku lebih dari sekali? Dengan kata lain, bagaimana kita dapat melengkapi tabel berikut?
+    </p>
+
+    <tabular halign="center" valign="middle">
+      <col right="medium"/><col right="minor"/><col/>
+      <row>
+        <cell></cell>
+        <cell colspan="2">Susunan Dibedakan?</cell>
+      </row>
+
+      <row bottom="medium">
+        <cell></cell>
+        <cell>Ya</cell>
+        <cell>Tidak</cell>
+      </row>
+
+      <row bottom="minor">
+        <cell>Pengulangan boleh</cell>
+        <cell>
+        <line>
+        Barisan</line>
+        <line>
+        Prinsip
+        Perkalian</line>
+        <line>
+        <m>n^k</m></line>
+        </cell>
+        <cell></cell>
+      </row>
+
+      <row>
+        <cell>Tanpa pengulangan</cell>
+        <cell>
+        <line>
+        Barisan</line>
+        <line>
+        Permutasi</line>
+        <line>
+        <m>P(n,k)</m></line>
+        </cell>
+        <cell>
+        <line>
+        Himpunan</line>
+        <line>
+        Kombinasi</line>
+        <line>
+        <m>\binom{n}{k}</m></line>
+        </cell>
+      </row>
+    </tabular>
+
+    <p>
+      Yang ingin kita cacah adalah sejenis struktur mirip himpunan, tetapi struktur yang <em>memang</em> mengizinkan elemen di dalamnya muncul lebih dari sekali.
+      Struktur seperti itu disebut <term>multihimpunan</term>.
+    </p>
+
+    <definition xml:id="def-multiset">
+      <statement>
+        <p>
+          <term>Multihimpunan</term> adalah koleksi elemen tak terurut yang setiap elemennya dapat muncul berapa kali pun.
+          Banyaknya kemunculan suatu elemen disebut <term>multiplisitas</term> elemen tersebut.
+        </p>
+
+        <p>
+          Multihimpunan ditulis dengan notasi yang sama seperti himpunan: daftar yang dipisahkan koma di dalam kurung kurawal, seperti <m>\{1, 2, 2, 5\}</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <p>
+      Dalam bagian ini, kita akan menelaah bagaimana multihimpunan dapat digunakan untuk merepresentasikan beragam masalah pencacahan.
+      Kemudian kita akan mengembangkan cara menerjemahkan multihimpunan menjadi jenis khusus string bit agar kita dapat menggunakan bilangan-bilangan dalam Segitiga Pascal untuk menghitung banyaknya multihimpunan.
+    </p>
+
+    <worksheet xml:id="PA-couting-multisets">
+      <title>Kegiatan Pratinjau</title>
+
+      <exercise label="pa-counting-multisets">        
+        <webwork>
+        <introduction>
+          <p>
+            Carilah koleksi benda-benda identik, misalnya uang logam atau gula batu. Ambil juga beberapa pemisah, yang dapat berupa tusuk gigi, batang korek api, atau pena.
+            </p>
+
+            <p>
+              Susun uang logam dalam satu baris. Kita akan membagi baris itu menjadi sejumlah kelompok dengan menempatkan tusuk gigi pada celah di antara uang logam. Kita akan membedakan urutan kelompok-kelompok tersebut. Sebagai contoh, dua cara berbeda untuk membagi 7 uang logam menjadi 4 kelompok akan tampak seperti berikut:
+            </p>
+
+            <image width="50%">
+              <shortdescription>dua baris yang masing-masing berisi 7 uang logam, dipisahkan menjadi 4 kelompok oleh 3 batang</shortdescription>
+              <latex-image label="img-penny-sticks">
+                <xi:include href="assets/penny-sticks.tex" parse="text" />
+              </latex-image>
+            </image>
+          <p>
+            Kita mengizinkan satu atau lebih kelompok tidak berisi uang logam (dengan menempatkan dua tusuk gigi berdampingan, atau menempatkannya sebelum atau sesudah semua uang logam).
+          </p>
+          <p>
+            Dengan menyusun uang logam dan batang dalam jumlah yang tepat, hitung banyaknya cara membagi sebaris uang logam menjadi sejumlah kelompok yang diberikan.
+          </p>
+          </introduction>
+
+          <task>
+            <statement>
+              <p>
+                Jika Anda ingin membagi sebaris uang logam menjadi 4 kelompok, berapa tusuk gigi yang Anda perlukan?
+              </p>
+              <p>
+              <var name="3" width="5"/>
+              </p>
+            </statement>
+          </task>
+
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris tiga uang logam menjadi dua kelompok?
+              </p>
+              <p>
+              <var name="4" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris empat uang logam menjadi dua kelompok?
+              </p>
+              <p>
+              <var name="5" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris lima uang logam menjadi dua kelompok?
+              </p>
+              <p>
+              <var name="6" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris tiga uang logam menjadi tiga kelompok?
+              </p>
+              <p>
+                <var name="10" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris empat uang logam menjadi tiga kelompok?
+              </p>
+              <p>
+                <var name="15" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Ada berapa cara untuk memisahkan sebaris lima uang logam menjadi tiga kelompok?
+              </p>
+              <p>
+                <var name="21" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berdasarkan jawaban Anda di atas, buatlah konjektur tentang banyaknya cara untuk memisahkan sebaris tujuh uang logam menjadi empat kelompok.
+              </p>
+              <p>
+                <var name="120" width="5"/>
+              </p>
+            </statement>
+            <hint>
+              <p>
+                Carilah bilangan-bilangan yang Anda peroleh pada pertanyaan sebelumnya di <xref ref="fig-pascal-large" text="custom">Segitiga Pascal</xref>.
+              </p>
+            </hint>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+
+  <subsection xml:id="subsec-cookies-kids">
+    <title>Silakan Ambil Kue</title>
+
+    <p>
+      Perhatikan masalah pencacahan berikut:
+    </p>
+
+    <blockquote>
+      <p>
+        Anda memiliki 7 kue untuk diberikan kepada 4 anak.
+        Ada berapa cara untuk melakukannya?
+      </p>
+    </blockquote>
+
+    <p>
+      Luangkan waktu sejenak untuk memikirkan cara menyelesaikan masalah ini.
+      Anda boleh menganggap bahwa seorang anak boleh tidak memperoleh kue sama sekali.
+      Selain itu, semua kue identik dan urutan pembagiannya tidak penting (jadi, memberikan kue kepada anak kedua sebelum anak pertama tidak dihitung sebagai hasil yang berbeda dari urutan sebaliknya).
+    </p>
+
+    <p>
+      Sebelum menyelesaikan masalah ini, berikut sebuah jawaban yang salah: Anda mungkin menduga bahwa jawabannya adalah <m>4^7</m> karena, untuk masing-masing dari 7 kue, terdapat 4 pilihan anak yang dapat menerima kue tersebut.
+      Dugaan ini masuk akal, tetapi salah.
+      Untuk melihat alasannya, perhatikan beberapa kemungkinan hasil: kita dapat memberikan enam kue pertama kepada anak A dan kue ketujuh kepada anak B.
+      Hasil lain memberikan kue pertama kepada anak B dan enam kue yang tersisa kepada anak A.
+      Kedua hasil itu tercakup dalam jawaban <m>4^7</m>.
+      Namun, bagi masalah pencacahan kita, kedua hasil itu sebenarnya sama <ndash/> anak A memperoleh enam kue dan anak B memperoleh satu kue.
+      Jawaban tersebut akan benar jika semua kue berbeda, padahal kue-kue itu identik.
+    </p>
+
+    <p>
+      Seperti apa sebenarnya hasil-hasil itu? Bagaimana kita dapat merepresentasikannya? Salah satu pendekatan adalah menuliskan suatu hasil sebagai string empat bilangan seperti berikut:
+      <me>
+        3112
+      </me>,
+      yang merepresentasikan hasil ketika anak pertama memperoleh 3 kue, anak kedua dan ketiga masing-masing memperoleh 1 kue, dan anak keempat memperoleh 2 kue.
+      Dalam representasi ini, urutan kemunculan bilangan-bilangannya penting.
+      String 1312 merupakan hasil yang berbeda karena anak pertama memperoleh satu kue, bukan 3.
+      Setiap bilangan dalam string dapat berupa bilangan bulat apa pun dari 0 hingga 7.
+      Namun, jawabannya bukan <m>7^4</m>.
+      Kita memerlukan <em>jumlah</em> bilangan-bilangan itu sama dengan 7.
+    </p>
+
+    <p>
+      Cara lain untuk merepresentasikan hasil adalah menuliskan string tujuh huruf:
+      <me>
+        \text{ABAADCD}
+      </me>,
+      yang merepresentasikan bahwa kue pertama diberikan kepada anak A, kue kedua kepada anak B, kue ketiga dan keempat kepada anak A, dan seterusnya.
+      Sebenarnya, hasil ini identik dengan hasil sebelumnya<mdash/>A memperoleh 3 kue, B dan C masing-masing memperoleh 1, dan D memperoleh 2.
+      Setiap huruf dalam string tersebut dapat berupa salah satu dari 4 huruf yang mungkin (satu untuk setiap anak), tetapi banyaknya string seperti itu bukan <m>4^7</m> karena di sini urutan <em>tidak</em> penting.
+      Bahkan, cara lain untuk menuliskan hasil yang sama adalah
+      <me>
+        \text{AAABCDD}
+      </me>.
+    </p>
+
+    <p>
+      Inilah representasi hasil yang akan kita utamakan.
+      Karena kita dapat menuliskan huruf-huruf itu dalam urutan apa pun, untuk keperluan pencacahan kita dapat menuliskannya dalam urutan <em>alfabetis</em>.
+      Jadi, kita akan menuliskan semua A terlebih dahulu, kemudian semua B, dan seterusnya.
+      Karena kita tidak membedakan susunan yang berbeda, ini sebenarnya seperti menuliskan sebuah himpunan, hanya saja <term>multihimpunan</term> ini dapat memuat suatu elemen lebih dari sekali.
+    </p>
+
+    <p>
+      Jadi, sekarang kita memiliki dua cara yang berguna untuk memandang hasil-hasil tersebut.
+      <ol>
+        <li>
+          <p>
+            Sebagai multihimpunan yang memuat 7 elemen, yang masing-masing merupakan salah satu dari empat anak (atau huruf yang mewakili nama mereka).
+            Sebagai contoh,
+            <me>
+              \{A, A, A, B, C, D, D\}
+            </me>.
+            Setiap kemunculan seorang anak dalam multihimpunan berarti anak itu memperoleh satu kue, sehingga <term>multiplisitas</term> anak tersebut dalam multihimpunan adalah banyaknya kue yang diperolehnya.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Sebagai string 4 bilangan taknegatif yang jumlahnya 7.
+            Sebagai contoh,
+            <me>
+              3112
+            </me>.
+            Posisi bilangan dalam string merepresentasikan anaknya, sedangkan bilangan itu sendiri merepresentasikan banyaknya kue yang diperoleh anak tersebut.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Sebelum memikirkan cara menghitung banyaknya hasil yang direpresentasikan dengan cara ini, perhatikan beberapa contoh lain masalah pencacahan yang dapat kita representasikan dengan kedua cara tersebut.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Anda mengambil segenggam sepuluh permen jeli dari kantong yang berisi enam rasa. Tuliskan tiga kemungkinan hasil dengan menggunakan multihimpunan dan string bilangan.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Multihimpunan merupakan cara yang lebih alami untuk memandang masalah ini karena setiap genggam merupakan multihimpunan rasa. Sebagai contoh, kita dapat memperoleh
+          <me>
+            \{R, R, G, G, G, B, B, B, B, Y\}
+          </me>
+          yang berarti Anda memperoleh dua permen jeli merah, tiga hijau, empat biru, dan satu kuning (serta tidak memperoleh yang ungu atau jingga), atau
+          <me>
+            \{R, R, R, R, R, R, R, R, R, R\}
+          </me>
+          yang berarti Anda memperoleh sepuluh permen jeli merah. Anda juga dapat memperoleh
+          <me>
+            \{R, G, B, Y, P, O, O, O, O, O\}
+          </me>
+          yang berarti Anda memperoleh masing-masing satu permen jeli merah, hijau, biru, kuning, dan ungu, serta lima permen jeli jingga.
+        </p>
+        
+        <p>
+          Barisan enam bilangan yang bersesuaian dan berjumlah 10 adalah
+          <me>
+            2,3,4,1,0,0; \qquad 10,0,0,0,0,0; \qquad 1,1,1,1,1,5
+          </me>.
+          (Kita menambahkan koma di antara bilangan karena tidak setiap bilangan hanya terdiri atas satu digit.) Perhatikan bahwa untuk representasi ini kita harus menyepakati urutan rasa yang tetap; dalam hal ini urutannya tidak alfabetis, tetapi sama dengan urutan yang digunakan saat menuliskan multihimpunan.
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Anda memiliki 12 eksemplar identik buku Matematika Diskret favorit yang ingin Anda letakkan pada 5 rak buku. Tuliskan tiga kemungkinan hasil dengan menggunakan multihimpunan dan string bilangan.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Di sini barisan bilangan lebih alami karena kita cukup menyatakan banyaknya buku pada setiap rak. Kita memerlukan 5 bilangan yang jumlahnya 12. Sebagai contoh, kita dapat memperoleh
+          <ol>
+            <li>
+              <p>
+              <m>3,3,3,2,1</m>, yang berarti 3 buku pada rak pertama, 3 pada rak kedua, 3 pada rak ketiga, 2 pada rak keempat, dan 1 pada rak kelima.
+              </p>
+            </li>
+            <li>
+              <p>
+              <m>0,0,12,0,0</m>, yang berarti semua 12 buku berada pada rak tengah.
+              </p>
+            </li>
+            <li>
+              <p>
+              <m>1,1,1,1,8</m>, yang berarti satu buku pada masing-masing dari empat rak pertama dan 8 pada rak terakhir.
+              </p>
+            </li>
+          </ol>
+        </p>
+        <p>
+          Multihimpunan yang bersesuaian adalah
+          <ol>
+            <li>
+              <p>
+                <m>\{1,1,1,2,2,2,3,3,3,4,4,5\}</m>, yang berarti rak 1 diberi buku tiga kali, rak 2 diberi buku tiga kali, dan seterusnya. Perhatikan bahwa terdapat 12 elemen dalam multihimpunan, satu untuk setiap buku. Bilangan-bilangan di sini merepresentasikan rak; multiplisitas suatu bilangan adalah banyaknya buku pada rak tersebut.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>\{3,3,3,3,3,3,3,3,3,3,3,3\}</m>. Satu-satunya rak dalam multihimpunan adalah rak 3, dengan multiplisitas 12, yang berarti rak 3 memperoleh 12 buku.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>\{1,2,3,4,5,5,5,5,5,5,5,5\}</m>. Di sini rak 1 memperoleh satu buku, rak 2 satu buku, rak 3 satu buku, rak 4 satu buku, dan rak 5 memperoleh sisanya.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+    <p>
+      Contoh terakhir ini juga dapat diajukan sebagai pertanyaan tentang penyelesaian persamaan dengan solusi bilangan bulat taknegatif. Secara khusus, kita dapat mencari solusi persamaan <m>a+b+c+d+e = 12</m>. Pandang setiap variabel sebagai bilangan yang menyatakan banyaknya buku pada setiap rak. Kita akan mengajukan pertanyaan secara langsung dalam bentuk seperti ini, tetapi mengetahui cara merepresentasikan pertanyaan lain sebagai persamaan semacam itu juga berguna.
+    </p>
+  </subsection>
+
+    <subsection xml:id="subsec-representing-multisets-with-bit-strings">
+      <title>Merepresentasikan Multihimpunan dengan String Bit</title>
+      
+      <p>
+        Sekarang mari kita kembali ke masalah semula, yaitu membagikan 7 kue kepada 4 anak, dan benar-benar menghitung banyaknya hasil.
+      </p>
+
+      <p>
+        Ketika mencacah himpunan biasa, kita melihat bahwa bilangan-bilangan dalam Segitiga Pascal memberikan hasil pencacahannya. Hal ini benar karena kita dapat merepresentasikan setiap himpunan sebagai string bit. Setiap kali suatu elemen berada dalam himpunan, kita menandainya dengan 1; jika elemen itu tidak berada dalam himpunan, kita menandai ketidakhadirannya dengan 0.
+      </p>
+
+      <p>
+        Pada dasarnya, inilah yang kita lakukan dengan multihimpunan, tetapi kita harus menggunakan string bilangan taknegatif yang tidak terbatas pada 0 dan 1 karena suatu elemen dalam multihimpunan dapat muncul lebih dari nol atau satu kali. Namun, jika kita dapat menerjemahkan string bilangan tersebut menjadi jenis string bit lain, kita dapat menggunakan Segitiga Pascal untuk menghitung banyaknya multihimpunan.
+      </p>
+
+      <p>
+        Berikut cara melakukannya. Diberikan multihimpunan seperti
+        <me>
+          \{A, A, A, B, C, D, D\}
+        </me>
+        kita memiliki representasi barisan bilangan <me>3,1,1,2</me>. Alih-alih menggunakan bilangan satu per satu, tuliskan masing-masing sebagai barisan angka 1 sebanyak bilangan tersebut. Jadi, contoh ini menjadi <me>111,1,1,11</me>. Bentuk ini agak canggung karena kita menggunakan koma untuk memisahkan bilangan. Agar lebih jelas, mari kita beralih ke dua simbol yang berbeda. Kita akan menyebutnya <term>batang dan batu</term>, dengan batu merepresentasikan angka 1 dan batang merepresentasikan koma. Jadi, barisan <me>111,1,1,11</me> menjadi <me>\o\o\o|\o|\o|\o\o</me>. Ini adalah string sepuluh simbol, yang terdiri atas 7 batu dan 3 batang.
+      </p>
+
+      <p>
+        Ini luar biasa! Apa pun kedua simbol yang kita gunakan (metode ini mungkin juga disebut <term>bintang dan batang</term> atau <term>bola dan kotak</term>), kita dapat menggunakan Segitiga Pascal untuk menghitung banyaknya cara menyusun simbol-simbol tersebut. Banyaknya string 10-bit berbobot 3 (atau berbobot 7) adalah <m>\binom{10}{3} = 120</m>.
+      </p>
+      <p>
+      Dalam konteks kue, kita dapat memandang diagram batang dan batu ini sebagai penunjuk setelah berapa kue kita berhenti memberikan kue kepada anak pertama dan mulai memberikannya kepada anak kedua.
+      Lalu setelah berapa kue kita berpindah ke anak ketiga? Dan setelah berapa kue kita berpindah ke anak keempat? Jadi,
+      <me>
+        \o\o\o|\o|\o|\o\o
+      </me>
+      berarti tiga kue diberikan kepada anak pertama; kemudian kita berpindah dan memberikan satu kue kepada anak kedua, berpindah lagi dan memberikan satu kepada anak ketiga, lalu berpindah dan memberikan dua kepada anak keempat.
+      Perhatikan bahwa kita memerlukan 7 batu dan 3 batang <ndash/> satu batu untuk setiap kue dan satu batang untuk setiap perpindahan antaranak, sehingga jumlah batang satu lebih sedikit daripada jumlah anak (kita tidak perlu berpindah setelah anak terakhir <ndash/> kita sudah selesai).
+    </p>
+
+
+    <p>
+      Sekalian, kita juga dapat menjawab pertanyaan terkait: ada berapa cara untuk membagikan 7 kue kepada 4 anak sehingga setiap anak memperoleh sedikitnya satu kue? Apa yang dapat Anda katakan tentang diagram batang dan batu yang bersesuaian? Diagram tersebut harus diawali dan diakhiri dengan sedikitnya satu batu (agar anak A dan D memperoleh kue), dan tidak boleh ada dua batang yang berdampingan (agar anak B dan C tidak dilewati).
+      Salah satu cara untuk memastikan hal ini adalah menempatkan batang hanya pada celah <em>di antara</em> batu-batu.
+      Dengan 7 batu, terdapat 6 celah di antaranya, sehingga kita harus memilih 3 dari 6 celah tersebut untuk diisi batang.
+      Jadi, terdapat <m>{6 \choose 3}</m> cara untuk membagikan 7 kue kepada 4 anak dengan memberikan sedikitnya satu kue kepada setiap anak.
+    </p>
+
+    <p>
+      Cara lain (dan lebih umum) untuk menangani masalah yang dimodifikasi ini adalah terlebih dahulu memberikan satu kue kepada setiap anak.
+      Kini 3 kue yang tersisa dapat dibagikan kepada 4 anak tanpa batasan.
+      Jadi, kita memiliki 3 batu dan 3 batang, sehingga jumlahnya 6 simbol dan 3 di antaranya harus berupa batang.
+      Sekali lagi, kita melihat bahwa terdapat <m>{6 \choose 3}</m> cara untuk membagikan kue-kue tersebut.
+    </p>
+
+    <p>
+      Batang dan batu dapat digunakan dalam masalah pencacahan selain anak dan kue.
+      Berikut beberapa contohnya:
+    </p>
+
+    <example>
+      <idx>distribusi (pencacahan)</idx>
+      <statement>
+        <p>
+          Kedai es krim matematis favorit Anda menawarkan 10 rasa.
+          Ada berapa susu kocok yang dapat Anda buat dengan tepat 6 sendok es krim yang tidak harus berbeda? Urutan penambahan rasa tidak penting (semuanya akan diblender), tetapi pengulangan diperbolehkan.
+          Jadi, salah satu susu kocok yang mungkin terdiri atas tiga sendok cokelat, dua sendok ceri, dan satu sendok cokelat keping mint.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita memperoleh enam sendok, yang masing-masing dapat berupa salah satu dari sepuluh rasa yang mungkin.
+          Representasikan setiap sendok sebagai bintang.
+          Bayangkan Anda menyusuri etalase, satu rasa demi satu: pertama Anda melihat vanila, lalu melewatinya menuju rasa berikutnya, cokelat.
+          Anda mengatakan ya untuk cokelat tiga kali (gunakan tiga batu), kemudian berpindah ke rasa berikutnya.
+          Anda terus melewati rasa hingga tiba pada ceri, dan mengatakan ya dua kali.
+          Berpindah sekali lagi, Anda tiba pada cokelat keping mint.
+          Anda mengatakan ya satu kali.
+          Lalu Anda terus berpindah sampai melewati rasa terakhir tanpa mengatakan ya lagi (karena Anda sudah mengatakan ya enam kali).
+          Terdapat sepuluh rasa yang dapat dipilih, sehingga kita harus berpindah dari satu rasa ke rasa berikutnya sembilan kali.
+          Perpindahan ini direpresentasikan oleh sembilan batang.
+        </p>
+
+        <p>
+          Setelah yakin bahwa kita memiliki jumlah batang dan batu yang tepat, kita dapat menjawab pertanyaan dengan mudah: terdapat 6 batu dan 9 batang, sehingga seluruhnya ada 15 simbol.
+          Kita perlu memilih 9 di antaranya sebagai batang, sehingga banyaknya susu kocok yang mungkin adalah
+          <me>
+            \binom{15}{9}
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Ada berapa nomor telepon 7 digit yang digit-digitnya takmenaik? Artinya, setiap digit kurang dari atau sama dengan digit sebelumnya.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita perlu menentukan 7 digit, sehingga kita akan menggunakan 7 batu.
+          Batang akan merepresentasikan perpindahan dari setiap bilangan satu digit yang mungkin ke bilangan lebih kecil berikutnya.
+          Jadi, nomor telepon 866-5221 direpresentasikan oleh diagram batang dan batu
+          <me>
+            |\o||\o\o|\o|||\o\o|\o|
+          </me>.
+        </p>
+
+        <p>
+          Terdapat 10 pilihan untuk setiap digit (0–9), sehingga kita harus berpindah di antara pilihan sebanyak 9 kali.
+          Kita memiliki 7 batu dan 9 batang, sehingga jumlah seluruh nomor telepon adalah
+          <me>
+            {16 \choose 9}
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <example xml:id="example-multisets-int-sol">
+      <idx>solusi bilangan bulat untuk persamaan (pencacahan)</idx>
+      <statement>
+        <p>
+          Ada berapa solusi bilangan bulat untuk persamaan
+          <me>
+            x_1 + x_2 + x_3 + x_4 + x_5 = 13
+          </me>.
+        </p>
+
+        <p>
+          (<term>Solusi bilangan bulat</term> suatu persamaan adalah solusi yang peubah takdiketahuinya harus bernilai bilangan bulat.)
+        </p>
+
+        <p>
+          <ol>
+            <li>
+              <p>
+                dengan <m>x_i \ge 0</m> untuk setiap <m>x_i</m>?
+              </p>
+            </li>
+
+            <li>
+              <p>
+                dengan <m>x_i &gt; 0</m> untuk setiap <m>x_i</m>?
+              </p>
+            </li>
+
+            <li>
+              <p>
+                dengan <m>x_i \ge 2</m> untuk setiap <m>x_i</m>?
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Masalah ini sama seperti memberikan 13 kue kepada 5 anak.
+          Kita perlu menentukan berapa dari 13 satuan yang diberikan kepada masing-masing dari 5 variabel.
+          Dengan kata lain, kita memiliki 13 batu dan 4 batang (batang berperan seperti tanda <q>+</q> dalam persamaan).
+        </p>
+
+        <p>
+          <ol>
+            <li>
+              <p>
+                Jika <m>x_i</m> dapat bernilai 0 atau lebih, kita berada dalam kasus standar tanpa batasan.
+                Jadi, 13 batu dan 4 batang dapat disusun dalam <m>{17 \choose 4}</m> cara.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Sekarang setiap variabel harus bernilai sedikitnya 1.
+                Jadi, berikan satu satuan kepada setiap variabel untuk memenuhi batasan tersebut.
+                Kini tersisa 8 batu dan masih ada 4 batang, sehingga banyaknya solusi adalah <m>{12 \choose 4}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Sekarang setiap variabel harus bernilai 2 atau lebih.
+                Jadi, sebelum melakukan pencacahan, berikan 2 satuan kepada setiap variabel.
+                Kini kita memiliki 3 batu yang tersisa dan 4 batang, sehingga terdapat <m>{7 \choose 4}</m> solusi.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+
+    <paragraphs>
+      <title>Pencacahan dengan Fungsi</title>
+
+      <idx><h>fungsi</h><h>pencacahan</h></idx>
+      <p>
+        Banyak masalah pencacahan dalam bagian ini mula-mula mungkin tampak sebagai contoh pencacahan <em>fungsi</em>.
+        Lagi pula, ketika mencoba menghitung banyaknya cara membagikan kue kepada anak-anak, kita memasangkan setiap kue dengan seorang anak, seperti memasangkan elemen domain suatu fungsi dengan elemen kodomainnya.
+        Namun, banyaknya cara membagikan 7 kue kepada 4 anak adalah <m>{10 \choose 7} = 120</m>, sedangkan banyaknya fungsi <m>f: \{1,2,3,4,5,6,7\} \to \{a,b,c,d\}</m> adalah <m>4^7 = 16384</m>.
+        Apa yang terjadi di sini?
+      </p>
+
+      <p>
+        Ketika mencacah fungsi, kita menganggap, misalnya, kedua fungsi berikut berbeda:
+        <me>
+          f = \twoline{1 \amp 2 \amp 3 \amp 4\amp 5 \amp 6 \amp 7}{a \amp b \amp c \amp c \amp c \amp c \amp c} \qquad g = \twoline{1 \amp 2 \amp 3 \amp 4\amp 5 \amp 6 \amp 7}{b \amp a \amp c \amp c \amp c \amp c \amp c}
+        </me>.
+        Namun, kedua fungsi ini berkorespondensi dengan pembagian kue yang <em>sama</em>: anak <m>a</m> dan <m>b</m> masing-masing memperoleh satu kue, anak <m>c</m> memperoleh sisanya, dan anak <m>d</m> tidak memperoleh kue.
+      </p>
+
+      <p>
+        Intinya: elemen-elemen domain dapat dibedakan, sedangkan kue-kue tidak dapat dibedakan.
+        Hal ini analog dengan perbedaan antara permutasi (seperti pencacahan fungsi) dan kombinasi.
+      </p>
+    </paragraphs>
+  </subsection>
+
+  <reading-questions xml:id="rqs-counting-multisets">
+    <exercise label="rq-counting-multisets-nonex">
+      <statement>
+        <p>
+          Manakah di antara pertanyaan pencacahan berikut yang BUKAN merupakan contoh pertanyaan yang akan Anda selesaikan dengan batang dan batu?
+        </p>
+      </statement>
+
+
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Ada berapa cara untuk membagikan enam hadiah berbeda kepada tiga teman?
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Benar.
+              Karena hadiah-hadiahnya berbeda, kita memiliki tiga pilihan untuk hadiah pertama, tiga untuk hadiah kedua, dan seterusnya, sehingga jawabannya adalah <m>3^6</m>.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Ada berapa cara untuk membagikan enam hadiah identik kepada tiga teman?
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Anda dapat menggunakan batang dan batu di sini: gunakan dua batang untuk memisahkan ketiga teman dan enam batu untuk hadiah-hadiahnya.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Ada berapa kombinasi bilangan berbeda yang dapat Anda peroleh jika Anda melempar tiga dadu identik bersisi 6?
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Gunakan lima batang untuk memisahkan keenam nilai pada dadu.
+              Setiap batu merepresentasikan salah satu dadu identik tersebut.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Ada berapa susu kocok tiga sendok yang berbeda jika setiap sendok es krim dapat berupa salah satu dari enam rasa berbeda?
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Gunakan lima batang dan tiga batu!
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rq-counting-multisets-order-repeats">
+      <statement>
+        <p>
+          Ketika Anda mencacah hasil dengan batang dan batu, apakah urutan penting? Apakah pengulangan diperbolehkan? Jelaskan maksud jawaban Anda (urutan dari apa, pengulangan dari apa)?
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-counting-multisets-q" component="runestone">
+      <statement>
+        <p>
+          Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/counting-multisets.ptx"/>
+  <xi:include href="exercises/counting-multisets.ptx"/>
+</section>

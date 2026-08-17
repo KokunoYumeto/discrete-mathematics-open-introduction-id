@@ -1,0 +1,225 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.5.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "Discrete_Mathematics.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+                \begin{tikzpicture}
+  \foreach \x in {0,1,2,3,4,5,6}
+  {
+    \draw[fill=brown!50] (\x,0) circle (0.25);
+  }
+  \draw[very thick]  (0.5,0.5) -- (0.5,-0.5);
+  \draw[very thick]  (2.5,0.5) -- (2.5,-0.5);
+  \draw[very thick]  (5.5,0.5) -- (5.5,-0.5);
+  \begin{scope}[yshift=1.5cm]
+    \foreach \x in {0,1,2,3,4,5,6}
+    {
+      \draw[fill=brown!50] (\x,0) circle (0.25);
+    }
+    \draw[very thick] (0.5,0.5) -- (0.5,-0.5);
+    \draw[very thick]  (1.5,0.5) -- (1.5,-0.5);
+    \draw[very thick]  (4.5,0.5) -- (4.5,-0.5);
+  \end{scope}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Carilah koleksi benda-benda identik, misalnya uang logam atau gula batu. Ambil juga beberapa pemisah, yang dapat berupa tusuk gigi, batang korek api, atau pena.
+
+Susun uang logam dalam satu baris. Kita akan membagi baris itu menjadi sejumlah kelompok dengan menempatkan tusuk gigi pada celah di antara uang logam. Kita akan membedakan urutan kelompok-kelompok tersebut. Sebagai contoh, dua cara berbeda untuk membagi 7 uang logam menjadi 4 kelompok akan tampak seperti berikut:
+
+>> [@image(insertGraph($image_1), width=>300, alt=>qq"dua baris yang masing-masing berisi 7 uang logam, dipisahkan menjadi 4 kelompok oleh 3 batang")@]*  <<
+
+Kita mengizinkan satu atau lebih kelompok tidak berisi uang logam (dengan menempatkan dua tusuk gigi berdampingan, atau menempatkannya sebelum atau sesudah semua uang logam).
+
+Dengan menyusun uang logam dan batang dalam jumlah yang tepat, hitung banyaknya cara membagi sebaris uang logam menjadi sejumlah kelompok yang diberikan.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika Anda ingin membagi sebaris uang logam menjadi 4 kelompok, berapa tusuk gigi yang Anda perlukan?
+
+[_]{3}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris tiga uang logam menjadi dua kelompok?
+
+[_]{4}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris empat uang logam menjadi dua kelompok?
+
+[_]{5}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris lima uang logam menjadi dua kelompok?
+
+[_]{6}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris tiga uang logam menjadi tiga kelompok?
+
+[_]{10}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris empat uang logam menjadi tiga kelompok?
+
+[_]{15}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memisahkan sebaris lima uang logam menjadi tiga kelompok?
+
+[_]{21}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berdasarkan jawaban Anda di atas, buatlah konjektur tentang banyaknya cara untuk memisahkan sebaris tujuh uang logam menjadi empat kelompok.
+
+[_]{120}{5}
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Carilah bilangan-bilangan yang Anda peroleh pada pertanyaan sebelumnya di Segitiga Pascal.
+
+END_PGML_HINT
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

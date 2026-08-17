@@ -1,0 +1,938 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_counting-combperm">
+	<title>Kombinasi dan Permutasi</title>
+	<idx><h>kombinasi</h>
+	</idx>
+	<idx><h>permutasi</h>
+	</idx>
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menentukan dengan tepat apakah harus menggunakan kombinasi atau permutasi ketika menyelesaikan masalah pencacahan.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menerapkan kombinasi atau permutasi yang tepat untuk menyelesaikan masalah pencacahan.
+				</p>
+			</li> 
+			<li>
+				<p>
+					Menjelaskan hubungan antara kombinasi dan permutasi serta alasan rumus-rumusnya benar.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	<subsection>
+		<title>Pratinjau Bagian</title>
+		
+		<investigation>
+			<statement>
+				<p>
+					Anda memutuskan untuk menghias tongkat sihir dengan pita perekat berbagai warna.  Tersedia 10 warna berbeda, dan Anda akan menggunakan lima di antaranya untuk membuat lima garis warna yang berbeda.  Berapa banyak desain tongkat berbeda yang mungkin?
+				</p>
+			</statement>
+</investigation>
+
+<p>
+	<xref ref="principle-product" text="custom">Prinsip perkalian</xref> memberi kita cara untuk menghitung banyaknya hasil ketika setiap hasil dibentuk dengan menggabungkan bagian-bagian yang lebih kecil.  Contoh umum adalah menghitung banyaknya <q>kata</q> tiga huruf; setiap hasil (kata) yang kita hitung tersusun dari gabungan tiga bagian yang lebih kecil (huruf).  Karena terdapat 26 pilihan untuk setiap bagian yang lebih kecil, terdapat <m>26\cdot 26\cdot 26 = 26^3</m> hasil yang mungkin.
+</p>
+
+<p>
+	Prinsip perkalian tidak mensyaratkan bahwa setiap bagian yang digabungkan harus dipilih dari himpunan berukuran sama.  Kita akan menggunakan pengamatan ini untuk membuat cara baku menghitung hasil ketika bagian-bagiannya dipilih dari suatu himpunan tetap, tetapi tanpa memperbolehkan bagian mana pun digunakan lebih dari sekali.  Sebagai contoh, kita dapat menanyakan berapa banyak kata 3 huruf yang memuat huruf-huruf berbeda.  
+</p>
+
+<p>
+	Susunan-susunan ini disebut <term>permutasi</term>.  Kita juga akan membahas teknik pencacahan lain yang menghitung <term>kombinasi</term>, yang berkaitan dengan permutasi tetapi menghitung sesuatu yang berbeda.  Kita akan mempelajari hubungan antara kedua teknik pencacahan tersebut dan cara menggunakannya untuk menyelesaikan beragam masalah pencacahan.
+</p>
+
+<worksheet xml:id="PA-counting-combperm">
+	<title>Kegiatan Pratinjau</title>
+	
+	
+	<introduction>
+		<p>
+			Anda memiliki sekumpulan keping poker dalam lima warna berbeda: merah (R), biru (B), hijau (G), ungu (P), dan kuning (Y).
+		</p>
+	</introduction>
+	<exercise label="pa-counting-combperm-1">
+		<webwork>
+			<pg-code>
+				loadMacros("parserAutoStrings.pl");
+				AutoStrings();
+				$chiplist1 = List(String(RB), String(RG), String(RY), String(RP), String(RR), String(BB), String(BG), String(BY), String(BP), String(BR));
+			</pg-code>
+			<introduction>
+				<p>
+					Berapa banyak tumpukan dua keping yang mungkin jika keping paling bawah harus berwarna merah atau biru?
+				</p>
+			</introduction>
+			<task>
+				<statement>
+					<p>
+						Daftarkan semua tumpukan dua keping yang mungkin.  Sebagai contoh, tumpukan dengan keping merah di bawah dan keping hijau di atas dapat ditulis sebagai <q>RG</q>.
+					</p>
+					<p>
+						<var name="$chiplist1" width="50"/>
+					</p>
+
+				</statement>
+			</task>
+			<task>
+				<statement>
+										<p>
+						Dengan menggunakan prinsip penjumlahan, kita melihat bahwa terdapat <var name="5" width="5"/> tumpukan yang memiliki keping biru di bawah dan <var name="5" width="5"/> tumpukan lain yang memiliki keping merah di bawah, sehingga seluruhnya terdapat <var name="10" width="10"/> tumpukan yang mungkin.
+					</p>
+				</statement>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Jika kita menggunakan prinsip perkalian, terdapat <var name="2" width="5"/> pilihan untuk keping paling bawah dan <var name="5" width="5"/> pilihan untuk keping paling atas, sehingga terdapat <var name="10" width="10"/> tumpukan yang mungkin.
+					</p>
+				</statement>
+			</task>
+		</webwork>
+	</exercise>
+
+	<exercise label="pa-counting-combperm-2">
+		<webwork>
+			<pg-code>
+				
+			</pg-code>
+			
+			<statement>
+				<p>
+				Berapa banyak tumpukan tiga keping berbeda yang mungkin jika keping paling bawah harus berwarna merah atau biru dan keping paling atas harus berwarna hijau, ungu, atau kuning?
+				</p>
+				<p>
+					<var name="30" width="50"/>
+				</p>
+			</statement>
+			<hint>
+				<p>
+					Bagaimana pertanyaan ini berkaitan dengan pertanyaan sebelumnya?  Adakah sesuatu yang dapat kita lakukan pada 10 tumpukan dua keping untuk mengubahnya menjadi tumpukan tiga keping?
+				</p>
+			</hint>
+		</webwork>
+	</exercise>
+	<exercise label="pa-counting-combperm-3">
+		<webwork>
+			<pg-code>
+				
+			</pg-code>
+
+			<introduction>
+				<p>
+				Berapa banyak tumpukan tiga keping berbeda yang tidak mengulang warna apa pun?
+				</p>
+			</introduction>
+			<task>
+				<statement>
+					<p>
+						Pertama, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah dan keping hijau di tengah?
+					</p>
+					<p>
+						
+						<var name="3" width="5"/>
+					</p>
+					<p>
+						Lalu, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah dan keping kuning di tengah?
+					</p>
+					<p>
+						<var name="3" width="5"/>
+					</p>
+					<p>
+						Bahkan, untuk sembarang tumpukan dengan keping biru di bawah dan suatu warna lain di tengah, terdapat <var name="3" width="5"/> tumpukan yang mungkin.
+					</p>
+				</statement>
+			</task>
+
+			<task>
+				<statement>
+					<p>
+						Jika kita mensyaratkan keping biru berada di bawah, berapa banyak pilihan warna untuk keping tengah?
+					</p>
+					<p>
+						<var name="4" width="5"/>
+					</p>
+					<p>
+						Dengan menggabungkan hasil ini dengan jawaban pertanyaan sebelumnya, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah?
+					</p>
+					<p>
+						
+						<var name="12" width="5"/>
+					</p>
+				</statement>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Tentu saja, kita tidak harus memulai dengan keping biru di bawah.	Berapa banyak pilihan warna untuk keping paling bawah?
+					</p>
+					<p>
+						<var name="5" width="5"/>
+					</p>
+					<p>
+						Jadi, berapa banyak tumpukan tiga keping tanpa warna berulang yang ada?
+					</p>
+					<p>
+						<var name="60" width="5"/>
+					</p>
+				</statement>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Berapa banyak tumpukan empat keping tanpa warna berulang yang ada?
+					</p>
+					<p>
+						<var name="120" width="5"/>
+					</p>
+				</statement>
+			</task>
+		</webwork>
+	</exercise>
+
+  <exercise label="pa-counting-combperm-4">
+		<webwork>
+			<pg-code>
+				
+			</pg-code>
+		
+			<introduction>
+				<p>
+				Misalkan Anda ingin mengambil tiga keping dengan warna berbeda dan memasukkannya ke dalam saku.
+				</p>
+			</introduction>
+
+			<task>
+				<statement>
+					<p>
+						Salah satu hasilnya adalah mengambil keping biru, hijau, dan ungu.  Berapa banyak tumpukan tiga keping berwarna berbeda yang bersesuaian dengan satu isi saku ini?
+					</p>
+					<p>
+						<var name="6" width="5"/>
+					</p>
+				</statement>
+				<hint>
+					<p>
+						Dengan ketiga warna ini, berapa banyak pilihan untuk keping yang berada di bawah?  Di tengah? Di atas?
+					</p>
+				</hint>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Berapa banyak tumpukan keping berbeda yang dapat terbentuk dengan mengambil keping merah, kuning, dan hijau?
+					</p>
+					<p>
+						
+						<var name="6" width="5"/>
+					</p>
+				</statement>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Jadi, dari <var name="60" width="5"/> tumpukan tiga keping yang mungkin, kita dapat mengelompokkannya ke dalam kelompok berukuran <var name="6" width="5"/>, dengan setiap kelompok bersesuaian dengan isi saku yang sama.	Berapa banyak isi saku berbeda yang ada?
+					</p>
+					<p>
+						<var name="10" width="5"/>
+					</p>
+				</statement>
+			</task>
+			<task>
+				<statement>
+					<p>
+						Berapa banyak isi saku berbeda yang ada jika Anda mengambil empat keping?
+					</p>
+					<p>
+						<var name="5" width="5"/>
+					</p>
+				</statement>
+			</task>
+		</webwork>
+	</exercise>
+</worksheet>
+</subsection>
+
+<subsection xml:id="subsec-counting-sequences">
+	<title>Mencacah Barisan</title>
+	
+	<p>
+		<idx>
+		permutasi</idx> Suatu <term>permutasi</term> adalah salah satu susunan ulang yang mungkin dari sejumlah objek.
+		Sebagai contoh,
+		terdapat 6 permutasi huruf <em>a, b, c</em>:
+		<me>
+			abc, ~~ acb, ~~ bac, ~~bca, ~~ cab, ~~ cba
+		</me>.
+		Dalam konteks struktur diskret kita, setiap permutasi sebenarnya merupakan <em>barisan</em> atau <em>tupel</em> dengan panjang tetap.  
+	</p>
+
+	<p>
+		Kita mengetahui bahwa semua permutasi telah
+		didaftarkan di atas <mdash />terdapat 3 pilihan huruf yang ditempatkan pertama, lalu 2 pilihan
+		untuk huruf berikutnya, sehingga tersisa hanya 1 pilihan untuk huruf terakhir.
+		Prinsip
+		perkalian menyatakan bahwa kita mengalikan <m>3\cdot 2 \cdot 1</m>.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Berapa banyak barisan (permutasi) yang dapat dibentuk dari
+				huruf <em>a, b, c, d, e, f</em>?
+			</p>
+		</statement>
+
+		<solution>
+			<p>
+				Kita TIDAK ingin mencoba mendaftarkan semua barisan panjang 6 dari huruf-huruf tersebut.
+				Namun, jika kita melakukannya, mula-mula kita perlu memilih huruf yang akan ditulis pertama.
+				Terdapat
+				6 pilihan untuk huruf tersebut.
+				Untuk setiap pilihan huruf pertama, terdapat 5 pilihan untuk
+				huruf kedua (kita tidak dapat mengulang huruf pertama; kita sedang menyusun ulang huruf dan hanya memiliki
+				satu dari setiap huruf), dan untuk setiap pilihan itu terdapat 4 pilihan untuk huruf ketiga, 3 pilihan untuk huruf
+				keempat, 2 pilihan untuk huruf kelima, dan akhirnya hanya 1 pilihan untuk huruf terakhir.
+				Jadi, terdapat <m>6
+				\cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720</m> permutasi dari 6 huruf tersebut.
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		Sebuah notasi berguna di sini: <m>n!</m>, dibaca <q><m>n</m> faktorial</q>, <idx><h>faktorial</h>
+		</idx>
+		adalah hasil kali semua bilangan bulat positif yang kurang dari atau sama dengan <m>n</m> (demi kemudahan,
+		kita juga mendefinisikan 0! sebagai 1).
+		Jadi, banyaknya permutasi 6 huruf, seperti yang terlihat dalam
+		contoh sebelumnya, adalah <m>6! = 6\cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1</m>.
+		Hal ini dapat diperumum:
+	</p>
+
+	<theorem>
+		<title>Permutasi <m>n</m> Elemen</title>
+		<idx><h>permutasi</h><h sortby="of n elements">dari <m>n</m> elemen</h>
+		</idx>
+
+		<p>
+			Terdapat <m>n! = n\cdot (n-1)\cdot (n-2)\cdot \cdots \cdot 2\cdot 1</m> permutasi dari <m>n</m> elemen (berbeda).
+		</p>
+	</theorem>
+
+	<example xml:id="example-counting-functions-bijective">
+		<title>Mencacah
+		Fungsi Bijektif</title>
+		<idx><h>bijeksi</h><h>pencacahan</h>
+		</idx>
+		<idx><h>permutasi</h><h>untuk mencacah
+		fungsi</h>
+		</idx>
+
+		<statement>
+			<p>
+				Berapa banyak fungsi <m>f:\{1,2,\ldots,8\} \to \{1,2,\ldots, 8\}</m> yang <em>
+				bijektif</em>?
+			</p>
+		</statement>
+
+		<solution>
+			<p>
+				Ingat kembali arti fungsi bijektif:
+				Setiap elemen dalam kodomain harus menjadi citra dari tepat satu elemen domain.
+				Dengan menggunakan
+				notasi dua baris, kita dapat menuliskan salah satu bijeksi ini sebagai
+				<me>
+					f = \twoline{1 \amp 2 \amp 3 \amp 4 \amp 5 \amp 6 \amp 7 \amp 8} {3 \amp 1 \amp 5 \amp 8
+					\amp 7 \amp 6 \amp 2 \amp 4}
+				</me>.
+				Yang sebenarnya kita lakukan hanyalah menyusun ulang elemen-elemen kodomain, sehingga kita
+				membentuk suatu permutasi 8 elemen.
+				Bahkan, <q>permutasi</q> merupakan istilah lain yang digunakan untuk
+				menyebut fungsi bijektif dari suatu himpunan hingga ke dirinya sendiri.
+			</p>
+
+			<p>
+				Jika Anda menerima penalaran ini, maka Anda
+				melihat bahwa jawabannya haruslah <m>8! = 8 \cdot 7 \cdot\cdots\cdot 1 = 40320</m>.
+				Kita juga dapat melihatnya
+				secara langsung: untuk setiap elemen domain, kita harus memilih elemen kodomain yang berbeda
+				sebagai petanya.
+				Terdapat 8 pilihan untuk memetakan 1, lalu 7 pilihan untuk
+				memetakan 2, dan seterusnya.
+				Kita mengalikannya dengan menggunakan prinsip perkalian.
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		Kadang-kadang kita tidak ingin mempermutasikan semua huruf/bilangan/elemen yang diberikan.
+	</p>
+
+	<example>
+		<idx><h>
+		permutasi</h><h>untuk mencacah kata</h>
+		</idx>
+		<idx><h>kata (pencacahan)</h>
+		</idx>
+
+		<statement>
+			<p>
+				Berapa banyak <q>kata</q> empat huruf
+				yang dapat Anda bentuk dari huruf <em>a</em> sampai <em>g</em>, tanpa huruf berulang?
+			</p>
+		</statement>
+
+		<solution>
+			<p>
+				Masalah ini serupa dengan mempermutasikan empat huruf, hanya saja sekarang kita memiliki lebih banyak pilihan untuk setiap
+				huruf.
+				Untuk huruf pertama, terdapat 7 pilihan.
+				Untuk setiap pilihan itu, terdapat 6 pilihan
+				untuk huruf kedua.
+				Kemudian terdapat 5 pilihan untuk huruf ketiga dan 4 pilihan untuk
+				huruf terakhir.
+				Jumlah seluruh kata adalah <m>7\cdot 6\cdot 5 \cdot 4 = 840</m>.
+			</p>
+
+			<p>
+				Nilai ini bukan <m>7!</m> karena kita tidak pernah mengalikan dengan 3, 2, atau 1.
+				Meskipun demikian, kita dapat menuliskannya menggunakan <m>7!</m> jika kita mencoret 3, 2, dan 1.
+				Jadi, kita dapat menuliskan jawabannya sebagai <me>\frac{7!}{3!} = \frac{7\cdot 6\cdot 5\cdot 4 \cdot \cancel{3} \cdot \cancel{2} \cdot \cancel{1}}{\cancel{3} \cdot \cancel{2} \cdot \cancel{1}} = 7 \cdot 6 \cdot 5 \cdot 4</me>.
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		<idx><h>permutasi</h><h sortby="of k elements chosen from
+		m">dari <m>k</m>
+		elemen yang dipilih dari <m>n</m></h><see>permutasi-<m>k</m> dari <m>n</m> elemen</see>
+		</idx>
+		<idx><h sortby="k-permutation of n elements">permutasi-<m>k</m>
+		dari <m>n</m> elemen</h>
+		</idx>
+		Secara umum, kita dapat menanyakan berapa banyak permutasi dari <m>k</m>
+		objek yang dipilih dari kumpulan lebih besar berisi <m>n</m> objek.
+		(Dalam contoh di atas, <m>k
+		= 4</m>, dan <m>n = 7</m>.) Bilangan ini kita tulis <m>P(n,k)</m> dan kadang-kadang kita sebut sebagai <term>permutasi-<m>k</m>
+		dari <m>n</m> elemen</term>.
+	</p>
+
+	<p>
+		Dari contoh di atas, kita melihat bahwa untuk menghitung <m>P(n,k)</m>, kita harus
+		menerapkan prinsip perkalian pada <m>k</m> bilangan, dimulai dari <m>n</m> lalu menghitung mundur.
+		Sebagai contoh,
+		<me>
+			P(10, 4) = 10\cdot 9 \cdot 8 \cdot 7
+		</me>.
+	</p>
+
+	<p>
+		Perhatikan bahwa <m>P(10,4)</m>
+		pada awalnya tampak seperti <m>10!</m>, tetapi kita berhenti setelah 7.
+		Secara formal, kita dapat menjelaskan <q>penghentian</q> ini
+		dengan membagi bagian faktorial yang tidak kita inginkan:
+		<me>
+			P(10,4) = \frac{10\cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{6
+			\cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = \frac{10!}{6!}
+		</me>.
+	</p>
+
+	<p>
+		Hati-hati: Faktorial dalam penyebut bukan <m>4!</m>, melainkan <m>(10-4)!</m>.
+	</p>
+
+	<definition>
+		<title>Permutasi-<m>
+		k</m> dari <m>n</m> Elemen</title>
+		<idx><h sortby="k-permutation of n elements">permutasi-<m>k</m> dari <m>n</m> elemen</h>
+		</idx>
+		<idx><h>
+		permutasi</h>
+		</idx>
+		<statement>
+		<p>
+			<m>P(n,k)</m> adalah banyaknya <term>permutasi-<m>k</m> dari <m>n</m> elemen</term>,
+			yaitu banyaknya cara untuk <em>menyusun</em>
+			<m>k</m> objek yang dipilih dari <m>n</m> objek berbeda.
+		</p>
+		</statement>
+	</definition>
+	
+	<theorem xml:id="thm-k-permutation">
+		<statement>
+			<p>
+				Banyaknya permutasi-<m>k</m> dari <m>n</m> elemen adalah
+				<me>
+					P(n,k) = \frac{n!}{(n-k)!} = n(n-1)(n-2)\cdots (n-(k-1))
+				</me>.
+			</p>
+		</statement>
+	</theorem>
+	
+	<p>
+		Perhatikan bahwa ketika <m>n = k</m>, kita memperoleh <m>P(n,n) = \frac{n!}{(n-n)!} = n!</m> (karena kita mendefinisikan <m>0!</m>
+		sebagai 1).
+		Hal ini masuk akal <mdash />kita telah mengetahui bahwa <m>n!</m> menyatakan banyaknya permutasi dari
+		seluruh <m>n</m> objek.
+	</p>
+
+	<example xml:id="example-counting-functions-injective">
+		<title>Mencacah Fungsi Injektif</title>
+		<idx><h>injeksi</h><h>pencacahan</h>
+		</idx>
+
+		<statement>
+			<p>
+				Berapa banyak fungsi <m>f:\{1,2,3\} \to \{1,2,3,4,5,6,7,8\}</m> yang <em>injektif</em>?
+			</p>
+		</statement>
+
+		<solution>
+			<p>
+				Perhatikan bahwa tidak masuk akal untuk menanyakan banyaknya <em>bijeksi</em> di sini, karena memang
+				tidak ada (karena kodomain lebih besar daripada domain, tidak ada surjeksi).
+				Namun, agar suatu
+				fungsi bersifat injektif, kita hanya tidak boleh menggunakan suatu elemen kodomain lebih dari sekali.
+			</p>
+
+			<p>
+				Kita perlu memilih suatu elemen dari kodomain sebagai citra 1.
+				Terdapat 8 pilihan.
+				Kemudian,
+				kita perlu memilih salah satu dari 7 elemen yang tersisa sebagai citra 2.
+				Akhirnya, salah satu dari
+				6 elemen yang tersisa harus menjadi citra 3.
+				Jadi, jumlah seluruh fungsi adalah <m>8\cdot 7
+				\cdot 6 = P(8,3)</m>.
+			</p>
+
+			<p>
+				Secara umum, hal ini menunjukkan bahwa banyaknya
+				injeksi <m>f:A \to B</m>, dengan <m>\card{A} = k</m> dan <m>\card{B} = n</m>, adalah <m>P(n,k)</m>.
+			</p>
+		</solution>
+	</example>
+</subsection>
+
+
+<subsection xml:id="subsec-combinations">
+	<title>Mencacah Himpunan</title>
+
+	<p>
+		Mari kita pertimbangkan cara lain untuk mencacah barisan: pertama cacah himpunannya, lalu susun elemen-elemennya.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Tim bola basket Anda memiliki 12 pemain.  Dengan menganggap setiap pemain dapat bermain di setiap posisi, ada berapa cara untuk memilih 5 pemain yang berada di lapangan pada saat yang sama?
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Pertanyaan ini sebenarnya terlalu samar.  Apakah yang dimaksud adalah banyaknya cara memilih lima pemain?  Ataukah banyaknya cara memilih lima pemain untuk mengisi lima posisi?<fn>Konon, kelima posisi itu disebut pengatur serangan, bek penembak, penyerang kecil, penyerang kuat, dan pemain tengah.  Siapa sangka?</fn>  Mari kita jawab kedua pertanyaan tersebut.
+			</p>
+			<p>
+				Pertama, jika kita hanya ingin memilih lima dari 12 pemain, hal itu sama seperti memilih lima dari 12 taburan piza (meskipun kurang lezat).  Kita mengetahui bahwa terdapat <m>\binom{12}{5}</m> cara untuk melakukannya, dan dari <xref ref="fig-pascal-large" text="custom">segitiga Pascal</xref> kita mengetahui bahwa nilainya 792.
+			</p>
+			<p>
+				Di sisi lain, jika kita ingin memilih lima pemain untuk lima posisi berbeda,... kita dapat memulai dengan memilih salah satu dari 792 <em>himpunan</em> berbeda yang masing-masing terdiri atas lima pemain, lalu mempermutasikan mereka ke dalam lima posisi.  Dari lima pemain di lapangan, kita memilih satu sebagai pengatur serangan, lalu satu dari empat pemain yang tersisa sebagai bek penembak, dan seterusnya.  Ini memberi kita <m>5\cdot 4\cdot 3\cdot 2\cdot 1 = 5!</m> cara untuk menyusun para pemain.  Jadi, jumlah seluruh cara memilih lima pemain untuk lima posisi adalah <me>\binom{12}{5}\cdot 5! = 792\cdot 120 = 95,040</me>.
+			</p>
+			<p>
+				Tunggu. Kita sebenarnya dapat memperoleh bilangan tersebut secara langsung.  Tanpa memilih kelima pemain terlebih dahulu, kita memiliki 12 pilihan untuk pengatur serangan, lalu 11 pilihan untuk bek penembak, dan seterusnya.  Jadi, jumlah seluruh cara memilih lima pemain untuk lima posisi hanyalah permutasi <me>P(12,5) = 12\cdot 11\cdot 10\cdot 9\cdot 8 = 95,040</me>.  Syukurlah jawabannya sama!
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		Contoh di atas menggambarkan cara kedua untuk menghitung banyaknya permutasi-<m>k</m> dari <m>n</m> elemen: pertama pilih <m>k</m> elemen yang akan berada dalam permutasi, lalu hitung banyaknya cara menyusunnya. Setelah memilih himpunan yang terdiri atas <m>k</m> objek, kita mengetahui bahwa terdapat <m>k!</m> cara untuk menyusun (mempermutasikan) objek-objek tersebut. Namun, bagaimana cara memilih <m>k</m> objek dari <m>n</m> objek? Anda memiliki <m>n</m> objek dan perlu <em>memilih</em> <m>k</m> di antaranya. Anda dapat melakukannya dengan <m>\binom{n}{k}</m> cara.  
+	</p>
+	
+	<p>
+		Dengan menggunakan prinsip perkalian untuk menggabungkan kedua langkah tersebut, kita memperoleh rumus lain untuk <m>P(n,k)</m>:
+		<me>
+			P(n,k) = \binom{n }{ k}\cdot k!
+		</me>.
+	</p>
+
+	<p>
+		Ini hasil yang SANGAT PENTING!
+	</p>
+	
+	<p>
+		Kita sudah memiliki rumus tertutup
+		untuk <m>P(n,k)</m>. Kita dapat menyubstitusikannya:
+		<me>
+			\frac{n!}{(n-k)!} = \binom{n}{k} \cdot k!
+		</me>.
+	</p>
+
+	<p>
+		Jika kemudian kita membagi kedua ruas
+		dengan <m>k!</m>, kita memperoleh rumus tertutup untuk <m>\binom{n}{k}</m>.
+	</p>
+
+	<theorem>
+		<title>Rumus Tertutup untuk <m>\binom{n}{k}</m></title>
+		<idx><h>koefisien
+		binomial</h><h>rumus tertutup</h>
+		</idx>
+		<idx><h>kombinasi</h><h>rumus tertutup</h>
+		</idx>
+
+		<p>
+			<me>
+			\binom{n}{k} = \frac{n!}{(n-k)!k!} = \frac{n(n-1)(n-2)\cdots(n-(k-1))}{k(k-1)(k-2)\cdots 1}
+			</me>.
+		</p>
+	</theorem>
+
+	<p>
+		<idx><h>kombinasi</h><h>dibandingkan dengan permutasi</h>
+		</idx>
+		<idx><h>permutasi</h><h>dibandingkan dengan
+		kombinasi</h>
+		</idx> 
+		Nama lain untuk kumpulan objek yang dicacah oleh <m>\binom{n}{k}</m> adalah <term>kombinasi</term>.  Kita mengatakan bahwa <m>\binom{n}{k}</m> menghitung banyaknya kombinasi <m>k</m> elemen dari <m>n</m> elemen.  Kadang-kadang kita bahkan menggunakan notasi <m>C(n,k)</m> sebagai pengganti <m>\binom{n}{k}</m>.  
+	</p>
+	
+	<p>
+		Jelas bahwa kombinasi dan permutasi berkaitan sangat erat. Rumus untuk menghitung keduanya sangat mirip; hanya terdapat faktor tambahan <m>k!</m> dalam penyebut <m>\binom{n}{k}</m>.  Faktor tambahan <m>k!</m> ini memperhitungkan fakta bahwa <m>\binom{n}{k}</m> tidak membedakan berbagai urutan kemunculan <m>k</m> objek tersebut.  Kita hanya memilih <m>k</m> objek, bukan menyusunnya.  
+	</p>
+
+	<example>
+		<idx>
+		<h>
+		kombinasi</h>
+		<h>dibandingkan dengan permutasi</h>
+		</idx>
+		<idx>
+		<h>permutasi</h>
+		<h>dibandingkan dengan kombinasi</h>
+		</idx>
+
+		<statement>
+			<p>
+				Anda memutuskan untuk mengadakan jamuan makan malam.
+				Meskipun Anda sangat populer dan memiliki 14 teman berbeda,
+				kursi yang tersedia hanya cukup untuk mengundang 6 di antaranya.
+			</p>
+
+			<p>
+				<ol>
+					<li>
+						<p>
+							Berapa banyak pilihan untuk menentukan 6 teman yang akan diundang?
+						</p>
+					</li>
+
+					<li>
+						<p>
+							Bagaimana jika Anda tidak hanya perlu menentukan teman-teman yang akan diundang, tetapi juga tempat duduk mereka di sepanjang meja panjang? Berapa banyak pilihan yang Anda miliki sekarang?
+						</p>
+					</li>
+				</ol>
+			</p>
+		</statement>
+
+		<solution>
+			<p>
+				<ol>
+					<li>
+						<p>
+							Anda cukup memilih 6 teman dari kelompok berisi 14 orang. Ini dapat dilakukan dengan <m>\binom{14}{6}</m> cara. Kita dapat memperoleh bilangan ini menggunakan segitiga Pascal atau rumus tertutup: <m>\frac{14!}{8!\cdot 6!} = 3003</m>.
+						</p>
+					</li>
+
+					<li>
+						<p>
+							Di sini Anda harus menghitung semua cara mempermutasikan 6 teman yang dipilih dari kelompok berisi 14 orang. Jadi, jawabannya adalah <m>P(14, 6)</m>, yang dapat dihitung sebagai <m>\frac{14!}{8!} = 2162160</m>.
+						</p>
+
+						<p>
+							Perhatikan bahwa kita dapat memandang masalah pencacahan ini sebagai pertanyaan tentang pencacahan fungsi: Berapa banyak fungsi injektif dari himpunan 6 kursi ke himpunan 14 teman Anda (fungsi-fungsi tersebut injektif karena satu kursi tidak dapat diberikan kepada dua teman sekaligus).
+						</p>
+					</li>
+				</ol>
+			</p>
+
+			<p>
+				Bagaimana hubungan antara bilangan-bilangan ini? Perhatikan bahwa <m>P(14,6)</m> <em>jauh</em> lebih besar daripada <m>\binom{14}{6}</m>.
+				Hal ini masuk akal. <m>\binom{14}{6}</m> memilih 6 teman, sedangkan <m>P(14,6)</m> memilih sekaligus menyusun keenam teman tersebut. Bahkan, kita dapat mengatakan secara tepat seberapa besar <m>P(14,6)</m> dibandingkan dengan banyaknya kombinasi. Dalam kedua masalah pencacahan, kita memilih 6 dari 14 teman. Untuk masalah pertama, kita berhenti di sana, pada 3003 cara. Namun, untuk masalah pencacahan kedua, masing-masing dari 3003 pilihan 6 teman dapat disusun dengan tepat <m>6!</m> cara. Jadi, sekarang kita memiliki <m>3003\cdot 6!</m> pilihan, dan nilainya tepat <m>2162160</m>.
+			</p>
+
+			<p>
+				Sebagai alternatif, pandanglah masalah pertama dengan cara lain. Kita ingin memilih 6 dari 14 teman, tetapi kita tidak memedulikan urutan pemilihannya. Untuk memilih 6 dari 14 teman, kita mungkin mencoba perhitungan berikut: <me> 14 \cdot 13 \cdot 12 \cdot 11 \cdot 10 \cdot 9 </me>.
+			</p>
+
+			<p>
+				Dugaan ini wajar, karena kita memiliki 14 pilihan untuk tamu pertama, lalu 13 untuk tamu kedua, dan seterusnya. Namun, dugaan ini salah (sebenarnya, hasil kali tersebut tepat sama dengan <m>2162160 = P(14,6)</m>). Perhitungan itu membedakan urutan-urutan berbeda dalam mengundang para tamu. Untuk memperbaikinya, kita dapat membagi dengan banyaknya susunan berbeda dari 6 tamu (sehingga semua susunan ini dihitung sebagai satu hasil saja). Terdapat tepat <m>6!</m> cara untuk menyusun 6 tamu, sehingga jawaban yang benar untuk pertanyaan pertama adalah <me> \frac{14 \cdot 13 \cdot 12 \cdot 11\cdot 10 \cdot 9}{6!} </me>.
+			</p>
+
+			<p>
+				Perhatikan bahwa cara lain untuk menuliskannya adalah
+				<me>
+					\frac{14!}{8!\cdot 6!}
+				</me>.
+				yang sama dengan hasil awal kita.
+			</p>
+		</solution>
+	</example>
+	
+	<p>
+		Mungkin istilah <q>kombinasi</q> dapat menyesatkan.  Yang kita maksud bukan seperti kombinasi pada kunci kombinasi (yang jelas sangat bergantung pada urutan).  Perumpamaan yang lebih baik mungkin adalah kombinasi rasa <mdash /> Anda hanya perlu menentukan rasa mana yang akan dipadukan, bukan urutan memadukannya.
+	</p>
+
+	<p>
+		Jadi, bagaimana Anda mengetahui kapan harus menggunakan kombinasi dan kapan harus menggunakan permutasi?  
+	</p>
+
+<paragraphs>
+	<title>Apakah Urutan Berpengaruh?</title>
+	<p>
+		Hampir setiap sumber tentang kombinasi dan permutasi yang Anda baca akan menyampaikan suatu variasi dari pernyataan berikut.
+	</p>
+
+	<blockquote>
+		<p>
+			Gunakan permutasi ketika urutan berpengaruh, dan gunakan kombinasi ketika urutan tidak berpengaruh.
+		</p>
+	</blockquote>
+
+	<p>
+		Apa sebenarnya arti pernyataan ini? Dan mengapa pernyataan itu merupakan cara yang sangat buruk untuk membedakan kedua teknik pencacahan tersebut?  Mari kita selidiki melalui sebuah contoh.
+	</p>
+
+	<p>
+		Misalkan Anda mengusulkan permainan lotre baru.  Dalam permainan ini, lima bola bernomor akan dilontarkan secara acak dari mesin yang memuat bola bernomor 1 sampai 52.  Jika seorang pemain memilih dengan benar kelima angka yang keluar, ia memenangkan hadiah utama.
+	</p>
+
+	<p>
+		Tentu saja, kita ingin mengetahui peluang memenangkan permainan lotre ini, yang mengharuskan kita mengetahui berapa banyak hasil berbeda yang ada.  Bola-bola keluar dari mesin secara acak, sehingga salah satu hasilnya mungkin berupa bola-bola
+		<me>
+			26, 5, 42, 17, 33
+		</me>.
+		Jika Anda memegang tiket dengan angka <m>5, 17, 26, 33, 42</m>, apakah Anda berharap telah menang?  Kebanyakan permainan lotre akan menyatakan bahwa Anda menang, karena Anda memiliki angka-angka yang sama, hanya dalam urutan berbeda.
+	</p>
+
+	<p>
+		Dalam pengertian ini, <em>urutan</em> angka tidak berpengaruh.  Cara yang lebih baik untuk mengatakannya adalah bahwa <em>sembarang</em> urutan dari angka-angka yang sama dianggap sebagai hasil yang sama dan hanya dihitung sekali.  Jadi, sebenarnya kita menghitung <em>himpunan</em> yang terdiri atas lima angka, bukan <em>barisan</em> lima angka.  Setiap hasil merupakan suatu kombinasi, sehingga banyaknya hasil seharusnya <m>C(52,5) = \binom{52}{5}</m>.
+	</p>
+
+	<p>
+		Di sisi lain, jika kita harus memilih angka dalam urutan yang sama dengan urutan keluarnya dari mesin, sebenarnya kita mencocokkan suatu barisan angka dengan barisan angka lainnya.  Banyaknya barisan adalah <m>P(52,5)</m>.  Dalam kasus ini, kita akan mengatakan bahwa urutan berpengaruh.
+	</p>
+
+	<p>
+		Baik, sejauh ini semuanya berjalan lancar.  Namun, bagaimana dengan contoh berikut? 
+	</p>
+	
+	<example>
+		<statement>
+			<p>
+				Berapa banyak <q>kata</q> tiga huruf yang memenuhi ketentuan berikut? 
+				<ol>
+					<li>
+						<p>
+							huruf-hurufnya muncul dalam urutan alfabet?  
+						</p>
+					</li>
+					<li>
+						<p>
+							huruf-huruf dalam kata dapat muncul dalam urutan apa pun?
+						</p>
+					</li>
+				</ol>
+				
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Apakah <q>urutan berpengaruh</q> untuk pertanyaan pertama?  Dalam satu pengertian, tentu saja!  Kita hanya ingin menghitung kata yang huruf-hurufnya berada dalam urutan yang benar.  Namun, menurut pengertian baku urutan berpengaruh dalam kombinasi/permutasi, urutan tidak berpengaruh.  
+			</p>
+
+			<p>
+				Akan jauh lebih baik jika kita bertanya apakah setiap hasil seharusnya direpresentasikan sebagai himpunan huruf atau barisan huruf.  Memang benar bahwa kata merupakan barisan huruf, tetapi apakah kita menghitung semua barisan yang mungkin?  Tidak, hanya satu barisan untuk setiap himpunan huruf.  Nah, tepat, himpunan huruf.  Setiap hasil bersesuaian tepat dengan satu himpunan yang terdiri atas tiga huruf.  Kita mencacah himpunan, sehingga kita menghitung kombinasi.  Banyaknya hasil adalah <m>C(26,3) = \binom{26}{3}</m>.
+			</p>
+
+			<p>
+				Untuk pertanyaan kedua, tampaknya urutan seharusnya tidak berpengaruh.  Memang, urutan tidak berpengaruh bagi mesin yang mengeluarkan huruf-huruf tersebut, tetapi akan berpengaruh jika kita mencoba mencocokkan huruf-hurufnya.  Sebaiknya kita berpikir seperti ini: Apakah kita menghitung setiap barisan huruf yang mungkin?  Ya!  Jadi, hasil-hasil ini merupakan permutasi, dan banyaknya hasil adalah <m>P(26,3)</m>.
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		Penggunaan urutan lain yang dapat menyesatkan muncul ketika mencacah string bit.  Ingatlah bahwa string bit berpanjang <m>n</m> dan berbobot <m>k</m> adalah string yang terdiri atas <m>n</m> bit (0 dan 1), dengan <m>k</m> bit bernilai 1.  Sebagai contoh, string bit berpanjang 4 dan berbobot 2 adalah
+		<me>
+			1100, ~~ 1010, ~~ 1001, ~~ 0110, ~~ 0101, ~~ 0011
+		</me>.
+		Apakah urutan berpengaruh untuk string bit? Tentu saja!  Urutan adalah satu-satunya hal yang berpengaruh.  Semua string di atas memuat banyaknya 0 dan 1 yang tepat sama; string-string tersebut hanya dibedakan oleh urutan bitnya.
+	</p>
+
+	<p>
+		Meskipun demikian, banyaknya string bit berpanjang <m>n</m> dan berbobot <m>k</m> adalah <m>\binom{n}{k}</m> dan BUKAN permutasi.  Apa yang terjadi di sini?
+	</p>
+
+	<p>
+		Tidak ada yang keliru; kita hanya belum memikirkan objek yang tepat untuk mempertimbangkan urutannya.  Ketika kita <em>memilih</em> <m>k</m> dari <m>n</m> hal untuk suatu string bit, yang kita pilih adalah <em>posisi</em> (untuk diisi dengan 1, misalnya).  Urutan pemilihan posisi-posisi itu tidak berpengaruh; yang berpengaruh hanyalah himpunan posisi yang kita pilih.  Artinya, string bit 1001 merupakan hasil memilih posisi 1 dan 4 untuk diisi dengan 1.  Jika kita memilih posisi 4 lalu 1, kita akan memperoleh string bit yang sama.
+	</p>
+
+	<p>
+		Sebagai rangkuman, pertanyaan apakah urutan berpengaruh dapat menyesatkan kita ketika memutuskan antara kombinasi dan permutasi.  Sebagai gantinya, kita harus menentukan apakah hasil yang kita cacah merupakan himpunan atau barisan.  Jika kita mencacah himpunan, pikirkan kombinasi.  Jika kita mencacah barisan, pikirkan permutasi.
+	</p>
+</paragraphs>
+
+</subsection>
+
+<subsection xml:id="subsec-quotient-principle">
+	<title>Prinsip Hasil Bagi</title>
+	<p>
+		Kita memiliki dua cara untuk menuliskan hubungan numerik antara banyaknya kombinasi dan permutasi.  Dengan menggunakan prinsip perkalian, kita memperoleh,
+		<me>
+			P(n,k) = \binom{n}{k} \cdot k!
+		</me>
+		yang dapat ditulis ulang sebagai,
+		<me>
+			\binom{n}{k} = \frac{P(n,k)}{k!}
+		</me>.
+		Rumus kedua ini menunjukkan bahwa mungkin ada suatu <em>prinsip hasil bagi</em> yang dapat kita gunakan untuk membenarkannya.
+	</p>
+
+	<p>
+		Mari kita pikirkan arti pembagian.  Salah satu cara memandang soal pembagian <m>24 \div 6 = 4</m>, misalnya, adalah dengan mengatakan bahwa jika Anda memiliki 24 objek yang dibagi ke dalam kelompok berukuran 6, banyaknya kelompok adalah 4.<fn>Cara lain menafsirkan pernyataan ini adalah bahwa jika Anda membagi 24 objek ke dalam enam kelompok, setiap kelompok akan berukuran 4, tetapi penafsiran ini kurang berguna bagi apa yang akan kita lakukan.</fn>
+	</p>
+
+	<p>
+		Sekarang mari kita lihat semua permutasi-3 dari himpunan berukuran 4: sebagai contoh, semua cara untuk membuat kata 3 huruf menggunakan huruf <m>a, b, c, d</m>.  Kita mengetahui bahwa banyaknya kata semacam itu adalah <m>P(4,3) = 4\cdot 3 \cdot 2 = 24</m>.  Akan membantu jika kita benar-benar mendaftarkan semuanya.
+	</p>
+
+	<tabular>
+		<row>
+			<cell><m>abc</m></cell><cell><m>acb</m></cell><cell><m>bac</m></cell><cell><m>bca</m></cell><cell><m>cab</m></cell><cell><m>cba</m></cell>
+		</row>
+		<row>
+			<cell><m>abd</m></cell><cell><m>adb</m></cell><cell><m>bad</m></cell><cell><m>bda</m></cell><cell><m>dab</m></cell><cell><m>dba</m></cell>
+		</row>
+		<row>
+			<cell><m>acd</m></cell><cell><m>adc</m></cell><cell><m>cad</m></cell><cell><m>cda</m></cell><cell><m>dac</m></cell><cell><m>dca</m></cell>
+		</row>
+		<row>
+			<cell><m>bcd</m></cell><cell><m>bdc</m></cell><cell><m>cbd</m></cell><cell><m>cdb</m></cell><cell><m>dbc</m></cell><cell><m>dcb</m></cell>
+		</row>
+	</tabular>
+
+	<p>
+		Perhatikan baris pertama.  Apa kesamaan semua permutasi ini?  Permutasi-permutasi tersebut tepat merupakan permutasi yang menggunakan huruf <m>a, b, c</m> dalam urutan berbeda.  Tidak mengherankan bahwa terdapat 6 permutasi semacam ini, karena banyaknya cara menyusun tiga elemen adalah <m>3! = 6</m>.	Dengan cara serupa, baris kedua memuat 6 permutasi yang menggunakan huruf <m>a, b, d</m> dalam urutan berbeda, dan seterusnya. 
+	</p>
+
+	<p>
+		Intinya, jika kita hanya ingin menghitung banyaknya <em>himpunan</em> yang terdiri atas tiga dari empat huruf tersebut, setiap himpunan bersesuaian tepat dengan satu baris dalam tabel. Terdapat 24 elemen dalam tabel dan 6 elemen dalam setiap baris, sehingga harus ada <m>24 \div 6 = 4</m> baris.  Tentu saja, hal ini tidak mengejutkan karena <m>\binom{4}{3} = 4</m>.
+	</p>
+
+	<p>
+		Penjelasan yang lebih ketat secara matematis untuk fenomena ini menggunakan bahasa relasi ekuivalensi dan partisi dari <xref ref="sec_gt-relations"/>.  Kita mulai dengan permutasi, lalu mendefinisikan suatu <em>relasi ekuivalensi</em> pada permutasi-permutasi tersebut dengan menyatakan bahwa dua permutasi ekuivalen jika keduanya memuat tepat elemen-elemen yang sama.  Dari relasi ekuivalensi tersebut, kita memperoleh suatu <em>partisi</em> atas himpunan permutasi menjadi <em>kelas-kelas ekuivalensi</em>.  Kombinasi yang ingin kita cacah tepat merupakan kelas-kelas ekuivalensi tersebut.  Karena setiap kelas ekuivalensi berukuran sama, kita dapat menentukan banyaknya kelas dengan membagi banyaknya permutasi dengan ukuran setiap kelas.
+	</p>
+
+	<p>
+		Prinsip hasil bagi semacam ini juga berguna untuk menyelesaikan pertanyaan yang jawabannya tidak jelas berupa permutasi ataupun kombinasi.  
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Anda memutuskan untuk menghias tongkat sihir dengan pita perekat berbagai warna.  Tersedia 10 warna berbeda, dan Anda akan menggunakan lima di antaranya untuk membuat lima garis warna yang berbeda.  Berapa banyak desain tongkat berbeda yang mungkin?
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Upaya pertama untuk menyelesaikan masalah ini mungkin adalah memandang setiap hasil yang hendak kita cacah sebagai permutasi-5 dari 10 warna.  Ini akan memberi kita jawaban <m>P(10,5) = 10\cdot 9\cdot 8\cdot 7\cdot 6 = 30,240</m>.  Lalu mengapa jawaban ini tidak benar?  Mari mulai membuat daftar hasil-hasil yang mungkin.
+				<ol>
+					<li>
+						<p>
+							Merah, biru, hijau, kuning, jingga.
+						</p>
+					</li>
+					<li>
+						<p>
+							Merah, biru, hijau, kuning, ungu.
+						</p>
+					</li>
+					<li>
+						<p>
+							Biru, hijau, merah, kuning, jingga.
+						</p>
+					</li>
+					<li>
+						<p>
+							Jingga, kuning, hijau, biru, merah.
+						</p>
+					</li>
+					<li>
+						<p>
+							dan seterusnya.
+						</p>
+					</li>
+				</ol>
+				Saat mulai membuat daftar ini, mungkin kita bertanya apakah merah, merah, biru, biru, merah seharusnya masuk dalam daftar, lalu menyadari bahwa susunan tersebut tidak boleh masuk.  Hal lain yang mungkin kita pertimbangkan adalah apakah butir 1 dan 3 benar-benar berbeda.  Keduanya memang berbeda, karena satu tongkat memiliki merah sebagai warna terluar, sedangkan yang lain tidak.  
+			</p>
+
+			<p>
+				Namun, bagaimana dengan butir 1 dan 4?  Keduanya memiliki lima warna yang sama, tetapi dalam urutan berbeda.  Namun, jika Anda memutar tongkat sihir seperti yang lazim dilakukan pesulap, tongkat 1 dapat dengan mudah tampak seperti tongkat 4.  Aha!  Kita melihat bahwa setiap tongkat dihitung tepat dua kali dalam daftar permutasi kita: dua permutasi ekuivalen jika keduanya hanya merupakan <em>kebalikan urutan</em> satu sama lain.	
+			</p>
+
+			<p>
+				Karena kita dapat mengelompokkan permutasi ke dalam kelompok berukuran 2 dan setiap kelompok bersesuaian dengan satu tongkat, kita melihat bahwa jawaban yang benar adalah,
+				<me>
+					\frac{P(10,5)}{2} = \frac{10\cdot 9\cdot 8\cdot 7\cdot 6}{2} = 15,120
+				</me>.
+				Tara!
+			</p>
+		</solution>
+	</example>
+</subsection>
+
+	<reading-questions xml:id="rqs-counting-combperm">
+	<exercise label="rq-counting-combperm-2">
+		<statement>
+			<p>
+				Benar atau salah: Banyaknya barisan dua digit berbeda dari 0–9 adalah <em>dua kali</em> banyaknya himpunan dua digit berbeda dari 0–9.
+				Jelaskan secara singkat.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+
+	<exercise label="rq-counting-combperm-3">
+		<statement>
+			<p>
+				Benar atau salah: Banyaknya barisan tiga digit berbeda dari 0–9 adalah <em>3 kali</em> banyaknya himpunan tiga digit berbeda dari 0–9.
+				Jelaskan secara singkat.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+
+	<exercise label="rq-counting-combperm-q" component="runestone">
+		<statement>
+			<p>
+				Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang
+				isi bagian ini yang membuat Anda ingin tahu lebih lanjut.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+	</reading-questions>
+	<xi:include href="practice/counting-combperm.ptx"/>
+	<xi:include href="exercises/counting-combperm.ptx"/>
+</section>

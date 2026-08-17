@@ -1,0 +1,59 @@
+
+## DBsubject(Graph theory)
+## DBchapter(Trees)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.2)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'trees','forest','exploration')
+
+##############################################################
+#  Initialization
+##############################################################
+
+DOCUMENT();      
+
+loadMacros(
+    "PGstandard.pl",
+    "MathObjects.pl",
+    "PGML.pl",
+);
+
+TEXT(beginproblem());
+
+##############################################################
+#  Problem Setup
+##############################################################
+
+Context("Numeric");
+
+$v = random(20,50,1);
+$comp = random(1,10);
+$e = $v-$comp;
+
+$ans = $comp;
+
+##############################################################
+#  Text
+##############################################################
+
+
+BEGIN_PGML
+Sebuah hutan memiliki [$v] simpul dan [$e] sisi. Berapa banyak komponen terhubung yang dimiliki graf tersebut?
+
+[_________]{$ans}
+
+END_PGML
+
+
+##############################################################
+#  Answers and Solutions
+##############################################################
+
+ENDDOCUMENT();

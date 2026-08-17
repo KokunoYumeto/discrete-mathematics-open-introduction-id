@@ -1,0 +1,1122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_seq_intro">
+  <title>Mendeskripsikan Barisan</title>
+
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menggunakan notasi yang tepat untuk menyatakan suatu barisan.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menjelaskan perbedaan antara rumus tertutup dan definisi rekursif untuk suatu barisan.
+				</p>
+			</li> 
+			<li>
+				<p>
+					Menentukan definisi rekursif suatu barisan berdasarkan deskripsinya.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	
+
+  <subsection xml:id="subsec-preview">
+    <title>Pratinjau Bagian</title>
+
+    <investigation>
+      <idx><h>Hanoi</h></idx>
+      <idx><h>Menara Hanoi</h></idx>
+      <idx><h>teka-teki</h><h>Menara Hanoi</h></idx>
+      <p>
+        Menurut legenda, terdapat sebuah biara di Hanoi dengan aula besar yang berisi tiga tiang tinggi.
+        Pada tiang pertama tersusun 64 cakram raksasa (atau cincin pipih), semuanya berbeda ukuran, dari yang terbesar hingga yang terkecil.
+        Selama bergenerasi-generasi, para rahib di biara itu memindahkan cakram-cakram tersebut dalam upaya memindahkan seluruh tumpukan ke tiang ketiga.
+        Namun, karena ukuran cakram-cakram itu, para rahib hanya dapat memindahkan satu cakram setiap kali.
+        Setiap cakram harus diletakkan pada salah satu tiang sebelum cakram berikutnya dipindahkan.
+        Selain itu, karena cakram-cakram tersebut begitu berat dan rapuh, para rahib tidak boleh meletakkan cakram yang lebih besar di atas cakram yang lebih kecil.
+        Ketika para rahib akhirnya menyelesaikan tugas mereka, dunia akan berakhir.
+      </p>
+
+      
+      <p>
+        Tugas Anda: Tentukan berapa lama lagi sebelum kita perlu mulai mencemaskan akhir dunia.
+      </p>
+    </investigation>
+
+    <p>
+      Teka-teki ini disebut <em>Menara Hanoi</em>.
+      <idx><h>Menara Hanoi</h></idx>
+      Tugas Anda adalah menentukan jumlah minimum langkah untuk menyelesaikan teka-teki tersebut.
+      Ini tentu terdengar seperti masalah pencacahan.
+      Mungkin Anda sudah mempunyai jawabannya? Jika belum, apa lagi yang dapat kita coba?
+    </p>
+
+    <p>
+      Jawaban teka-teki ini bergantung pada banyaknya cakram yang perlu dipindahkan.
+      Kita dapat menjawabnya terlebih dahulu untuk 1 cakram, lalu 2, kemudian 3, dan seterusnya.
+      Jika semua jawaban untuk setiap banyak cakram kita daftarkan, kita memperoleh suatu <term>barisan</term> bilangan.
+      Suku ke-<m>n</m> dalam barisan tersebut merupakan jawaban atas pertanyaan, <q>Berapa jumlah minimum langkah yang diperlukan untuk menyelesaikan teka-teki Menara Hanoi dengan <m>n</m> cakram?</q> 
+    </p>
+
+    <p>
+      Cobalah. Tentukan jumlah minimum langkah yang diperlukan untuk memindahkan tumpukan <m>n</m> cakram ke tiang lain untuk berbagai nilai <m>n</m>.
+    </p>
+
+    <figure xml:id="interactive-hanoi">
+      <caption>Teka-teki Menara Hanoi.</caption>
+      <interactive geogebra="rT5MXG9Q" aspect="3:2" component="interactive"/>
+      <image width="50%" component="static">
+        <shortdescription>Teka-teki Menara Hanoi</shortdescription>
+        <latex-image>
+        
+          \begin{tikzpicture}
+    % Define the positions of the three pillars
+    \coordinate (A) at (1,0);
+    \coordinate (B) at (3,0);
+    \coordinate (C) at (5,0);
+
+    % Draw the pillars
+    \draw[thick, fill=brown] (A) ++(-.1,0) rectangle ++(.2,2);
+    \draw[thick, fill=brown] (B) ++(-.1,0) rectangle ++(.2,2);
+    \draw[thick, fill=brown] (C) ++(-.1,0) rectangle ++(.2,2);
+
+    % Draw the base
+    \draw[thick, fill=brown] (-.5,-0.25) rectangle (6.5,0);
+
+    % Draw the disks on the left pillar
+    \foreach \y/\width in {0/2, .5/1.5, 1/1} {
+        \draw[fill=blue!50] (A) ++(-\width/2,\y) rectangle ++(\width,0.5);
+    }
+\end{tikzpicture}
+        </latex-image>
+      </image>
+    </figure>
+      
+    <p>
+      Anda mungkin bertanya-tanya mengapa kita membuat barisan semacam itu alih-alih langsung menjawab pertanyaannya.
+      Dengan mengamati bagaimana barisan bilangan itu tumbuh, kita memperoleh pemahaman yang lebih mendalam tentang masalahnya.
+      Jumlah langkah yang diperlukan untuk sedikit cakram mudah dihitung.
+      Setelah itu, kita dapat mencari pola pada beberapa suku pertama barisan tersebut.
+      Pola ini diharapkan menunjukkan cara menentukan suku ke-<m>n</m> barisan, yang merupakan jawaban atas pertanyaan kita.
+      Tentu saja, kita juga perlu memverifikasi bahwa pola yang kita duga benar dan bahwa pola tersebut benar-benar menghasilkan suku ke-<m>n</m> yang dimaksud. Namun, mustahil membuktikan bahwa suatu rumus benar jika kita belum mempunyai rumus yang akan dibuktikan.
+    </p>
+
+    <p>
+      Pada bagian ini, kita akan mempelajari berbagai cara menyatakan barisan bilangan serta dua jenis rumus yang dapat digunakan untuk mendeskripsikan barisan. Kita juga akan melihat bahwa barisan merupakan objek matematika yang menarik untuk dipelajari tersendiri.
+    </p>
+
+    <worksheet xml:id="PA-seq-basic">
+      <title>Kegiatan Pratinjau</title>
+      
+      
+      <introduction>
+        <p>
+          Mari mengenal barisan yang muncul dari teka-teki Menara Hanoi. <span component="interactive">Gunakan <xref ref="interactive-hanoi"/> untuk menjawab pertanyaan-pertanyaan berikut.</span>
+        </p>
+      </introduction>
+      <exercise label="pa-seq-basics">
+        <webwork>
+          <pg-code>
+            Context("Numeric")->variables->are(n=>"Real");
+            parserFunction(a => "cos(pi^n)+e");
+            $an = Formula("2 a(n-1) + 1");
+          </pg-code>
+          
+          <task>
+            <statement>
+              <p>
+                Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 2 cakram ke tiang lain?
+              </p>
+
+              <p>
+                <var name="3" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 3 cakram ke tiang lain?
+              </p>
+              <p>
+                <var name="7" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 4 cakram ke tiang lain?
+              </p>
+              <p>
+                <var name="15" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Untuk menentukan jumlah minimum langkah yang diperlukan untuk memindahkan 5 cakram ke tiang lain, mari kaitkan tugas ini dengan tugas memindahkan 4 cakram. Berapa langkah yang diperlukan untuk masing-masing tugas berikut?
+                <ol>
+                  <li>
+                    <p>
+                      Pindahkan 4 cakram terkecil ke tiang kedua: <var name="15" width="5"/> langkah.
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      Pindahkan cakram terbesar ke tiang ketiga: <var name="1" width="5"/> langkah.
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      Pindahkan 4 cakram terkecil ke tiang ketiga (di atas cakram terbesar): <var name="15" width="5"/> langkah.
+                    </p>
+                  </li>
+                </ol>
+              </p>
+              <p>
+                Jadi, jumlah minimum langkah yang diperlukan untuk memindahkan lima cakram adalah: <var name="31" width="5"/>
+              </p>
+            </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Generalisasikan pengamatan terakhir. Misalkan <m>a_n</m> menyatakan jumlah minimum langkah yang diperlukan untuk memindahkan <m>n</m> cakram dari tiang awal ke tiang lain. Dengan demikian, <m>a_{n-1}</m> menyatakan jumlah langkah yang diperlukan untuk memindahkan <m>n-1</m> cakram ke tiang lain.
+                </p>
+                <p>
+                  Berikan rumus untuk <m>a_{n}</m> berdasarkan <m>a_{n-1}</m>. 
+                </p>
+                <p component="interactive">
+                  <m>a_n = </m><var name="$an" width="20"/>.
+                </p>
+                <instruction>
+                  Masukkan <c>a(n-1)</c> untuk <m>a_{n-1}</m>.
+                </instruction>
+              </statement>
+            </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+
+  <subsection xml:id="subsec-formulas-for-sequences">
+    <title>Barisan dan Rumus</title>
+
+
+    <p>
+      Suatu <term>barisan</term>
+      <idx> <h>barisan</h> </idx>
+      hanyalah daftar bilangan yang terurut.
+      Berbeda dengan suatu <em>himpunan</em> bilangan, urutan bilangan dalam barisan merupakan ciri penting barisan tersebut.
+      Oleh karena itu, ketika kita menggunakan variabel untuk menyatakan suku-suku suatu barisan, bentuknya akan seperti ini:
+      <me>
+        a_0, a_1, a_2, a_3, \ldots
+      </me>.
+      Untuk merujuk pada <em>seluruh</em> barisan sekaligus, kita akan menulis <m>(a_n)_{n\in\N}</m> atau <m>(a_n)_{n\ge 0}</m>, atau kadang-kadang, jika tidak terlalu cermat, cukup <m>(a_n)</m> (dalam hal ini kita menganggap barisan dimulai dengan <m>a_0</m>).
+      <idx> <h>barisan</h> <h>notasi untuk</h> </idx>
+      <notation>
+        <usage> <m>(a_n)_{n \in \N}</m> </usage>
+        <description>
+          barisan <m>a_0, a_1, a_2, \ldots</m>
+        </description>
+      </notation>
+    </p>
+
+    <p>
+      Kita dapat mengganti <m>a</m> dengan huruf lain, dan kadang-kadang kita menghilangkan <m>a_0</m> sehingga barisan dimulai dengan <m>a_1</m>. Dalam hal itu, kita menggunakan <m>(a_n)_{n \ge 1}</m> untuk merujuk pada barisan secara keseluruhan.
+      Bilangan-bilangan pada subskrip disebut <term>indeks</term> (bentuk tunggalnya juga <term>indeks</term>).
+    </p>
+
+    <p>
+      <idx> <h>barisan</h> <h>sebagai fungsi</h> </idx>
+      Meskipun kita sering menganggap barisan hanya sebagai daftar bilangan terurut, barisan sebenarnya merupakan salah satu jenis fungsi.
+      Secara khusus, barisan <m>(a_n)_{n\ge 0}</m> adalah fungsi dengan domain <m>\N</m>, dengan <m>a_n</m> sebagai citra bilangan asli <m>n</m>.
+      Kelak kita akan memanipulasi barisan dengan cara yang hampir sama seperti Anda memanipulasi fungsi dalam aljabar atau kalkulus.
+      Kita dapat menggeser suatu barisan ke atas atau ke bawah, menjumlahkan dua barisan, atau menanyakan laju perubahan suatu barisan.
+      Semua ini dilakukan persis seperti pada fungsi.
+    </p>
+
+    <p>
+      Meskipun definisi matematis yang ketat tetap perlu diingat, kita sering mendeskripsikan barisan dengan menuliskan beberapa suku pertamanya.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Dapatkah Anda menentukan suku berikutnya dalam barisan-barisan berikut?
+        </p>
+
+        <p>
+          <ol cols="2">
+            <li>
+              <m>7,7,7,7,7, \ldots</m>
+            </li>
+
+            <li>
+              <m>3, -3, 3, -3, 3, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 5, 2, 10, 3, 15, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 2, 4, 8, 16, 32, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 4, 9, 16, 25, 36, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 2, 3, 5, 8, 13, 21, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 3, 6, 10, 15, 21, \ldots</m>
+            </li>
+
+            <li>
+              <m>2, 3, 5, 7, 11, 13, \ldots</m>
+            </li>
+
+            <li>
+              <m>3, 2, 1, 0, -1, \ldots</m>
+            </li>
+
+            <li>
+              <m>1, 1, 2, 6, \ldots</m>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Tidak, Anda tidak dapat menentukannya.
+        </p>
+        
+        <p>
+          Anda mungkin menduga bahwa suku-suku berikutnya adalah:
+          <ol cols="5">
+            <li>
+              <m>7</m>
+            </li>
+
+            <li>
+              <m>-3</m>
+            </li>
+
+            <li>
+              <m>4</m>
+            </li>
+
+            <li>
+              <p>
+                64
+              </p>
+            </li>
+
+            <li>
+              <p>
+                49
+              </p>
+            </li>
+
+            <li>
+              <p>
+                34
+              </p>
+            </li>
+
+            <li>
+              <p>
+                28
+              </p>
+            </li>
+
+            <li>
+              <p>
+                17
+              </p>
+            </li>
+
+            <li>
+              <m>-2</m>
+            </li>
+
+            <li>
+              <m>24</m>
+            </li>
+          </ol>
+        </p>
+
+        <p>
+          Memang, itulah suku-suku berikutnya dari barisan yang saya bayangkan ketika menyusun contoh ini, tetapi tidak ada cara untuk memastikan bahwa jawaban tersebut benar.
+        </p>
+
+        <p>
+          Meskipun demikian, kita akan sering melakukan hal ini.
+          Jika beberapa suku pertama suatu barisan diberikan, kita dapat mengamati pola barisan tersebut untuk menduga suku-suku berikutnya.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Karena berapa pun banyaknya suku awal tidak cukup untuk memastikan barisan mana yang sedang kita hadapi, kita memerlukan cara lain untuk menentukan suatu barisan.
+      Kita akan mempertimbangkan dua cara utama berikut:
+    </p>
+
+    <definition>
+      <title>Rumus tertutup</title>
+      <statement>
+      <p>
+        Suatu <term>rumus tertutup</term>
+        <idx> <h>rumus tertutup</h> </idx>
+        <idx> <h>barisan</h> <h>rumus tertutup untuk</h> </idx>
+        bagi barisan <m>(a_n)_{n\in\N}</m> adalah rumus untuk <m>a_n</m> yang menggunakan sejumlah berhingga operasi pada <m>n</m>, dengan banyak operasi yang tetap.
+        Inilah yang biasanya Anda anggap sebagai rumus dalam <m>n</m>, seolah-olah Anda mendefinisikan fungsi dalam <m>n</m> (karena memang itulah yang Anda lakukan).
+      </p>
+    </statement>
+    </definition>
+
+    <definition>
+      <title>Definisi rekursif</title>
+      <statement>
+      <p>
+        Suatu <term>definisi rekursif</term>
+        <idx> <h>definisi rekursif</h> </idx>
+        <idx> <h>barisan</h> <h>definisi rekursif untuk</h> </idx>
+        <idx> <h>barisan</h> <h>definisi induktif untuk</h> </idx>
+        (kadang-kadang disebut <term>definisi induktif</term>) untuk barisan <m>(a_n)_{n\in\N}</m> terdiri atas sebuah <term>relasi rekurensi</term>
+        <idx> <h>relasi rekurensi</h> </idx>
+        : persamaan yang mengaitkan suatu suku barisan dengan suku-suku sebelumnya (suku dengan indeks lebih kecil), serta suatu <term>syarat awal</term>:
+        <idx> <h>syarat awal</h> </idx>
+        daftar beberapa suku barisan (banyaknya satu lebih sedikit daripada banyak suku yang muncul dalam relasi rekurensi).
+      </p>
+    </statement>
+    </definition>
+
+    <p>
+      Gagasan ini lebih mudah dipahami melalui sebuah contoh:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berikut beberapa rumus tertutup untuk barisan:
+          <idx> <h>barisan</h> <h>rumus tertutup untuk</h> </idx>
+          <ul>
+            <li>
+              <m>a_n = n^2</m>.
+            </li>
+
+            <li>
+              <m>\d a_n = \frac{n(n+1)}{2}</m>.
+            </li>
+
+            <li>
+              <m>\d a_n = \frac{\left(\frac{1 + \sqrt 5}{2}\right)^n - \left(\frac{1 - \sqrt 5}{2}\right)^{n}}{\sqrt{5}}</m>.
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          Perhatikan bahwa pada setiap rumus, jika <m>n</m> diberikan, Anda dapat menghitung <m>a_n</m> secara langsung: cukup substitusikan <m>n</m>.
+          Sebagai contoh, untuk menentukan <m>a_3</m> pada barisan kedua, cukup hitung <m>a_3 = \frac{3(3+1)}{2} = 6</m>.
+        </p>
+
+        <p>
+          Berikut beberapa definisi rekursif untuk barisan:
+          <idx> <h>barisan</h> <h>definisi rekursif untuk</h> </idx>
+          <ul>
+            <li>
+              <m>a_n = 2a_{n-1}</m> dengan <m>a_0 = 1</m>.
+            </li>
+
+            <li>
+              <m>a_n = 2a_{n-1}</m> dengan <m>a_0 = 27</m>.
+            </li>
+
+            <li>
+              <m>a_n = a_{n-1} + a_{n-2}</m> dengan <m>a_0 = 0</m> dan <m>a_1 = 1</m>.
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          Dalam rumus-rumus ini, jika <m>n</m> diberikan, Anda tidak dapat menghitung <m>a_n</m> secara langsung; terlebih dahulu Anda perlu menentukan <m>a_{n-1}</m> (atau <m>a_{n-1}</m> dan <m>a_{n-2}</m>).
+          Pada barisan kedua, untuk menentukan <m>a_3</m> Anda perlu menghitung <m>2a_2</m>, tetapi untuk menentukan <m>a_2 = 2a_1</m> kita perlu mengetahui <m>a_1 = 2a_0</m>.
+          Nilai ini kita ketahui, sehingga kita dapat menelusuri persamaan-persamaan tersebut untuk memperoleh <m>a_1 = 54</m>, <m>a_2 = 108</m>, dan akhirnya <m>a_3 = 216</m>.
+          <idx> <h>barisan Fibonacci</h> </idx>
+        </p>
+      </statement>
+    </example>
+
+    <p>
+      Anda mungkin bertanya-tanya mengapa kita perlu menggunakan definisi rekursif untuk barisan.
+      Lagi pula, menentukan <m>a_n</m> dengan definisi rekursif lebih sulit daripada dengan rumus tertutup.
+      Hal itu benar, tetapi menentukan rumus tertutup suatu barisan juga lebih sulit daripada menentukan definisi rekursifnya.
+      Jadi, untuk memperoleh rumus tertutup yang berguna, kita dapat terlebih dahulu menentukan definisi rekursif, lalu menggunakannya untuk menentukan rumus tertutup.
+    </p>
+
+    <example xml:id="eg-rice">
+      <statement>
+        <p>
+          Karena Anda berhasil mengalahkan naga jahat, sang raja menjanjikan hadiah satu butir beras pada hari pertama, lalu dua kali banyaknya butir pada hari sebelumnya untuk setiap hari berikutnya sampai akhir bulan.  
+        </p>
+
+        <p>
+          Agar tidak tertipu, Anda menawar hingga sang raja juga setuju menambahkan satu butir beras lagi setiap hari.
+        </p>
+
+        <p>
+          Berapa butir beras yang akan Anda terima pada hari ke-30?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita dapat menuliskan beberapa suku pertama barisan <m>(a_n)_{n \ge 1}</m> yang menyatakan banyaknya butir beras yang Anda terima pada hari ke-<m>n</m>. Kita memperoleh
+          <me>
+            1, 3, 7, 15, \ldots
+          </me>,
+          sebab, misalnya, pada hari ke-4, banyaknya butir beras pada hari ke-3 (ketujuh butir itu) digandakan lalu ditambah 1 sehingga menjadi 15. Pada hari berikutnya Anda akan menerima <m>2 \cdot 15 + 1 = 31</m> butir.
+        </p>
+
+        <p>
+          Dengan menghitung nilai-nilai tersebut, kita segera melihat relasi rekurensinya:
+          <me>
+            a_n = 2a_{n-1} + 1
+          </me>.
+          Hal ini sesuai dengan masalah yang dimodelkan oleh barisan: setiap hari kita menggandakan banyaknya butir, lalu menambahkan 1. Relasi rekurensinya dapat langsung dibaca dari masalah tersebut.
+        </p>
+
+        <p>
+          Pertanyaan semula menanyakan <m>a_{30}</m>. Kita dapat menentukannya dengan relasi rekurensi, tetapi kita harus terlebih dahulu menentukan <m>a_{29}</m>; untuk itu kita memerlukan <m>a_{28}</m>, yang terlebih dahulu memerlukan <m>a_{27}</m>, dan seterusnya. Kita tentu dapat menelusurinya hingga <m>a_4</m>, yang telah kita peroleh, tetapi pekerjaan itu sangat panjang.
+        </p>
+
+        <p>
+          Akan jauh lebih mudah jika kita mempunyai rumus tertutup. Jika kita dapat <em>menyelesaikan relasi rekurensi</em> dan menemukan rumus tertutup tersebut, kita cukup menyubstitusikan <m>30</m> untuk <m>n</m>.
+        </p>
+
+        <p>
+          Mari menduga. Barisan ini tampak dekat dengan <m>2, 4, 8, 16,\ldots</m>, yang memiliki rumus tertutup <m>2^n</m>. Setiap suku barisan itu satu lebih besar daripada suku barisan kita, sehingga kita dapat menduga bahwa <me>a_n = 2^n - 1</me>. Perlu ditegaskan bahwa saat ini kita belum mempunyai alasan kuat untuk percaya bahwa dugaan ini benar, tetapi mungkin alasan itu akan kita peroleh nanti dalam bab ini. Namun, jika dugaan tersebut <em>memang</em> benar, masalah kita selesai (dan kita pasti sudah sangat bosan dengan beras):
+          <me>
+            a_{30} = 2^{30} - 1 = 1,073,741,823
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Ini bukan berarti definisi rekursif tidak berguna untuk menentukan <m>a_n</m>.
+      Jika suatu definisi rekursif diberikan, Anda selalu dapat menghitung <m>a_n</m>; hanya saja prosesnya mungkin memerlukan waktu.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan <m>a_6</m> dalam barisan yang didefinisikan oleh <m>a_n = 2a_{n-1} - a_{n-2}</m> dengan <m>a_0 = 3</m> dan <m>a_1 = 4</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita mengetahui bahwa <m>a_6 = 2a_5 - a_4</m>.
+          Jadi, untuk menentukan <m>a_6</m>, kita perlu menentukan <m>a_5</m> dan <m>a_4</m>.
+          Kita mempunyai
+          <me>
+            a_5 = 2a_4 - a_3 \qquad \text{dan} \qquad a_4 = 2a_3 - a_2
+          </me>,
+          sehingga kita hanya perlu menentukan <m>a_3</m> dan <m>a_2</m>.
+          Tentu saja,
+          <me>
+            a_3 = 2a_2 - a_1 \qquad \text{dan} \qquad a_2 = 2a_1 - a_0
+          </me>,
+          sehingga kita hanya perlu menentukan <m>a_1</m> dan <m>a_0</m>.
+          Kedua nilai ini diberikan.
+          Dengan demikian,
+          <md>
+            <mrow>a_0 \amp = 3</mrow>
+            <mrow>a_1 \amp = 4</mrow>
+            <mrow>a_2 \amp = 2\cdot 4 - 3 = 5</mrow>
+            <mrow>a_3 \amp = 2\cdot 5 - 4 = 6</mrow>
+            <mrow>a_4 \amp = 2\cdot 6 - 5 = 7</mrow>
+            <mrow>a_5 \amp = 2\cdot 7 - 6 = 8</mrow>
+            <mrow>a_6 \amp = 2\cdot 8 - 7 = 9</mrow>
+          </md>.
+        </p>
+
+        <p>
+          Sekarang kita dapat menduga rumus tertutup untuk suku ke-<m>n</m> barisan tersebut: <m>a_n = n+3</m>.
+          Untuk memastikan bahwa rumus ini selalu berlaku, kita dapat menyubstitusikannya ke dalam relasi rekurensi:
+          <md>
+            <mrow>2a_{n-1} - a_{n-2} \amp = 2((n-1) + 3) - ((n-2) + 3)</mrow>
+            <mrow>\amp = 2n + 4 - n - 1</mrow>
+            <mrow>\amp = n + 3</mrow>
+            <mrow>\amp = a_n</mrow>
+          </md>.
+        </p>
+
+        <p>
+          Namun, hal itu belum cukup karena mungkin terdapat beberapa rumus tertutup yang memenuhi relasi rekurensi yang sama; kita juga harus memeriksa bahwa rumus tertutup kita sesuai dengan suku-suku awal barisan.
+          Karena <m>a_0 = 0 + 3 = 3</m> dan <m>a_1 = 1+3 = 4</m> merupakan syarat awal yang benar, kini kita dapat menyimpulkan bahwa rumus tertutup kita benar.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Menentukan rumus tertutup, atau bahkan definisi rekursif, untuk barisan bukanlah hal sepele.
+      Tidak ada satu metode tunggal untuk melakukannya.
+      Seperti ketika menghitung integral atau menyelesaikan persamaan diferensial, kita perlu mempunyai berbagai teknik yang dapat diterapkan, tetapi kadang-kadang memang tidak ada jawaban yang mudah.
+    </p>
+
+    <p>
+      Salah satu metode yang berguna ialah mengaitkan barisan yang diberikan dengan barisan lain yang rumus tertutupnya telah kita ketahui.
+      Untuk melakukannya, kita memerlukan beberapa <q>barisan yang dikenal</q> sebagai pembanding bagi barisan yang belum diketahui.
+      Berikut beberapa barisan yang sebaiknya Anda kenal.
+      Kita akan memverifikasi rumus-rumusnya pada bagian-bagian berikutnya.
+    </p>
+
+    <assemblage xml:id="assemblage-commonsequences">
+      <title>Barisan yang Umum</title>
+
+      <idx> <h>bilangan segitiga</h> </idx>
+      <idx> <h>bilangan kuadrat</h> </idx>
+      <idx> <h>pangkat 2</h> </idx>
+      <idx> <h>barisan Fibonacci</h> </idx>
+      <p>
+        <dl width="medium">
+        <li>
+          <title> <m>1, 4, 9, 16, 25, \ldots</m> </title>
+
+          <p>
+            <term>Bilangan kuadrat</term>.
+            Barisan <m>(s_n)_{n \ge 1}</m> memiliki rumus tertutup <m>s_n = n^2</m>
+          </p>
+        </li>
+
+        <li>
+          <title> <m>1, 3, 6, 10, 15, 21, \ldots</m> </title>
+
+          <p>
+            <term>Bilangan segitiga</term>.
+            Barisan <m>(T_n)_{n \ge 1}</m> memiliki rumus tertutup <m>T_n = \frac{n(n+1)}{2}</m>.
+            
+            <notation>
+              <usage> <m>T_n</m> </usage>
+              <description>
+                bilangan segitiga ke-<m>n</m>
+              </description>
+            </notation>
+          </p>
+          </li>
+
+        <li>
+          <title> <m>1, 2, 4, 8, 16, 32,\ldots</m> </title>
+
+          <p>
+            <term>Pangkat-pangkat 2</term>.
+            Barisan <m>(a_n)_{n \ge 0}</m> dengan rumus tertutup <m>a_n = 2^n</m>.
+          </p>
+        </li>
+
+        <li>
+          <title> <m>1, 1, 2, 3, 5, 8, 13, \ldots</m> </title>
+
+          <p>
+            <term>Bilangan Fibonacci</term> (atau barisan Fibonacci), yang didefinisikan secara rekursif oleh <m>F_n = F_{n-1} + F_{n-2}</m> dengan <m>F_1 = F_2 = 1</m>.
+          </p>
+        </li>
+        </dl>
+      </p>
+    </assemblage>
+
+    <example>
+      <statement>
+        <p>
+          Gunakan rumus <m>T_n = \frac{n(n+1)}{2}</m> dan <m>a_n = 2^n</m> untuk menentukan rumus tertutup yang sesuai dengan barisan-barisan berikut.
+          Anggap bahwa setiap suku pertama bersesuaian dengan <m>n=0</m>.
+          <ol>
+            <li>
+              <p>
+                <m>(b_n)</m>: <m>1, 2, 4, 7, 11, 16, 22, \ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(c_n)</m>: <m>3, 5, 9, 17, 33,\ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(d_n)</m>: <m>0, 2, 6, 12, 20, 30, 42,\ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(e_n)</m>: <m>3, 6, 10, 15, 21, 28, \ldots</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(f_n)</m>: <m>0, 1, 3, 7, 15, 31, \ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(g_n)</m> <m>3, 6, 12, 24, 48, \ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(h_n)</m>: <m>6, 10, 18, 34, 66, \ldots </m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(j_n)</m>: <m>15, 33, 57, 87, 123, \ldots</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <idx> <h>bilangan segitiga</h> </idx>
+          <idx> <h>pangkat 2</h> </idx>
+          Kita ingin membandingkan barisan-barisan ini dengan bilangan segitiga <m>(0, 1, 3, 6, 10, 15, 21,\ldots)</m> ketika dimulai dengan <m>n=0</m>, serta dengan pangkat-pangkat 2: <m>(1, 2, 4, 8, 16, \ldots)</m>.
+          <ol>
+            <li>
+              <p>
+                <m>(1, 2, 4, 7, 11, 16, 22, \ldots)</m>. Perhatikan bahwa jika 1 dikurangkan dari setiap suku, kita memperoleh barisan <m>(T_n)</m>. Jadi, <m>b_n = T_n + 1</m>. Dengan demikian, rumus tertutupnya adalah <m>b_n = \frac{n(n+1)}{2} + 1</m>. Pemeriksaan singkat untuk beberapa nilai awal <m>n</m> menegaskan bahwa rumus ini benar.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(3, 5, 9, 17, 33, \ldots )</m>. Setiap suku dalam barisan ini satu lebih besar daripada suatu pangkat 2, sehingga kita mungkin menduga rumus tertutupnya adalah <m>c_n = a_n+1 = 2^n + 1</m>. Namun, jika dicoba, kita memperoleh <m>c_0 = 2^0 + 1 = 2</m> dan <m>c_1 = 2^1 + 1 = 3</m>. Hasilnya meleset karena indeksnya bergeser. Yang sebenarnya kita perlukan adalah <m>c_n = a_{n+1}+1</m>, sehingga <m>c_n = 2^{n+1} + 1</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                (<m>0, 2, 6, 12, 20, 30, 42,\ldots </m>).
+                Perhatikan bahwa semua suku ini genap.
+                Apa yang terjadi jika kita mengeluarkan faktor 2? Kita memperoleh <m>(T_n)</m>! Lebih tepatnya, <m>d_n/2 = T_n</m>, sehingga barisan ini mempunyai rumus tertutup <m>d_n = n(n+1)</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(3, 6, 10, 15, 21, 28, \ldots)</m>. Semua suku ini merupakan bilangan segitiga. Namun, kita memulai dengan 3 sebagai suku awal, bukan sebagai suku ketiga. Jadi, jika kita dapat menyubstitusikan 2 alih-alih 0 ke dalam rumus <m>T_n</m>, persoalannya selesai. Oleh karena itu, rumus tertutupnya adalah <m>e_n = \frac{(n+2)(n+3)}{2}</m> (dengan <m>n+3</m> berasal dari <m>(n+2)+1</m>). Jika barisan dipandang sebagai fungsi, kita melakukan pergeseran horizontal sebesar 2: <m>e_n = T_{n+2}</m>, yang menyebabkan grafik bergeser 2 satuan ke kiri.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(0, 1, 3, 7, 15, 31, \ldots )</m>. Coba tambahkan 1 pada setiap suku; kita memperoleh pangkat-pangkat 2. Anda mungkin menduga hal ini karena setiap suku sedikit lebih besar daripada dua kali suku sebelumnya (sedangkan setiap pangkat 2 <em>tepat</em> dua kali suku sebelumnya). Rumus tertutupnya: <m>f_n = 2^{n} - 1</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(3, 6, 12, 24, 48, \ldots )</m>. Bilangan-bilangan ini juga berlipat dua setiap kali, dan semuanya merupakan kelipatan 3. Membagi setiap bilangan dengan 3 menghasilkan 1, 2, 4, 8, <ellipsis />. Nah! Kita memperoleh rumus tertutup <m>g_n = 3\cdot 2^{n}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(6, 10, 18, 34, 66, \ldots )</m>. Dari satu suku ke suku berikutnya, kita hampir menggandakan setiap suku. Jadi, mungkin barisan ini dapat kita kaitkan kembali dengan <m>2^n</m>. Benar, setiap suku 2 lebih besar daripada suatu pangkat 2. Dengan demikian, kita memperoleh <m>h_n = 2^{n+2} + 2</m> (<m>n+2</m> muncul karena suku pertama 2 lebih besar daripada <m>2^2</m>, bukan <m>2^0</m>). Sebagai alternatif, kita dapat mengaitkan barisan ini dengan barisan kedua dalam contoh ini: mulai dari 3, 5, 9, 17, <ellipsis />, tampak bahwa setiap suku barisan ini dua kali suku barisan tersebut. Barisan itu mempunyai rumus tertutup <m>c_n = 2^{n+1} + 1</m>. Karena barisan kita dua kali barisan tersebut, <m>h_n = 2(2^{n+1} + 1)</m>, yang sama dengan hasil sebelumnya.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>(15, 33, 57, 87, 123, \ldots)</m>. Coba bagi setiap suku dengan 3. Hasilnya adalah barisan <m>5, 11, 19, 29, 41,\ldots</m>. Sekarang tambahkan 1 pada setiap suku: <m>6, 12, 20, 30, 42, \ldots</m>, yaitu <m>(d_n)</m> dalam contoh ini, tetapi dimulai dengan 6 alih-alih 0. Jadi, mari mulai dengan rumus <m>d_n= n(n+1)</m>. Agar dimulai dengan 6, kita menggesernya menjadi <m>(n+2)(n+3)</m>. Namun, nilai ini lebih besar satu, sehingga kita kurangi 1: <m>(n+2)(n+3) - 1</m>. Hasil tersebut merupakan barisan kita yang dibagi 3. Jadi, kita menginginkan <m>j_n = 3((n+2)(n+3) - 1)</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+
+  <subsection xml:id="subsec-partial-sums">
+    <title>Jumlah Parsial dan Selisih</title>
+
+    <p>
+      Beberapa barisan secara alami muncul sebagai jumlah suku-suku barisan lain.
+    </p>
+
+    <example xml:id="ex-first-partial-sums">
+      <statement>
+        <p>
+          Sam mencatat banyaknya push-up yang ia lakukan setiap hari dalam <q>tantangan melakukan banyak push-up</q>. Misalkan <m>(a_n)_{n \ge 1}</m> adalah barisan yang menyatakan banyaknya push-up yang dilakukan pada hari ke-<m>n</m> dalam tantangan tersebut.
+          Barisan itu dimulai dengan
+          <me>
+            3, 5, 6, 10, 9, 0, 12, \ldots
+          </me>.
+          Deskripsikan barisan <m>(b_n)_{n \ge 1}</m> yang menyatakan <em>jumlah total</em> push-up yang dilakukan Sam hingga akhir hari ke-<m>n</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita dapat menentukan suku-suku barisan ini dengan mudah.
+          <me>
+            3, 8, 14, 24, 33, 33, 45,\ldots
+          </me>.
+          Di sini <m>b_1</m> sama dengan <m>a_1</m>, kemudian
+          <me>
+            b_2 = 3+5 = a_1 + a_2
+          </me>,
+          <me>
+            b_3 = 3+5+6 = a_1 + a_2 + a_3
+          </me>,
+          dan seterusnya.
+        </p>
+
+        <p>
+          Ada beberapa cara untuk mendeskripsikan <m>b_n</m> secara umum.
+          Kita dapat mendeskripsikannya secara rekursif sebagai
+          <me>
+            b_n = b_{n-1} + a_n
+          </me>,
+          sebab jumlah total push-up yang dilakukan setelah <m>n</m> hari sama dengan jumlah setelah <m>n-1</m> hari ditambah jumlah yang dilakukan pada hari ke-<m>n</m>.
+        </p>
+
+        <p>
+          Untuk memperoleh bentuk yang lebih mendekati rumus tertutup, kita dapat menulis
+          <me>
+            b_n = a_1 + a_2 + a_3 + \cdots + a_n
+          </me>,
+          atau hal yang sama dengan menggunakan <em>notasi penjumlahan</em>:
+          <me>
+            b_n = \sum_{i=1}^n a_i
+          </me>.
+          <idx> <h>notasi penjumlahan</h> </idx>
+          <idx> <h>notasi sigma</h> </idx>
+          Namun, perhatikan bahwa bentuk-bentuk ini sebenarnya bukan rumus tertutup. Meskipun kita mempunyai rumus untuk <m>a_n</m>, banyaknya perhitungan yang harus dilakukan tetap bertambah ketika <m>n</m> bertambah.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Dari sembarang barisan <m>(a_n)_{n \in \N}</m>, kita selalu dapat membentuk barisan baru <m>(b_n)_{n \in \N}</m> dengan
+      <me>
+        b_n = a_0 + a_1 + a_2 + \cdots + a_n
+      </me>.
+      Karena suku-suku <m>(b_n)</m> merupakan jumlah bagian awal barisan <m>(a_n)</m>, kita menyebut <m>(b_n)</m> sebagai <term>barisan jumlah parsial dari <m>(a_n)</m></term>.
+      <idx> <h>barisan jumlah parsial</h> </idx>
+      <idx> <h>jumlah parsial</h> <see>barisan jumlah parsial</see> </idx>
+      Tak lama lagi kita akan melihat bahwa kadang-kadang rumus tertutup untuk <m>(b_n)</m> dapat ditentukan dari rumus tertutup untuk <m>(a_n)</m>.
+    </p>
+
+    <p>
+      Untuk menyederhanakan penulisan jumlah-jumlah tersebut, kita akan sering menggunakan notasi seperti <m>\d\sum_{k=1}^n a_k</m>.
+      Artinya, jumlahkan semua <m>a_k</m> ketika <m>k</m> berubah dari 1 hingga <m>n</m>.
+      <idx> <h>notasi penjumlahan</h> </idx>
+      <idx> <h>notasi sigma</h> </idx>
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Gunakan notasi <m>\sum</m> untuk menulis ulang penjumlahan-penjumlahan berikut:
+        </p>
+
+        <p>
+          <ol>
+            <li>
+              <m>1 + 2 + 3 + 4 + \cdots + 100</m>
+            </li>
+
+            <li>
+              <m>1 + 2 + 4 + 8 + \cdots + 2^{50}</m>
+            </li>
+
+            <li>
+              <m>6 + 10 + 14 + \cdots + (4n - 2)</m>.
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol cols="3">
+            <li>
+              <m>\d\sum_{k=1}^{100} k</m>
+            </li>
+
+            <li>
+              <m>\d\sum_{k=0}^{50} 2^k</m>
+            </li>
+
+            <li>
+              <m>\d\sum_{k=2}^{n} (4k -2)</m>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <!-- <p>
+      If we want to multiply the <m>a_k</m> instead, we could write <m>\d\prod_{k=1}^n a_k</m>.
+      For example, <m>\d\prod_{k=1}^n k = n!</m>.
+      <idx> <h>product notation</h> </idx>
+    </p> -->
+
+    <p>
+      Sering kali kita juga perlu melihat <term>barisan selisih</term> dari suatu barisan <m>(a_{n})</m>. Yang dimaksud adalah barisan <m>(d_n)</m> dengan 
+      <me>
+        d_n = a_{n+1} - a_{n}
+      </me>.
+      Sebagai contoh, jika <m>(a_n) = (1, 4, 9, 16, 25, \ldots)</m> (bilangan kuadrat, sehingga <m>a_n = n^2</m>), barisan selisihnya adalah <m>(d_n) = (3, 5, 7, 9, \ldots)</m> karena <m>4-1 = 3</m>, <m>9-4 = 5</m>, dan seterusnya. Kita juga dapat menentukan rumus tertutup untuk barisan selisih ini karena kita mempunyai rumus tertutup untuk <m>a_n</m>. Kita memperoleh
+      <me>
+        d_n = a_{n+1} - a_n = (n+1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n+1
+      </me>.
+    </p>
+
+    <p>
+      Secara umum, rumus tertutup suatu barisan mudah diubah menjadi rumus tertutup untuk barisan selisihnya. Arah sebaliknya tidak selalu mudah. Bagaimana caranya memulai dari barisan selisih lalu memperoleh barisan <q>asal</q>?  
+    </p>
+    <p>
+      Memikirkan relasi rekurensi akan membantu di sini. Karena <me>d_n = a_{n+1} - a_n</me>,
+      kita memperoleh <me>a_{n+1} = a_n + d_n</me>. Hal ini masuk akal: untuk berpindah dari satu suku barisan ke suku berikutnya, Anda menambahkan selisih kedua suku tersebut. Nah! Selisih-selisih itu dijumlahkan. Jadi, <alert>barisan asal adalah barisan jumlah parsial dari barisan selisih!</alert>
+    </p>
+
+    <p>
+      Pada bagian-bagian berikutnya, kita akan melihat bahwa memahami barisan selisih dapat memberi tahu kita dengan tepat di mana harus mencari rumus tertutup. Selisih-selisih tersebut juga menunjukkan cara menyusun definisi rekursif.
+    </p>
+    
+    <example>
+      <idx><h>relasi rekurensi</h><h>menentukan untuk barisan</h></idx>
+      <statement>
+        <p>
+          Tentukan relasi rekurensi dan syarat awal yang sesuai dengan suku-suku barisan berikut: <m>1, 5, 17, 53, 161, 485\ldots</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Menentukan relasi rekurensi akan lebih mudah jika kita mempunyai konteks untuk masalah ini
+          (misalnya, seperti Menara Hanoi).
+          Sayangnya, kita hanya mempunyai barisannya.
+          Ingat, relasi rekurensi memberi tahu kita cara memperoleh suku-suku berikutnya dari suku-suku sebelumnya.
+          Apa yang terjadi di sini?
+          Kita dapat mengamati selisih antarsuku:
+          <m>4, 12, 36, 108, \ldots</m>.
+          Perhatikan bahwa nilai-nilai ini bertambah dengan faktor 3.
+          Apakah barisan asal juga demikian? <m>1\cdot 3 = 3</m>,
+          <m>5 \cdot 3 = 15</m>, <m>17 \cdot 3 = 51</m>, dan seterusnya.
+          Tampaknya hasilnya selalu 2 kurang dari suku berikutnya.
+          Nah!
+        </p>
+  
+        <p>
+          Jadi, relasi rekurensinya adalah <m>a_n = 3a_{n-1} + 2</m> dan syarat awalnya adalah <m>a_0 = 1</m>.
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+
+  <subsection xml:id="subsec-seq-python">
+    <title>Barisan dalam Python</title>
+
+    <p>
+      Memeriksa apakah suatu rumus tertutup sesuai dengan suku-suku awal barisan mudah dilakukan dengan kalkulator, atau lebih baik lagi, dengan bahasa pemrograman seperti Python.
+      Salah satu caranya adalah mendefinisikan fungsi yang mengembalikan suku ke-<m>n</m> barisan tersebut.
+    </p>
+
+    <p>
+      Berikut sebuah contoh. Misalkan Anda ingin memeriksa apakah rumus yang Anda temukan untuk barisan <m>(a_n)_{n \in \N} = (1, 3, 7, 15, 31,\ldots)</m> benar.
+      Mungkin Anda menduga bahwa <m>a_n = 2^n-1</m>.
+      Coba jalankan kode berikut.
+      (Catatan: Dalam Python, simbol <c>^</c> mempunyai arti lain; untuk pemangkatan kita menggunakan <c>**</c>.)
+    </p>
+
+
+    <program interactive="activecode" language="python" label="a-n-seq1">
+      <input>
+def a(n):
+  return 2**n-1
+print(a(3))
+      </input>
+    </program>
+
+    <p>
+      Hasilnya tampak menjanjikan, tetapi kita harus berhati-hati: barisan kita dimulai dengan <m>a_0 = 1</m>, sehingga <m>a_3 = 15</m>.
+      Sekarang coba ubah definisi <c>a(n)</c> (dengan mengubah nilai yang dikembalikan) agar menghasilkan rumus tertutup yang benar.
+    </p>
+
+    <p>
+      Mungkin Anda ingin mencetak 20 suku pertama barisan tersebut? Hal ini mudah dilakukan dalam Python dengan memasukkan suku-sukunya ke dalam sebuah senarai:
+    </p>
+
+
+    <program interactive="activecode" language="python" label="a-n-seq1-list">
+      <input>
+def a(n):
+  return 2**(n+1) - 1
+sequence = []
+for n in range(20):
+  sequence.append(a(n))
+print(sequence)
+      </input>
+    </program>
+
+    <p>
+      Perhatikan bahwa <c>range(20)</c> dimulai dari 0 dan berhenti pada 19 (yakni senarai <c>[0,1,2,...,19]</c>).
+    </p>
+
+    <p>
+      Kita juga dapat menggunakan Python untuk menghasilkan suku-suku barisan dari suatu definisi rekursif.
+      Misalkan kita ingin menyelidiki barisan <m>a_n = 2a_{n-1}+1</m> dengan syarat awal <m>a_0 = 1</m>.
+      Dalam Python, kita dapat menghasilkan barisan tersebut sebagai berikut.
+    </p>
+
+
+    <program interactive="activecode" language="python" label="req-a-n">
+      <input>
+def a(n):
+  if n == 0:
+    return 1
+  else:
+    return 2*a(n-1)+1
+# cukup cetak 10 suku pertama
+for i in range(10):
+  print(a(i))
+      </input>
+    </program>
+
+    <p>
+      Dapatkah Anda melihat cara menerjemahkan relasi rekurensi menjadi fungsi Python rekursif? Cobalah mengubah-ubah kode di atas untuk menyelidiki barisan lain.
+    </p>
+  </subsection>
+
+  <reading-questions xml:id="rqs-seq-basics">
+    <exercise label="rq-seq-basics-closed-vs-recursive">
+      <statement>
+        <p>
+          Dari rumus-rumus barisan berikut, pilih semua yang merupakan rumus <em>tertutup</em> (bukan rumus <em>rekursif</em>).
+        </p>
+      </statement>
+
+
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>a_n = 3(n-1) + 2</m>
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Benar.
+              Anda dapat menghitung nilai <m>a_n</m> secara langsung untuk sembarang <m>n</m> yang diberikan (dalam banyak langkah berhingga yang tetap).
+            </p>
+          </feedback>
+        </choice>
+
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>a_n = \frac{n^2 + 2n + 3}{4n}</m>
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Benar.
+              <m>a_n</m> dapat dihitung langsung dari definisinya tanpa perlu mengetahui suku-suku lain dalam barisan.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              <m>a_n = 3a_{n-1}+2</m>
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Ini adalah rumus rekursif: misalnya, untuk menentukan <m>a_8</m>, Anda perlu mengetahui <m>a_7</m>.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              <m>a_n = a_{n-1} + a_{n-2} + a_{n-3}</m>
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Dapatkah Anda menentukan <m>a_9</m> hanya dari bilangan 9? Ataukah Anda perlu mengetahui suku-suku lain dalam barisan?
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rq-seq-basics-match">
+      <statement>
+        <p>
+          Seret setiap barisan di sebelah kiri ke relasi rekurensi yang sesuai dengan barisan tersebut.
+        </p>
+      </statement>
+      <matches> 
+        <match order="3">
+      <premise>
+      <m>1, 2, 3, 4, 5, \ldots</m> </premise> <response> <m>a_n = a_{n-1}+1</m> </response> </match> 
+      <match order="1">
+      <premise>
+      <m>5,5,5,5,5, \ldots</m> </premise> <response> <m>a_n = 2a_{n-1}-a_{n-2}</m> </response> </match> <match order="2">
+      <premise>
+      <m>2,3,5,9,17, \ldots</m> </premise> <response> <m>a_n = 2a_{n-1}-1</m> </response> </match> <match order="4">
+      <premise>
+      <m>3, 4, 7, 11, 18, \ldots</m> </premise> <response> <m>a_n = a_{n-1}+a_{n-2}</m> </response> </match> </matches>
+    </exercise>
+
+    <exercise label="rq-seq-basic-q">
+      <statement>
+        <p>
+          Pertanyaan apa yang Anda miliki? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang mungkin membuat Anda atau teman sekelas penasaran setelah membacanya.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/seq-basics.ptx" />
+  <xi:include href="exercises/seq-basics.ptx" />
+</section>

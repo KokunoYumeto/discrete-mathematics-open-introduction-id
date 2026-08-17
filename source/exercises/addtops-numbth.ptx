@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_addtops-numbth">
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>a</m>, <m>b</m>, dan <m>c</m> adalah bilangan bulat.
+        Buktikan bahwa jika <m>a \mid b</m>, maka <m>a \mid bc</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>a \mid b</m>.
+          Maka <m>b</m> merupakan kelipatan <m>a</m>,
+          atau dengan kata lain, <m>b = ak</m> untuk suatu bilangan bulat <m>k</m>.
+          Namun, dengan demikian <m>bc = akc</m>,
+          dan karena <m>kc</m> adalah bilangan bulat,
+          ini menyatakan bahwa <m>bc</m> merupakan kelipatan <m>a</m>.
+          Dengan kata lain, <m>a \mid bc</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>a</m>, <m>b</m>, dan <m>c</m> adalah bilangan bulat.
+        Buktikan bahwa jika <m>a \mid b</m> dan <m>a \mid c</m>, maka
+        <m>a \mid b+c</m> dan <m>a \mid b-c</m>.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tuliskan kelas-kelas sisa untuk <m>n = 4</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>\{\ldots, -8, -4, 0, 4, 8, 12, \ldots\}</m>,
+        <m>\{\ldots, -7, -3, 1, 5, 9, 13, \ldots\}</m>,
+      </p>
+
+      <p>
+        <m>\{\ldots, -6, -2, 2, 6, 10, 14, \ldots\}</m>,
+        dan <m>\{\ldots, -5, -1, 3, 7, 11, 15, \ldots\}</m>.
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Berapakah bilangan bulat positif <m>n</m> terbesar sedemikian sehingga <m>16</m> dan <m>25</m> berada dalam kelas sisa yang sama modulo <m>n</m>?  Tuliskan kelas sisa yang memuat keduanya dan berikan contoh bilangan yang lebih besar dari 100 dalam kelas tersebut.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>a</m>, <m>b</m>, serta <m>c,d</m> semuanya bilangan bulat; misalkan pula <m>n</m> bilangan bulat positif.
+        Buktikan bahwa jika <m>a \equiv b \pmod{n}</m> dan <m>c \equiv d \pmod{n}</m>,
+        maka <m>a-c \equiv b-d \pmod{n}</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Asumsikan <m>a \equiv b \pmod n</m> dan <m>c \equiv d \pmod n</m>.
+          Ini berarti <m>a = b + kn</m> dan
+          <m>c = d + jn</m> untuk suatu bilangan bulat <m>k</m> dan <m>j</m>.
+          Perhatikan <m>a-c</m>.
+          Kita peroleh:
+          <me>
+            a-c = b+kn - (d+jn) = b-d + (k-j)n
+          </me>.
+        </p>
+
+        <p>
+          Dengan kata lain,
+          <m>a-c</m> sama dengan <m>b-d</m> ditambah suatu kelipatan <m>n</m>,
+          sehingga <m>a-c \equiv b-d \pmod n</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan sisa pembagian <m>3^{456}</m> oleh
+
+      <ol cols="4">
+        <li>
+          <p>
+            2.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            5.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            7.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            9.
+          </p>
+        </li>
+      </ol>
+    </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>3^{456} \equiv 1^{456} = 1 \pmod 2</m>.</li>
+  
+          <li>
+            <m>3^{456} = 9^{228} \equiv (-1)^{228} = 1 \pmod{5}</m>.
+          </li>
+  
+          <li>
+            <m>3^{456} = 9^{228} \equiv 2^{228} = 8^{76} \equiv 1^{76} = 1 \pmod 7</m>.
+          </li>
+  
+          <li>
+            <m>3^{456} = 9^{228} \equiv 0^{228} = 0 \pmod{9}</m>.
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Ulangi latihan sebelumnya, kali ini dengan menentukan sisa pembagian <m>2^{2019}</m> oleh bilangan-bilangan yang sama.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan kongruensi berikut yang memiliki solusi,
+        lalu temukan semua solusinya (mulai dari 0 hingga satu kurang dari modulusnya) dengan cara coba-coba.
+
+      <ol>
+        <li><m>4x \equiv 5 \pmod 6</m>.</li>
+
+        <li><m>6x \equiv 3 \pmod 9</m>.</li>
+
+        <li><m>x^2 \equiv 2 \pmod 4</m>.</li>
+      </ol>
+    </p>
+    </statement>
+    <solution>
+      <p>
+        Untuk setiap kongruensi ini,
+        cukup substitusikan semua bilangan bulat mulai dari 0 hingga satu kurang dari modulusnya untuk melihat mana,
+        jika ada, yang memenuhi.
+
+      <ol>
+        <li>
+          <p>
+            Tidak ada solusi.
+          </p>
+        </li>
+
+
+
+        <li><m>x = 2</m>, <m>x = 5</m>, <m>x = 8</m>.</li>
+
+
+
+        <li>
+          <p>
+            Tidak ada solusi.
+          </p>
+        </li>
+
+
+      </ol>
+    </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Tentukan kongruensi berikut yang memiliki solusi,
+        lalu temukan semua solusinya (mulai dari 0 hingga satu kurang dari modulusnya) dengan cara coba-coba.
+
+      <ol>
+        <li><m>4x \equiv 5 \pmod 7</m>.</li>
+
+        <li><m>6x \equiv 4 \pmod 9</m>.</li>
+
+        <li><m>x^2 \equiv 2 \pmod 7</m>.</li>
+      </ol>
+    </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan kongruensi <m>5x + 8 \equiv 11 \pmod{22}</m>.  Artinya, nyatakan solusi umumnya.
+      </p>
+
+    </statement>
+    <solution>
+      <p>
+        <m>x = 5+22k</m> untuk <m>k \in \Z</m>.
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan kongruensi <m>6x \equiv 4 \pmod{10}</m>.
+      </p>
+    </statement>
+    
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan kongruensi <m>4x \equiv 24 \pmod{30}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>x = 6 + 15k</m> untuk <m>k \in \Z</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan kongruensi <m>341x \equiv 2941 \pmod{9}</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Mula-mula, reduksikan setiap bilangan modulo 9; ini dapat dilakukan dengan menjumlahkan digit-digit bilangan tersebut.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Saya sedang memikirkan suatu bilangan.
+        Jika bilangan saya dikalikan 7, lalu ditambah 5, dan hasilnya dibagi 11,
+        sisanya adalah 2.
+        Berapakah sisa yang diperoleh jika bilangan semula dibagi 11?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kita harus menyelesaikan <m>7x + 5 \equiv 2 \pmod{11}</m>.
+        Ini menghasilkan <m>x \equiv 9 \pmod{11}</m>.
+        Secara umum, <m>x = 9 + 11k</m>,
+        tetapi jika sembarang <m>x</m> seperti itu dibagi 11, sisanya akan selalu 9.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan persamaan Diofantin linear berikut menggunakan aritmetika modular (nyatakan solusi umumnya).
+        <me>6x + 10y = 32</me>.
+    </p>
+    </statement>
+    <solution>
+      <p>
+              Bagi seluruh persamaan dengan 2: <m>3x + 5y = 16</m>.
+              Ubah menjadi kongruensi modulo 3:
+              <m>5y \equiv 16 \pmod 3</m>, yang tereduksi menjadi <m>2y \equiv 1 \pmod 3</m>.
+              Jadi, <m>y \equiv 2 \pmod 3</m> atau <m>y = 2 + 3k</m>.
+              Substitusikan kembali ke <m>3x + 5y = 16</m>, lalu selesaikan untuk <m>x</m>,
+              sehingga diperoleh <m>x = 2-5k</m>.
+              Jadi, solusi umumnya adalah
+              <m>x = 2-5k</m> dan <m>y = 2+3k</m> untuk <m>k \in \Z</m>.
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan persamaan Diofantin linear berikut menggunakan aritmetika modular (nyatakan solusi umumnya).
+        <me>
+          17x + 8y = 31
+        </me>.
+        
+      </p>
+    </statement>
+    
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan persamaan Diofantin linear berikut menggunakan aritmetika modular (nyatakan solusi umumnya).
+        <me>
+          35x + 47y = 1
+        </me>.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Anda memiliki sebuah botol berkapasitas 13 oz dan sebuah botol berkapasitas 20 oz
+        yang hendak digunakan untuk menakar tepat 2 oz. Anda hanya boleh mengisi sebuah botol sampai penuh, menuang air dari satu botol ke botol lain sampai botol pertama kosong atau botol kedua penuh, dan mengosongkan sebuah botol.
+        Namun, persediaan air Anda terbatas.
+        Jika air sudah masuk ke salah satu botol lalu dibuang,
+        air itu hilang dan tidak dapat digunakan lagi.
+        Berapa volume air paling sedikit yang harus tersedia pada awalnya agar tugas ini tetap dapat diselesaikan?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Selesaikan persamaan Diofantin <m>13x + 20 y = 2</m> (mengapa?).  Kemudian tentukan nilai <m>k</m> (parameter dalam solusi) yang optimal.
+      </p>
+    </hint>
+    
+  </exercise>
+
+</exercises>

@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice-logic-rules">
+<title>Soal Latihan</title>
+
+<!-- TODO: make non-interactive versions of the following (but still have solutions) --> <!-- start interactive/static pair -->
+<exercise label="ww-prop-tt-imp" component="interactive">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_2.pg" />
+  </webwork>
+  </exercise>
+
+  <exercise component="static">
+    <statement>
+      <p>
+        Buatlah tabel kebenaran untuk pernyataan <m>(P \wedge Q) \rightarrow (P \vee Q)</m>.
+      </p>
+    </statement>
+
+    <solution>
+      <p>
+        Jika Anda mencermati makna pernyataan ini, wajar bahwa pernyataan ini merupakan tautologi (benar dalam setiap kasus).
+        Tabel kebenaran lengkapnya adalah:
+      </p>
+
+      <tabular valign="top">
+        <col halign="center" right="minor"/> <col halign="center" right="medium"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+        <row bottom="minor">
+          <cell><m>P</m></cell>
+          <cell><m>Q</m></cell>
+          <cell><m>P \wedge Q</m></cell>
+          <cell><m>P \vee Q</m></cell>
+          <cell><m>(P \wedge Q) \rightarrow (P \vee Q)</m></cell>
+        </row>
+
+        <row>
+          <cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+        </row>
+
+        <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+        </row>
+
+        <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+        </row>
+
+        <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+        </row>
+      </tabular>
+    </solution>
+  </exercise>
+  <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+  <exercise label="ww-prop-tt-false" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_3.pg" />
+    </webwork>
+    </exercise>
+
+    <exercise component="static">
+      <statement>
+        <p>
+          Lengkapilah tabel kebenaran untuk pernyataan <m>\neg Q \vee (Q \rightarrow P)</m>.
+          Apa yang dapat Anda simpulkan tentang <m>P</m> dan <m>Q</m> jika diketahui bahwa pernyataan di atas salah?
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Tabel kebenarannya adalah:
+        </p>
+
+        <tabular valign="top">
+          <col halign="center" right="minor"/> <col halign="center" right="medium"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+          <row bottom="minor">
+            <cell><m>P</m></cell>
+            <cell><m>Q</m></cell>
+            <cell><m>\neg Q</m></cell>
+            <cell><m>Q \rightarrow P</m></cell>
+            <cell><m>\neg Q \vee (Q \rightarrow P)</m></cell>
+          </row>
+
+          <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+          </row>
+
+          <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+          </row>
+
+          <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+          </row>
+
+          <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+          </row>
+        </tabular>
+
+        <p>
+          Jika pernyataan ini salah, kita pasti berada pada baris ketiga, sehingga <m>P</m> salah dan <m>Q</m> benar.
+        </p>
+      </solution>
+    </exercise>
+    <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+    <exercise label="ww-prop-tt2" component="interactive">
+      <webwork>
+        <xi:include parse="text"
+          href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_4.pg" />
+      </webwork>
+      </exercise>
+
+      <exercise component="static">
+        <statement>
+          <p>
+            Susunlah tabel kebenaran untuk pernyataan <m>Q \rightarrow (\neg P \vee R)</m>.
+          </p>
+        </statement>
+
+        <solution>
+          <p>
+            Tabel kebenaran lengkapnya adalah:
+          </p>
+
+          <tabular valign="top">
+            <col halign="center" right="minor"/> <col halign="center" right="medium"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/> <col halign="center"/>
+            <row bottom="minor">
+              <cell><m>P</m></cell>
+              <cell><m>Q</m></cell>
+              <cell><m>R</m></cell>
+              <cell><m>\neg P</m></cell>
+              <cell><m>\neg P \vee R</m></cell>
+              <cell><m>Q \rightarrow (\neg P \vee R)</m></cell>
+            </row>
+
+            <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+            </row>
+
+            <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+
+            <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+            </row>
+          </tabular>
+        </solution>
+      </exercise>
+      <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+      <exercise label="ww-prop-tt-equiv" component="interactive">
+        <webwork>
+          <xi:include parse="text"
+            href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_7.pg" />
+        </webwork>
+        </exercise>
+
+        <exercise component="static">
+          <statement>
+            <p>
+              Tentukan apakah pernyataan <m>P \rightarrow (Q \vee R)</m> dan <m>(P \rightarrow Q) \vee (P\rightarrow R)</m> ekuivalen secara logis dengan melengkapi tabel kebenaran untuk kedua pernyataan tersebut.
+            </p>
+          </statement>
+
+          <solution>
+            <p>
+              Tabel kebenaran lengkapnya adalah:
+            </p>
+
+            <tabular valign="top">
+              <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+              <row bottom="minor">
+                <cell><m>P</m></cell>
+                <cell><m>Q</m></cell>
+                <cell><m>R</m></cell>
+                <cell><m>P \rightarrow (Q \vee R)</m></cell>
+                <cell><m>(P \rightarrow Q) \vee (P\rightarrow R)</m></cell>
+              </row>
+
+              <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+              </row>
+
+              <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+
+              <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+              </row>
+            </tabular>
+
+            <p>
+              Karena kedua kolom tersebut identik, kedua pernyataan itu ekuivalen secara logis.
+            </p>
+          </solution>
+        </exercise>
+        <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+        <exercise label="ww-prop-tt-deduction" component="interactive">
+          <webwork>
+            <xi:include parse="text"
+              href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_12.pg" />
+          </webwork>
+          </exercise>
+
+          <exercise component="static">
+            <statement>
+              <p>
+                Tentukan apakah aturan deduksi berikut valid:
+              </p>
+
+              <tabular>
+                <col halign="center"/> <col halign="center"/>
+                <row>
+                  <cell/>
+                  <cell><m>P \rightarrow Q</m></cell>
+                </row>
+
+                <row bottom="minor">
+                  <cell/>
+                  <cell><m>\neg Q</m></cell>
+                </row>
+
+                <row>
+                  <cell><m>\therefore</m></cell>
+                  <cell><m>\neg P</m></cell>
+                </row>
+              </tabular>
+            </statement>
+
+            <solution>
+              <p>
+                Tabel kebenaran lengkapnya adalah:
+              </p>
+
+              <tabular valign="top">
+                <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+                <row bottom="minor">
+                  <cell><m>P</m></cell>
+                  <cell><m>Q</m></cell>
+                  <cell><m>P \rightarrow Q</m></cell>
+                  <cell><m>\neg Q</m></cell>
+                  <cell><m>\neg P</m></cell>
+                </row>
+
+                <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+                </row>
+
+                <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                </row>
+
+                <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+                </row>
+
+                <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+                </row>
+              </tabular>
+
+              <p>
+                Hanya ada satu baris yang kedua premisnya benar (baris 4).
+                Pada baris ini, kesimpulannya juga benar.
+                Jadi, aturan deduksi tersebut valid.
+              </p>
+            </solution>
+          </exercise>
+          <!-- end interactive/static pair --> <!-- start interactiv/static pair -->
+          <exercise label="ww-prop-tt-deduction2" component="interactive">
+            <webwork>
+              <xi:include parse="text"
+                href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_13.pg" />
+            </webwork>
+            </exercise>
+
+            <exercise component="static">
+              <statement>
+                <p>
+                  Tentukan apakah aturan deduksi berikut valid:
+                </p>
+
+                <tabular>
+                  <col halign="center"/> <col halign="center"/>
+                  <row>
+                    <cell/>
+                    <cell><m>P \rightarrow (Q \vee R)</m></cell>
+                  </row>
+
+                  <row bottom="minor">
+                    <cell/>
+                    <cell><m>\neg(P \rightarrow Q)</m></cell>
+                  </row>
+
+                  <row>
+                    <cell><m>\therefore</m></cell>
+                    <cell><m>R</m></cell>
+                  </row>
+                </tabular>
+              </statement>
+
+              <solution>
+                <p>
+                  Tabel kebenaran lengkapnya adalah:
+                </p>
+
+                <tabular valign="top">
+                  <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+                  <row bottom="minor">
+                    <cell><m>P</m></cell>
+                    <cell><m>Q</m></cell>
+                    <cell><m>R</m></cell>
+                    <cell><m>P \rightarrow (Q \vee R)</m></cell>
+                    <cell><m>\neg(P \rightarrow Q)</m></cell>
+                  </row>
+
+                  <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+
+                  <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+
+                  <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+                  </row>
+
+                  <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+                  </row>
+
+                  <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+
+                  <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+
+                  <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+
+                  <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                  </row>
+                </tabular>
+
+                <p>
+                  Hanya ada satu baris yang kedua premisnya benar (baris 3).
+                  Pada baris ini, kesimpulannya juga benar, sehingga aturan deduksi tersebut valid.
+                </p>
+              </solution>
+            </exercise>
+            <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+            <exercise label="ww-prop-tt-deduction3" component="interactive">
+              <webwork>
+                <xi:include parse="text"
+                  href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_14.pg" />
+              </webwork>
+              </exercise>
+
+              <exercise component="static">
+                <statement>
+                  <p>
+                    Tentukan apakah aturan deduksi berikut valid:
+                  </p>
+
+                  <tabular>
+                    <col halign="center"/> <col halign="center"/>
+                    <row>
+                      <cell/>
+                      <cell><m>(P \wedge Q) \rightarrow R</m></cell>
+                    </row>
+
+                    <row bottom="minor">
+                      <cell/>
+                      <cell><m>\neg P \vee \neg Q</m></cell>
+                    </row>
+
+                    <row>
+                      <cell><m>\therefore</m></cell>
+                      <cell><m>\neg R</m></cell>
+                    </row>
+                  </tabular>
+                </statement>
+
+                <solution>
+                  <p>
+                    Tabel kebenaran lengkapnya adalah:
+                  </p>
+
+                  <tabular valign="top">
+                    <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+                    <row bottom="minor">
+                      <cell><m>P</m></cell>
+                      <cell><m>Q</m></cell>
+                      <cell><m>R</m></cell>
+                      <cell><m>(P \wedge Q) \rightarrow R</m></cell>
+                      <cell><m>\neg P \vee \neg Q</m></cell>
+                      <cell><m>\neg R</m></cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+                    </row>
+                  </tabular>
+
+                  <p>
+                    Pada baris 3, 5, dan 7, kedua premisnya benar, tetapi kesimpulannya salah.
+                    Jadi, aturan deduksi tersebut tidak valid.
+                  </p>
+                </solution>
+              </exercise>
+              <!-- end interactive/static pair --> <!-- start interactive/static pair -->
+              <exercise label="ww-prop-tt-deduction4" component="interactive">
+                <webwork>
+                  <xi:include parse="text"
+                    href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_1-Propositional_Logic/3_1_21.pg" />
+                </webwork>
+                </exercise>
+
+                <exercise component="static">
+                  <statement>
+                    <p>
+                      Tentukan apakah aturan deduksi berikut valid:
+                    </p>
+
+                    <tabular>
+                      <col halign="center"/> <col halign="center"/>
+                      <row>
+                        <cell/>
+                        <cell><m>P \rightarrow Q</m></cell>
+                      </row>
+
+                      <row bottom="minor">
+                        <cell/>
+                        <cell><m>P \wedge \neg Q</m></cell>
+                      </row>
+
+                      <row>
+                        <cell><m>\therefore</m></cell>
+                        <cell><m>R</m></cell>
+                      </row>
+                    </tabular>
+                  
+                </statement>
+
+                <solution>
+                  <p>
+                    Tabel kebenaran lengkapnya adalah:
+                  </p>
+
+                  <tabular valign="top">
+                    <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center" right="minor"/> <col halign="center"/>
+                    <row bottom="minor">
+                      <cell><m>P</m></cell>
+                      <cell><m>Q</m></cell>
+                      <cell><m>R</m></cell>
+                      <cell><m>P \rightarrow Q</m></cell>
+                      <cell><m>P \wedge \neg Q</m></cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+                    </row>
+
+                    <row>
+<cell>B</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+
+                    <row>
+<cell>S</cell>
+<cell>S</cell>
+<cell>S</cell>
+<cell>B</cell>
+<cell>S</cell>
+                    </row>
+                  </tabular>
+
+                  <p>
+                    Tidak ada baris yang kedua premisnya benar (memang, kedua premis ini saling bertentangan; premis kedua adalah negasi dari premis pertama).
+                    Dengan demikian, untuk setiap baris yang kedua premisnya benar (dalam hal ini tidak ada), kesimpulannya juga benar.
+                    Oleh karena itu, aturan deduksi tersebut valid.
+                    (Ini merupakan contoh bahwa dari suatu kontradiksi, pernyataan apa pun dapat disimpulkan.)
+                  </p>
+                </solution>
+              </exercise>
+              <!-- end interactive/static pair -->
+              <exercise label="rs-logic-quant-deduction">
+                <statement>
+                  <p>
+                    Manakah di antara pernyataan berikut yang merupakan <em>hukum logika</em>?  Artinya, manakah yang selalu benar, apa pun semesta pembicaraannya dan apa pun makna yang Anda berikan kepada predikat-predikatnya?  Pilih semua jawaban yang benar.
+                  </p>
+                </statement>
+
+
+                <choices randomize="yes" multiple-correct="yes" >
+                  <choice correct="yes">
+                    <statement>
+                      <p>
+                        <m>\forall x (P(x) \vee \neg P(x))</m>.
+                      </p>
+                    </statement>
+                  </choice>
+
+                  <choice>
+                    <statement>
+                      <p>
+                        <m>\exists x P(x) \imp \forall x P(x)</m>.
+                      </p>
+                    </statement>
+                  </choice>
+
+                  <choice>
+                    <statement>
+                      <p>
+                        <m>\neg\forall x P(x) \imp \exists x P(x)</m>.
+                      </p>
+                    </statement>
+                  </choice>
+
+                  <choice>
+                    <statement>
+                      <p>
+                        <m>\forall x \exists y P(x,y) \iff \exists y \forall x P(x,y)</m>.
+                      </p>
+                    </statement>
+                  </choice>
+                </choices>
+              </exercise>
+              </exercises>

@@ -1,0 +1,104 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.2.6.5)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$n = random(5,10); #define number of possible elements in set S
+$S = Set(1..$n);
+$c = ceil($n/2)+1; #cardinality is equal to 1 more than number of odd numbers in the set.
+# do {$c = random(4,7);} until ($c < $n) and ($n/2 < $c); #pick a value for subset cardinality
+$n3 = $n-3; #remaining elements other than {2,3,5} for part b 
+$c3 = $c-3; #remaining elements to be chosen for subset in part b
+$ans1 = C($n,$c);
+$ans2 = C($n3,$c3);
+$ev = int($n/2);
+$ans3 = C($ev,1);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan [`S = [$S]\text{.}`]
+a.  Ada berapa subhimpunan dengan kardinalitas [`[$c]\text{?}`]
+
+    [_]{$ans1}{10}
+
+    [@KeyboardInstructions('Anda dapat memasukkan C(n,k) untuk \\(\\binom\{n\}\{k\}\\)')@]**
+
+a.  Ada berapa subhimpunan dengan kardinalitas [`[$c]`] yang memuat [`\{2,3,5\}`] sebagai subhimpunan?
+
+    [_]{$ans2}{10}
+
+a.  Ada berapa subhimpunan dengan kardinalitas [`[$c]`] yang memuat setidaknya satu bilangan ganjil?
+
+    [_]{$ans1}{10}
+
+a.  Ada berapa subhimpunan dengan kardinalitas [`[$c]`] yang memuat tepat satu bilangan genap?
+
+    [_]{$ans3}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+a.  [`\binom{[$n]}{[$c]} = [$ans1]`] subhimpunan
+
+a.  [`\binom{[$n3]}{[$c3]} = [$ans2]`] subhimpunan. Kita perlu memilih [$c3] dari [$n3] elemen [`S`] yang tersisa untuk dimasukkan ke dalam subhimpunan.
+
+a.  [`\binom{[$n]}{[$c]} = [$ans1]`] subhimpunan. Setiap subhimpunan dengan kardinalitas [`[$c]`] harus memuat setidaknya satu bilangan ganjil.
+
+a.  [`\binom{[$ev]}{1} = [$ev]`] subhimpunan. Pilih 1 dari [$ev] bilangan genap. Semua [$c-1] bilangan ganjil dalam [`S`] yang tersisa harus berada dalam subhimpunan.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

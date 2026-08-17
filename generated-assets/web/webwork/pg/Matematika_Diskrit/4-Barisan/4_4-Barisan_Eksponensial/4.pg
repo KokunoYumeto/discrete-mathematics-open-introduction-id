@@ -1,0 +1,85 @@
+
+        
+## DBsubject('Combinatorics')
+## DBchapter('Recurrence relations')
+## DBsection('Solving homogeneous')
+## Level(3)
+## KEYWORDS('discrete', 'characteristic roots', 'recurrence relations')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1('2.4')
+## Problem1('5')
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context()->variables->are(n => "Real");
+
+$a = list_random(-5, -4, -3, -2, -1, 2, 3, 4, 5, 6);
+do { $b = list_random(-5, -4, -3, -2, -1, 2, 3, 5, 6, 7); } until (($b != $a) and ($a*$b < 0) and ($a+$b != 0));
+
+$closed = Formula("($a)^n + ($b)^n")->reduce();
+$closed->{test_points} = [[0],[1],[2],[3],[4],[5]];
+
+
+# Coefficients for recursive formula.
+$ra = $a+$b;
+if ($ra == 1) {$ra = "";}
+if ($ra == -1) {$ra = "-";}
+$rb = -1*$a*$b; #-1 because put on right side of recurrence.
+
+# Initial terms:
+$a0 = $closed->eval(n=>0);
+$a1 = $closed->eval(n=>1);
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Tentukan solusi relasi rekurensi [`a_n = [$ra]a_{n-1} + [$rb]a_{n-2}`] dengan suku awal [`a_0 = [$a0]`] dan [`a_1 = [$a1]\text{.}`]
+
+[`a_n = `] [__________]{$closed}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Dengan teknik akar karakteristik, diperoleh [`a_n = [$closed]\text{.}`]
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+      

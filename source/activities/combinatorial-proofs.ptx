@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xmlns:xi="http://www.w3.org/2001/XInclude" margin="1in" bottom="1.25cm" xml:id="Activity-13-combinatorial-proofs">
+    <title>Kegiatan Pratinjau</title>
+
+    <page>
+    <introduction>
+    <p>
+      Jawaban atas suatu pertanyaan pencacahan sering kali dapat ditemukan dengan dua cara berbeda. Hal ini menghasilkan dua rumus yang memberikan jawaban tersebut; keduanya mungkin tampak berbeda, tetapi harus sama (karena keduanya merupakan jawaban yang benar untuk pertanyaan yang sama). Dengan demikian diperoleh pembuktian bahwa kedua rumus itu sama, yang disebut <term>pembuktian kombinatorial</term>.
+    </p>
+
+    <p>
+      Mari kita telaah beberapa contoh.
+    </p>
+    </introduction>
+
+    <exercise label="ws-comb-proof-bitstrings">
+      <webwork>
+        <pg-code>
+          Context("IntegerFunctions");
+          $ans1 = Compute("C(7,3)");
+          $ans2 = Compute("C(6,2)");
+          $ans3 = Compute("C(5,2)");
+          $ans4 = Compute("C(4,2)");
+        </pg-code>
+      <introduction>
+        <p>
+          Perhatikan himpunan string 7-bit berbobot 3. Artinya, string 0 dan 1 yang panjangnya tujuh karakter dan memuat tepat tiga angka 1. Ada berapa string seperti itu?
+        </p>
+      </introduction>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Nyatakan jawabannya sebagai satu koefisien binomial.
+          </p>
+          <p><var name="$ans1" width="5"/></p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 1. Ada berapa?
+          </p>
+          <p>
+            <var name="$ans2" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 01. Ada berapa?
+          </p>
+          <p>
+            <var name="$ans3" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 001. Ada berapa?
+          </p>
+          <p>
+            <var name="$ans4" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Lanjutkan proses ini hingga Anda telah menghitung semua string 7-bit berbobot 3 sebagai <em>jumlah</em> koefisien-koefisien binomial. Berapakah jumlah ini?
+          </p>
+          <p>
+            <var name="$ans1" width="20"/>
+          </p>
+        </statement>
+      </task>
+    </webwork>
+    </exercise>
+  </page>
+  <page>
+    <exercise label="ws-comb-proofs-anagram">
+      <webwork>
+        <pg-code>
+          Context("IntegerFunctions");
+          $ans1 = Compute("C(10,3)");
+          $ans2 = Compute("C(7,3)");
+          $ans3 = Compute("C(10,3)*C(7,3)*C(4,2)*C(2,1)*C(1,1)");
+          $ans4 = Compute("C(10,1)*C(9,3)*C(6,2)*C(4,1)*C(3,3)");
+          $ans5 = Compute("10!/(3!3!2!)");
+        </pg-code>
+
+      <introduction>
+        <p>
+          Perhatikan pertanyaan pencacahan <q>Ada berapa cara untuk menyusun ulang huruf-huruf dalam kata <em>STATISTICS</em>?</q> Perhatikan bahwa ini bukan sekadar permutasi karena terdapat huruf yang berulang.
+        </p>
+      </introduction>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Ada berapa cara untuk memilih tiga dari sepuluh posisi dalam anagram agar ditempati oleh huruf <em>S</em>?
+          </p>
+          <p>
+            <var name="$ans1" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Ada berapa cara untuk memilih tiga dari tujuh posisi yang tersisa dalam anagram agar ditempati oleh huruf <em>T</em>?
+          </p>
+          <p>
+            <var name="$ans2" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Lanjutkan pendekatan ini hingga Anda menemukan suatu ekspresi bagi banyaknya cara menyusun ulang huruf-huruf dalam <em>STATISTICS</em> sebagai hasil kali koefisien-koefisien binomial. Tuliskan hasil kali tersebut.
+          </p>
+          <p>
+            <var name="$ans3" width="20"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Sekarang jawab kembali pertanyaan pencacahan tersebut, kali ini dengan terlebih dahulu menanyakan banyaknya cara memilih posisi bagi huruf <em>A</em>. Lanjutkan dengan cara apa pun yang Anda sukai hingga Anda menemukan ekspresi lain bagi banyaknya cara menyusun ulang huruf-huruf dalam <em>STATISTICS</em> sebagai hasil kali koefisien-koefisien binomial. Tuliskan hasil kali tersebut.
+          </p>
+          <p>
+            <var name="$ans4" width="20"/>
+          </p>
+        </statement>
+      </task>
+      <task workspace=".25in">
+        <statement>
+          <p>
+            Cobalah pendekatan lain lagi. Apa yang salah dengan mengatakan bahwa jawabannya adalah <m>10!</m>? Nilai ini terlalu besar, tetapi kita dapat memperbaikinya dengan membagi untuk memperhitungkan hasil-hasil yang ekuivalen. Dengan apa Anda harus membaginya?
+          </p>
+          <p>
+            Tuliskan jawaban Anda sebagai hasil bagi faktorial. Apakah Anda memperoleh jawaban yang sama seperti sebelumnya?
+          </p>
+          <p>
+            <var name="$ans5" width="20"/>
+          </p>
+        </statement>
+      </task>
+    </webwork>
+
+    </exercise>
+  </page>
+</worksheet>

@@ -1,0 +1,100 @@
+
+      #######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:03-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques','functions','increasing')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(13)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$a = random(3,6);} until ($a != 4);
+do{ $b = random(4,10);} until ($b > $a);
+
+$A = Set(1..$a);
+$B = Set(1..$b);
+
+
+$ans1 = Compute("$b^$a");
+$ans2 = Compute("P($b,$a)");
+$ans3 = Compute("C($b,$a)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan fungsi-fungsi [`f: [$A]\to [$B]\text{.}`]
+a.  Ada berapa fungsi seluruhnya?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa fungsi yang injektif?
+
+    [_____]{$ans2}
+
+
+c.  Di antara fungsi-fungsi injektif tersebut, ada berapa yang _naik_? Fungsi disebut naik jika [`\renewcommand{\v}{\vtx{above}{}}a < b`] mengakibatkan [`\renewcommand{\v}{\vtx{above}{}}f(a) < f(b)\text{,}`]; dengan kata lain, nilai keluaran membesar ketika nilai masukan membesar.
+
+    [_____]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Ada [`[$b]^{[$a]} = [$ans1]`] fungsi, karena tersedia [$b] pilihan bayangan untuk masing-masing dari [$a] elemen domain.
+
+
+b.  Ada [`P([$b], [$a]) = [$b]\cdot [$b-1] \cdot \cdots \cdot [$b-$a +1] = [$ans2]`] fungsi, karena nilai keluaran tidak boleh berulang.
+
+
+c.  Ada [`{[$b] \choose [$a]} = [$ans3]`] fungsi. Karena fungsi harus injektif dan naik, kita cukup memilih [$a] elemen berbeda yang akan menjadi nilai fungsi dari [$b] elemen kodomain. Setelah elemen-elemen itu dipilih, elemen terkecil harus menjadi bayangan 1, elemen terkecil berikutnya menjadi bayangan 2, dan seterusnya. Langkah ini tidak menambah banyak fungsi karena hanya ada satu cara untuk memasangkan elemen-elemen terpilih tersebut agar fungsi naik.
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

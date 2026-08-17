@@ -1,0 +1,107 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(4)
+## KEYWORDS('counting','combinations', 'strings', 'binomial coefficients','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(8,15);} until ($n !=9); #define string-length
+$n3 = $n-3; #empty spots after first three are 011
+$ans1 = Compute("2^$n3");
+do {$w = random(4,8);} until ($w <$n);
+$w2 = $w-2;
+$w1 = $w-1;
+$w3 = $w-3;
+$ans2 = C($n3,$w2);
+$n2 = $n-2; #remaining spots after 01 at end
+$n5 = $n-5; #remaining spots with front and end as described
+$ans3 = Compute("2^$n3 + 2^$n2 - 2^$n5");
+$ans4 =Compute(" C($n3,$w2)+C($n2,$w1)-C($n5,$w3)");
+$we =Compute("C($n2,$w1)");
+$oc = Compute("C($n5,$w3)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak string bit sepanjang [`[$n]`] yang memenuhi syarat berikut?
+a.  Diawali substring 011.
+
+    [_____]{$ans1}
+
+
+b.  Berbobot [$w] (yaitu, memuat tepat [$w] angka 1) dan diawali substring 011.
+
+    [_____]{$ans2}
+
+
+c.  Diawali [`011`] atau diakhiri [`01`] (atau keduanya).
+
+    [_____]{$ans3}
+
+
+d.  Berbobot [$w] dan diawali [`011`] atau diakhiri [`01`] (atau keduanya).
+
+    [_____]{$ans4}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`2^{[$n3]} = [$ans1]\text{.}`] Terdapat 2 pilihan untuk setiap bit pada [$n3] posisi yang tersisa.
+
+
+b.  [`{[$n3] \choose [$w2]} = [$ans2]\text{.}`] Kita perlu memilih [$w2] dari [$n3] bit yang tersisa untuk bernilai 1.
+
+
+c.  [$ans3]. Ada [`2^{[$n3]}`] string yang diawali 011 dan [`2^{[$n2]}`] string yang diakhiri 01 (untuk [$n2] bit, kita memilih 1 atau 0). Namun, string yang diawali 011 sekaligus diakhiri 01 terhitung dua kali; ada [`2^{[$n5]}`] string semacam itu. Dengan prinsip inklusi–eksklusi (PIE), diperoleh [`2^{[$n3]} + 2^{[$n2]} - 2^{[$n5]} = [$ans3]`].
+
+
+d.  [$ans4]. Ada [`{[$n3] \choose [$w2]} = [$ans2]`] string berbobot [$w] yang diawali 011 dan [`{[$n2] \choose [$w1]} =[$we] `] string yang diakhiri 01. Sekali lagi terjadi penghitungan ganda: ada string berbobot [$w] yang diawali 011 sekaligus diakhiri 01, tepatnya sebanyak [`{[$n5] \choose [$w3]} =[$oc] `]. Jadi, seluruhnya ada [`[$ans2]+[$we]-[$oc] = [$ans4]`] string.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

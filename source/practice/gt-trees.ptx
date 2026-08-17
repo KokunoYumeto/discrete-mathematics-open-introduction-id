@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_gt-trees">
+  <title>Soal Latihan</title>
+  
+  
+
+  <exercise label="ww-gt-treeTF">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_2-Trees/4_2_extra-5.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-forest-components">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_2-Trees/4_2_extra-6.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-spanning-tree">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_2-Trees/4_2_extra-7.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-tree-avgdeg">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_2-Trees/4_2_extra-9.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-tree-degree-seq">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_2-Trees/4_2_extra-10.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

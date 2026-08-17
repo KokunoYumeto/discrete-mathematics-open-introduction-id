@@ -1,0 +1,69 @@
+## DBsubject(Graph theory)
+## DBchapter(Coloring)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.4)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'coloring','chromatic number','chromatic index')
+
+
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGcourse.pl", 
+  "PGML.pl",
+  "PGauxiliaryFunctions.pl",
+  "PGchoicemacros.pl"
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 1;
+
+# Create and use pop up lists 
+$tf = new_select_list();
+$tf->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$tf->ra_pop_up_list( 
+[ No_answer => "?", "E"=>"Sisi", "V"=>"Simpul"] );
+
+
+# Questions and answers
+$tf -> qa (
+"Lima mahasiswa akan mengikuti wawancara magang dengan empat perusahaan dalam sebuah bursa kerja. Berapa banyak sesi waktu wawancara yang diperlukan?", "E",
+"Dalam sebuah acara perkenalan singkat, setiap peserta harus berbicara selama 5 menit dengan setiap peserta lain secara bergiliran. Berapa lama acara tersebut harus berlangsung?", "E",
+"Dalam kejuaraan tic-tac-toe dunia, setiap pemain harus bertanding melawan tujuh pemain lain. Pertandingan baru dimulai setiap jam. Berapa jam turnamen tersebut akan berlangsung?", "E",
+"Guru Anda ingin membuat beberapa versi ujian akhir agar tidak ada dua siswa yang duduk dalam jarak empat kaki satu sama lain dan menerima versi ujian yang sama. Berapa banyak versi yang diperlukan?", "V",
+"Profesor Snape menyimpan bahan-bahan ramuan dalam sesedikit mungkin lemari, tetapi beberapa bahan tidak boleh disimpan dalam lemari yang sama karena dapat berinteraksi secara berbahaya. Berapa banyak lemari yang diperlukan?", "V",
+"Departemen matematika ingin menjadwalkan ujian tengah semester bersama yang masing-masing berlangsung sehari selama libur semester. Seorang mahasiswa yang mengambil dua mata kuliah harus mengikuti kedua ujian itu pada hari yang berbeda, dan inilah satu-satunya kendala penjadwalannya. Berapa hari ujian yang diperlukan?", "V"
+);
+
+# How many questions to use
+$tf->choose(4);
+
+
+BEGIN_TEXT
+Setiap masalah berikut dapat diselesaikan dengan mencari bilangan kromatik atau indeks kromatik suatu graf.
+$BR
+Untuk setiap masalah, tentukan apakah penyelesaiannya memerlukan pewarnaan sejati pada simpul atau pada sisi graf. Catatan: informasi yang diberikan mungkin belum cukup untuk benar-benar menyelesaikan masalah, dan itu tidak menjadi persoalan. Anda hanya perlu menentukan apakah pada prinsipnya masalah tersebut merupakan penerapan pewarnaan sisi atau pewarnaan simpul.
+$BR
+\{ $tf-> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($tf->ra_correct_ans));
+
+ENDDOCUMENT();

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="ex-logic-implications" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Latihan Tambahan</title>
+
+
+  <exercise>
+    <statement>
+      <p> Terjemahkan ke dalam bahasa Indonesia: <ol>
+          <li><m>\forall x (E(x) \imp E(x +2))</m>.</li>
+
+          <li><m>\forall x \exists y (\sin(x) = y)</m>.</li>
+
+          <li><m>\forall y \exists x (\sin(x) = y)</m>.</li>
+
+          <li><m>\forall x \forall y (x^3 = y^3 \imp x = y)</m>.</li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p> Setiap bilangan genap yang ditambah 2 merupakan bilangan genap. </p>
+          </li>
+
+          <li>
+            <p> Untuk setiap <m>x</m>, terdapat <m>y</m> sedemikian sehingga <m>\sin(x) = y</m>. Dengan kata lain, setiap bilangan <m> x</m> berada dalam domain sinus. </p>
+          </li>
+
+          <li>
+            <p> Untuk setiap <m>y</m>, terdapat <m>x</m> sedemikian sehingga <m>\sin(x) = y</m>. Dengan kata lain, setiap bilangan <m>y</m> berada dalam daerah hasil sinus (pernyataan ini salah). </p>
+          </li>
+
+          <li>
+            <p> Untuk sembarang dua bilangan, jika pangkat tiga kedua bilangan itu sama, maka kedua bilangan tersebut sama. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p> Perhatikan pernyataan berikut: <q>Jika Oscar makan makanan Tionghoa, maka ia minum susu.</q>
+
+          <ol>
+          <li>
+            <p> Tulislah konvers pernyataan tersebut. </p>
+          </li>
+
+          <li>
+            <p> Tulislah kontraposisi pernyataan tersebut. </p>
+          </li>
+
+          <li>
+            <p> Mungkinkah kontraposisinya salah? Jika demikian, apa yang dapat Anda simpulkan? </p>
+          </li>
+
+          <li>
+            <p> Misalkan pernyataan asal benar dan Oscar minum susu. Dapatkah Anda menyimpulkan sesuatu (tentang apakah ia makan makanan Tionghoa)? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Misalkan pernyataan asal benar dan Oscar tidak minum susu. Dapatkah Anda menyimpulkan sesuatu (tentang apakah ia makan makanan Tionghoa)? Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+  </exercise>
+
+
+  
+  <exercise>
+    <statement>
+      <p> Tulislah setiap pernyataan berikut dalam bentuk <q>Jika <ellipsis />, maka <ellipsis />.</q> Berhati-hatilah: beberapa pernyataan mungkin salah (hal itu tidak menjadi masalah untuk tujuan pertanyaan ini). <ol>
+          <li>
+            <p> Untuk menurunkan berat badan, Anda harus berolahraga. </p>
+          </li>
+
+          <li>
+            <p> Untuk menurunkan berat badan, Anda hanya perlu berolahraga. </p>
+          </li>
+
+          <li>
+            <p> Setiap orang Amerika bersifat patriotik. </p>
+          </li>
+
+          <li>
+            <p> Anda bersifat patriotik hanya jika Anda orang Amerika. </p>
+          </li>
+
+          <li>
+            <p> Himpunan bilangan rasional merupakan himpunan bagian dari bilangan real. </p>
+          </li>
+
+          <li>
+            <p> Suatu bilangan prima jika bilangan tersebut tidak genap. </p>
+          </li>
+
+          <li>
+            <p> Broncos akan memenangi Super Bowl, atau mereka tidak akan bermain dalam Super Bowl. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p> Jika berat badan Anda telah turun, maka Anda berolahraga. </p>
+          </li>
+
+          <li>
+            <p> Jika Anda berolahraga, maka berat badan Anda akan turun. </p>
+          </li>
+
+          <li>
+            <p> Jika Anda orang Amerika, maka Anda bersifat patriotik. </p>
+          </li>
+
+          <li>
+            <p> Jika Anda bersifat patriotik, maka Anda orang Amerika. </p>
+          </li>
+
+          <li>
+            <p> Jika suatu bilangan rasional, maka bilangan tersebut real. </p>
+          </li>
+
+          <li>
+            <p> Jika suatu bilangan tidak genap, maka bilangan tersebut prima. (Atau kontraposisinya: Jika suatu bilangan tidak prima, maka bilangan tersebut genap.) </p>
+          </li>
+
+          <li>
+            <p> Jika Broncos tidak memenangi Super Bowl, maka mereka tidak bermain dalam Super Bowl. Sebagai bentuk alternatif, jika Broncos bermain dalam Super Bowl, maka mereka akan memenangi Super Bowl. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+
+  <exercise> 
+    <statement> <p> Perhatikan implikasi berikut: <q>Jika Anda membersihkan kamar, maka Anda boleh menonton televisi.</q> Nyatakan kembali implikasi tersebut dalam sebanyak mungkin bentuk. Kemudian lakukan hal yang sama untuk konversnya. </p> 
+    </statement> 
+    <hint> <p> Tentu terdapat banyak jawaban. Akan membantu jika Anda mengasumsikan bahwa pernyataan tersebut benar dan konversnya <em>tidak</em> benar. Pikirkan maknanya dalam dunia nyata, lalu mulailah menyatakannya dengan berbagai cara. Beberapa gagasan: gunakan bahasa <q>perlu dan cukup</q>, gunakan <q>hanya jika</q>, pertimbangkan negasi, dan gunakan ungkapan <q>atau jika tidak</q>. </p> </hint> 
+  </exercise>
+
+
+
+  <exercise>
+    <statement>
+      <p>
+        Ingat kembali dari kalkulus: jika suatu fungsi terdiferensialkan di titik
+        <m>c</m>, maka fungsi tersebut kontinu di
+        <m>c</m>, tetapi konvers pernyataan ini tidak benar (misalnya,
+        <m>f(x) = |x|</m> di titik 0).
+        Nyatakan kembali fakta ini dengan menggunakan bahasa <q>perlu dan cukup</q>.
+      </p>
+    </statement>
+
+    <solution>
+      <p>
+        Agar suatu fungsi terdiferensialkan di titik
+        <m>c</m>, fungsi tersebut perlu kontinu di
+        <m>c</m>.
+        Namun, agar suatu fungsi kontinu di
+        <m>c</m>, fungsi tersebut tidak perlu terdiferensialkan di
+        <m>c</m>.
+      </p>
+
+      <p>
+        Agar suatu fungsi kontinu di titik
+        <m>c</m>, cukup jika fungsi tersebut terdiferensialkan di
+        <m>c</m>.
+        Namun, kontinuitas di
+        <m>c</m> tidak cukup untuk menjamin bahwa suatu fungsi terdiferensialkan di
+        <m>c</m>.
+      </p>
+    </solution>
+  </exercise>
+
+    <!-- diambil dari pekerjaan rumah tahun 2017: -->
+    <exercise>
+      <idx>
+        <h>bilangan soliter</h>
+      </idx>
+      <statement>
+        <p> Perhatikan pernyataan berikut: <q>Untuk setiap bilangan asli <m>n</m>, jika <m>n</m> prima, maka <m>n</m> soliter.</q> Untuk soal ini, Anda tidak perlu mengetahui arti <em>soliter</em>; cukup ketahui bahwa soliter merupakan sifat yang dimiliki sebagian bilangan tetapi tidak dimiliki bilangan lainnya. <ol>
+            <li>
+              <p> Tulislah konvers dan kontraposisi pernyataan tersebut, serta tandai masing-masing. Catatan: pernyataan asal mengklaim bahwa suatu implikasi benar untuk setiap <m>n</m>, dan implikasi itulah yang kita ambil konvers dan kontraposisinya. </p>
+            </li>
+  
+            <li>
+              <p> Tulislah negasi pernyataan asal. Apa yang perlu Anda tunjukkan untuk membuktikan bahwa pernyataan tersebut salah? </p>
+            </li>
+  
+            <li>
+              <p> Walaupun Anda tidak mengetahui apakah 10 soliter (bahkan, tidak seorang pun mengetahuinya), apakah pernyataan <q>Jika 10 prima, maka 10 soliter</q> benar atau salah? Jelaskan. </p>
+            </li>
+  
+            <li>
+              <p> Ternyata 8 soliter. Apakah fakta ini memberi tahu Anda sesuatu tentang benar atau salahnya pernyataan asal, konversnya, atau kontraposisinya? Jelaskan. </p>
+            </li>
+  
+            <li>
+              <p> Dengan mengasumsikan bahwa pernyataan asal benar, apa yang dapat Anda katakan tentang hubungan antara <em>himpunan</em>
+                <m>P</m> bilangan prima dan <em>himpunan</em>
+                <m>S</m> bilangan soliter? Jelaskan. </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+    <!-- TODO: tambahkan lebih banyak latihan -->
+</exercises>

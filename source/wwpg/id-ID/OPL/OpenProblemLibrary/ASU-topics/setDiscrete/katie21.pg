@@ -1,0 +1,119 @@
+## DESCRIPTION
+## Binary Relations
+## ENDDESCRIPTION
+
+## Tagged by YL
+
+## DBsubject(Set theory and logic)
+## DBchapter(Relations between sets)
+## DBsection(Properties of relations)
+## Institution(ASU)
+## Level(4)
+## KEYWORDS('relation', 'reflexive', 'symmetric', 'transitive')
+## Language(id-ID)
+
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+  "PGcourse.pl"
+);
+
+TEXT(beginproblem());
+$showPartialCorrectAnswers = 0;
+
+$first = new_checkbox_multiple_choice();
+$sec = new_checkbox_multiple_choice();
+$third = new_checkbox_multiple_choice();
+$fourth = new_checkbox_multiple_choice();
+
+#$tf = new_pop_up_select_list();   #For popups!
+
+#Question and matching correct answers
+
+$first -> qa (
+"(a) \( a\) lebih tua daripada \(b \)",
+"transitif",
+"irefleksif",
+"antisimetris"
+);
+
+#Some incorrect answers
+
+$first -> extra(
+"refleksif",
+"simetris",
+);
+
+$sec -> qa(
+"(b) \( a\) dan \(b \) memiliki kakek atau nenek yang sama",
+"refleksif",
+"simetris"
+);
+
+$sec -> extra(
+"transitif",
+"irefleksif",
+"antisimetris"
+);
+
+$third -> qa(
+"(c) \( a\) memiliki nama depan yang sama dengan \(b \)",
+"refleksif",
+"transitif",
+"simetris"
+);
+
+$third -> extra(
+"antisimetris",
+"irefleksif"
+);
+
+$fourth -> qa(
+"(d) \( a\) dan \(b \) lahir pada hari yang sama",
+"refleksif",
+"simetris",
+"transitif"
+);
+
+$fourth -> extra(
+"irefleksif",
+"antisimetris"
+);
+
+BEGIN_TEXT
+
+$PAR
+Diberikan relasi-relasi berikut pada himpunan semua orang. Pilih SEMUA jawaban yang benar dari daftar berikut: $BR $BR
+\{ $first -> print_q \}
+$PAR
+\{ $first -> print_a \}
+$PAR
+\{ $sec -> print_q \}
+$PAR
+\{ $sec -> print_a \}
+$PAR
+\{ $third -> print_q \}
+$PAR
+\{ $third -> print_a \}
+$PAR
+END_TEXT
+
+ANS(checkbox_cmp( $first -> correct_ans ) );
+ANS(checkbox_cmp( $sec -> correct_ans ) );
+ANS(checkbox_cmp( $third -> correct_ans ) );
+
+BEGIN_TEXT
+$PAR
+\{ $fourth -> print_q \}
+$PAR
+\{ $fourth -> print_a \}
+$PAR
+END_TEXT
+
+
+
+ANS(checkbox_cmp( $fourth -> correct_ans ) );
+
+ENDDOCUMENT();        # This should be the last executable line in the problem.;

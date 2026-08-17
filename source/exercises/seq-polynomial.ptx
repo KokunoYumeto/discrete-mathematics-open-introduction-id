@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq-polynomial">
+  <title>Latihan Tambahan</title>
+  
+  <exercise>
+    <statement>
+      <p>
+        Toko kelontong di lingkungan Anda memiliki mesin permen yang memberikan 7 butir Skittles kepada pelanggan pertama yang memasukkan sekeping uang 25 sen, 10 butir kepada pelanggan kedua, 13 butir kepada pelanggan ketiga, 16 butir kepada pelanggan keempat, dan seterusnya.
+        Berapa jumlah seluruh permen yang telah dikeluarkan mesin setelah 20 keping uang 25 sen dimasukkan? Bagaimana setelah <m>n</m> keping?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tidak mau kalah, pasar swalayan besar di seberang jalan memasang mesin permen yang memberikan 4 butir Skittles kepada pelanggan pertama, 7 butir kepada pelanggan kedua, 12 butir kepada pelanggan ketiga, 19 butir kepada pelanggan keempat, dan seterusnya.
+        Berapa jumlah seluruh Skittles yang telah dikeluarkan mesin setelah 20 keping uang 25 sen dimasukkan? Bagaimana setelah <m>n</m> keping?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Susunlah barisan yang memiliki
+
+        <ol>
+          <li>3, 3, 3, 3, <ellipsis/> sebagai selisih keduanya.</li>
+
+          <li>
+            1, 2, 3, 4, 5, <ellipsis/> sebagai selisih ketiganya.
+          </li>
+
+          <li>
+            1, 2, 4, 8, 16, <ellipsis/> sebagai selisih ke-100-nya.
+          </li>
+        </ol>
+      </p>
+    </statement>
+      <!-- Needs solutions -->
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan barisan <m>1, 3, 7, 13, 21, \ldots</m>.
+        Jelaskan bagaimana Anda mengetahui bahwa rumus tertutup barisan tersebut berbentuk kuadrat.
+        Kemudian, <q>dugalah</q> rumus yang benar dengan membandingkan barisan ini dengan bilangan kuadrat <m>1, 4, 9, 16, \ldots</m>
+        (jangan gunakan pencocokan polinomial).
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>a_n = n^2 - n + 1</m>.
+      </p>
+    </solution>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan teknik yang serupa dengan latihan sebelumnya untuk menemukan rumus tertutup bagi barisan <m>2, 11, 34, 77, 146, 247,\ldots</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>a_n = n^3 + n^2 - n + 1</m>
+      </p>
+    </solution>
+    
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan barisan <m>2, 7, 15, 26, 40, 57, \ldots</m>
+        (dengan <m>a_0 = 2</m>).
+        Dengan memperhatikan selisih antarsuku,
+        nyatakan barisan tersebut sebagai barisan jumlah parsial.
+        Kemudian, temukan rumus tertutup barisan itu dengan menghitung jumlah parsial ke-<m>n</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kita memiliki <m>2 = 2</m>, <m>7 = 2+5</m>,
+        <m>15 = 2 + 5 + 8</m>, <m>26 = 2+5+8+11</m>, dan seterusnya.
+        Suku-suku dalam penjumlahan tersebut diberikan oleh barisan aritmetika <m>b_n = 2+3n</m>.
+        Dengan kata lain, <m>a_n = \sum_{k=0}^n (2+3k)</m>.
+        Untuk menemukan rumus tertutupnya, kita balikkan urutan dan jumlahkan.
+        Kita memperoleh <m>a_n = \frac{(4+3n)(n+1)}{2}</m>
+        (faktor <m>n+1</m> muncul karena terdapat <m>n+1</m> suku dalam penjumlahan untuk <m>a_n</m>).
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika Anda memiliki cukup banyak tusuk gigi,
+        Anda dapat membuat kisi segitiga berukuran besar.
+        Di bawah ini ditampilkan kisi segitiga berukuran 1 dan berukuran 2.
+        Kisi berukuran 1 memerlukan 3 tusuk gigi,
+        sedangkan kisi berukuran 2 memerlukan 9 tusuk gigi.
+      </p>
+
+      <sidebyside widths="10% 20%" valign="bottom" margins="auto">
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.8]
+              \draw[line width=1.8pt] (90:1) -- (-30:1) -- (210:1) -- (90:1);
+              \fill[color=white] (90:1) circle (3pt);
+              \fill[color=white] (-30:1) circle (3pt);
+              \fill[color=white] (210:1) circle (3pt);
+            \end{tikzpicture}
+          </latex-image>
+          <shortdescription>
+            Tiga tusuk gigi disusun sebagai sisi-sisi segitiga sama sisi.
+          </shortdescription>
+        </image>
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.8]
+\draw[line width = 1.8pt] (-90:1) -- (210:2) -- (150:1) -- (-90:1) -- (-30:2) -- (30:1) -- (150:1) -- (90:2) -- (30:1) -- (-90:1);
+\fill[color=white] (-90:1) circle (3pt);
+\fill[color=white] (-30:2) circle (3pt);
+\fill[color=white] (210:2) circle (3pt);
+\fill[color=white] (90:2) circle (3pt);
+\fill[color=white] (30:1) circle (3pt);
+\fill[color=white] (150:1) circle (3pt);
+\end{tikzpicture}
+          </latex-image>
+          <shortdescription>
+            Sembilan tusuk gigi disusun menjadi segitiga dengan dua tusuk gigi pada setiap sisi dan sebuah segitiga terbalik di tengahnya.
+          </shortdescription>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Misalkan <m>t_n</m> adalah jumlah tusuk gigi yang diperlukan untuk membuat kisi segitiga berukuran <m>n</m>.
+              Tuliskan 5 suku pertama barisan <m>t_1, t_2, \ldots</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan definisi rekursif barisan tersebut.
+              Jelaskan mengapa jawaban Anda benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah barisan tersebut merupakan barisan aritmetika atau geometri?
+              Jika bukan, apakah barisan itu merupakan barisan jumlah parsial dari barisan aritmetika atau geometri?
+              Jelaskan mengapa jawaban Anda benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Gunakan hasil dari bagian (c) untuk menemukan rumus tertutup barisan tersebut.
+              Tunjukkan langkah-langkah Anda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika Anda mengarsir persegi berukuran <m>n\times n</m> pada kertas berpetak,
+        Anda dapat melakukannya dengan cara biasa
+        (sisi-sisinya sejajar dengan tepi kertas)
+        atau dengan cara yang lebih menarik, seperti diilustrasikan di bawah ini:
+      </p>
+
+      <sidebyside widths="5% 15% 25% 35%" valign="middle">
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.4]
+            \draw (0,0) rectangle (1,1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Satu persegi.
+          </description>
+        </image>
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.4]
+            \draw (-1,0) rectangle (2,1) (0,-1) rectangle (1,2);
+            \end{tikzpicture}
+          </latex-image>
+          <description>Lima persegi disusun membentuk tanda tambah. Jika dipandang dengan cara lain, persegi-persegi tersebut tersusun dalam tiga baris yang berpusat sama, masing-masing terdiri atas 1, 3, dan 1 persegi.</description>
+        </image>
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.4]
+            \draw (-2,0) rectangle (3,1) (0,-2) rectangle (1,3) (-1,-1) rectangle (2,2);
+            \end{tikzpicture}
+          </latex-image>
+          <description>Tiga belas persegi disusun dalam lima baris yang berpusat sama, masing-masing terdiri atas 1, 3, 5, 3, dan 1 persegi.</description>
+        </image>
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.4]
+            \draw (-3,0) rectangle (4,1) (-2,-1) rectangle (3,2) (-1,-2) rectangle (2,3) (0,-3) rectangle (1,4);
+            \end{tikzpicture}
+          </latex-image>
+          <description>Dua puluh lima persegi disusun dalam baris-baris yang panjangnya berturut-turut 1, 3, 5, 7, 5, 3, dan 1 persegi.</description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Hal yang menarik di sini adalah bahwa persegi
+        <m>3\times 3</m> kini memiliki luas 13.
+        Tujuan kita adalah menemukan rumus untuk luas persegi (diagonal) berukuran <m>n \times n</m>.
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan beberapa suku pertama barisan luas
+              (anggap <m>a_1 = 1</m>, <m>a_2 = 5</m>, dan seterusnya).
+              Apakah barisan tersebut merupakan barisan aritmetika atau geometri?
+              Jika bukan, apakah barisan itu merupakan barisan jumlah parsial dari barisan aritmetika atau geometri?
+              Jelaskan mengapa jawaban Anda benar
+              dengan merujuk pada persegi-persegi diagonal tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Gunakan hasil dari bagian (a) untuk menemukan rumus tertutup barisan tersebut.
+              Tunjukkan langkah-langkah Anda.
+              Perhatikan bahwa meskipun ada banyak cara untuk menemukan rumus tertutup di sini,
+              Anda harus menggunakan jumlah parsial secara khusus.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan rumus tertutupnya dengan sebanyak mungkin cara menarik lainnya.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    
+  </exercise>
+
+
+
+
+  <exercise>
+    <statement>
+      <p>
+        Perumum <xref ref="ex-quad-diff" text="custom">Soal Latihan 5</xref>: temukan rumus tertutup untuk barisan selisih dari <m>a_n = an^2 + bn + c</m>.
+        Dengan kata lain, buktikan bahwa setiap barisan kuadrat memiliki barisan selisih aritmetika.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>a_{n-1} = a(n-1)^2 + b(n-1) + c = an^2 - 2an + a + bn - b + c</m>.
+        Oleh karena itu, <m>a_n - a_{n-1} = 2an - a + b</m>, yang berbentuk aritmetika.
+        Perhatikan bahwa bentuk ini tidak persis sama dengan turunan <m>a_n</m>,
+        yaitu <m>2an + b</m>, tetapi keduanya hampir sama.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dapatkah Anda menggunakan pencocokan polinomial untuk menemukan rumus suku ke-<m>n</m> dari barisan 4, 7, 11, 18, 29, 47,
+        <ellipsis/>?
+        Jelaskan alasan Anda.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Tidak.
+        Barisan selisihnya sama dengan barisan awal, sehingga tidak ada tingkat selisih yang akan menjadi konstan.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apakah barisan selisih ke-<m>n</m> dari <m>2, 6, 18, 54, 162, \ldots</m> pada akhirnya akan menjadi konstan?
+        Jelaskan.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Tidak.
+        Barisan tersebut merupakan barisan geometri dan memiliki rumus tertutup <m>2\cdot 3^n</m>.
+        Rumus ini merupakan fungsi eksponensial,
+        yang tidak sama dengan polinomial berderajat berapa pun.
+        Jika barisan selisih ke-<m>n</m> konstan,
+        rumus tertutup barisan awal akan berupa polinomial berderajat <m>n</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>menumpuk peluru meriam</h></idx>
+    <statement>
+      <p>
+        Pada waktu senggang,
+        para bajak laut hantu gemar menumpuk peluru meriam menjadi piramida beralas segitiga (atau
+        tetrahedron), seperti yang digambarkan di sini:
+      </p>
+
+      <sidebyside widths="8% 18% 26%" valigns="bottom bottom bottom" margins="auto">
+
+        <image>
+
+            <latex-image>
+              \begin{tikzpicture}
+                \draw (0,0) circle (10pt);
+                \draw[very thin, color=brown!15] (0,0) circle (10pt);
+                \shade[shading=axis,bottom color=black!70!brown, top color=black!15, shading angle=-40] (0,0) circle (10pt);
+              \end{tikzpicture}
+            </latex-image>
+            <description>Sebuah lingkaran berarsir yang dimaksudkan untuk melambangkan peluru meriam.</description>
+        </image>
+
+        <image>
+
+            <latex-image>
+              \begin{tikzpicture}
+                \foreach \pos in {(-.32, .2), (.32,.2), (0,.55), (0,0)}{
+                \draw[very thin, color=brown!15] \pos circle (10pt);
+                \shade[shading=axis,bottom color=black!70!brown, top color=black!15, shading angle=-40] \pos circle (10pt);
+                }
+              \end{tikzpicture}
+            </latex-image>
+            <description>Empat lingkaran bertumpang tindih yang menggambarkan tumpukan peluru meriam: tiga peluru membentuk lapisan segitiga dan satu peluru berada di atasnya.</description>
+        </image>
+
+        <image>
+
+            <latex-image>
+              \begin{tikzpicture}
+                \foreach \pos in {(-.64, .4), (.64,.4), (-.37, .75), (.37,.75), (0, 1.2), (-.32, .2), (.32,.2), (0,.6), (0,0)}{
+                \draw[very thin, color=brown!15] \pos circle (10pt);
+                \shade[shading=axis,bottom color=black!70!brown, top color=black!15, shading angle=-40] \pos circle (10pt);
+                }
+              \end{tikzpicture}
+            </latex-image>
+            <description>Lingkaran-lingkaran bertumpang tindih yang menggambarkan tetrahedron tiga dimensi dari peluru: segitiga berisi 6 peluru menopang segitiga berisi 3 peluru, dengan satu peluru berada paling atas.</description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Catatan: Tetrahedron ini padat,
+        sehingga ada beberapa peluru meriam yang terhalang dari pandangan (misalnya, gambar di sebelah kanan memiliki satu peluru meriam di belakang yang tidak terlihat pada gambar).
+      </p>
+
+      <p>
+        Para bajak laut ingin mengetahui jumlah peluru meriam yang diperlukan untuk membangun piramida setinggi 15 lapisan
+        (dan dengan demikian memecahkan rekor dunia penumpukan peluru meriam).
+        Dapatkah Anda membantu mereka?
+
+        <ol>
+          <li>
+            <p>
+              Misalkan <m>P(n)</m> menyatakan jumlah peluru meriam yang diperlukan untuk membuat piramida setinggi <m>n</m> lapisan.
+              Jadi, <m>P(1) = 1</m>, <m>P(2) = 4</m>, dan seterusnya.
+              Hitung <m>P(3)</m>, <m>P(4)</m>, dan <m>P(5)</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Gunakan pencocokan polinomial untuk menemukan rumus tertutup <m>P(n)</m>.
+              Tunjukkan langkah-langkah Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jawablah pertanyaan para bajak laut:
+              berapa banyak peluru meriam yang mereka perlukan untuk membuat piramida setinggi 15 lapisan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bonus: Temukan barisan ini dalam segitiga Pascal.
+              Mengapa hasil tersebut masuk akal?
+	      <idx><h>segitiga Pascal</h></idx>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+</exercises>

@@ -1,0 +1,109 @@
+#######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:04-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$s=random(3,9);} until ($s%2 ==0) and ($s !=4);
+do {$n = random(7,15);} until ($n%2 != 0);
+$A = Set(1..$s);
+$half = $s/2;
+$n1= $n-1;
+$b = ceil($n/2);
+
+$ans1 = Compute("$s^$n");
+$ans2 = Compute("$s^$n1*$half");
+
+$ev = 0;
+for ($j = $b; $j <=$n; $j++)
+{
+$ev = Compute("$ev + C($n,$j)*$half^($j)*$half^($n-$j)");
+}
+$ans3 = $ev;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan bilangan berbentuk [`\alpha = a_1a_2a_3\dots a_n\text{,}`] yang terdiri atas [`n`] digit, dengan setiap digit berasal dari himpunan [`[$A]\text{.}`] Sebagai contoh, jika [`n = 4`], bilangan [`\alpha = a_1a_2a_3a_4`] memiliki 4 digit dari himpunan [`[$A]\text{.}`]
+
+Misalkan [`n = [$n]`].
+
+
+a.  Ada berapa banyak bilangan semacam itu?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa banyak bilangan semacam itu yang _jumlah_ digitnya genap?
+
+    [_____]{$ans2}
+
+
+c.  Ada berapa banyak bilangan semacam itu yang memuat lebih banyak digit genap daripada digit ganjil?
+
+    [__________]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`[$s]^{[$n]}`] bilangan.
+
+
+b.  [`[$s]^{[$n1]} \cdot [$half]`] bilangan (pilih sembarang digit untuk [$n1] digit pertama, lalu pilih digit terakhir yang genap atau ganjil sesuai paritas jumlah digit pertama agar jumlah seluruh digit genap).
+
+
+c.  Kita memerlukan sedikitnya [$b] digit genap. Untuk tepat [$b] digit genap terdapat [`{[$n] \choose [$b]}[$half]^[$b]* [$half]^{[$n]-[$b]}\text{.}`] Untuk [$b]+1 digit genap terdapat [`{[$n] \choose ([$b]+1)}[$half]^{[$b]+1} *[$half]^{[$n]-[$b]-1}\text{,}`] dan seterusnya. Dengan menjumlahkan semuanya, diperoleh banyak bilangan yang memiliki sedikitnya [$b] digit genap.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

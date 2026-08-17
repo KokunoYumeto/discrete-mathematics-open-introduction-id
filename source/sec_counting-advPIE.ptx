@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_advPIE">
+  <title>Pencacahan Lanjut dengan Prinsip Inklusi–Eksklusi</title>
+  <idx>prinsip inklusi–eksklusi</idx>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menerapkan prinsip inklusi–eksklusi untuk menyelesaikan masalah pencacahan yang melibatkan multihimpunan dengan multiplisitas terbatas.
+				</p>
+			</li>
+      <li>
+        <p>
+          Menerapkan prinsip inklusi–eksklusi untuk menyelesaikan masalah pencacahan yang melibatkan permutasi tanpa titik tetap.
+        </p>
+      </li>
+      <li>
+        <p>
+          Menerapkan prinsip inklusi–eksklusi untuk menyelesaikan masalah pencacahan yang melibatkan fungsi surjektif.
+        </p>
+      </li>
+
+		</ol>
+	</objectives>
+	
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    
+    <investigation>
+      <p> 
+        Anda memiliki 11 pai jeruk nipis mini yang identik untuk diberikan kepada 4 anak. Namun, Anda tidak ingin seorang anak pun menerima lebih dari 3 pai. Dengan berapa banyak cara pai tersebut dapat dibagikan?
+      </p>
+    </investigation>
+    
+    <p> Metode batang dan batu memungkinkan kita, misalnya, mencacah banyaknya cara membagikan 10 kue kering kepada 3 anak dan banyaknya solusi bilangan asli untuk <m>x+y+z = 10</m>. Dengan modifikasi yang relatif mudah, kita dapat memberlakukan batas <em>bawah</em> pada masalah-masalah ini: mungkin setiap anak harus menerima sedikitnya dua kue kering, atau <m>x,y,z \ge 2</m>. Caranya ialah terlebih dahulu memberikan 2 kue kering (atau satuan) kepada setiap anak (atau variabel), kemudian membagikan sisanya dengan metode batang dan batu. </p>
+
+    <p>
+      <idx>
+        <h>distribusi (pencacahan)</h>
+        <h>dengan batas atas</h>
+      </idx> Bagaimana jika kita menginginkan batas <em>atas</em>? Sebagai contoh, kita mungkin mensyaratkan bahwa tidak ada anak yang menerima lebih dari 4 kue kering atau bahwa <m>x, y, z \le 4</m>. Ternyata masalah ini jauh lebih sulit.
+    </p>
+    
+    <p>
+      Perhatikan bahwa jika kita mempertimbangkan kejadian komplemen, yaitu pembagian kue kering yang menyebabkan anak-anak <em>menerima</em> lebih dari 4 kue kering, kita kembali pada masalah batang dan batu dengan batas bawah. Jika kita dapat mencacahnya, mengurangkan hasil tersebut dari seluruh kemungkinan pembagian seharusnya memberikan jawaban yang diinginkan. Namun, masalahnya adalah bahwa komplemen dari <q>tidak ada anak yang menerima lebih dari 4 kue kering</q> ialah <q>sedikitnya satu anak menerima lebih dari 4 kue kering</q>. Kita tahu cara menangani syarat bahwa <em>semua</em> anak menerima sedikitnya 5 kue kering, tetapi bagaimana menangani kasus ketika <em>satu atau lebih</em> anak menerima sedikitnya 5 kue kering? Kita harus menggunakan prinsip inklusi–eksklusi.
+    </p>
+
+      <worksheet xml:id="PA-counting-advPIE">
+        <title>Kegiatan Pratinjau</title>
+        <introduction>
+          <p>
+            Pertama, mari kita tinjau kembali beberapa pertanyaan bertipe batang dan batu yang telah kita pelajari dalam <xref ref="sec_counting-multisets"/>.
+          </p>
+           <p>
+            Kemudian kita akan memodifikasinya dan menerapkan prinsip inklusi–eksklusi dari <xref ref="sec_counting-non-disjoint"/>.
+          </p>
+        </introduction>
+        <exercise label="pa-advpie1">
+          <webwork>
+            <pg-code>
+              Context("IntegerFunctions");
+            </pg-code>
+          
+            <introduction>
+              <p>
+                Misalkan kita memiliki 10 kue kering untuk diberikan kepada tiga anak: Albie, Bertie, dan Charlie.
+              </p>
+            </introduction>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering tersebut tanpa pembatasan?
+                </p>
+                <p>
+                  <var name="Compute(C(12,2))" width="5" />
+                </p>
+                <instruction>(berikan jawaban numerik atau gunakan C(n,k) untuk <m>\binom{n}{k}</m>)</instruction>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika setiap anak harus menerima sedikitnya dua kue kering?
+                </p>
+                <p>
+                  <var name="Compute(C(6,2))" width="5" />
+                </p>
+              </statement>
+              <hint>
+                <p>
+                  Berikan terlebih dahulu jumlah minimum kue kering kepada setiap anak. Dengan berapa banyak cara sisa kue kering dapat dibagikan?
+                </p>
+              </hint>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara Anda dapat membagikan kue kering jika Albie menerima sedikitnya 3 kue kering dan Bertie menerima sedikitnya 2 kue kering (sedangkan Charlie tidak memiliki pembatasan)?
+                </p>
+                <p>
+                  <var name="Compute(C(7,2))" width="5" />
+                </p>
+              </statement>
+            </task>
+          </webwork>
+        </exercise>
+        <exercise label="pa-advpie2">
+          <webwork>
+            <pg-code>
+              Context("IntegerFunctions");
+            </pg-code>
+            <introduction>
+              <p>
+              Mari kita kembali mempertimbangkan 10 kue kering yang ingin kita bagikan kepada Albie, Bertie, dan Charlie. Kali ini, kita akan memberlakukan beberapa batas atas.
+            </p>
+            </introduction>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie <em>memang</em> menerima lebih dari 3 kue kering (jadi sedikitnya 4)?
+                </p>
+                <p><var name="Compute(C(8,2))" width="5"/></p>
+                <instruction>(Anda dapat menggunakan C(n,k) untuk <m>\binom{n}{k}</m>)</instruction>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie <em>tidak</em> menerima lebih dari 3 kue kering?
+                </p>
+                <p>
+                  <var name="Compute(C(12,2) - C(8,2))" width="5" />
+                </p>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika Bertie <em>memang</em> menerima lebih dari 3 kue kering?
+                </p>
+                <p>
+                  <var name="Compute(C(8,2))" width="5" />
+                </p>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie dan Bertie sama-sama <em>menerima</em> lebih dari 3 kue kering?
+                </p>
+                <p>
+                  <var name="Compute(C(4,2))" width="5" />
+                </p>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan menggunakan prinsip inklusi–eksklusi untuk dua himpunan, dengan berapa banyak cara kita dapat membagikan kue kering jika <em>sedikitnya salah satu</em> dari Albie atau Bertie menerima lebih dari 3 kue kering? Jadi, Albie menerima lebih dari 3 kue kering, Bertie menerima lebih dari 3 kue kering, atau keduanya menerima lebih dari 3 kue kering.
+                </p>
+                <p>
+                  <var name="Compute(C(8,2) + C(8,2) - C(4,2))" width="5" />
+                </p>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan berapa banyak cara kita dapat membagikan kue kering jika <em>baik Albie maupun Bertie tidak</em> menerima lebih dari 3 kue kering?
+                </p>
+                <p>
+                  <var name="Compute(C(12,2) - (C(8,2) + C(8,2) - C(4,2)))" width="5" />
+                </p>
+              </statement>
+            </task>
+          </webwork>
+        </exercise>
+        
+      </worksheet>
+    </subsection> 
+
+     <subsection xml:id="subsec-multset-pie">
+      <title>Prinsip Inklusi–Eksklusi untuk Multihimpunan</title>
+      
+
+    <p> Prinsip inklusi–eksklusi memberikan metode untuk menentukan kardinalitas gabungan himpunan-himpunan yang tidak harus saling lepas. Dalam <xref ref="sec_counting-non-disjoint" />, kita telah melihat cara kerjanya untuk tiga himpunan. Untuk menentukan berapa banyak objek yang berada dalam <em>satu atau lebih</em> di antara himpunan <m>A</m>, <m>B</m>, dan <m>C</m>, kita mula-mula menjumlahkan banyaknya anggota setiap himpunan. Namun, jika himpunan-himpunan tersebut bertumpang tindih, sejumlah anggota terhitung beberapa kali. Karena itu, kita mengurangkan anggota dalam setiap irisan sepasang himpunan. Akan tetapi, tindakan ini menghapus anggota yang berada dalam ketiga himpunan satu kali terlalu banyak, sehingga kita harus menambahkannya kembali. Dalam kardinalitas himpunan, kita memperoleh <me> |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A\cap B \cap C| </me>. </p>
+
+    <example>
+      <statement>
+        <p> Tiga anak, Alberto, Bernadette, dan Carlos, memutuskan untuk berbagi 11 kue kering. Mereka bertanya-tanya dengan berapa banyak cara kue tersebut dapat dibagi jika tidak seorang pun menerima lebih dari 4 kue kering (entah mengapa, ketiga anak itu tidak keberatan jika seseorang tidak menerima kue sama sekali). </p>
+      </statement>
+      <solution>
+        <p> Tanpa batasan <q>tidak lebih dari 4</q>, jawabannya adalah <m>{13 \choose 2}</m>, dengan menggunakan 11 batu dan 2 batang (untuk memisahkan bagian ketiga anak). Sekarang, cacahlah banyaknya cara satu atau lebih anak melanggar syarat tersebut, yaitu menerima sedikitnya 5 kue kering. </p>
+
+        <p> Misalkan <m>A</m> adalah himpunan hasil ketika Alberto menerima lebih dari 4 kue kering. Misalkan <m>B</m> adalah himpunan hasil ketika Bernadette menerima lebih dari 4 kue kering. Misalkan <m>C</m> adalah himpunan hasil ketika Carlos menerima lebih dari 4 kue kering. Untuk melakukan pengurangan, kita mencari banyaknya anggota himpunan <m>A \cup B \cup C</m>. Dengan prinsip inklusi–eksklusi, kita harus menentukan <m>|A|</m>, <m>|B|</m>, <m>|C|</m>, <m>|A\cap B|</m>, dan seterusnya. Hasilnya sebagai berikut. </p>
+
+        <p>
+          <ul>
+            <li>
+              <m>|A| = {8 \choose 2}</m>. Berikan terlebih dahulu 5 kue kering kepada Alberto, lalu bagikan 6 kue yang tersisa kepada ketiga anak tanpa pembatasan dengan menggunakan 6 batu dan 2 batang. </li>
+
+            <li>
+              <m>|B| = {8 \choose 2}</m>. Sama seperti di atas, tetapi kali ini Bernadette menerima 5 kue kering terlebih dahulu. </li>
+
+            <li>
+              <m>|C| = {8 \choose 2}</m>. Carlos menerima 5 kue kering terlebih dahulu. </li>
+
+            <li>
+              <m>|A \cap B| = {3 \choose 2}</m>. Berikan masing-masing 5 kue kering kepada Alberto dan Bernadette, sehingga tersisa 1 kue (batu) untuk dibagikan kepada ketiga anak (2 batang). </li>
+
+            <li>
+              <m>|A \cap C| = {3 \choose 2}</m>. Alberto dan Carlos masing-masing menerima 5 kue kering terlebih dahulu. </li>
+
+            <li>
+              <m>|B \cap C| = {3 \choose 2}</m>. Bernadette dan Carlos masing-masing menerima 5 kue kering terlebih dahulu. </li>
+
+            <li>
+              <m>|A \cap B \cap C| = 0</m>. Ketiga anak tidak mungkin masing-masing menerima 5 kue kering atau lebih. </li>
+          </ul>
+        </p>
+
+        <p> Dengan menggabungkan semuanya, kita memperoleh <me> |A \cup B \cup C| = {8 \choose 2} + {8 \choose 2} + {8 \choose 2} - {3 \choose 2} - {3 \choose 2} - {3 \choose 2} + 0 = 75 </me>. </p>
+
+        <p> Jadi, jawaban atas pertanyaan semula adalah <m>{13 \choose 2} - 75 = 78 - 75 = 3</m>. Setelah melihatnya, hasil ini masuk akal. Satu-satunya cara memastikan bahwa tidak ada anak yang menerima lebih dari 4 kue kering adalah memberikan 4 kue kepada dua anak dan 3 kue kepada satu anak; terdapat tiga pilihan untuk anak yang menerima 3 kue. Pengamatan ini sebenarnya dapat memberi jawaban jauh lebih cepat, tetapi tujuan contoh ini adalah menunjukkan bahwa prinsip inklusi–eksklusi bekerja! </p>
+      </solution>
+    </example>
+
+    <p>
+      <idx>
+        <h>prinsip inklusi–eksklusi</h>
+        <h>untuk 4 himpunan atau lebih</h>
+      </idx> Untuk empat himpunan atau lebih, kita tidak menuliskan sebuah rumus panjang bagi prinsip inklusi–eksklusi. Sebaliknya, kita memikirkan prinsipnya: jumlahkan semua anggota dalam setiap himpunan tunggal, lalu kurangkan objek yang terhitung dua kali (anggota dalam irisan setiap <em>pasangan</em> himpunan); tambahkan kembali anggota yang terhapus terlalu sering (anggota dalam irisan kelompok tiga himpunan); kurangkan lagi anggota yang ditambahkan kembali terlalu sering (anggota dalam irisan kelompok empat himpunan); lalu tambahkan kembali, kurangkan lagi, tambahkan kembali, dan seterusnya. Hal ini akan sangat sulit seandainya dalam masalah-masalah ini kardinalitas setiap himpunan tunggal tidak sama, kardinalitas setiap irisan dua himpunan tidak sama, dan begitu pula untuk irisan tiga himpunan dan seterusnya. Karena semuanya sama menurut ukurannya, kita dapat mengelompokkannya dan mengalikan dengan banyaknya kombinasi berbeda dari 1, 2, 3, <ellipsis /> himpunan. </p>
+
+    <example>
+      <statement>
+        <p> Dengan berapa banyak cara Anda dapat membagikan 10 kue kering kepada 4 anak sehingga tidak ada anak yang menerima lebih dari 2 kue kering? </p>
+      </statement>
+      <solution>
+        <p> Terdapat <m>{13 \choose 3}</m> cara untuk membagikan 10 kue kering kepada 4 anak (menggunakan 10 batu dan 3 batang). Kita akan mengurangkan semua hasil ketika seorang anak menerima 3 kue kering atau lebih. Berapa banyak hasil semacam itu? Kita dapat memastikan bahwa anak A memakan 3 kue kering atau lebih dengan memberinya 3 kue sebelum pembagian dimulai. Hal ini mengubah masalah menjadi pembagian 7 kue kering kepada 4 anak tanpa pembatasan. Dalam kasus tersebut, terdapat 7 batu (7 kue yang tersisa) dan 3 batang (satu kurang dari banyaknya anak), sehingga kue dapat dibagikan dengan <m>{10 \choose 3}</m> cara. Tentu saja, kita dapat memilih salah satu dari 4 anak untuk menerima terlalu banyak kue, sehingga tampaknya terdapat <m>{4 \choose 1}{10 \choose 3}</m> pembagian yang memberi terlalu banyak kue kepada satu anak. Namun, sebenarnya kita telah mencacah beberapa hasil terlalu banyak. </p>
+
+        <p> Kita harus menghilangkan hasil ketika dua anak menerima terlalu banyak kue. Terdapat <m>{4 \choose 2}</m> cara memilih 2 anak yang akan diberi kue tambahan. Diperlukan 6 kue untuk melakukannya, sehingga hanya tersisa 4 kue. Jadi, kita mempunyai 4 batu dan tetap 3 batang. Dengan demikian, 4 kue yang tersisa dapat dibagikan dengan <m>{7 \choose 3}</m> cara untuk setiap satu dari <m>{4 \choose 2}</m> pilihan pasangan anak yang diberi terlalu banyak kue. </p>
+
+        <p> Namun, sekarang kita telah menghapus terlalu banyak. Kita harus menambahkan kembali semua cara memberi terlalu banyak kue kepada tiga anak. Hal ini menggunakan 9 kue, sehingga hanya tersisa 1 kue untuk dibagikan kepada 4 anak dengan metode batang dan batu, yang dapat dilakukan dengan <m>{4 \choose 3}</m> cara. Kita harus memperhitungkan hasil ini untuk setiap kemungkinan pilihan tiga anak yang menerima terlalu banyak kue, dan terdapat <m>{4 \choose 3}</m> cara memilih himpunan 3 anak tersebut. </p>
+
+        <p> Berikutnya, kita akan mengurangkan semua cara memberi terlalu banyak kue kepada keempat anak, tetapi dalam kasus ini jumlahnya 0. </p>
+
+        <p> Secara keseluruhan, banyaknya cara membagikan 10 kue kering kepada 4 anak tanpa memberi seorang anak pun lebih dari 2 kue adalah <me> {13 \choose 3} - \left[{4 \choose 1}{10 \choose 3} - {4 \choose 2}{7 \choose 3} + {4\choose 3}{4\choose 3}\right] </me> yaitu <me> 286 - [480 - 210 + 16] = 0 </me>. </p>
+
+        <p> Hasil ini masuk akal: TIDAK ADA cara membagikan 10 kue kering kepada 4 anak sambil memastikan bahwa tidak seorang pun menerima lebih dari 2 kue. Agak mengejutkan bahwa <me> {13 \choose 3} = \left[{4 \choose 1}{10 \choose 3} - {4 \choose 2}{7 \choose 3} + {4\choose 3}{4\choose 3}\right] </me>, tetapi karena prinsip inklusi–eksklusi bekerja, kesetaraan ini harus berlaku. </p>
+      </solution>
+    </example>
+
+    <p> Agar Anda tidak mengira bahwa masalah semacam ini selalu memiliki penyelesaian yang lebih mudah, perhatikan contoh berikut. </p>
+
+    <example>
+      <statement>
+        <p> Sebelumnya, dalam <xref ref="example-multisets-int-sol" />, kita mencacah banyaknya solusi persamaan <me> x_1 + x_2 + x_3 + x_4 + x_5 = 13 </me>, dengan <m>x_i \ge 0</m> untuk setiap <m>x_i</m>. </p>
+
+        <p> Berapa banyak di antara solusi tersebut yang memenuhi <m>0 \le x_i \le 3</m> untuk setiap <m>x_i</m>? </p>
+      </statement>
+      <solution>
+        <p> Kita harus mengurangkan banyaknya solusi ketika satu atau lebih variabel bernilai lebih besar dari 3. Kita perlu menggunakan prinsip inklusi–eksklusi karena pencacahan solusi untuk setiap variabel yang secara terpisah lebih besar dari 3 akan mencacah beberapa solusi berkali-kali. Hasilnya sebagai berikut. </p>
+
+        <p>
+          <ul>
+            <li>
+              <p> Seluruh solusi: <m>{17 \choose 4}</m>. </p>
+            </li>
+
+            <li>
+              <p> Solusi dengan <m>x_1 &gt; 3</m>: <m>{13 \choose 4}</m>. Berikan 4 satuan terlebih dahulu kepada <m>x_1</m>, lalu bagikan 9 satuan yang tersisa kepada 5 variabel. </p>
+            </li>
+
+            <li>
+              <p> Solusi dengan <m>x_1 &gt; 3</m> dan <m>x_2 &gt; 3</m>: <m>{9 \choose 4}</m>. Setelah memberikan 4 satuan kepada <m>x_1</m> dan 4 satuan lagi kepada <m>x_2</m>, hanya tersisa 5 satuan untuk dibagikan. </p>
+            </li>
+
+            <li>
+              <p> Solusi dengan <m>x_1 &gt; 3</m>, <m>x_2 &gt; 3</m>, dan <m>x_3 &gt; 3</m>: <m>{5 \choose 4}</m>. </p>
+            </li>
+
+            <li>
+              <p> Solusi dengan <m>x_1 &gt; 3</m>, <m>x_2 &gt; 3</m>, <m>x_3 &gt; 3</m>, dan <m>x_4 &gt; 3</m>: 0. </p>
+            </li>
+          </ul>
+        </p>
+
+        <p> Kita juga harus memperhitungkan bahwa salah satu dari kelima variabel dapat dipilih menggantikan <m>x_1</m> di atas (sehingga terdapat <m>{5 \choose 1}</m> hasil semacam ini), sembarang pasangan variabel dapat menggantikan <m>x_1</m> dan <m>x_2</m> (sebanyak <m>{5 \choose 2}</m> hasil), dan seterusnya. Inilah penyebab pencacahan ganda, sehingga kita perlu menggunakan prinsip inklusi–eksklusi. Secara keseluruhan, banyaknya solusi dengan <m>0 \le x_i \le 3</m> adalah <me> {17 \choose 4} - \left[{5\choose 1}{13 \choose 4} - {5 \choose 2}{9 \choose 4} + {5 \choose 3}{5 \choose 4}\right] = 15 </me>. </p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection xml:id="subsec_derangements">
+    <title>Mencacah Permutasi Tanpa Titik Tetap</title>
+    <investigation>
+      <p> Sebagai lelucon menjelang kelulusan, Anda memutuskan untuk menukar papan nama pada pintu lima dosen favorit Anda. Agar tidak ada yang merasa dilupakan, Anda ingin memastikan bahwa setiap papan nama berakhir pada pintu yang salah. Dengan berapa banyak cara hal ini dapat dilakukan? </p>
+    </investigation>
+    <p> Penggunaan lanjut prinsip inklusi–eksklusi memiliki penerapan di luar metode batang dan batu. Sebuah <term>permutasi tanpa titik tetap</term>
+          <idx>
+        <h>permutasi tanpa titik tetap</h>
+      </idx> dari <m>n</m> anggota <m>\{1,2,3,\ldots, n\}</m> adalah permutasi yang tidak menetapkan anggota mana pun pada posisi semula. Sebagai contoh, terdapat <m>6</m> permutasi dari tiga anggota <m>\{1,2,3\}</m>: <me> 123 ~~ 132 ~~ 213 ~~ 231 ~~ 312 ~~ 321 </me>. Namun, sebagian besar permutasi tersebut memiliki satu atau lebih anggota yang tetap: <m>123</m> menetapkan ketiga anggota karena semuanya berada pada posisi semula, <m>132</m> menetapkan anggota pertama (1 berada pada posisi pertama semula), dan seterusnya. Sebenarnya, satu-satunya permutasi tanpa titik tetap dari tiga anggota adalah <me> 231 \text{ dan } 312 </me>. </p>
+
+    <p> Jika kita beralih ke 4 anggota, terdapat 24 permutasi (karena ada 4 pilihan untuk anggota pertama, 3 pilihan untuk anggota kedua, dan 2 pilihan untuk anggota ketiga, sehingga hanya tersisa 1 pilihan untuk anggota terakhir). Berapa banyak di antaranya yang merupakan permutasi tanpa titik tetap? Jika Anda mendaftarkan semua 24 permutasi dan menghapus yang memiliki titik tetap, hanya tersisa 9 permutasi tanpa titik tetap. Mari kita lihat cara memperoleh bilangan itu dengan prinsip inklusi–eksklusi. </p>
+
+    <example>
+      <statement>
+        <p> Berapa banyak permutasi tanpa titik tetap dari 4 anggota? </p>
+      </statement>
+      <solution>
+        <p> Kita mencacah semua permutasi lalu mengurangkan permutasi yang memiliki titik tetap. Terdapat <m>4! = 24</m> permutasi dari 4 anggota. Agar suatu permutasi <em>bukan</em> permutasi tanpa titik tetap, sedikitnya satu dari 4 anggota harus berada pada posisi semula. Terdapat <m>{4 \choose 1}</m> pilihan untuk satu anggota yang ditetapkan. Setelah anggota itu ditetapkan, kita perlu membentuk permutasi dari tiga anggota lainnya. Terdapat <m>3!</m> permutasi dari 3 anggota. </p>
+        <p> Namun, sekarang kita telah mencacah terlalu banyak permutasi yang memiliki titik tetap, sehingga kita harus mengurangkan permutasi yang menetapkan dua anggota. Terdapat <m>{4 \choose 2}</m> pilihan untuk kedua anggota tersebut dan, untuk setiap pasangan, terdapat <m>2!</m> permutasi dari anggota yang tersisa. Pengurangan ini terlalu banyak, sehingga kita menambahkan kembali semua <m>{4 \choose 3}1!</m> permutasi yang menetapkan 3 anggota. Terakhir, kurangkan <m>{4 \choose 4}0!</m> permutasi (ingat bahwa <m>0! = 1</m>) yang menetapkan keempat anggota. Secara keseluruhan, banyaknya permutasi tanpa titik tetap dari 4 anggota adalah <me> 4! - \left[{4 \choose 1}3! - {4 \choose 2}2! + {4 \choose 3} 1! - {4 \choose 4}0!\right] = 24 - 15 = 9 </me>. </p>
+      </solution>
+    </example>
+
+    <p> Tentu saja, kita dapat menggunakan rumus serupa untuk mencacah permutasi tanpa titik tetap dari berapa pun banyak anggota. Namun, semakin banyak anggotanya, semakin panjang rumusnya. Berikut contoh lain. </p>
+
+    <example>
+      <idx>masalah penitipan topi</idx>
+      <statement>
+        <p> Lima pria menghadiri sebuah pesta dan menitipkan topi mereka di dekat pintu. Pada akhir pesta, mereka mengambil topi dengan tergesa-gesa ketika keluar. Dengan berapa banyak cara hal ini dapat terjadi sehingga tidak seorang pun membawa pulang topinya sendiri? </p>
+      </statement>
+      <solution>
+        <p> Kita mencacah permutasi tanpa titik tetap dari 5 anggota. Terdapat <m>5!</m> cara kelima pria mengambil topi dalam sembarang urutan<mdash />tetapi dalam banyak permutasi tersebut seseorang akan memperoleh topinya sendiri. Jadi, kita mengurangkan semua cara ketika satu atau lebih pria memperoleh topi sendiri. Dengan kata lain, kita mengurangkan permutasi yang memiliki titik tetap. Hal ini memerlukan prinsip inklusi–eksklusi. Jadi, jawabannya adalah <me> 5! - \left[{5 \choose 1}4! - {5 \choose 2}3! + {5 \choose 3}2! - {5 \choose 4}1! + {5 \choose 5}0!\right] </me>. </p>
+      </solution>
+    </example>
+    <!-- TODO: Here or in the homework, it would be nice to illustrate the more general closed formula for an n-derangement -->
+  </subsection>
+
+  <subsection>
+    <title>Mencacah Fungsi</title>
+    <idx>
+      <h>fungsi</h>
+      <h>pencacahan</h>
+    </idx>
+    <investigation>
+      <p>
+        <ol>
+          <li>
+            <p> Perhatikan semua fungsi <m>f: \{1,2,3,4,5\} \to \{1,2,3,4,5\}</m>. Berapa banyak fungsi seluruhnya? Berapa banyak di antaranya yang injektif? Ingat, suatu fungsi merupakan injeksi jika setiap masukan dipetakan ke keluaran yang berbeda. </p>
+          </li>
+
+          <li>
+            <p> Perhatikan semua fungsi <m>f: \{1,2,3,4,5\} \to \{1,2,3,4,5\}</m>. Berapa banyak <em>injeksi</em> yang memenuhi <m>f(x) \ne x</m> untuk setiap <m>x \in \{1,2,3,4,5\}</m>? <idx>injeksi</idx>
+            </p>
+
+            <p> Teman Anda menyatakan bahwa jawabannya adalah <me> 5! - \left[ {5\choose 1}4! - {5 \choose 2}3! + {5\choose 3}2! - {5 \choose 4}1! + {5\choose 5}0! \right] </me>. </p>
+
+            <p> Jelaskan mengapa jawaban ini benar. </p>
+          </li>
+
+          <li>
+            <p> Ingat bahwa <em>surjeksi</em>
+	      <idx>surjeksi</idx> adalah fungsi yang setiap anggota kodomainnya berada dalam daerah hasil. Berapa banyak fungsi <m>f: \{1,2,3,4,5\} \to \{1,2,3,4,5\}</m> yang surjektif? Gunakan prinsip inklusi–eksklusi! </p>
+          </li>
+        </ol>
+      </p>
+    </investigation>
+    <p> Di seluruh bab ini, kita telah melihat bahwa banyak pertanyaan pencacahan dapat dirumuskan kembali sebagai pertanyaan tentang pencacahan fungsi dengan sifat tertentu. Hal ini masuk akal karena banyak pertanyaan pencacahan dapat dipandang sebagai pencacahan banyaknya cara memasangkan anggota suatu himpunan dengan anggota himpunan lain. </p>
+
+    <example>
+      <statement>
+        <p> Anda memutuskan untuk memberikan koleksi gim video Anda agar dapat menggunakan waktu dengan lebih baik untuk mempelajari matematika lanjut. Dengan berapa banyak cara hal ini dapat dilakukan jika: <ol>
+            <li> Anda ingin membagikan 3 gim PS4 yang berbeda kepada 5 teman sehingga tidak ada teman yang menerima lebih dari satu gim? </li>
+
+            <li> Anda ingin membagikan 8 gim 3DS yang berbeda kepada 5 teman? </li>
+
+            <li> Anda ingin membagikan 8 gim SNES yang berbeda kepada 5 teman sehingga setiap teman menerima sedikitnya satu gim? </li>
+          </ol> Dalam setiap kasus, modelkan pertanyaan pencacahan sebagai pertanyaan pencacahan fungsi. </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p> Kita harus menggunakan ketiga gim (sebut saja 1, 2, 3) sebagai domain dan kelima teman (a,b,c,d,e) sebagai kodomain; jika perannya dibalik, fungsi tidak akan terdefinisi pada seluruh domain ketika seorang teman tidak menerima gim. Jadi, berapa banyak fungsi berdomain <m>\{1,2,3\}</m> dan berkodomain <m>\{a,b,c,d,e\}</m>? Jawabannya <m>5^3=125</m>, karena salah satu dari 5 anggota dapat menjadi citra 1, salah satu dari 5 anggota dapat menjadi citra 2, dan salah satu dari 5 anggota dapat menjadi citra 3. </p>
+
+              <p> Namun, ini bukan jawaban yang tepat bagi masalah pencacahan kita, karena salah satu fungsi tersebut adalah <m>f= \twoline{1\amp 2\amp 3}{a\amp a\amp a}</m>; satu teman dapat menerima lebih dari satu gim. Yang sebenarnya perlu kita cacah ialah fungsi <em>injektif</em>. Hal ini menghasilkan <m>P(5,3) = 60</m> fungsi, yang merupakan jawaban bagi pertanyaan pencacahan kita. </p>
+            </li>
+
+            <li>
+              <p> Sekali lagi, kita harus menggunakan 8 gim sebagai domain dan 5 teman sebagai kodomain. Kita mencacah semua fungsi, sehingga banyaknya cara membagikan gim adalah <m>5^8</m>. </p>
+            </li>
+
+            <li>
+              <p> Pertanyaan ini lebih sulit. Gunakan gim sebagai domain dan teman sebagai kodomain; pembalikan peran keduanya tidak menghasilkan fungsi. Syarat bahwa setiap teman menerima sedikitnya satu gim berarti bahwa setiap anggota kodomain berada dalam daerah hasil. Dengan kata lain, kita mencari fungsi <em>surjektif</em>. Bagaimana cara mencacahnya? </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p> Dalam <xref ref="example-counting-functions-all" />, kita melihat cara mencacah semua fungsi (menggunakan prinsip perkalian), dan dalam <xref ref="example-counting-functions-injective" />, kita mempelajari cara mencacah fungsi injektif (menggunakan permutasi). Fungsi surjektif tidak semudah itu dicacah, kecuali jika banyaknya anggota domain lebih kecil daripada banyaknya anggota kodomain; dalam kasus tersebut tidak ada fungsi surjektif. </p>
+
+    <p> Gagasannya adalah mencacah fungsi yang <em>tidak</em> surjektif, lalu mengurangkan hasilnya dari seluruh fungsi. Cara ini bekerja sangat baik ketika kodomain memiliki dua anggota. </p>
+
+    <example>
+      <idx>
+        <h>surjeksi</h>
+        <h>pencacahan</h>
+      </idx>
+      <statement>
+        <p> Berapa banyak fungsi <m>f: \{1,2,3,4,5\} \to \{a,b\}</m> yang surjektif? </p>
+      </statement>
+      <solution>
+        <p> Terdapat <m>2^5</m> fungsi seluruhnya karena tersedia dua pilihan citra bagi masing-masing dari 5 anggota domain. Di antara fungsi-fungsi tersebut, fungsi yang <em>tidak</em> surjektif harus mengecualikan satu atau lebih anggota kodomain dari daerah hasil. Pertama, perhatikan fungsi yang daerah hasilnya tidak memuat <m>a</m>. Hal ini hanya dapat terjadi dengan satu cara: semua anggota dipetakan ke <m>b</m>. Sebagai alternatif, kita dapat mengecualikan <m>b</m> dari daerah hasil. Dalam hal itu, semua anggota dipetakan ke <m>a</m>, sehingga hanya ada satu fungsi semacam ini. Inilah satu-satunya cara suatu fungsi dapat tidak surjektif; tidak ada fungsi yang mengecualikan <m>a</m> dan <m>b</m> sekaligus dari daerah hasil. Jadi, tepat terdapat <m>2^5 - 2</m> fungsi surjektif. </p>
+      </solution>
+    </example>
+
+    <p> Ketika kodomain memiliki tiga anggota, terdapat tiga pilihan anggota tunggal yang dapat dikecualikan dari daerah hasil. Selain itu, kita dapat memilih pasangan dua anggota untuk dikecualikan dari daerah hasil dan harus memastikan bahwa kita tidak mencacahnya terlalu banyak. Saatnya menggunakan prinsip inklusi–eksklusi! </p>
+
+    <example>
+      <idx>
+        <h>surjeksi</h>
+        <h>pencacahan</h>
+      </idx>
+      <statement>
+        <p> Berapa banyak fungsi <m>f: \{1,2,3,4,5\} \to \{a,b,c\}</m> yang surjektif? </p>
+      </statement>
+      <solution>
+        <p> Sekali lagi, mulailah dari seluruh fungsi, yaitu <m>3^5</m>, karena setiap satu dari lima anggota domain dapat dipetakan ke salah satu dari tiga anggota kodomain. Sekarang kita mencacah fungsi yang <em>tidak</em> surjektif. </p>
+
+        <p> Mulailah dengan mengecualikan <m>a</m> dari daerah hasil. Kemudian tersedia dua pilihan, <m>b</m> atau <m>c</m>, sebagai citra setiap satu dari lima anggota domain. Jadi, terdapat <m>2^5</m> fungsi yang mengecualikan <m>a</m> dari daerah hasil. Demikian pula, terdapat <m>2^5</m> fungsi yang mengecualikan <m>b</m> dan <m>2^5</m> fungsi lain yang mengecualikan <m>c</m>. Apakah kita sekarang telah mencacah semua fungsi yang tidak surjektif? Ya, tetapi sebenarnya beberapa di antaranya telah dicacah berkali-kali. Sebagai contoh, fungsi yang memetakan semuanya ke <m>c</m> termasuk salah satu dari <m>2^5</m> fungsi yang kita cacah ketika mengecualikan <m>a</m>, sekaligus salah satu dari <m>2^5</m> fungsi yang kita cacah ketika mengecualikan <m>b</m>. Kita harus mengurangkan semua fungsi yang secara khusus mengecualikan dua anggota dari daerah hasil. Terdapat 1 fungsi ketika kita mengecualikan <m>a</m> dan <m>b</m> (semuanya dipetakan ke <m>c</m>), satu fungsi ketika kita mengecualikan <m>a</m> dan <m>c</m>, serta satu fungsi ketika kita mengecualikan <m>b</m> dan <m>c</m>. </p>
+
+        <p> Kita sedang menggunakan prinsip inklusi–eksklusi. Untuk mencacah fungsi yang tidak surjektif, kita menjumlahkan secara terpisah fungsi yang mengecualikan <m>a</m>, <m>b</m>, dan <m>c</m>, lalu mengurangkan fungsi yang mengecualikan pasangan anggota. Berikutnya, kita seharusnya menambahkan kembali fungsi yang mengecualikan kelompok tiga anggota, tetapi tidak ada fungsi semacam itu. Jadi, banyaknya fungsi yang <em>tidak</em> surjektif adalah <me> 2^5 + 2^5 + 2^5 - 1 - 1 - 1 + 0 </me>. </p>
+
+        <p> Cara yang mungkin lebih deskriptif untuk menuliskannya adalah <me> {3 \choose 1}2^5 - {3 \choose 2}1^5 + {3 \choose 3}0^5 </me>, karena setiap suku <m>2^5</m> diperoleh dengan memilih 1 dari 3 anggota kodomain untuk dikecualikan dari daerah hasil, sedangkan setiap satu dari tiga suku <m>1^5</m> diperoleh dengan memilih 2 dari 3 anggota kodomain untuk dikecualikan. Menulis <m>1^5</m> alih-alih 1 juga masuk akal: kita mempunyai 1 pilihan citra bagi setiap satu dari 5 anggota domain. </p>
+
+        <p> Sekarang kita akhirnya dapat mencacah banyaknya fungsi surjektif: <me> 3^5 - \left[{3 \choose 1}2^5 - {3 \choose 2}1^5\right] = 150 </me>. </p>
+      </solution>
+    </example>
+
+    <p> Anda mungkin khawatir bahwa mencacah fungsi surjektif ketika kodomain memiliki lebih dari 3 anggota akan terlalu melelahkan. Kita perlu menggunakan prinsip inklusi–eksklusi, tetapi untuk lebih dari 3 himpunan rumusnya sangat panjang. Untungnya, kita mendapat kemudahan. Seperti yang terlihat dalam contoh di atas, banyaknya fungsi yang mengecualikan satu anggota dari daerah hasil selalu sama, apa pun anggota tunggal yang dikecualikan. Demikian pula, banyaknya fungsi yang mengecualikan sepasang anggota sama untuk setiap pasangan. Untuk kodomain yang lebih besar, pola yang sama muncul ketika kelompok 3, 4, atau lebih anggota dikecualikan. Jadi, alih-alih menambah atau mengurangkan setiap kelompok satu per satu, kita dapat menambah atau mengurangkan semuanya sekaligus asalkan mengetahui banyaknya kelompok. Cara ini bekerja seperti pada jenis pertanyaan pencacahan lain dalam bagian ini, hanya saja sekarang ukuran berbagai kombinasi himpunan berupa bilangan berpangkat, bukan koefisien binomial atau faktorial. Berikut yang terjadi ketika kodomain memiliki <m>4</m> dan <m>5</m> anggota. </p>
+
+    <example>
+      <idx>
+        <h>surjeksi</h>
+        <h>pencacahan</h>
+      </idx>
+      <statement>
+        <p>
+          <ol>
+            <li>
+              <p> Berapa banyak fungsi <m>f: \{1,2,3,4,5\} \to \{a,b,c,d\}</m> yang surjektif? </p>
+            </li>
+
+            <li>
+              <p> Berapa banyak fungsi <m>f: \{1,2,3,4,5\} \to \{a,b,c,d,e\}</m> yang surjektif? </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p> Terdapat <m>4^5</m> fungsi seluruhnya; kita akan mengurangkan fungsi yang tidak surjektif. Kita dapat mengecualikan salah satu dari empat anggota kodomain, dan untuk setiap anggota yang dikecualikan tersisa <m>3^5</m> fungsi. Hal ini mencacah terlalu banyak, sehingga kita mengurangkan fungsi yang mengecualikan dua dari empat anggota kodomain; setiap pasangan menghasilkan <m>2^5</m> fungsi. Namun, pengurangan ini terlalu banyak, sehingga kita menambahkan kembali fungsi yang mengecualikan tiga dari empat anggota kodomain; setiap rangkap tiga menghasilkan <m>1^5</m> fungsi. Terdapat <m>{4 \choose 1}</m> kelompok fungsi yang mengecualikan satu anggota, <m>{4 \choose 2}</m> kelompok fungsi yang mengecualikan sepasang anggota, dan <m>{4 \choose 3}</m> kelompok fungsi yang mengecualikan tiga anggota. Jadi, banyaknya fungsi yang <em>tidak</em> surjektif adalah <me> {4 \choose 1}3^5 - {4 \choose 2}2^5 + {4 \choose 3}1^5 </me>. Dengan demikian, banyaknya fungsi yang surjektif adalah <me> 4^5 - \left[{4 \choose 1}3^5 - {4 \choose 2}2^5 + {4 \choose 3}1^5\right] </me>. </p>
+            </li>
+
+            <li>
+              <p> Banyaknya fungsi surjektif adalah <me> 5^5 - \left[{5 \choose 1}4^5 - {5 \choose 2}3^5 + {5 \choose 3}2^5 - {5 \choose 4}1^5\right] </me>. Kita mengambil seluruh <m>5^5</m> fungsi lalu mengurangkan semua yang tidak surjektif. Terdapat <m>{5 \choose 1}</m> cara memilih satu anggota kodomain untuk dikecualikan dari daerah hasil, dan untuk setiap pilihan terdapat <m>4^5</m> fungsi. Namun, hal ini mencacah ganda, sehingga dengan prinsip inklusi–eksklusi kita mengurangkan fungsi yang mengecualikan dua anggota dari daerah hasil: terdapat <m>{5 \choose 2}</m> pilihan bagi kedua anggota yang dikecualikan dan, untuk setiap pasangan, terdapat <m>3^5</m> fungsi. Pengurangan ini menghapus terlalu banyak fungsi, sehingga kita menambahkan kembali fungsi yang mengecualikan 3 anggota dari daerah hasil: terdapat <m>{5 \choose 3}</m> pilihan tiga anggota yang dikecualikan dan <m>2^5</m> fungsi untuk setiap pilihan. Terakhir, untuk setiap satu dari <m>{5 \choose 4}</m> pilihan 4 anggota, kita mengurangkan kembali 1 fungsi yang mengecualikan keempat anggota tersebut. </p>
+
+              <p> Jika Anda menghitung bilangan ini secara tepat, hasilnya 120 surjeksi. Kebetulan, bilangan ini juga sama dengan <m>5!</m>. Hal tersebut mungkin tampak sebagai kebetulan yang luar biasa sampai kita menyadari bahwa setiap fungsi surjektif <m>f:X \to Y</m> dengan nilai <m>\card{X} = \card{Y}</m> yang berhingga harus merupakan bijeksi. Dalam kasus ini, banyaknya bijeksi selalu <m>\card{X}!</m>. Jadi, kita memperoleh <em>pembuktian kombinatorial</em> bagi identitas berikut: <me> n^n - \left[{n\choose 1}(n-1)^n - {n \choose 2}(n-2)^n + \cdots + {n \choose n-1}1^n \right] = n! </me>. </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      <idx>
+        <h>fungsi</h>
+        <h>pencacahan</h>
+      </idx> Kita telah melihat bahwa pencacahan fungsi surjektif merupakan contoh lain yang baik bagi penggunaan lanjut prinsip inklusi–eksklusi. Selain itu, pencacahan fungsi injektif ternyata ekuivalen dengan pencacahan permutasi, sedangkan pencacahan semua fungsi memiliki penyelesaian yang serupa dengan masalah pencacahan ketika urutan penting tetapi pengulangan diperbolehkan, seperti mencacah banyaknya kata yang dapat dibentuk dari suatu himpunan huruf. </p>
+
+    <p> Ini bukan sekadar beberapa contoh tambahan dari teknik yang telah kita kembangkan dalam bab ini. Justru sebaliknya: semua yang telah kita pelajari dalam bab ini merupakan contoh <em>pencacahan fungsi</em>! </p>
+
+    <example>
+      <statement>
+        <p> Berapa banyak kata sepanjang 5 huruf yang dapat Anda bentuk menggunakan delapan huruf <m>a</m> sampai <m>h</m>? Berapa banyak yang tidak memuat huruf berulang? </p>
+      </statement>
+      <solution>
+        <p> Sekarang seharusnya tidak mengejutkan bahwa terdapat <m>8^5</m> kata dan <m>P(8,5)</m> kata tanpa huruf berulang. Hal baru di sini adalah bahwa sebenarnya kita sedang mencacah fungsi. Untuk masalah pertama, kita mencacah semua fungsi dari <m>\{1,2,\ldots, 5\}</m> ke <m>\{a,b,\ldots, h\}</m>. Bilangan dalam domain menyatakan <em>posisi</em> huruf dalam kata, sedangkan kodomain memuat huruf yang dapat ditempatkan pada posisi tersebut. Jika kita mensyaratkan tidak ada huruf berulang, kita mencari fungsi injektif. </p>
+
+        <p> Jika <m>A</m> dan <m>B</m> adalah <em>sembarang</em> himpunan dengan <m>|A| = 5</m> dan <m>|B| = 8</m>, banyaknya fungsi <m>f: A \to B</m> adalah <m>8^5</m> dan banyaknya injeksi adalah <m>P(8,5)</m>. Jadi, jika Anda dapat merepresentasikan masalah pencacahan sebagai masalah pencacahan fungsi, sebagian besar pekerjaan telah selesai. </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p> Berapa banyak himpunan bagian dari <m>\{1,2,\ldots, 9\}</m>? Berapa banyak string 9-bit (dengan sembarang bobot)? </p>
+      </statement>
+      <solution>
+        <p> Dalam <xref ref="sec_counting-pascal" />, kita melihat bahwa jawaban bagi kedua pertanyaan ini adalah <m>2^9</m>, karena kita dapat menjawab ya atau tidak (atau 0 atau 1) untuk setiap satu dari 9 anggota himpunan (posisi dalam string bit). Namun, <m>2^9</m> juga tampak seperti jawaban yang diperoleh dari pencacahan fungsi. Memang, jika kita mencacah semua fungsi <m>f: A \to B</m> dengan <m>|A| = 9</m> dan <m>|B| = 2</m>, tepat inilah hasilnya. </p>
+
+        <p> Hal ini masuk akal! Misalkan <m>A = \{1,2,\ldots, 9\}</m> dan <m>B = \{y, t\}</m>. Kita memberi setiap anggota himpunan salah satu jawaban, ya atau tidak. Dalam bahasa string bit, kita menggunakan 9 posisi dalam string bit sebagai domain dan himpunan <m>\{0,1\}</m> sebagai kodomain. </p>
+      </solution>
+    </example>
+
+    <p>
+      <idx>
+        <h>fungsi</h>
+        <h>pencacahan</h>
+      </idx>
+      <idx>
+        <h>injeksi</h>
+        <h>pencacahan</h>
+      </idx>
+      <idx>koefisien binomial</idx>
+      <idx>
+        <h>kombinasi</h>
+        <h>dibandingkan dengan permutasi</h>
+      </idx>
+      <idx>
+        <h>permutasi</h>
+        <h>dibandingkan dengan kombinasi</h>
+      </idx> Sejauh ini, kita belum menggunakan fungsi sebagai model bagi koefisien binomial (kombinasi). Pikirkan sejenak hubungan antara kombinasi dan permutasi, khususnya antara <m>{9 \choose 3}</m> dan <m>P(9,3)</m>. Kita <em>memiliki</em> model fungsi bagi <m>P(9,3)</m>. Bilangan ini mencacah fungsi <em>injektif</em> dari himpunan beranggota 3, misalnya <m>\{1,2,3\}</m>, ke himpunan beranggota 9, misalnya <m>\{1,2,\ldots, 9\}</m>. Terdapat 9 pilihan citra bagi anggota pertama domain, kemudian hanya 8 pilihan bagi anggota kedua, dan 7 pilihan bagi anggota ketiga. Sebagai contoh, fungsinya mungkin berbentuk <me> f(1) = 5 \qquad f(2) = 8 \qquad f(3) = 4 </me>. </p>
+
+    <p> Fungsi ini berbeda dari <me> f(1) = 4 \qquad f(2) = 5 \qquad f(3) = 8 </me>. </p>
+
+    <p> <m>P(9,3)</m> dengan tepat mencacah kedua fungsi tersebut sebagai hasil yang berbeda, sedangkan <m>{9\choose 3}</m> mencacahnya, bersama fungsi-fungsi lain, sebagai satu hasil saja. Dalam bahasa fungsi, <m>{9 \choose 3}</m> sebenarnya hanya mencacah banyaknya daerah hasil yang mungkin bagi fungsi injektif. Hal ini tidak mengejutkan karena koefisien binomial mencacah himpunan bagian, dan daerah hasil merupakan suatu himpunan bagian yang mungkin dari kodomain.<fn> Penafsiran kombinasi yang lebih canggih secara matematis ialah mendefinisikan dua fungsi injektif sebagai <em>ekuivalen</em> jika keduanya memiliki daerah hasil yang sama, lalu mencacah banyaknya kelas ekuivalensi menurut relasi ekuivalensi ini. </fn></p>
+
+    <p> Meskipun kombinasi dapat ditafsirkan sebagai fungsi, saran yang lebih baik mungkin ialah menggunakan kombinasi (atau metode batang dan batu) ketika fungsi bukan cara yang tepat untuk menafsirkan pertanyaan pencacahan. </p>
+  </subsection>
+
+  <xi:include href="practice/counting-advPIE.ptx" />
+  <xi:include href="exercises/counting-advPIE.ptx" />
+</section>

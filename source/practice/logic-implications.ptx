@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-logic-implications" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Soal Latihan</title>
+  
+  <exercise label="ww-statements-shape-color">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_5.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-statements-shape-color-f-conv">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_6.pg" />
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-statements-conv-cont">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_7.pg" />
+    </webwork>
+  </exercise>
+  
+  <exercise label="ww-statements-rephrase">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_9.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-statements-rephrase2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_11.pg" />
+    </webwork>
+  </exercise>
+
+
+  <!-- TODO: tambahkan lebih banyak latihan -->
+
+</exercises>

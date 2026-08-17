@@ -1,0 +1,104 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(5)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques','stars and bars')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(3)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$r = random(4,9);} until ($r != 5) and ($r !=3);
+do {$b = random(4,9);} until ($b !=$r);
+$t = $r + $b;
+$j = $t-1;
+$j = 3+2-1; #remove when part d gets randomized!
+$tb = Compute("2^$b-1");
+$tr = Compute("2^$r-1");
+$ans1 = Compute("2^$t");
+$ans2 = Compute("$tr*$tb");
+$ans3 = Compute("C($r,3)*C($b,2)");
+$ans4 = Compute("2*$j!");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Ingatlah bahwa Anda memiliki [$r] dasi panjang biasa dan [$b] dasi kupu-kupu. Anda menyadari bahwa mengenakan lebih dari dua dasi untuk wawancara sekolah tinggi badut tidak menjadi masalah.
+a.  Anda harus memilih dasi yang akan dikenakan. Anda boleh tidak mengenakan dasi sama sekali atau mengenakan semuanya. Berapa banyak pilihan yang tersedia?
+
+    [_____]{$ans1}
+
+
+b.  Jika Anda ingin mengenakan sedikitnya satu dasi panjang dan satu dasi kupu-kupu, tetapi boleh mengenakan semua dasi, berapa banyak pilihan himpunan dasi yang dapat dikenakan?
+
+    [_____]{$ans2}
+
+
+c.  Berapa banyak pilihan dasi yang dapat dikenakan jika Anda mengenakan tepat 3 dari [$r] dasi panjang dan 2 dari [$b] dasi kupu-kupu?
+
+    [_____]{$ans3}
+
+
+d.  Setelah memilih 3 dasi panjang dan 2 dasi kupu-kupu, dalam berapa urutan Anda dapat mengenakannya jika dasi paling luar harus berupa salah satu dasi kupu-kupu?
+
+    [_____]{$ans4}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`2^{[$t]} = [$ans1]`] pilihan. Untuk setiap dasi ada dua pilihan: dikenakan atau tidak.
+
+
+b.  Terdapat [$tr] pilihan dasi panjang (dari [`2^{[$r]}`] pilihan dikurangi pilihan "tanpa dasi panjang") dan [$tb] pilihan dasi kupu-kupu (dari [`2^{[$b]}`] pilihan dikurangi pilihan "tanpa dasi kupu-kupu"). Jadi, seluruhnya terdapat [`[$tr] \cdot [$tb] = [$ans2]`] pilihan.
+
+
+c.  [`{[$r]\choose 3}{[$b]\choose 2} = [$ans3]`] pilihan.
+
+
+d.  Pilih satu dari 2 dasi kupu-kupu untuk dikenakan paling luar. Setelah itu, terdapat [$j] pilihan untuk dasi berikutnya, [$j]-1 pilihan untuk dasi sesudahnya, dan seterusnya. Jadi, terdapat [`2\cdot [$j]! = [$ans4]`] pilihan.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

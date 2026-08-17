@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ch_intro">
+  <title>Pendahuluan dan Dasar-Dasar</title>
+  <introduction>
+    <p>
+      Selamat datang di Matematika Diskret.
+      Jika ini pertama kalinya Anda menjumpai bidang ini,
+      Anda mungkin akan merasa bahwa matematika diskret cukup berbeda dari bidang matematika lainnya.
+      Anda bahkan mungkin belum tahu apa itu matematika diskret!
+      Semoga pendahuluan singkat ini
+      dapat memberi gambaran tentang apa yang dipelajari dalam bidang ini dan apa yang dapat Anda harapkan seiring berlanjutnya
+      studi Anda.
+    </p>
+  </introduction>
+
+  <xi:include href="./sec_intro-intro.ptx"/>
+  <xi:include href="./sec_intro-structures.ptx"/>
+  <!-- <xi:include href="./sec_intro-sets.ptx"/>
+  <xi:include href="./sec_intro-functions.ptx"/> -->
+</chapter>

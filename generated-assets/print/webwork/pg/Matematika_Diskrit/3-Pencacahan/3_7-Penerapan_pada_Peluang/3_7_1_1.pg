@@ -1,0 +1,66 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Pertama, apa yang kita maksud dengan peluang? Jika Anda melempar dadu bersisi enam yang adil, berapa peluang memperoleh angka 6?
+
+[_]{Compute(1/6)}{5}
+
+Berapa peluang memperoleh bilangan genap?
+
+[_]{Compute(1/2)}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

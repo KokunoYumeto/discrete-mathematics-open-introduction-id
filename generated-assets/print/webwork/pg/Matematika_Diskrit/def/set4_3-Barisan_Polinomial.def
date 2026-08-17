@@ -1,0 +1,11 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/4_3-Barisan_Polinomial.pg
+screenHeaderFile  = Matematika_Diskrit/header/4_3-Barisan_Polinomial.pg
+description       = Barisan Polinomial
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_3-Barisan_Polinomial/4_3_1_1.pg
+problem_id = 1
+problem_end

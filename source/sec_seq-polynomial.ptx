@@ -1,0 +1,963 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_seq-polynomial">
+  <title>Barisan Polinomial</title>
+
+  <idx><h>pencocokan polinomial</h></idx>
+  <objectives>
+    <introduction>
+      <p>
+        Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+      </p>
+    </introduction>
+
+    <ol>
+      <li>
+        <p>
+          Mengidentifikasi bahwa suatu barisan memiliki rumus tertutup berbentuk polinomial berdasarkan barisan selisihnya, serta menentukan derajat polinomial tersebut.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Mencocokkan polinomial berderajat sesuai dengan suku-suku awal suatu barisan.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Menjelaskan hubungan relasi rekurensi untuk barisan polinomial dengan rumus tertutupnya.
+        </p>
+      </li>
+    </ol>
+  </objectives>
+
+
+  <subsection>
+    <title>Pratinjau Bagian</title>
+
+    <investigation>
+      <p>
+        Papan catur standar berukuran <m>8 \times 8</m> memuat 64 persegi.
+        Sebenarnya, itu baru jumlah persegi satuan.
+        Ada berapa persegi dari semua ukuran pada sebuah papan catur? Mulailah dengan papan yang lebih kecil: <m>1\times 1</m>, <m>2 \times 2</m>, <m>3\times 3</m>, dan seterusnya.
+        Temukan rumus untuk jumlah seluruh persegi pada papan berukuran <m>n\times n</m>.
+      </p>
+    </investigation>
+
+    <p>
+      Kita telah melihat bahwa barisan aritmetika tumbuh dengan laju konstan sehingga rumus tertutupnya berupa fungsi linear.
+      Bagaimana dengan barisan yang tumbuh lebih cepat? Bagaimana jika laju perubahannya (sebenarnya, selisih antarsuku) juga tumbuh dengan laju konstan?
+    </p>
+
+    <p>
+      Dalam <xref ref="sec_seq-growth"/> kita menyatakan bahwa bilangan segitiga, yaitu jumlah <m>n</m> bilangan bulat positif pertama, memiliki rumus tertutup
+      <me>
+        T_n = \frac{n(n+1)}{2} = \frac{n^2}{2} + \frac{n}{2}
+      </me>.
+      Jadi, barisan yang barisan selisihnya bersifat aritmetika ini dinyatakan oleh polinomial berderajat 2 (fungsi kuadrat).
+    </p>
+
+    <p>
+      Tujuan kita dalam bagian ini adalah menyelidiki fenomena tersebut.
+      Kita akan membuktikan bahwa rumus ini memang merupakan rumus tertutup untuk bilangan segitiga, memperluasnya ke barisan lain yang selisihnya membentuk barisan aritmetika, lalu menyelidiki barisan yang tumbuh dengan laju lebih cepat lagi.
+    </p>
+
+    <worksheet xml:id="PA-seq-polynomial">
+      <title>Kegiatan Pratinjau</title>
+
+      <exercise label="pa-seq-polynomial">
+        <webwork>
+          <pg-code>
+              Context()->variables->add('n'=>"Real");
+              $nthodd = Compute("2*n-1");
+          </pg-code>
+
+          <introduction>
+            <p>
+              Ketika sedang berjalan menyusuri lorong jurusan matematika, perhatian Anda tertuju pada karya seni menarik yang ditampilkan di bawah ini.
+            </p>
+
+            <image width="30%">
+              <shortdescription>
+                Susunan titik berbentuk persegi dengan garis-garis berbentuk L yang memisahkan kumpulan titik berjumlah ganjil.
+              </shortdescription>
+              <latex-image label="img-sum-of-odds">
+              <xi:include href="assets/sum-of-odds.tex" parse="text" />
+              </latex-image>
+            </image>
+          </introduction>
+
+
+          <task>
+            <statement>
+              <p>
+                Ada berapa titik pada gambar tersebut?
+              </p>
+
+              <p>
+                Titik-titik itu membentuk persegi berukuran <var name="6" width="5"/> kali <var name="6" width="5"/>, sehingga seluruhnya ada <var name="36" width="5"/> titik.
+              </p>
+            </statement>
+          </task>
+
+
+          <task>
+            <statement>
+              <p>
+                Kita juga dapat menghitung jumlah seluruh titik dengan menjumlahkan setiap daerah berbentuk <q>kait</q>, dari yang terkecil hingga yang terbesar:
+              </p>
+
+              <p>
+                <var name="1" width="3"/> + <var name="3" width="3"/> + <var name="5" width="3"/> + <var name="7" width="3"/> + <var name="9" width="3"/> + <var name="11" width="4"/>.
+              </p>
+            </statement>
+          </task>
+
+
+          <task>
+            <statement>
+              <p>
+                Cara lain untuk menghitung jumlah seluruh titik adalah dengan mengelompokkan suku-suku dalam penjumlahan ini.
+              </p>
+
+              <p>
+                <m>1+11 = </m> <var name="12" width="3"/>; <m >3+9 = </m> <var name="12" width="3"/>; <m>5+7 = </m> <var name="12" width="3"/>.
+              </p>
+
+              <p>
+                Karena ada tiga pasangan yang dijumlahkan, jumlah keseluruhannya adalah <m>3 \cdot </m><var name="12" width="3"/> = <var name="36" width="5"/>.
+              </p>
+            </statement>
+          </task>
+
+
+          <task>
+            <statement>
+              <p>
+                Jika kita memperumum diagram tersebut sehingga memiliki <m>n</m> kait, ada berapa titik pada kait terbesar?
+              </p>
+
+              <p>
+                <var name="$nthodd" width="10"/>
+              </p>
+
+              <p>
+                Ada berapa titik pada kait terbesar kedua?
+              </p>
+
+              <p>
+                <var name="Compute($nthodd-2)" width="10"/>
+              </p>
+            </statement>
+          </task>
+
+
+          <task>
+            <statement>
+              <p>
+                Berapa jumlah titik pada kait terkecil dan kait terbesar?
+              </p>
+
+              <p>
+                <var name="Compute('2n')" width="5"/>
+              </p>
+
+              <p>
+                Berapa jumlah titik pada kait terkecil kedua dan kait terbesar kedua?
+              </p>
+
+              <p>
+                <var name="Compute('2n')" width="5"/>
+              </p>
+            </statement>
+          </task>
+
+
+          <task>
+            <statement>
+              <p>
+                Jika kita terus menjumlahkan pasangan kait (yang terkecil berikutnya dengan yang terbesar berikutnya), ada berapa pasangan yang kita peroleh?
+              </p>
+
+              <p>
+                <var name="Compute('n/2')" width="5"/>
+              </p>
+
+              <p>
+                Dengan mengalikannya, jumlah seluruh titik adalah: <var name="Compute('n/2*2n')" width="10"/>.
+              </p>
+            </statement>
+
+            <hint>
+              <p>
+                Anggaplah <m>n</m> genap.
+                Jika tidak demikian, akan ada satu kait <q>tengah</q> yang tidak dipasangkan dengan kait lain, tetapi hal ini diimbangi oleh kenyataan bahwa <m>n/2</m> akan menghitung setengah dari jumlah satu pasangan kait.
+              </p>
+            </hint>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+
+  <subsection>
+    <title>Menjumlahkan Barisan Aritmetika: Balikkan dan Jumlahkan</title>
+
+    <idx><h>barisan aritmetika</h><h>penjumlahan</h></idx>
+    <p>
+      Mari kita cari dengan cermat jumlah <m>n</m> bilangan bulat positif pertama.
+      Namakan jumlah tersebut <m>T_n</m>, lalu tuliskan dua kali: sekali dalam urutan biasa dan sekali dalam urutan terbalik.
+      <me>
+        \begin{array}{lccccccccc} &amp;	T_n &amp; = &amp; 1 &amp; + &amp; 2   &amp;+ &amp; 3    &amp; +  \cdots + &amp; n \\ + &amp;	T_n &amp; =&amp; n &amp; + &amp;(n-1)&amp; + &amp; (n-2)&amp;  +  \cdots + &amp;1 \\\hline &amp; 2T_n &amp; =&amp; n+1 &amp; + &amp; n+1 &amp; + &amp; n+1 &amp;+ \cdots + &amp; n+1 \end{array}
+      </me>
+    </p>
+
+    <p>
+      Selanjutnya, kita menjumlahkan kedua persamaan tersebut.
+      Ruas kirinya adalah <m>2T_n</m>.
+      Pada ruas kanan terjadi sesuatu yang menarik: semua suku dalam penjumlahan itu sama! Jadi, alih-alih menjumlahkan banyak bilangan berbeda, kini kita hanya menjumlahkan bilangan yang sama berulang kali.
+      Perkalian sangat cocok untuk tugas ini! Ada <m>n</m> suku dalam penjumlahan tersebut, sehingga kita memperoleh
+      <me>
+        2T_n = n(n+1)
+      </me>.
+      Dengan menyelesaikan persamaan untuk <m>T_n</m>, kita memperoleh
+      <me>
+        T_n = \frac{n(n+1)}{2}
+      </me>,
+      seperti yang diharapkan.
+    </p>
+
+    <p>
+      Teknik ini berlaku untuk setiap penjumlahan aritmetika.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Hitunglah jumlah <m>2 + 5 + 8 + 11 + 14 + \cdots + 470</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Gagasannya adalah meniru cara kita menemukan rumus bilangan segitiga.
+          Jika suku pertama dan terakhir dijumlahkan, hasilnya 472.
+          Suku kedua dan suku kedua dari belakang juga berjumlah 472.
+          Agar semua suku mudah dilacak, kita dapat menuliskannya sebagai berikut.
+          Namakan jumlah tersebut <m>S</m>.
+          Maka,
+        </p>
+
+        <tabular>
+          <col halign="right"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/>
+          <row>
+            <cell><m>S  =</m></cell>
+            <cell><m>2</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>5</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>8</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>467</m></cell>
+            <cell><m>+</m></cell>
+            <cell>470</cell>
+          </row>
+
+          <row bottom="minor">
+            <cell><m>+ \quad S  =</m></cell>
+            <cell><m>470</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>467</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>464</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>5</m></cell>
+            <cell><m>+</m></cell>
+            <cell>2</cell>
+          </row>
+
+          <row>
+            <cell><m>2S  =</m></cell>
+            <cell><m>472</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>472</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>472</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>472</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>472</m></cell>
+          </row>
+        </tabular>
+
+        <p>
+          Untuk memperoleh <m>2S</m>, kita menjumlahkan 472 dengan dirinya sendiri beberapa kali.
+          Berapa kali? Kita perlu menentukan banyaknya suku (<term>komponen penjumlahan</term>) dalam penjumlahan tersebut.
+          Karena suku-sukunya membentuk barisan aritmetika, suku ke-<m>n</m> dalam penjumlahan itu (dengan <m>2</m> dihitung sebagai suku ke-0) dapat dinyatakan sebagai <m>2 + 3n</m>.
+          Jika <m>2 + 3n = 470</m>, maka <m>n = 156</m>.
+          Jadi, <m>n</m> berkisar dari 0 hingga 156, sehingga ada 157 suku dalam penjumlahan tersebut.
+          Inilah banyaknya kemunculan 472 dalam penjumlahan untuk <m>2S</m>.
+          Dengan demikian,
+          <me>
+            2S = 157\cdot 472 = 74104
+          </me>.
+        </p>
+
+        <p>
+          Sekarang <m>S</m> mudah dihitung:
+          <me>
+            S = 74104/2 = 37052
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Cara ini berlaku untuk jumlah setiap barisan <em>aritmetika</em>.
+      Namakan jumlahnya <m>S</m>.
+      Balikkan urutannya dan jumlahkan.
+      Hasilnya berupa satu bilangan yang dijumlahkan dengan dirinya sendiri berulang kali.
+      Tentukan berapa kali bilangan itu muncul.
+      Kalikan.
+      Bagi dengan 2.
+      Selesai.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Temukan rumus tertutup untuk <m>6 + 10 + 14 + \cdots + (4n - 2)</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Sekali lagi, kita memiliki jumlah suatu barisan aritmetika.
+          Ada berapa suku dalam barisan tersebut? Jelas bahwa setiap sukunya berbentuk <m>4k -2</m> (sebagaimana ditunjukkan oleh suku terakhir).
+          Namun, nilai <m>k</m> apa saja yang digunakan? Untuk memperoleh 6, ambil <m>k = 2</m>.
+          Untuk memperoleh <m>4n-2</m>, ambil <m>k = n</m>.
+          Jadi, untuk menentukan banyaknya suku, kita harus menghitung banyaknya bilangan bulat dalam rentang <m>2,3,\ldots, n</m>.
+          Banyaknya adalah <m>n-1</m>.
+          (Ada <m>n</m> bilangan dari 1 sampai <m>n</m>, sehingga jumlahnya berkurang satu jika kita mulai dari 2.)
+        </p>
+
+        <p>
+          Sekarang balikkan urutannya dan jumlahkan:
+        </p>
+
+        <tabular>
+          <col halign="right"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/>
+          <row>
+            <cell><m>S  =</m></cell>
+            <cell><m>6</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>10</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>4n-6</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>4n-2</m></cell>
+          </row>
+
+          <row bottom="minor">
+            <cell><m>+ \quad S  =</m></cell>
+            <cell><m>4n-2</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>4n-6</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>10</m></cell>
+            <cell><m>+</m></cell>
+            <cell>6</cell>
+          </row>
+
+          <row>
+            <cell><m>2S  =</m></cell>
+            <cell><m>4n+4</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>4n+4</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>4n+4</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>4n+4</m></cell>
+          </row>
+        </tabular>
+
+        <p>
+          Karena ada <m>n-1</m> suku, kita memperoleh
+          <me>
+            2S = (n-1)(4n+4)\qquad \mbox{ sehingga } \qquad S = \frac{(n-1)(4n+4)}{2}
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Selain menghitung jumlah, kita dapat menggunakan teknik ini untuk menemukan rumus tertutup bagi barisan yang kita kenali sebagai barisan jumlah parsial.
+    </p>
+
+    <example xml:id="eg-sum-of-arithmetic">
+      <idx><h>barisan jumlah parsial</h></idx>
+      <statement>
+        <p>
+          Gunakan jumlah parsial untuk menemukan rumus tertutup bagi <m>(a_n)_{n\ge 0}</m> yang diawali dengan <m>2, 3, 7, 14, 24, 37,\ldots \ldots</m>.
+          Anggap salah satu relasi rekurensi barisan tersebut adalah <m>a_n = a_{n-1} + 3n-2</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Pertama, jika kita memperhatikan selisih antarsuku, kita memperoleh barisan selisih <m>(d_n)_{n \ge 1}</m>: <m>1,4,7,10,13, \ldots</m>, yang merupakan barisan aritmetika.
+          Memang, kita melihat bahwa <m>d_n = 3n-2</m>, sesuai dengan relasi rekurensinya.
+          Dengan cara lain, kita dapat menuliskannya sebagai berikut:
+          <md>
+            <mrow>a_0 \amp = 2</mrow>
+            <mrow>a_1 \amp = 2+1 = 2 + d_1</mrow>
+            <mrow>a_2 \amp = 2+1+4 = 2 + d_1 + d_2</mrow>
+            <mrow>a_3 \amp = 2+1+4+7 = 2 + d_1 + d_2 + d_3</mrow>
+          </md>
+          dan seterusnya.
+          Kita dapat menuliskan suku umum <m>(a_n)</m> berdasarkan barisan aritmetika tersebut sebagai berikut:
+          <me>
+            a_n = 2 + 1 + 4 + 7 + 10 + \cdots + 3n-2
+          </me>.
+        </p>
+
+        <p>
+          Kita dapat membalikkan urutan dan menjumlahkannya, tetapi angka 2 pada awal barisan tidak mengikuti pola tersebut.
+          Artinya, kita perlu mempertahankan angka 2 di luar bagian yang dibalik:
+        </p>
+
+        <tabular>
+          <col halign="right"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/> <col halign="center"/>
+          <row>
+            <cell><m>a_n  =</m></cell>
+            <cell><m>2</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>1</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>4</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>3n-2</m></cell>
+          </row>
+
+          <row bottom="minor">
+            <cell><m>+ \quad a_n  =</m></cell>
+            <cell><m>2</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>3n-2</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>3(n-1)-2</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>1</m></cell>
+          </row>
+
+          <row>
+            <cell><m>2a_n =</m></cell>
+            <cell><m>4</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>2+3n-3</m></cell>
+            <cell><m>+</m></cell>
+            <cell><m>2+3n-3</m></cell>
+            <cell><m>+ \cdots +</m></cell>
+            <cell><m>2+3n-3</m></cell>
+          </row>
+        </tabular>
+
+        <p>
+          Jika suku pertama (yaitu 4) tidak dihitung, terdapat <m>n</m> komponen penjumlahan yang masing-masing bernilai <m>2+3n-3 = 3n-1</m>, sehingga ruas kanan menjadi <m>4+(3n-1)n</m>.
+        </p>
+
+        <p>
+          Terakhir, dengan menyelesaikan persamaan untuk <m>a_n</m>, kita memperoleh
+          <me>
+            a_n = \d \frac{4+(3n-1)n}{2}
+          </me>.
+          Untuk memastikan hasilnya, kita periksa <m>a_0 = \frac{4}{2} = 2</m>, <m>a_1 = \frac{4+2}{2} = 3</m>, dan seterusnya.
+          Jadi, rumus tertutup kita benar.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Perhatikan bahwa rumus tertutup bagi barisan yang laju perubahannya aritmetika (yaitu linear) merupakan fungsi kuadrat.
+      Menarik....
+    </p>
+  </subsection>
+
+
+  <subsection xml:id="subsec-seq-higher-poly">
+    <title>Polinomial Berderajat Lebih Tinggi</title>
+
+    <p>
+      Karena kita mengetahui cara menghitung jumlah <m>n</m> suku pertama barisan aritmetika, kita dapat menghitung rumus tertutup bagi barisan yang selisih antarsukunya membentuk barisan aritmetika.
+      Namun, bagaimana jika kita mempertimbangkan barisan yang merupakan jumlah <m>n</m> suku pertama dari suatu barisan yang juga merupakan hasil penjumlahan barisan aritmetika?
+    </p>
+
+    <p>
+      <idx><h>papan catur</h><h>menghitung persegi pada</h></idx>
+      Ada berapa persegi (dari semua ukuran) pada sebuah papan catur? Papan catur terdiri atas <m>64</m> persegi, tetapi kita juga ingin memperhitungkan persegi yang panjang sisinya lebih besar.
+      Meskipun kita hanya mempertimbangkan papan berukuran <m>8 \times 8</m>, sudah ada banyak objek yang perlu dihitung.
+      Karena itu, mari kita susun sebuah barisan: suku pertamanya adalah jumlah persegi pada papan <m>1 \times 1</m>, suku keduanya adalah jumlah persegi pada papan <m>2 \times 2</m>, dan seterusnya.
+      Setelah memikirkannya sejenak, kita memperoleh barisan
+      <me>
+        1,5,14,30, 55,\ldots
+      </me>.
+    </p>
+
+    <p>
+      Barisan ini bukan barisan aritmetika (dan juga bukan barisan geometri), tetapi mungkin barisan selisihnya merupakan barisan aritmetika.
+      Selisih-selisihnya adalah
+      <me>
+        4, 9, 16, 25, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Hal ini tidak terlalu mengejutkan: salah satu cara menghitung jumlah persegi pada papan catur <m>4 \times 4</m> adalah dengan memperhatikan bahwa terdapat <m>16</m> persegi bersisi 1, 9 persegi bersisi 2, 4 persegi bersisi 3, dan 1 persegi bersisi 4.
+      Jadi, barisan awal tersebut merupakan barisan jumlah kuadrat.
+      Barisan selisih ini bukan barisan aritmetika karena barisan selisihnya sendiri (yaitu selisih dari selisih barisan awal) tidak konstan.
+      Barisan <term>selisih kedua</term> tersebut adalah
+      <idx><h>selisih suatu barisan</h></idx>
+      <me>
+        5, 7, 9, \ldots
+      </me>,
+      yang <em>merupakan</em> barisan aritmetika (dengan selisih konstan 2).
+      Perhatikan bahwa barisan awal kita memiliki <term>selisih ketiga</term> yang konstan (yakni selisih dari selisih dari selisih barisan awal).
+      Kita akan menyebut barisan seperti ini sebagai barisan <m>\Delta^3</m>-konstan.
+      Barisan <m>1, 4, 9, 16, \ldots</m> memiliki selisih kedua yang konstan, sehingga merupakan barisan <m>\Delta^2</m>-konstan.
+      Secara umum, kita menyebut suatu barisan sebagai <term>barisan <m>\Delta^k</m>-konstan</term>
+      <notation>
+        <usage><m>\Delta^k</m></usage>
+        <description>
+          selisih ke-<m>k</m> suatu barisan
+        </description>
+      </notation>
+      <idx><h sortby="Deltak"><m>\Delta^k</m>-konstan</h></idx>
+      jika selisih ke-<m>k</m>-nya konstan dan tak nol.
+    </p>
+
+    <example xml:id="example-deltak">
+      <statement>
+        <p>
+          Manakah di antara barisan berikut yang merupakan barisan <m>\Delta^k</m>-konstan untuk suatu nilai <m>k</m>?
+          <ol>
+            <li>
+              <m>2, 3, 7, 14, 24, 37,\ldots</m>.
+            </li>
+
+            <li>
+              <m>1, 8, 27, 64, 125, 216, \ldots</m>.
+            </li>
+
+            <li>
+              <m>1,2,4,8,16,32,64,\ldots</m>.
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              Ini adalah barisan dari <xref ref="eg-sum-of-arithmetic"/>; rumus tertutupnya kita temukan dengan mengenali barisan tersebut sebagai barisan jumlah parsial dari suatu barisan aritmetika.
+              Barisan selisih pertamanya adalah <m>1,4,7, 10, 13,\ldots</m>, yang memiliki selisih <m>3,3,3,3,\ldots</m>.
+              Jadi, <m>2, 3, 7, 14, 24, 37,\ldots</m> merupakan barisan <m>\Delta^2</m>-konstan.
+            </li>
+
+            <li>
+              Ini adalah barisan bilangan kubik sempurna.
+              Barisan selisih pertamanya adalah <m>7, 19, 37, 61, 91, \ldots</m>; barisan selisih keduanya adalah <m>12, 18, 24, 30,\ldots</m>; dan barisan selisih ketiganya konstan: <m>6,6,6,\ldots</m>.
+              Jadi, bilangan kubik sempurna membentuk barisan <m>\Delta^3</m>-konstan.
+            </li>
+
+            <li>
+              Jika kita mengambil selisih pertama, kita memperoleh <m>1,2,4,8,16,\ldots</m>.
+              Tunggu, apa yang terjadi? Ini adalah barisan yang sama dengan barisan awal.
+              Jadi, mengambil selisih kedua akan menghasilkan barisan yang sama lagi.
+              Berapa kali pun proses ini diulangi, kita akan selalu memperoleh barisan yang sama. Artinya, tidak ada selisih tingkat berhingga yang akan menjadi konstan.
+              Jadi, barisan ini bukan barisan <m>\Delta^k</m>-konstan untuk nilai <m>k</m> mana pun.
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Barisan <m>\Delta^0</m>-konstan merupakan barisan konstan, sehingga rumus tertutupnya mudah dihitung (rumusnya hanya konstanta tersebut).
+      Barisan <m>\Delta^1</m>-konstan merupakan barisan aritmetika, dan kita juga telah memiliki metode untuk menemukan rumus tertutupnya.
+      Setiap barisan <m>\Delta^2</m>-konstan merupakan hasil penjumlahan suatu barisan aritmetika, sehingga kita juga dapat menemukan rumusnya.
+      Namun, perhatikan bahwa rumus tertutup suatu barisan <m>\Delta^2</m>-konstan selalu berbentuk kuadrat.
+      Sebagai contoh, bilangan kuadrat membentuk barisan <m>\Delta^2</m>-konstan dengan rumus tertutup <m>a_n= n^2</m>.
+      Bilangan segitiga (yang juga membentuk barisan <m>\Delta^2</m>-konstan) memiliki rumus tertutup <m>a_n = \frac{n(n+1)}{2}</m>, yang setelah dikalikan juga menghasilkan suku <m>n^2</m>.
+      Tampaknya, setiap kali kompleksitas barisan meningkat—yaitu ketika diperlukan lebih banyak tingkat selisih sebelum kita memperoleh konstanta—derajat polinomial dalam rumus tertutupnya juga meningkat.
+      Kita beralih dari konstan ke linear, lalu ke kuadrat.
+      Barisan selisih antarsuku memberi tahu kita sesuatu tentang laju pertumbuhan barisan tersebut.
+      Jika suatu barisan tumbuh dengan laju konstan, rumus barisan itu berbentuk linear.
+      Jika barisan tersebut tumbuh dengan laju yang juga tumbuh dengan laju konstan, rumusnya berbentuk kuadrat.
+      Anda mungkin pernah melihat gagasan ini dalam konteks lain: jika turunan kedua (laju perubahan) suatu fungsi konstan, fungsi tersebut pasti berbentuk kuadrat.
+    </p>
+
+    <p>
+      Prinsip ini berlaku secara umum:
+    </p>
+
+    <theorem>
+      <title>Pencocokan Polinomial</title>
+
+      <statement>
+        <p>
+          <idx><h>selisih hingga</h></idx>
+          <idx><h>pencocokan polinomial</h></idx>
+          <idx><h sortby="Deltak"><m>\Delta^k</m>-konstan</h></idx>
+          <idx><h>rumus tertutup</h><h>untuk suatu barisan</h></idx>
+          Rumus tertutup suatu barisan berupa polinomial berderajat <m>k</m> jika dan hanya jika barisan itu <m>\Delta^k</m>-konstan (yakni, barisan selisih ke-<m>k</m>-nya konstan dan tak nol).
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      Teorema ini memberi tahu kita bahwa barisan jumlah persegi pada papan catur, <m>1, 5, 14, 30, 55, \ldots</m>, yang telah kita lihat bersifat <m>\Delta^3</m>-konstan, memiliki rumus tertutup berupa polinomial kubik (berderajat 3).
+    </p>
+
+    <p>
+      Setelah mengetahui bentuk rumus tertutup suatu barisan, kita akan jauh lebih mudah menemukan rumus tersebut.
+      Jika rumus tertutupnya berupa polinomial berderajat <m>k</m>, kita hanya memerlukan <m>k+1</m> titik data untuk <q>mencocokkan</q> polinomial dengan data tersebut.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Temukan rumus untuk barisan <m>3, 7, 14, 24,\ldots</m>.
+          Anggap <m>a_1 = 3</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Pertama, periksa apakah selisih barisan tersebut konstan pada suatu tingkat.
+          Barisan selisih pertamanya adalah <m>4, 7, 10, \ldots</m>, yang merupakan barisan aritmetika, sehingga barisan selisih keduanya konstan.
+          Barisan ini <m>\Delta^2</m>-konstan, sehingga rumus <m>a_n</m> berupa polinomial berderajat 2.
+          Artinya, kita mengetahui bahwa untuk suatu konstanta <m>a</m>, <m>b</m>, dan <m>c</m>,
+          <me>
+            a_n = an^2 + bn + c
+          </me>.
+        </p>
+
+        <p>
+          Sekarang kita perlu menemukan <m>a</m>, <m>b</m>, dan <m>c</m>.
+          Mula-mula, akan sangat membantu jika kita mengetahui nilai <m>a_0</m>, sebab menyubstitusikan <m>n = 0</m> sangat menyederhanakan rumus di atas.
+          Dalam kasus ini, <m>a_0 = 2</m> (telusuri mundur dari barisan selisih konstan).
+          Dengan demikian,
+          <me>
+            a_0 = 2 = a\cdot 0^2 + b \cdot 0 + c
+          </me>,
+          sehingga <m>c = 2</m>.
+          Sekarang substitusikan <m>n =1</m> dan <m>n = 2</m>.
+          Kita memperoleh
+          <me>
+            a_1 = 3 = a + b + 2
+          </me>
+          <me>
+            a_2 = 7 = 4a + 2b + 2
+          </me>.
+        </p>
+
+        <p>
+          Pada tahap ini, kita memiliki dua persamaan (linear) dan dua peubah yang belum diketahui. Karena itu, kita dapat menyelesaikan sistem untuk <m>a</m> dan <m>b</m> (dengan substitusi, eliminasi, atau bahkan matriks).
+          Kita memperoleh <m>a = \frac{3}{2}</m> dan <m>b = \frac{-1}{2}</m>, sehingga <m>a_n = \frac{3}{2} n^2 - \frac{1}{2}n + 2</m>.
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Temukan rumus tertutup untuk jumlah persegi pada papan catur berukuran <m>n \times n</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita telah melihat bahwa barisan <m>1, 5, 14, 30, 55, \ldots</m> bersifat <m>\Delta^3</m>-konstan, sehingga kita mencari polinomial berderajat 3.
+          Dengan kata lain,
+          <me>
+            a_n = an^3 + bn^2 + cn + d
+          </me>.
+        </p>
+
+        <p>
+          Kita dapat menemukan <m>d</m> jika mengetahui nilai <m>a_0</m>.
+          Dengan menelusuri mundur dari selisih ketiga, kita memperoleh <m>a_0 = 0</m> (tidak mengherankan karena tidak ada persegi pada papan catur <m>0\times 0</m>).
+          Jadi, <m>d = 0</m>.
+          Sekarang substitusikan <m>n = 1</m>, <m>n =2</m>, dan <m>n =3</m>:
+          <md>
+            <mrow>1 = \amp a + b + c</mrow>
+            <mrow>5 = \amp 8a + 4b + 2c</mrow>
+            <mrow>14 = \amp 27a + 9b + 3c</mrow>
+          </md>.
+        </p>
+
+        <p>
+          Jika kita menyelesaikan sistem persamaan ini, kita memperoleh <m>a = \frac{1}{3}</m>, <m>b = \frac{1}{2}</m>, dan <m>c = \frac{1}{6}</m>.
+          Oleh karena itu, jumlah persegi pada papan catur berukuran <m>n \times n</m> adalah <m>a_n = \frac{1}{3}n^3 + \frac{1}{2}n^2 + \frac{1}{6}n = \frac{1}{6}n(n+1)(2n+1)</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Catatan: Karena masalah persegi pada papan catur sebenarnya meminta jumlah kuadrat, kini kita memiliki rumus yang bagus untuk <m>\d\sum_{k=1}^n k^2</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Temukan rumus tertutup untuk <m>(a_n)_{n \ge 0}</m> yang diawali dengan <m>2, 3, 7, 14, 24, 37,\ldots</m>.
+          Anggap salah satu relasi rekurensi barisan tersebut adalah <m>a_n = a_{n-1} + 3n-2</m>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Perhatikan bahwa kita telah menyelesaikan soal ini dalam <xref ref="eg-sum-of-arithmetic"/>, tetapi sekarang kita dapat menyelesaikannya dengan pencocokan polinomial.
+        </p>
+
+        <p>
+          Barisan selisih (pertama) adalah <m>1, 4, 7, 10, 13,\ldots</m> (sesuai dengan relasi rekurensi yang diberikan).
+          Barisan selisih keduanya konstan, yaitu <m>3, 3, 3, 3, \ldots</m>! Jadi, kita memperkirakan bahwa rumus tertutup <m>a_n</m> berupa polinomial berderajat 2.
+          Artinya, kita menduga
+          <me>
+            a_n = an^2 + bn + c
+          </me>.
+        </p>
+
+        <p>
+          Karena <m>a_0 = 2</m>, kita mengetahui bahwa <m>c = 2</m> (sebab <m>a\cdot 0^2 + b\cdot 0 + c = 2</m>).
+          Kemudian, kita melihat apa yang terjadi untuk <m>n = 1</m> dan <m>n = 2</m>:
+          <md>
+            <mrow>a_1 = 3 = \amp a\cdot 1^2 + b\cdot 1 + 2</mrow>
+            <mrow>a_2 = 7 =  \amp a\cdot 2^2 + b\cdot 2 + 2</mrow>
+          </md>.
+          Setelah disederhanakan, kita harus menemukan <m>a</m> dan <m>b</m> yang memenuhi persamaan
+          <md>
+            <mrow>1 =\amp a +b</mrow>
+            <mrow>5 = \amp 4a + 2b</mrow>
+          </md>.
+          Dengan menggunakan sistem aljabar komputer, substitusi, atau eliminasi, kita memperoleh <m>a = \frac{3}{2}</m> dan <m>b = -\frac{1}{2}</m>.
+          Oleh karena itu, rumus tertutupnya adalah
+          <me>
+            a_n = \frac{3}{2}n^2 - \frac{1}{2}n + 2
+          </me>.
+          Rumus ini sama dengan rumus yang kita temukan dalam <xref ref="eg-sum-of-arithmetic"/> setelah bentuk pada penyelesaian tersebut dikalikan.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Tidak semua barisan memiliki rumus tertutup berbentuk polinomial.
+      Kita dapat menggunakan teori selisih hingga untuk mengenali barisan-barisan tersebut.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan apakah barisan berikut dapat dinyatakan dengan polinomial, dan jika dapat, tentukan derajatnya.
+          <ol>
+            <li>
+              <m>1, 2, 4, 8, 16, \ldots</m>
+            </li>
+
+            <li>
+              <m>0, 7, 50, 183, 484, 1055, \ldots</m>
+            </li>
+
+            <li>
+              <m>1,1,2,3,5,8,13,\ldots</m>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Seperti yang kita lihat dalam <xref ref="example-deltak"/>, barisan ini tidak bersifat <m>\Delta^k</m>-konstan untuk nilai <m>k</m> mana pun.
+                Oleh karena itu, rumus tertutup barisan tersebut bukan polinomial.
+                Bahkan, kita mengetahui bahwa rumus tertutupnya adalah <m>a_n = 2^n</m>, yang tumbuh lebih cepat daripada polinomial mana pun (sehingga bukan polinomial).
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Barisan selisih pertamanya adalah <m>7, 43, 133, 301, 571,\ldots</m>.
+                Selisih keduanya adalah <m>36, 90, 168, 270,\ldots</m>.
+                Selisih ketiganya adalah <m>54, 78, 102,\ldots</m>.
+                Selisih keempatnya adalah <m>24, 24, \ldots</m>.
+                Berdasarkan data yang tersedia, barisan selisih ini konstan. Jadi, barisan awal bersifat <m>\Delta^4</m>-konstan dan rumus tertutupnya berupa polinomial berderajat 4.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Ini adalah barisan Fibonacci.
+                <idx><h>barisan Fibonacci</h><h>selisih</h></idx>
+                Barisan selisih pertamanya adalah <m>0, 1, 1, 2, 3, 5, 8, \ldots</m>, sedangkan selisih keduanya adalah <m>1, 0, 1, 1, 2, 3, 5\ldots</m>.
+                Kita melihat bahwa setelah beberapa suku pertama, barisan awal muncul kembali.
+                Jadi, tidak akan pernah ada tingkat selisih yang konstan; dengan demikian, rumus tertutup barisan Fibonacci bukan polinomial.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <warning>
+      <p>
+        Polinomial berderajat <m>n</m> sepenuhnya ditentukan oleh <m>n+1</m> koefisiennya (<m>+1</m> berasal dari suku konstan).
+        Oleh karena itu, kita selalu dapat menemukan suatu polinomial berderajat <m>n</m> jika diberikan <m>n+1</m> suku sebuah barisan.
+      </p>
+
+      <p>
+        Dari <m>n+1</m> suku tersebut, kita dapat mengambil selisih dari selisih dari selisih, dan seterusnya,
+        hingga (setelah <m>n</m> langkah) hanya tersisa satu bilangan.
+        Berdasarkan data yang tersedia, selisih ke-<m>n</m> ini tampak konstan.
+        Namun, hal ini tidak berarti bahwa kita telah menemukan rumus tertutup untuk barisan yang <em>dimaksud</em>.
+        Itulah sebabnya kita perlu memahami konteks khusus dari barisan yang sedang dipelajari.
+      </p>
+    </warning>
+  </subsection>
+
+
+  <subsection>
+    <title>Menyelesaikan Sistem Persamaan dengan Teknologi</title>
+
+    <p>
+      Inti pencocokan polinomial adalah bahwa jika kita dapat memastikan bahwa rumus tertutup suatu barisan berupa polinomial, kita dapat menemukan rumus tersebut.
+      Karena kita mengetahui derajat polinomialnya, kita hanya perlu menemukan koefisien-koefisiennya. Dengan suku barisan yang cukup banyak, kita dapat menyusun sistem persamaan linear dalam jumlah yang memadai, dan penyelesaiannya akan memberikan koefisien-koefisien tersebut.
+      Namun, untuk itu kita harus menyelesaikan suatu sistem persamaan linear.
+    </p>
+
+    <p>
+      Untuk polinomial berderajat 2, kita perlu menemukan tiga koefisien (suku konstan, koefisien <m>n</m>, dan koefisien <m>n^2</m>).
+      Sistem yang terdiri atas tiga persamaan linear cukup untuk menemukan tiga peubah yang belum diketahui ini.
+      Bahkan, karena <m>a_0</m> merupakan suku konstan, sebenarnya kita cukup menggunakan dua persamaan dengan dua peubah yang belum diketahui; sistem seperti ini tidak sulit diselesaikan secara manual.
+    </p>
+
+    <p>
+      Untuk polinomial berderajat lebih tinggi, jumlah persamaannya lebih banyak dan penyelesaian secara manual dapat melelahkan.
+      Untungnya, komputer dapat menyelesaikan persamaan-persamaan ini dengan mudah.
+      Di bawah ini kita memperagakan cara menggunakan sistem aljabar komputer gratis SageMath serta Python untuk menyelesaikan sistem persamaan tersebut.
+      Selain kedua pilihan ini, hampir semua sistem aljabar komputer (termasuk Wolfram Alpha) dapat menyelesaikan sistem persamaan semacam ini.
+    </p>
+
+    <p>
+      Misalkan kita memiliki sistem yang terdiri atas tiga persamaan dengan tiga peubah yang belum diketahui, seperti pada contoh papan catur di atas:
+      <md>
+        <mrow>1 = \amp a + b + c</mrow>
+        <mrow>5 = \amp 8a + 4b + 2c</mrow>
+        <mrow>14 = \amp 27a + 9b + 3c</mrow>
+      </md>
+    </p>
+
+    <p>
+      Dalam SageMath, kita dapat menggunakan metode solve untuk menyelesaikan sistem persamaan tersebut.
+      Berikut kodenya:
+    </p>
+    <sage>
+    <input>
+var('a b c')
+solve(
+  [
+    a+b+c==1, 
+    8*a+4*b+2*c==5, 
+    27*a+9*b+3*c==14
+  ], a,b,c)
+    </input>
+    <output>
+        [[a == (1/3), b == (1/2), c == (1/6)]]
+    </output>
+    </sage>
+
+    <p>
+      Cara ini lebih mudah daripada menggunakan Python, tetapi Python mungkin lebih mudah tersedia.
+      Salah satu cara menyelesaikan sistem tersebut dalam Python adalah menggunakan pustaka NumPy.
+      Dalam hal ini, Anda membuat matriks koefisien dan vektor konstanta, lalu menggunakan metode solve.
+      Berikut kodenya:
+    </p>
+    <!-- need to make a non-runestone version since python vs python3 doesn't include numpy -->
+    <program interactive="activecode" language="python3" label="numpy-system">
+      <input>
+import numpy as np
+A = np.array([[1,1,1],[8,4,2],[27,9,3]])
+b = np.array([1,5,14])
+x = np.linalg.solve(A,b)
+print(x)
+      </input>
+    </program>
+
+    <p>
+      Berikut penjelasan tentang prosesnya: kita membuat matriks <c>A</c> yang memuat koefisien-koefisien sistem persamaan (bukan koefisien rumus tertutup yang sedang kita cari),
+      <me>
+        A = \begin{bmatrix} 1 \amp 1 \amp 1 \\ 8 \amp 4 \amp 2 \\ 27 \amp 9 \amp 3 \end{bmatrix}
+      </me>
+      serta vektor <c>b</c> yang memuat konstanta-konstantanya,
+      <me>
+        b = \begin{bmatrix} 1 \\ 5 \\ 14 \end{bmatrix}
+      </me>.
+      NumPy kemudian menyelesaikan persamaan matriks
+      <me>
+        Ax = b
+      </me>.
+      Vektor <m>x</m> yang memenuhi persamaan matriks ini berisi nilai peubah-peubah yang belum diketahui dalam sistem tersebut (yakni vektor <m>[a,b,c]</m>).
+    </p>
+
+    <p>
+      Tentu saja, setelah menemukan koefisien polinomial, Anda tetap perlu menuliskan rumus tertutup dengan menggunakan koefisien tersebut.
+      Sebaiknya selalu periksa apakah rumus itu benar dengan menggunakan nilai <m>n</m> yang tidak Anda gunakan ketika menyusun sistem persamaan.
+    </p>
+  </subsection>
+
+  <reading-questions xml:id="rqs-seq-polyfit">
+    <exercise label="rq-seq-polyfit-match">
+      <statement>
+        <p>
+          Pasangkan setiap barisan di sebelah kiri dengan jenis rumus tertutup yang mungkin dimilikinya di sebelah kanan.
+        </p>
+      </statement>
+      <matches> <match order="1">
+      <premise>
+      <m>3,7,11,15,19,\ldots</m></premise> <response>Rumus linear</response> </match> <match order="4">
+      <premise>
+      <m>3,5,8,12,17,\ldots</m></premise> <response>Rumus kuadrat</response> </match> <match order="2">
+      <premise>
+      <m>3,4,7,13,23,\ldots</m></premise> <response>Rumus kubik</response> </match> <match order="3">
+      <premise>
+      <m>3,4,7,11,18,29,\ldots</m></premise> <response>Eksponensial (bukan polinomial)</response> </match> </matches>
+    </exercise>
+
+    <exercise label="rq-seq-polyfit-fr">
+      <statement>
+        <p>
+          Misalkan <m>(a_n)</m> adalah barisan yang rumus tertutup bagi barisan selisihnya berupa polinomial berderajat 2.
+          Apa yang dapat Anda simpulkan tentang barisan jumlah parsial <m>(a_n)</m>? Jelaskan.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-seq-polyfit-q" component="runestone">
+      <statement>
+        <p>
+          Pertanyaan apa yang Anda miliki? Tuliskan sedikitnya satu pertanyaan tentang materi bagian ini yang mungkin ingin Anda atau teman sekelas Anda ketahui setelah membacanya.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/seq-polynomial.ptx"/>
+  <xi:include href="exercises/seq-polynomial.ptx"/>
+</section>

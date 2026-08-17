@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="exercises-logic-structures" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa untuk sebarang dua himpunan <m>A</m> dan <m>B</m>, <m>A \subseteq B</m> jika dan hanya jika <m>A \cup B = B</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk membuktikan bahwa <m>A \subseteq B</m> jika dan hanya jika <m>A \cup B = B</m>, Anda perlu membuktikan dua implikasi:
+        <ol>
+          <li>
+            <p>
+              Jika <m>A \subseteq B</m>, maka <m>A \cup B = B</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Jika <m>A \cup B = B</m>, maka <m>A \subseteq B</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+      <p>
+        Untuk membuktikan bahwa dua himpunan sama, biasanya kita membuktikan bahwa masing-masing merupakan himpunan bagian dari yang lain.
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        <term>Irisan</term> himpunan <m>A</m> dan <m>B</m>, dilambangkan dengan <m>A \cap B</m>, adalah himpunan semua elemen yang terdapat dalam <m>A</m> dan <m>B</m> sekaligus.
+      </p>
+      <p>
+        Buktikan bahwa untuk sebarang dua himpunan <m>A</m> dan <m>B</m>, <m>A \subseteq B</m> jika dan hanya jika <m>A \cap B = A</m>.
+      </p>
+    </statement>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          Buktikan bahwa untuk sebarang himpunan <m>A</m>, <m>B</m>, dan <m>C</m>, jika <m>A \cup B \subseteq C</m>, maka <m>A \subseteq C</m> dan <m>B \subseteq C</m>.
+        </p>
+      </statement>
+    </exercise>
+
+
+    <exercise>
+      <statement>
+        <p>
+          Buktikan bahwa untuk sebarang himpunan <m>A</m>, <m>B</m>, dan <m>C</m>, jika <m>A \subseteq C</m> dan <m>B \subseteq C</m>, maka <m>A \cup B \subseteq C</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          <term>Selisih</term> himpunan <m>A</m> dan <m>B</m>, ditulis <m>A \setminus B</m>, adalah himpunan semua elemen yang terdapat dalam <m>A</m>, tetapi tidak terdapat dalam <m>B</m>.
+        </p>
+        <p>
+          <term>Himpunan kosong</term>, ditulis <m>\emptyset</m>, adalah himpunan yang tidak memuat elemen apa pun.
+        </p>
+
+        <p>
+          Buktikan bahwa jika <m>A \setminus B = A</m>, maka <m>A \cap B = \emptyset</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          Buktikan bahwa jika <m>A \setminus B = B \setminus A</m>, maka <m>A = B</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      <introduction>
+        <p>
+          Misalkan <m>f:X \to Y</m> adalah fungsi, dan misalkan <m>A</m> serta <m>B</m> merupakan himpunan bagian dari <m>X</m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Buktikan bahwa <m>f(A \cap B) \subseteq f(A) \cap f(B)</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Carilah contoh suatu fungsi dan dua himpunan <m>A</m> serta <m>B</m> sedemikian sehingga <m>f(A \cap B) \neq f(A) \cap f(B)</m>.
+          </p>
+        </statement>
+      </task>      
+    </exercise>
+
+    <exercise>
+      <introduction>
+        <p>
+          Misalkan <m>f:X \to Y</m> adalah fungsi, dan misalkan <m>A</m> serta <m>B</m> merupakan himpunan bagian dari <m>X</m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Buktikan bahwa <m>f(A \cup B) \subseteq f(A) \cup f(B)</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Buktikan bahwa <m>f(A) \cup f(B) \subseteq f(A \cup B)</m>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Apa yang dapat Anda simpulkan dari kedua bukti di atas?
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <exercise xml:id="ex-inv-image">
+      <introduction>
+        <p>
+          Diberikan fungsi <m>f:X \to Y</m> dan himpunan <m>B \subseteq Y</m>, kita mendefinisikan <term>citra invers</term> <m>B</m> oleh <m>f</m> sebagai himpunan <m>f\inv(B) = \{x \in X \st f(x) \in B\}</m>. Artinya, himpunan ini memuat semua elemen domain yang dipetakan ke elemen-elemen dalam <m>B</m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Untuk <m>f:\N \to \N</m> yang didefinisikan oleh <m>f(n) = n^2</m>, tentukan masing-masing himpunan berikut.
+            <ol>
+              <li>
+                <p>
+                  <m>f\inv(\{1, 4, 9\})</m>
+                </p>
+              </li>
+              <li>
+                <p>
+                  <m>f\inv(\{2, 3, 5, 7\})</m>
+                </p>
+              </li>
+              <li>
+                <p>
+                  <m>f\inv(\{1,2,\ldots,10\})</m>
+                </p>
+              </li>
+            </ol>
+          </p>
+        </statement>
+      </task>
+
+      <task>
+        <statement>
+          <p>
+            Buktikan bahwa untuk sebarang himpunan <m>C \subseteq X</m>, berlaku <m>C \subseteq f\inv(f(C))</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berikan contoh fungsi <m>f</m> dan himpunan <m>C</m> sedemikian sehingga <m>C \neq f\inv(f(C))</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Buktikan bahwa untuk sebarang himpunan <m>D \subseteq Y</m>, berlaku <m>f(f\inv(D)) \subseteq D</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berikan contoh fungsi <m>f</m> dan himpunan <m>D</m> sedemikian sehingga <m>f(f\inv(D)) \neq D</m>.
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          Misalkan <m>f:X \to Y</m> adalah fungsi, dan misalkan <m>A</m> serta <m>B</m> merupakan himpunan bagian dari <m>Y</m>. Buktikan bahwa <m>f\inv(A \cap B) = f\inv(A) \cap f\inv(B)</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          Misalkan <m>f:X \to Y</m> adalah fungsi, dan misalkan <m>A</m> serta <m>B</m> merupakan himpunan bagian dari <m>Y</m>. Buktikan bahwa <m>f\inv(A \cup B) = f\inv(A) \cup f\inv(B)</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise>
+      <introduction>
+        <p>
+          Untuk setiap relasi di bawah ini, tentukan apakah relasi tersebut bersifat transitif. Jika ya, buktikan. Jika tidak, berikan contoh penyangkal.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Relasi <q><m>|</m></q> (membagi) pada <m>\Z</m> yang didefinisikan oleh <m>a | b</m> jika <m>b</m> merupakan kelipatan <m>a</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Relasi <q><m>\leq</m></q> (kurang dari atau sama dengan) pada <m>\R</m>.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Relasi <q><m>\perp</m></q> (tegak lurus terhadap) pada himpunan garis di bidang.
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Relasi <q><m>\sim</m></q> (sebangun dengan) pada himpunan segitiga di bidang (dua segitiga sebangun jika sudut-sudutnya sama, tetapi ukurannya tidak harus sama).
+          </p>
+        </statement>
+      </task>
+    </exercise>
+
+    
+</exercises>

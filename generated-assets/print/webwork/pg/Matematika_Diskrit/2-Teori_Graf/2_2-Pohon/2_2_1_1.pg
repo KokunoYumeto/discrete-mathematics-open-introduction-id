@@ -1,0 +1,144 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "parserRadioButtons.pl",
+  "Discrete_Mathematics.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$tree = RadioButtons([
+"Ya, karena graf terhubung dan tidak memuat siklus",
+"Tidak, graf memuat siklus",
+"Tidak, graf tidak terhubung",
+"Tidak, graf tidak terhubung dan memuat siklus"
+], 0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \foreach \x in {1,...,8}
+    \draw (360/8*\x:2) \v;
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Ambillah selembar kertas dan gambarlah 8 simpul yang tersusun melingkar.
+
+>> [@image(insertGraph($image_1), width=>120, alt=>qq"Delapan simpul tersusun melingkar tanpa sisi.")@]*  <<
+
+Kita akan menambahkan sisi-sisi pada graf ini sesuai beberapa persyaratan.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Pertama, tambahkan sesedikit mungkin sisi agar graf yang dihasilkan terhubung. Artinya, harus terdapat lintasan di antara setiap pasangan simpul (tentu saja sebuah lintasan dapat menggunakan lebih dari satu sisi).
+
+Berapa banyak sisi pada graf yang Anda gambar?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Apakah graf yang Anda peroleh merupakan pohon?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang mulailah kembali dengan graf kosong. Kali ini, tambahkan sebanyak mungkin sisi dengan syarat graf yang dihasilkan tidak memuat siklus.
+
+Berapa banyak sisi pada graf yang Anda gambar?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Apakah graf yang Anda peroleh merupakan pohon?
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

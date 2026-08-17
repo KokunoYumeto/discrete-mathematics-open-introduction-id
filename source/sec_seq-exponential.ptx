@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_seq-exponential">
+  <title>Barisan Eksponensial</title>
+  <idx><h>relasi rekurensi</h><h>penyelesaian</h></idx>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Mengidentifikasi suatu barisan sebagai barisan eksponensial berdasarkan relasi rekurensinya.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menerapkan teknik akar karakteristik untuk menyelesaikan relasi rekurensi yang sesuai.
+				</p>
+			</li> 
+		</ol>
+	</objectives>
+	
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    
+    <investigation>
+      <idx>domino</idx>
+      <statement>
+        <p>
+          Anda memiliki banyak persegi berukuran <m>1\times 1</m> dan domino berukuran <m>1\times 2</m>.
+          Anda ingin menyusunnya untuk membentuk lajur berukuran <m>1 \times 15</m>.
+          Ada berapa cara untuk melakukannya?
+         
+        </p>
+          
+        <p>
+          Bagaimana jika persegi-persegi tersebut tersedia dalam tiga warna berbeda dan domino-domino tersebut tersedia dalam empat warna berbeda? Mengapa pertanyaan kedua ini lebih mudah daripada pertanyaan pertama?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Mulailah dengan menyusun relasi rekurensi. Bagaimana hubungan berbagai lajur <m>1\times 3</m> dan lajur <m>1 \times 4</m> dengan lajur <m>1 \times 5</m>?
+        </p>
+      </hint>
+    </investigation>
+
+    <p>
+      Dalam <xref ref="sec_seq-polynomial"/> kita melihat bahwa jika barisan selisih pada suatu tingkat bersifat konstan, barisan awal memiliki rumus tertutup berbentuk polinomial. Adakah barisan yang selisihnya tidak pernah konstan? Seperti apakah rumus tertutupnya?
+    </p>
+
+    <p>
+      Perhatikan barisan Fibonacci:
+      <me>
+        0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots
+      </me>.
+      Jika kita memperhatikan selisih pertamanya, kita memperoleh barisan berikut:
+      <me>
+        1, 1, 2, 3, 5, 8, 13, 21, 34, \ldots
+      </me>,
+      yang merupakan barisan Fibonacci itu sendiri. Hal ini tidak mengherankan karena barisan Fibonacci didefinisikan oleh relasi rekurensi <m>F_n = F_{n-1} + F_{n-2}</m>. Relasi tersebut tepatnya mengatakan bahwa untuk memperoleh suku berikutnya dalam barisan, kita mengambil suku saat ini lalu menambahkan... salah satu suku dalam barisan!  
+    </p>
+
+    <p>
+      Tentu saja, jika kita mengambil selisih berikutnya, kita kembali memperoleh barisan yang sama, dan demikian seterusnya. Jadi, tidak ada selisih ke-<m>n</m> yang akan menjadi konstan.
+    </p>
+
+    <p>
+      Barisan lain yang memiliki perilaku ini adalah pangkat-pangkat 2:
+      <me>
+        1, 2, 4, 8, 16, 32, 64, 128, 256, 512, \ldots
+      </me>
+      yang barisan selisihnya adalah
+      <me>
+        1, 2, 4, 8, 16, 32, 64, 128, 256, \ldots
+      </me>.
+      Kita juga dapat melihatnya dari relasi rekurensi karena <me>a_n = 2a_{n-1} = a_{n-1} + a_{n-1}</me>. Laju pertumbuhan barisan ini—dan pada umumnya setiap barisan geometri—sebanding dengan barisan itu sendiri.
+    </p>
+
+    <p>
+      Jika pernah mempelajari kalkulus, Anda mungkin ingat bahwa fungsi yang laju perubahannya (turunannya, dalam konteks kalkulus) sebanding dengan fungsi itu sendiri adalah fungsi eksponensial. Demikian pula di sini, barisan geometri yang memiliki rumus tertutup eksponensial memiliki laju perubahan yang sebanding dengan barisan itu sendiri.
+    </p>
+
+    <p>
+      Dalam bagian ini, kita akan menyelidiki barisan yang berubah dengan laju sebanding dengan barisan itu sendiri dan melihat bahwa semuanya memiliki rumus tertutup eksponensial atau variasinya.
+    </p>
+
+    <worksheet xml:id="PA-seq-exponential">
+      <title>Kegiatan Pratinjau</title>
+      
+      
+      <exercise label="pa-seq-exponential">
+        <webwork>
+          <pg-code>
+            Context()->variables->add(n => "Real");
+            $list1 = List(1, 2, 4, 8, 16)->cmp(
+              ordered=>1, showLengthHint=>1
+            );
+            $formula1 = Compute("2^n");
+            $list2 = List(1,3,9,27,81)->cmp(
+              ordered=>1, showLengthHint=>1
+            );
+            $formula2 = Compute("3^n");
+            $list3 = List(2, 5, 13, 35, 97)->cmp(
+              ordered=>1, showLengthHint=>1
+            );
+            $formula3 = Compute("2^n+3^n");
+          </pg-code>
+          <introduction>
+            <p>
+              Perhatikan relasi rekurensi
+              <me>
+                a_n = 5a_{n-1} - 6a_{n-2}
+              </me>.
+              Karena suku ke-<m>n</m> dinyatakan sebagai kombinasi dua suku sebelumnya, kita memerlukan dua suku awal untuk menentukan barisan tersebut. Suku awal yang berbeda akan menghasilkan barisan yang berbeda.
+            </p>
+          </introduction>
+
+        <task>
+          <statement>
+            <p>
+              Barisan apa yang Anda peroleh jika syarat awalnya adalah <m>a_0 = 1</m>, <m>a_1 = 2</m>? Berikan lima suku pertama (termasuk 1 dan 2).
+            </p>
+            <p>
+              <var name="$list1" width="25"/>
+            </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Berdasarkan beberapa suku pertama, apakah rumus tertutup barisan ini?
+            </p>
+            <p component="interactive">
+              <m>a_n = </m><var name="$formula1" width="15"/>
+            </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Barisan apa yang Anda peroleh jika syarat awalnya adalah <m>a_0 = 1</m>, <m>a_1 = 3</m>? Berikan lima suku pertama.
+            </p>
+            <p>
+              <var name="$list2" width="25"/>
+            </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Berdasarkan beberapa suku pertama, apakah rumus tertutup barisan ini?
+            </p>
+            <p component="interactive">
+              <m>a_n = </m><var name="$formula2" width="15"/>
+            </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Barisan apa yang Anda peroleh jika syarat awalnya adalah <m>a_0 = 2</m>, <m>a_1 = 5</m>? Berikan lima suku pertama.
+            </p>
+            <p>
+              <var name="$list3" width="25"/>
+            </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Berdasarkan beberapa suku pertama, apakah rumus tertutup barisan ini?
+            </p>
+            <p component="interactive">
+              <m>a_n = </m><var name="$formula3" width="15"/>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Bagaimana hubungan suku-suku dalam barisan ini dengan suku-suku dalam dua barisan sebelumnya?
+            </p>
+          </hint>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+    <subsection xml:id="subsec-sum-geometric">
+      <title>Menjumlahkan Barisan Geometri: Kalikan, Geser, dan
+      Kurangkan</title>
+      <idx><h>barisan geometri</h><h>penjumlahan</h></idx>
+
+      <p>
+        Misalkan sebuah mesin permen mengeluarkan permen menurut barisan geometri: mula-mula 1 butir, kemudian 2 butir, lalu 4 butir, 8 butir, dan seterusnya. Berapa jumlah seluruh permen yang Anda terima setelah menggunakan mesin itu 10 kali?
+      </p>
+
+      <p>
+        Kita dapat menyusun barisan jumlah parsial <m>1, 1+2, 1+2+4, 1+2+4+8, \ldots</m>, yang menghasilkan
+        <me>
+           1, 3, 7, 15, 31, 63, \ldots
+        </me>
+        Barisan ini bukan barisan geometri, tetapi hampir menyerupainya. Bahkan, jika kita menambahkan 1 pada setiap suku, kita memperoleh barisan yang jelas tampak seperti barisan geometri <m>2, 4, 8, 16, 32, 64,\ldots</m>. Jadi, kita dapat menduga bahwa rumus tertutup barisan jumlah tersebut adalah <m>2^{n+1} - 1</m>, dengan suku pertamanya berindeks 0. Jika dugaan ini benar, jawaban untuk pertanyaan tentang permen adalah <m>2^{10} - 1 = 1023</m>.
+      </p>
+
+      <p>
+        Pengamatan yang lebih menarik adalah bahwa barisan jumlah parsial suatu barisan geometri kembali memiliki bentuk yang hampir geometris. Mari kita pelajari cara menghitung jumlah barisan geometri secara umum. 
+      </p>
+
+      <p>
+        Kita tidak dapat begitu saja membalikkan urutan dan menjumlahkannya seperti ketika menjumlahkan barisan aritmetika.
+        Dapatkah Anda melihat alasannya?
+        Kita memperoleh suku yang sama berulang kali karena terdapat selisih konstan.
+        Jadi, ketika kita menambahkan selisih itu dalam satu arah,
+        kita mengurangkan selisih tersebut dalam arah sebaliknya sehingga tersisa jumlah yang konstan.
+        Untuk penjumlahan geometri, kita menggunakan teknik yang berbeda.
+      </p>
+
+      <example>
+        <statement>
+          <p>
+            Berapakah <m>3 + 6 + 12 + 24 + \cdots + 12288</m>?
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Kalikan setiap suku dengan 2, yaitu rasio tetapnya.
+            Kita memperoleh <m>2S = 6 + 12 + 24 + \cdots + 24576</m>.
+            Sekarang kurangkan: <m>2S - S = -3 + 24576 = 24573</m>.
+            Karena <m>2S - S = S</m>, kita telah memperoleh jawabannya.
+          </p>
+        </solution>
+      </example>
+
+      <p>
+        Agar proses dalam contoh di atas terlihat lebih jelas, kita dapat menuliskannya dengan cara berikut:
+      </p>
+
+
+        <tabular>
+          <col halign="right"/>
+          <col/>
+          <col halign="left"/>
+          <col/>
+          <row>
+            <cell><m>S=</m></cell>
+            <cell><m>3 \, +</m></cell>
+            <cell><m>6 + 12 + 24 + \cdots + 12288</m></cell>
+            <cell/>
+          </row>
+          <row bottom="minor">
+            <cell><m>- \qquad 2S=</m></cell>
+            <cell/>
+            <cell><m>6 + 12 + 24 + \cdots + 12288</m></cell>
+            <cell><m> + 24576</m></cell>
+          </row>
+          <row>
+            <cell><m>-S = </m></cell>
+            <cell><m>3 \, +</m></cell>
+            <cell><m>0 + 0 + 0 +  \cdots + 0 </m></cell>
+            <cell><m>-24576</m></cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        Kemudian, bagi kedua ruas dengan <m>-1</m> dan kita memperoleh hasil yang sama untuk <m>S</m>.
+        Gagasannya adalah bahwa dengan mengalikan jumlah tersebut dengan rasio tetap,
+        setiap suku berubah menjadi suku berikutnya.
+        Kita menggeser penjumlahan tersebut sehingga hampir semua suku saling menghapus ketika dikurangkan,
+        dan hanya menyisakan suku pertama serta suku terakhir yang baru.
+      </p>
+
+      <example>
+        <statement>
+          <p>
+            Temukan rumus tertutup untuk <m>S(n) = 2 + 10 + 50 + \cdots + 2\cdot 5^n</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Rasio persekutuannya adalah 5.
+            Jadi, kita memiliki
+          </p>
+
+
+            <tabular>
+              <col halign="right"/>
+              <col/>
+              <row>
+                <cell><m>S</m></cell>
+                <cell><m>= 2 + 10 + 50 + \cdots + 2\cdot 5^n</m></cell>
+              </row>
+              <row bottom="minor">
+                <cell><m>- \qquad 5S</m></cell>
+                <cell><m>= ~~~~~~10 + 50 + \cdots + 2\cdot 5^n + 2\cdot5^{n+1}</m></cell>
+              </row>
+              <row>
+                <cell><m>-4S</m></cell>
+                <cell><m>= 2  - 2\cdot5^{n+1}</m></cell>
+              </row>
+            </tabular>
+
+
+          <p>
+            Dengan demikian, <m>S = \dfrac{2-2\cdot 5^{n+1}}{-4}</m>.
+          </p>
+        </solution>
+      </example>
+
+      <p>
+        Meskipun teknik ini mungkin tampak baru,
+        Anda barangkali pernah menggunakannya.
+      </p>
+
+      <example>
+        <statement>
+          <p>
+            Nyatakan <m>0.464646\ldots</m> sebagai pecahan.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            Misalkan <m>N = 0.46464646\ldots</m>.
+            Perhatikan <m>0.01N</m>.
+            Kita memperoleh:
+          </p>
+
+
+            <tabular>
+              <col halign="right"/>
+              <col/>
+              <row>
+                <cell><m>N =</m></cell>
+                <cell><m>0.4646464\ldots</m></cell>
+              </row>
+              <row bottom="minor">
+                <cell><m>- \qquad 0.01N =</m></cell>
+                <cell><m>0.00464646\ldots</m></cell>
+              </row>
+              <row>
+                <cell><m>0.99N =</m></cell>
+                <cell><m>0.46</m></cell>
+              </row>
+            </tabular>
+
+
+          <p>
+            Jadi, <m>N = \frac{46}{99}</m>.
+            Apa yang baru saja kita lakukan?
+            Kita memandang desimal berulang
+            <m>0.464646\ldots</m> sebagai jumlah barisan geometri
+            <m>0.46, 0.0046, 0.000046, \ldots</m> dengan rasio tetap <m>0.01</m>.
+            Perbedaan utamanya adalah bahwa sekarang kita menghitung jumlah geometri
+            <em>tak hingga</em>,
+            sehingga tidak ada suku <q>terakhir</q> tambahan yang perlu diperhitungkan.
+            Sebenarnya, hasil ini diperoleh dengan mengambil limit, seperti yang dilakukan dalam kalkulus ketika kita menghitung
+            jumlah geometri <em>tak hingga</em>.
+          </p>
+        </solution>
+      </example>
+
+      <p>
+        Sebagai rangkuman, kini kita dapat menemukan rumus tertutup untuk barisan <m>a_n</m> yang laju pertumbuhannya berupa fungsi eksponensial: <m>a_n - a_{n-1} = b_n</m>, dengan <m>b_n</m> merupakan barisan geometri (yakni fungsi eksponensial). Rumus tertutup seperti apa yang kita peroleh? Ternyata berupa fungsi eksponensial <em>lain</em>!  
+      </p>
+    </subsection>
+
+
+  <subsection>
+    <title>Teknik Akar Karakteristik</title>
+    <idx><h>akar karakteristik</h></idx>
+
+    <p>
+      Misalkan kita ingin menyelesaikan relasi rekurensi yang dinyatakan sebagai kombinasi dua suku sebelumnya,
+      misalnya <m>a_n = a_{n-1} + 6a_{n-2}</m>.
+      Dengan kata lain,
+      kita ingin menemukan fungsi dari <m>n</m> yang memenuhi <m>a_n - a_{n-1} - 6a_{n-2} = 0</m>.
+      Perhatikan bagaimana kita membangun barisan ini secara iteratif.
+      <md>
+        <mrow> a_2 \amp = a_1 + 6a_0 </mrow>
+        <mrow>a_3 \amp = a_2 + 6a_1 = a_1 + 6a_0 + 6a_1</mrow>
+        <mrow>a_4 \amp = a_3 + 6a_2 = a_1 + 6a_0 + 6a_1 + 6^2a_0 +6a_1</mrow>
+      </md>
+      Mari berhenti di sini dan mengakui bahwa perhitungannya mulai menjadi sangat rumit. Namun, kita melihat bahwa pada setiap langkah, salah satu hal yang dilakukan adalah
+      mengalikan hasil iterasi sebelumnya dengan 6.
+      Jadi, rumus tertutup kita akan memuat <m>6</m> yang dikalikan berulang kali.
+      Oleh karena itu, masuk akal untuk menduga bahwa penyelesaiannya memuat bagian yang berbentuk geometris.
+      Mungkin penyelesaiannya berbentuk <m>r^n</m> untuk suatu konstanta <m>r</m>.
+    </p>
+
+    <p>
+      Hal yang menguntungkan adalah
+      kita mengetahui cara memeriksa apakah suatu rumus benar-benar merupakan penyelesaian relasi rekurensi:
+      substitusikan rumus itu.
+      Apa yang terjadi jika kita menyubstitusikan <m>r^n</m> ke dalam relasi rekurensi di atas?
+      Kita memperoleh
+      <me>
+        r^n - r^{n-1} - 6r^{n-2} = 0
+      </me>.
+    </p>
+
+    <p>
+      Sekarang selesaikan persamaan untuk <m>r</m>:
+      <me>
+        r^{n-2}(r^2 - r - 6) = 0
+      </me>,
+      Dengan memfaktorkan, kita memperoleh <m>r = -2</m> atau <m>r = 3</m>
+      (atau <m>r = 0</m>, meskipun nilai ini tidak membantu kita).
+      Hasil ini menunjukkan bahwa <m>a_n = (-2)^n</m> merupakan penyelesaian relasi rekurensi tersebut,
+      demikian pula <m>a_n = 3^n</m>.
+      Manakah yang benar?
+      Keduanya benar selama kita belum menentukan syarat awal.
+      Perhatikan bahwa kita juga dapat menggunakan <m>a_n = (-2)^n + 3^n</m>.
+      Atau <m>a_n = 7(-2)^n + 4\cdot 3^n</m>.
+      Bahkan, untuk sembarang <m>a</m> dan <m>b</m>,
+      <m>a_n = a(-2)^n + b 3^n</m> merupakan penyelesaian
+      (cobalah menyubstitusikannya ke dalam relasi rekurensi).
+      Untuk menemukan nilai <m>a</m> dan <m>b</m>,
+      gunakan syarat awal.
+    </p>
+
+    <p>
+      Pengamatan ini mengarahkan kita pada teknik yang lebih umum untuk menyelesaikan relasi rekurensi.
+      Perhatikan bahwa kita selalu dapat mengeluarkan faktor <m>r^{n-2}</m> seperti di atas.
+      Jadi, kita sebenarnya hanya perlu memperhatikan bagian lainnya.
+      Bagian lain ini kita sebut
+      <term>persamaan karakteristik</term>
+          <idx><h>persamaan karakteristik</h></idx>
+      dari relasi rekurensi tersebut.
+      Kita ingin menemukan akar-akar persamaan karakteristik,
+      yang disebut
+      <term>akar karakteristik</term>.
+    </p>
+
+    <assemblage>
+      <title>Akar Karakteristik</title>
+      <p>
+            <idx><h>akar karakteristik</h></idx>
+        Untuk relasi rekurensi <m>a_n + \alpha a_{n-1} + \beta a_{n-2} = 0</m>,
+        <term>polinomial karakteristik</term>nya adalah
+	<idx><h>polinomial karakteristik</h></idx>
+        <me>
+          x^2 + \alpha x + \beta
+        </me>
+        yang menghasilkan
+        <term>persamaan karakteristik</term>:
+	<idx><h>persamaan karakteristik</h></idx>
+        <me>
+          x^2 + \alpha x + \beta = 0
+        </me>.
+      </p>
+
+      <p>
+	<idx><h>relasi rekurensi</h><h>penyelesaian</h></idx>
+        Jika <m>r_1</m> dan <m>r_2</m> adalah dua akar berbeda dari polinomial karakteristik (yakni, penyelesaian persamaan karakteristik),
+        penyelesaian relasi rekurensi tersebut adalah
+        <me>
+          a_n = ar_1^n + br_2^n
+        </me>,
+        dengan <m>a</m> dan <m>b</m> merupakan konstanta yang ditentukan oleh syarat awal.
+      </p>
+    </assemblage>
+
+    <example>
+      <statement>
+        <p>
+          Selesaikan relasi rekurensi
+          <m>a_n = 7a_{n-1} - 10 a_{n-2}</m> dengan <m>a_0 = 2</m> dan <m>a_1 = 3</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Tuliskan kembali relasi rekurensinya sebagai <m>a_n - 7a_{n-1} + 10a_{n-2} = 0</m>.
+          Sekarang susun persamaan karakteristiknya:
+          <me>
+            x^2 - 7x + 10 = 0
+          </me>
+          lalu selesaikan untuk <m>x</m>:
+          <me>
+            (x - 2) (x - 5) = 0
+          </me>,
+          sehingga <m>x = 2</m> dan <m>x = 5</m> merupakan akar karakteristik.
+          Oleh karena itu, kita mengetahui bahwa penyelesaian relasi rekurensi tersebut berbentuk
+          <me>
+            a_n = a 2^n + b 5^n
+          </me>.
+        </p>
+
+        <p>
+          Untuk menemukan <m>a</m> dan <m>b</m>,
+          substitusikan <m>n =0</m> dan <m>n = 1</m> sehingga diperoleh sistem dua persamaan dengan dua peubah yang belum diketahui:
+          <md>
+            <mrow>2 \amp = a 2^0 + b 5^0 = a + b</mrow>
+            <mrow>3 \amp = a 2^1 + b 5^1 = 2a + 5b</mrow>
+          </md>.
+        </p>
+
+        <p>
+          Penyelesaian sistem ini memberikan <m>a = \frac{7}{3}</m> dan
+          <m>b = -\frac{1}{3}</m>, sehingga penyelesaian relasi rekurensinya adalah
+          <me>
+            a_n = \frac{7}{3}2^n - \frac{1}{3} 5^n
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Barangkali relasi rekurensi yang paling terkenal adalah <m>F_n = F_{n-1} + F_{n-2}</m>,
+      yang bersama syarat awal <m>F_0 = 0</m> dan <m>F_1= 1</m> mendefinisikan barisan Fibonacci.
+          <idx><h>barisan Fibonacci</h><h>relasi rekurensi</h></idx>
+      Namun, perhatikan bahwa relasi ini tepat merupakan jenis relasi rekurensi yang dapat diselesaikan dengan teknik akar karakteristik.
+      Ketika kita menerapkannya,
+      satu-satunya perbedaan adalah bahwa persamaan karakteristiknya tidak dapat difaktorkan,
+      sehingga kita harus menggunakan rumus kuadrat untuk menemukan akar karakteristik.
+      Hasilnya adalah bilangan irasional ketiga yang paling terkenal,
+      yaitu <m>\varphi</m>, sang <term>rasio emas</term>.
+      <idx><h>rasio emas</h></idx>
+    </p>
+
+    <p>
+      Sebelum meninggalkan teknik akar karakteristik,
+      kita perlu memikirkan apa yang mungkin terjadi ketika menyelesaikan persamaan karakteristik.
+      Dalam contoh di atas, polinomial karakteristik memiliki dua akar berbeda.
+      Akar-akar tersebut dapat berupa bilangan bulat atau mungkin bilangan irasional
+      (yang harus ditemukan dengan rumus kuadrat).
+      Dalam kasus seperti ini,
+      kita mengetahui bentuk penyelesaian relasi rekurensinya.
+    </p>
+
+    <p>
+      Namun, polinomial karakteristik mungkin hanya memiliki satu akar.
+      Hal ini dapat terjadi jika polinomial karakteristik dapat difaktorkan menjadi <m>(x - r)^2</m>.
+      Dalam kasus ini, <m>r^n</m> tetap merupakan penyelesaian relasi rekurensi,
+      tetapi kita tidak dapat menemukan penyelesaian untuk semua syarat awal dengan bentuk umum <m>a_n = ar_1^n + br_2^n</m>,
+      sebab kita tidak dapat membedakan <m>r_1^n</m> dari <m>r_2^n</m>.
+      Untungnya, ada jalan keluar:
+    </p>
+
+    <assemblage xml:id="asmb-char-rep-roots">
+      <title>Teknik Akar Karakteristik untuk Akar Berulang</title>
+      <idx><h>akar karakteristik</h><h>berulang</h></idx>
+      <idx><h>relasi rekurensi</h><h>penyelesaian</h></idx>
+      <p>
+        Misalkan relasi rekurensi
+        <m>a_n = \alpha a_{n-1} + \beta a_{n-2}</m> memiliki polinomial karakteristik dengan hanya satu akar <m>r</m>.
+        Maka, penyelesaian relasi rekurensi tersebut adalah
+        <me>
+          a_n = ar^n + bnr^n
+        </me>
+        dengan <m>a</m> dan <m>b</m> merupakan konstanta yang ditentukan oleh syarat awal.
+      </p>
+    </assemblage>
+
+    <p>
+      Perhatikan faktor tambahan <m>n</m> dalam <m>bnr^n</m>.
+      Faktor ini memungkinkan kita menentukan konstanta <m>a</m> dan <m>b</m> berdasarkan syarat awal.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Selesaikan relasi rekurensi
+          <m>a_n = 6a_{n-1} - 9a_{n-2}</m> dengan syarat awal <m>a_0 = 1</m> dan <m>a_1 = 4</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Polinomial karakteristiknya adalah <m>x^2 - 6x + 9</m>.
+          Kita menyelesaikan persamaan karakteristik
+          <me>
+            x^2 - 6x + 9 = 0
+          </me>
+          dengan memfaktorkan:
+          <me>
+            (x - 3)^2 = 0,
+          </me>
+          sehingga <m>x =3</m> merupakan satu-satunya akar karakteristik.
+          Oleh karena itu, kita mengetahui bahwa penyelesaian relasi rekurensinya berbentuk
+          <me>
+            a_n = a 3^n + bn3^n
+          </me>
+          untuk suatu konstanta <m>a</m> dan <m>b</m>.
+          Sekarang gunakan syarat awal:
+          <md>
+            <mrow>a_0 = 1 \amp = a 3^0 + b\cdot 0 \cdot 3^0 = a</mrow>
+            <mrow>a_1 = 4 \amp = a\cdot 3 + b\cdot 1 \cdot3 = 3a + 3b</mrow>
+          </md>.
+          Karena <m>a = 1</m>, kita memperoleh <m>b = \frac{1}{3}</m>.
+          Oleh karena itu, penyelesaian relasi rekurensinya adalah
+          <me>
+            a_n = 3^n + \frac{1}{3}n3^n
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Meskipun kita tidak akan membahas contoh yang lebih rumit daripada contoh-contoh ini,
+      teknik akar karakteristik dapat diterapkan pada relasi rekurensi yang jauh lebih rumit.
+      <idx><h>akar karakteristik</h></idx>
+      Sebagai contoh,
+      <m>a_n = 2a_{n-1} + a_{n-2} - 3a_{n-3}</m> memiliki polinomial karakteristik <m>x^3 - 2 x^2 - x + 3</m>.
+      Jika kita mengetahui cara memfaktorkan polinomial berderajat 3
+      (atau lebih)
+      semacam itu, kita dapat dengan mudah menemukan akar karakteristik dan kemudian menyelesaikan relasi rekurensinya
+      (jika terdapat 3 akar berbeda, penyelesaiannya berbentuk
+      <m>a_n = ar_1^n + br_2^n + cr_3^n</m>). Akar karakteristik juga mungkin berupa bilangan kompleks.
+      <idx><h>relasi rekurensi</h><h>penyelesaian</h></idx>
+      <idx><h>bilangan kompleks (sebagai akar karakteristik)</h></idx>
+    </p>
+    
+    <p>
+      Namun, teknik akar karakteristik hanya berguna untuk menyelesaikan relasi rekurensi dalam bentuk tertentu: <m>a_n</m> dinyatakan sebagai kombinasi linear sejumlah suku sebelumnya. Relasi semacam ini disebut <term>relasi rekurensi homogen linear dengan koefisien konstan</term>.
+      <idx><h>homogen</h><h>relasi rekurensi</h></idx>
+      Istilah <q>homogen</q> mengacu pada kenyataan bahwa relasi rekurensi tidak memuat suku tambahan selain kelipatan suku-suku <m>a_j</m>. Sebagai contoh, <m>a_n = 2a_{n-1} + 1</m> bersifat <em>tak homogen</em> karena terdapat konstanta tambahan 1. Ada metode umum untuk menyelesaikan relasi semacam ini, tetapi kita tidak akan membahasnya di sini selain melalui metode teleskopik atau iterasi yang dijelaskan di atas.
+    </p>
+  </subsection>
+  <reading-questions xml:id="rqs-seq-recurrence">
+
+    
+    <exercise label="rq-seq-recurrence-mc">
+      <statement>
+        <p>
+          Manakah di antara relasi rekurensi berikut yang cocok diselesaikan dengan teknik akar karakteristik? Pilih semua jawaban yang sesuai.
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>a_n = 3a_{n-1} + a_{n-2}</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Benar: <m>a_n</m> hanya dinyatakan sebagai kelipatan suku-suku sebelumnya.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>a_n = a_{n-1}+2a_{n-2} + 3a_{n-3}</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Relasi ini juga dapat diselesaikan dengan teknik tersebut, meskipun polinomial karakteristiknya berderajat 3 sehingga akar karakteristiknya sulit ditemukan.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <m>a_{n} = \frac{1}{3}\cdot 2^n + \frac{2}{3}(-1)^n</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Bentuk ini tampak seperti rumus tertutup yang dihasilkan oleh penerapan teknik akar karakteristik, tetapi bukan rumus rekursif.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <m>a_n = a_{n-1} + 3a_{n-2} + 5</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Penambahan konstanta membuat teknik akar karakteristik tidak dapat diterapkan secara langsung. Ada metode untuk menangani bentuk ini, tetapi metode tersebut belum kita bahas dalam bagian ini.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <m>x^2 -3x - 1 = 0</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Bentuk ini mungkin merupakan polinomial karakteristik (dan memang merupakan polinomial karakteristik untuk barisan yang diberikan oleh <m>a_n = 3a_{n-1} + a_{n-2}</m>), tetapi bentuk ini sendiri bukan definisi rekursif.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <exercise label="rq-seq-recurrence-fr">
+      <statement>
+        <p>
+          Pada langkah mana Anda perlu menggunakan syarat awal ketika menerapkan teknik akar karakteristik? Apa yang akan terjadi jika syarat awal itu tidak digunakan? Jelaskan. 
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+    <exercise label="rq-seq-recurrence-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki? Tuliskan
+          sedikitnya satu pertanyaan tentang materi bagian ini yang mungkin ingin Anda atau teman sekelas Anda ketahui.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+  <xi:include href="practice/seq-exponential.ptx"/>
+  <xi:include href="exercises/seq-exponential.ptx"/>
+</section>

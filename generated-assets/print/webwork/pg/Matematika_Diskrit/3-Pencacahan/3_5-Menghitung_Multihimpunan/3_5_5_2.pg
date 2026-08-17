@@ -1,0 +1,84 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques',)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$n = random(7,9);
+do {$a = random(4,7);} until ($a < $n-1);
+$m = $n-1; #total number of digits available
+$j = $m-1; #number of bars we have for part b
+$p = $j + $a; #total number of stars and bars for part b
+$ans1 = Compute("C([$m],[$a])");
+$ans2 = Compute("C([$p],[$a])");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Dengan menggunakan digit 2 sampai [$n], tentukan banyaknya bilangan berbeda yang terdiri atas [$a] digit sehingga: 
+a.  Digit tidak boleh berulang dan harus ditulis dalam urutan menaik. (_Menaik_ berarti _menaik secara ketat_. Sebagai contoh, digit pada 134 menaik, tetapi digit pada 133 tidak.)
+
+    [_____]{$ans1}
+
+
+b.  Digit _boleh_ berulang dan harus ditulis dalam urutan _takmenurun_. (Sekarang digit tidak harus menaik secara ketat; digit pada 133 takmenurun.)
+
+    [_____]{$ans2}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Terdapat [`{[$m] \choose [$a]}`] bilangan. Kita cukup memilih [$a] dari [$m] digit dan, setelah pilihan dibuat, menempatkannya dalam urutan menaik.
+
+
+b.  Gunakan batang dan batu. Gunakan satu batu untuk merepresentasikan masing-masing dari [$a] digit dalam bilangan tersebut, dan gunakan posisinya relatif terhadap batang untuk menunjukkan angka mana yang mengisi posisi itu. Jadi kita memiliki [$a] batu dan [$j] batang, yang menghasilkan [`{[$p] \choose [$j]}`] bilangan.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

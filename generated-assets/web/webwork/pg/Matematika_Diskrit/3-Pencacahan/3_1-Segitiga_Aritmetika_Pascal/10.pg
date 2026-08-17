@@ -1,0 +1,75 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(3)
+## KEYWORDS('counting','combinations', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(9)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$a = random(12,19);
+do {$b = random(13,23); } until ($b > $a);
+$c = random(5,12);
+$d = $a-$c;
+$f = $c-4;
+$g = $b-$f;
+
+$ans = Compute("2^{[$d]}*C([$a],[$c])+3^{[$g]}*C([$b],[$f])");
+####################
+# Body
+####################
+BEGIN_PGML
+Berapakah koefisien [`x^{[$c]}`] dalam pengembangan [`(x+2)^{[$a]} + x^4(x+3)^{[$b]}\text{?}`]
+
+[__________]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+
+Untuk memperoleh [`x^{[$c]}`] dari suku pertama, kita harus memilih [$c] dari [$a] faktor agar masing-masing menyumbangkan [`x\text{,}`] sehingga [$d] faktor lainnya menyumbangkan 2. Terdapat [`{[$a] \choose [$c]}`] cara untuk memilih [$c] faktor tersebut, sehingga koefisiennya adalah [`{[$a] \choose [$c]} *2^{[$d]}\text{.}`] Selanjutnya, kita harus memilih [$f] faktor pada suku kedua agar masing-masing menyumbangkan [`x\text{,}`] sehingga [$g] faktor lainnya menyumbangkan 3. Hal ini menghasilkan koefisien [`{[$b] \choose [$f]}*3^{[$g]}`] dari suku tersebut. Secara keseluruhan, koefisien [`x^{[$c]}`] adalah [`{[$a] \choose [$c]} *2^{[$d]} + {[$b] \choose [$f]}*3^{[$g]}= [$ans]\text{.}`]  
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

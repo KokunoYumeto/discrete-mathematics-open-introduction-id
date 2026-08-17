@@ -1,0 +1,84 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(5)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(8, 16);} until ($n%2 == 0);
+do {$a = random(2,8);} until ($a != 3) and ($a < $n-1);
+$half = $n/2;
+$ans1 = Compute("C($n,$a)");
+$ans2 = Compute("2^{$n}");
+$ans3 = Compute("P($n,$half)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Sebuah kedai piza menawarkan [$n] jenis topping.
+a.  Ada berapa piza dengan [$a] jenis topping yang dapat dicantumkan pada menunya? Anggap bahwa satu jenis topping tidak boleh digunakan dua kali.
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa piza yang mungkin dibuat jika boleh memakai antara nol dan [$n] jenis topping, tanpa menggunakan satu jenis topping dua kali?
+
+    [_____]{$ans2}
+
+
+c.  Kedai piza itu akan mencantumkan [$n] jenis topping dalam dua kolom berukuran sama pada menunya. Ada berapa cara untuk menyusun topping pada kolom kiri?
+
+    [_____]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Ada [`{[$n] \choose [$a]} = [$ans1]`] piza. Kita harus memilih [$a] dari [$n] jenis topping tanpa memperhatikan urutan.
+b.  Ada [`2^{[$n]} = [$ans2]`] piza. Untuk setiap jenis topping, pilih ya atau tidak.
+c.  Ada [`P([$n],[$half]) = [$ans3]`] cara. Isilah masing-masing dari [$half] posisi pada kolom kiri dengan satu jenis topping piza yang berbeda.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

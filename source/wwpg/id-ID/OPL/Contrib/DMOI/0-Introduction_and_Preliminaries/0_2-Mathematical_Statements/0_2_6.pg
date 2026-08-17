@@ -1,0 +1,92 @@
+
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(3)
+## KEYWORDS('proposition','statement','truth-value','implication','converse')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(6)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "T" => "Benar", 
+    "F" => "Salah",
+    "NA" => "Tidak mungkin ditentukan",] );
+
+# Pick shapes and colors randomly.
+@shape = ('persegi', 'lingkaran', 'segitiga', 'belah ketupat', 'segi lima');
+@color = qw(merah hijau biru kuning ungu jingga);
+$s1i = random(0,4);
+do { $s2i = random(0,4); } until ($s1i != $s2i);
+$c1i = random(0,5);
+do { $c2i = random(0,5); } until ($c1i != $c2i);
+$s1 = $shape[$s1i];
+$s2 = $shape[$s2i];
+$c1 = $color[$c1i];
+$c2 = $color[$c2i];
+
+
+$tf -> qa(
+  "Bangun $s1 berwarna $c1 jika dan hanya jika bangun $s2 berwarna $c2.", "F",
+  "Bangun $s1 berwarna $c1 jika dan hanya jika bangun $s2 tidak berwarna $c2.", "T",
+  "Bangun $s1 berwarna $c1.", "F",
+  "Bangun $s2 berwarna $c2.", "T",
+);
+
+$tf -> choose(4);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Misalkan pernyataan
+$BITALIC
+"Jika bangun $s1 berwarna $c1, maka bangun $s2 berwarna $c2"
+$EITALIC
+benar. Anggap pula bahwa konversnya salah. Klasifikasikan setiap pernyataan di bawah ini sebagai benar atau salah (jika mungkin).
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+Satu-satunya cara agar implikasi \(P\rightarrow Q\) benar sedangkan konversnya salah adalah ketika \(Q\) benar dan \(P\) salah. Dengan demikian, kita mengetahui bahwa bangun $s2 berwarna $c2 dan bangun $s1 tidak berwarna $c1.
+
+END_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

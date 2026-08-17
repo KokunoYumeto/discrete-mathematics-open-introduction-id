@@ -1,0 +1,92 @@
+
+      ## DBsubject(Set theory and logic)
+## DBchapter(Functions)
+## DBsection(Injective, surjective, bijective)
+## Level(2)
+## KEYWORDS('function', 'two-line notation','injective','surjective','one to one', 'onto')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.4)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserPopUp.pl",
+  "PGcourse.pl",
+  "PGchoicemacros.pl"
+
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context('Numeric');
+
+
+# Create and use pop up lists 
+$functions = new_select_list();
+$functions->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$functions->ra_pop_up_list( 
+[ No_answer => "?", "I"=>"Injektif", "S"=>"Surjektif", "B"=>"Bijektif", "N"=>"Bukan keduanya"] );
+
+$functions -> qa (
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 1 & 3 & 2 & 5\end{pmatrix}\)", "I",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1\end{pmatrix}\)", "I",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 5\end{pmatrix}\)", "I",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 5 & 4 & 3 & 2\end{pmatrix}\)", "I",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 1 & 2 & 3 & 4\end{pmatrix}\)", "I",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 5 & 5 & 5 & 5\end{pmatrix}\)", "N",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 1 & 4 & 4 & 3\end{pmatrix}\)", "N",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 3 & 3 & 2 & 1\end{pmatrix}\)", "N",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 5 & 1 & 3 & 1\end{pmatrix}\)", "N",
+"\(f = \begin{pmatrix}1 & 2 & 3 & 4 \\ 2 & 2 & 1 & 4\end{pmatrix}\)", "N",
+"\(f(x) = x\)", "I",
+"\(f(x) = 6-x\)", "I",
+"\(f(x) = x+1\)", "I",
+"\(f(x) = \begin{cases} x/2 & \text{ jika } x \text{ genap} \\ (x+1)/2 & \text{ jika } x \text{ ganjil}\end{cases}\)", "N",
+);
+
+$functions->choose(3);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Perhatikan fungsi-fungsi berikut \( f: \lbrace 1,2,3,4\rbrace \to \lbrace 1,2,3,4,5\rbrace\). Untuk setiap fungsi, tentukan apakah fungsi tersebut hanya injektif, hanya surjektif, bijektif, atau bukan injektif maupun surjektif.
+$BR
+\{ $functions -> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($functions->ra_correct_ans));
+
+
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_gt-planar">
+<title>Soal Latihan</title>
+
+
+
+  <exercise label="ww-gt-planar-tf">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NUIG/DiscreteMaths/PlanarTrueFalse_OPL.pg" />
+    </webwork>
+  </exercise>
+
+  <!-- <exercise label="ww-gt-planar-euler">
+    <webwork source="Library/NUIG/DiscreteMaths/Graph_Theory_EulersFormula_OPL.pg" />
+  </exercise> -->
+
+  <exercise label="ww-gt-planar-v">
+    <webwork>
+      <pg-code>
+        $f1 = random(5,10);
+        $e1 = random(ceil(3/2*$f1),3*$f1);
+        $v1 = Compute("2+$e1-$f1");
+      </pg-code>
+
+      <statement>
+        <p>
+          Misalkan <m>G</m> adalah graf planar terhubung. Graf tersebut memiliki <var name="$e1"/> sisi dan <var name="$f1"/> muka. Berapa banyak simpul yang dimiliki <m>G</m>?
+        </p>
+        <p component="interactive">
+          <m>v = </m> <var name="$v1" width="5"/>.
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-gt-planar-degrees">
+    <webwork>
+      <pg-code>
+        $deg = random(2,5);
+        $v = random($deg+1,20);
+        $e = Compute("$deg*$v/2");
+        $f = Compute("2+$e-$v");
+      </pg-code>
+    
+      <statement>
+        <p>
+          Misalkan suatu graf terhubung memiliki <var name="$v"/> simpul dan setiap simpul berderajat <var name="$deg"/>. 
+          <ol>
+            <li>
+              <p>
+                Berapa banyak sisi yang dimiliki graf tersebut?  
+              </p>
+              <p component="interactive">
+                <m>e = </m> <var name="$e" width="10"/>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Jika graf tersebut planar, berapa banyak muka yang dimilikinya?
+              </p>
+              <p component="interactive">
+                <m>f = </m> <var name="$f" width="10"/>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </webwork>
+
+  </exercise>
+
+  <exercise label="ww-gt-planar-proof">
+    <webwork>
+      
+        <pg-code>
+          $v = random(6,15);
+          $e = $v*($v-1)/2;
+          $f = 2-$v + $e;
+          $fbound = Compute("2*$e/3");
+        </pg-code>
+      
+      <statement>
+        <p>
+          Mari kita buktikan bahwa <m>K_{<var name="$v"/>}</m> tidak planar:
+        </p>
+        <p>
+          Pertama, berapa banyak simpul dan sisi yang dimiliki <m>K_{<var name="$v"/>}</m>?
+        </p>
+
+        <p component="interactive">
+          <m>v = </m> <var name="$v" width="5"/> dan <m>e = </m> <var name="$e" width="5"/>.
+        </p>
+
+        <p>
+          Jika kita mengasumsikan bahwa <m>K_{<var name="$v"/>}</m> planar, berapa banyak muka yang <em>akan</em> dimilikinya?
+        </p>
+
+        <p component="interactive">
+          <m>f = </m> <var name="$f" width="5"/>.
+        </p>
+
+        <p>
+          Namun, karena setiap muka dibatasi oleh sedikitnya <var name="'3'" width="5"/> sisi dan setiap sisi membatasi tepat <var name="'2'" width="5"/> muka, kita dapat memperoleh batas atas bagi banyaknya muka. Berdasarkan penalaran ini, berapa banyak muka maksimum yang mungkin?
+        </p>
+
+        <p>
+          <m>f \le </m> <var name="$fbound" width="10"/>.
+        </p>
+
+        <p>
+          Ini merupakan kontradiksi, sehingga <m>K_{<var name="$v"/>}</m> tidak planar. Terbukti.
+        </p>
+      </statement>
+  </webwork>
+</exercise>
+
+  <exercise label="ww-gt-planar-euler-gen">
+    <webwork>
+      <pg-code>
+        $C = random(2,9);
+        $ans = Compute("1+$C");
+      </pg-code>
+    
+      <statement>
+        <p>
+          Misalkan graf tersebut planar tetapi tidak terhubung dan memiliki <m><var name="$C"/></m> komponen. Gambarkan cukup banyak contoh untuk menurunkan suatu bentuk rumus Euler bagi kasus ini.
+        </p>
+        <p>
+          <m>v-e+f=</m> <var name="$ans" width="10"/>.
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+</exercises>

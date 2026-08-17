@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_trees">
+  <title>Pohon</title>
+
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Membuktikan fakta-fakta dasar tentang pohon.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menggunakan teorema tentang pohon untuk menyelesaikan masalah.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Mengidentifikasi dan membangun pohon merentang.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    
+    <investigation>
+      <p>
+        Perhatikan graf yang digambar di bawah ini.
+      </p>
+      
+      <sidebyside width="30%">
+        <image>
+          <latex-image>
+            \begin{tikzpicture}[scale=0.9]
+              \draw (-1,0) \v -- (1,0) \v -- (1,2) \v -- (-1, 2) \v -- (-1,0) -- (1,2) (-1,2) -- (1,0) (0,1) \v;
+              \draw (-1,0) -- (-2,1) \v -- (-1,2) (1,2) -- (2,1) \v -- (1,0);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf dengan tujuh simpul yang tersusun dalam tiga baris: dua di atas, tiga di tengah, dan dua di bawah. Keempat simpul pada baris atas dan bawah dihubungkan oleh sisi-sisi yang membentuk persegi. Simpul pusat pada baris tengah bertetangga dengan keempat simpul pada baris atas dan bawah. Simpul kiri dan kanan pada baris tengah bertetangga dengan simpul atas dan bawah yang terdekat dengannya.
+          </description>
+        </image>
+      </sidebyside>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Temukan subgraf dengan jumlah sisi paling sedikit yang tetap terhubung dan memuat semua simpul.
+            </p>
+          </li>
+          <li>
+            <p>
+              Temukan subgraf dengan jumlah sisi paling banyak yang tidak memuat siklus.
+            </p>
+          </li>
+          <li>
+            <p>
+              Apa yang Anda perhatikan mengenai jumlah sisi pada contoh-contoh di atas? Apakah hal ini hanya kebetulan?
+            </p>
+          </li>
+        </ol>  
+      </p>
+    </investigation>
+    <p>
+      Salah satu pendekatan yang sangat berguna dan lazim dalam mempelajari teori graf adalah membatasi perhatian pada jenis graf tertentu.
+      Sebagai contoh,
+      Anda dapat mencoba memahami secara mendalam hanya graf lengkap atau hanya graf bipartit,
+      alih-alih mencoba memahami semua graf sekaligus.
+      Itulah yang akan kita lakukan sekarang,
+      dengan mempelajari <em>pohon</em>.
+      Pada akhir bagian ini, semoga kita memahami kelas graf ini dengan lebih baik
+      dan mengetahui mengapa pohon cukup penting untuk dibahas dalam bagian tersendiri.
+    </p>
+
+    <definition>
+      <title>Pohon dan Hutan</title>
+      <idx><h>pohon</h></idx>
+      <idx><h>hutan</h></idx>
+      <statement>
+      <p>
+        <term>Pohon</term> adalah graf terhubung yang tidak memuat siklus.<fn>
+        Definisi ini kadang dinyatakan sebagai <q>pohon adalah graf terhubung yang asiklik;</q> kata <q>asiklik</q>
+        hanyalah istilah lain untuk <q>tidak memuat siklus.</q>
+        </fn>
+      </p>
+      
+      <p>
+        <term>Hutan</term> adalah graf yang tidak memuat siklus. Perhatikan bahwa hutan yang terhubung merupakan pohon.
+      </p>
+      </statement>
+    </definition>
+
+    <p>
+      Apakah definisi di atas sesuai dengan intuisi Anda mengenai graf yang layak disebut pohon?
+      Cobalah memikirkan beberapa contoh pohon dan pastikan semuanya memenuhi definisi tersebut.
+      Perlu diingat bahwa meskipun pohon yang kita pelajari dalam teori graf berkaitan dengan pohon yang mungkin Anda jumpai dalam bidang lain,
+      kesesuaiannya tidak selalu tepat.
+      Sebagai contoh, dalam antropologi,
+      Anda mungkin mempelajari silsilah keluarga seperti berikut,
+    </p>
+
+    <sidebyside width="70%">
+
+      <image xml:id="family-tree">
+
+      <latex-image>
+        \begin{tikzpicture}[level 1/.style={sibling distance=20em},level 2/.style={sibling distance=7em},
+          every node/.style = {shape=rectangle, rounded corners,
+            draw, align=center,
+            top color=white, bottom color=white}]]
+          \node {Saya}
+            child { node {Ibu} 
+              child { node {\footnotesize Nenek dari\\pihak ibu}}
+              child { node {\footnotesize Kakek dari\\pihak ibu}}}
+            child { node {Ayah}
+              child { node {\footnotesize Nenek dari\\pihak ayah}}
+              child { node {\footnotesize Kakek dari\\pihak ayah} } };
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Silsilah keluarga dengan “Saya” di bagian atas, bercabang ke kiri bawah menuju “Ibu” dan ke kanan bawah menuju “Ayah”. “Ibu” memiliki cabang menuju “Nenek dari pihak ibu” dan “Kakek dari pihak ibu”. “Ayah” memiliki cabang menuju “Nenek dari pihak ayah” dan “Kakek dari pihak ayah”.
+      </description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Sejauh ini tidak ada masalah,
+      tetapi walaupun kakek dan nenek Anda (mungkin) tidak memiliki hubungan darah,
+      jika ditelusuri cukup jauh ke masa lampau,
+      kemungkinan besar mereka memiliki
+      <em>suatu</em> leluhur bersama.
+      Jika pohon tersebut ditelusuri dari Anda menuju leluhur bersama itu,
+      lalu turun melalui kakek atau nenek Anda yang lain,
+      akan terbentuk siklus sehingga graf tersebut bukan lagi pohon.
+    </p>
+
+    <p>
+      Anda mungkin juga pernah menjumpai sesuatu yang disebut
+      <em>pohon keputusan</em>
+      (misalnya algoritma untuk menentukan apakah suatu deret konvergen atau divergen).
+      Pohon semacam ini pun terkadang memuat siklus,
+      karena keputusan pada satu simpul dapat membawa Anda kembali ke langkah sebelumnya.
+    </p>
+
+    <p>
+      <idx><h>pohon</h><h>berakar</h></idx>
+      <idx><h>pohon berakar</h></idx>
+      Kedua contoh pohon di atas juga memiliki ciri lain yang patut disebutkan:
+      simpul-simpul pada pohon memiliki urutan yang jelas.
+      Definisi pohon tidak mencakup struktur tambahan ini,
+      tetapi kita dapat memberlakukannya dengan meninjau
+      <term>pohon berakar</term>,
+      yaitu pohon dengan satu simpul yang ditetapkan sebagai <em>akar</em>.
+      Kita akan membahas pohon semacam ini secara lebih terperinci nanti dalam bagian ini.
+    </p>
+
+    <p>
+      Dalam bagian ini, kita akan menyelidiki beberapa sifat dasar pohon, yang menjadi pengantar yang sangat baik untuk menulis pembuktian tentang graf. Kita juga akan meninjau jenis pohon khusus yang disebut <term>pohon merentang</term>, yaitu pohon yang memuat semua simpul suatu graf terhubung. Terakhir, kita akan meninjau pohon berakar secara singkat.
+    </p>
+
+    <worksheet xml:id="PA-gt-trees">
+      <title>Kegiatan Pratinjau</title>
+      
+      <exercise label="pa-gt-trees-1">
+        <webwork>
+          <pg-code>
+            $tree = RadioButtons([
+            "Ya, karena graf terhubung dan tidak memuat siklus",
+            "Tidak, graf memuat siklus",
+            "Tidak, graf tidak terhubung",
+            "Tidak, graf tidak terhubung dan memuat siklus"
+            ], 0);
+            </pg-code>
+          <introduction>
+            <p>
+              Ambillah selembar kertas dan gambarlah 8 simpul yang tersusun melingkar.
+            </p>
+            <image width="20%">
+              <shortdescription>Delapan simpul tersusun melingkar tanpa sisi.</shortdescription>
+              <latex-image>
+                \begin{tikzpicture}
+                  \foreach \x in {1,...,8}
+                    \draw (360/8*\x:2) \v;
+                \end{tikzpicture}
+              </latex-image>
+            </image>
+            <p>
+              Kita akan menambahkan sisi-sisi pada graf ini sesuai beberapa persyaratan.
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                Pertama, tambahkan sesedikit mungkin sisi agar graf yang dihasilkan terhubung. Artinya, harus terdapat lintasan di antara setiap pasangan simpul (tentu saja sebuah lintasan dapat menggunakan lebih dari satu sisi).
+              </p>
+              <p>
+                Berapa banyak sisi pada graf yang Anda gambar? <var name="7" width="5" component="interactive"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Apakah graf yang Anda peroleh merupakan pohon?
+              </p>
+              <p component="interactive"><var name="$tree" form="buttons"/></p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Sekarang mulailah kembali dengan graf kosong. Kali ini, tambahkan sebanyak mungkin sisi dengan syarat graf yang dihasilkan tidak memuat siklus.
+              </p>
+              <p>
+                Berapa banyak sisi pada graf yang Anda gambar? <var name="7" width="5" component="interactive"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Apakah graf yang Anda peroleh merupakan pohon?
+              </p>
+              <p component="interactive"><var name="$tree" form="buttons"/></p>
+            </statement>
+            </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+  <subsection>
+    <title>Sifat-Sifat Pohon</title>
+    <p>
+      Kita ingin benar-benar memahami pohon.
+      Artinya, kita perlu menemukan sifat-sifat pohon:
+      apa yang membuatnya khusus dan hal khusus apa yang dimilikinya.
+    </p>
+
+    <p>
+      Pohon adalah graf terhubung tanpa siklus.
+      Adakah hal lain yang dapat kita katakan?
+      Akan berguna jika terdapat syarat lain yang ekuivalen bagi suatu graf untuk menjadi pohon.
+      Dengan kata lain, kita ingin mengetahui apakah ada sifat teoretis graf yang dimiliki semua pohon,
+      dan mungkin bahkan <em>hanya</em> dimiliki pohon.
+    </p>
+
+    <p>
+      Untuk memperoleh gambaran tentang hal-hal yang dapat kita nyatakan, kita akan meninjau tiga <em>proposisi</em> tentang pohon. Proposisi-proposisi ini juga menggambarkan teknik pembuktian penting yang berlaku bagi graf secara umum, tetapi kebetulan sedikit lebih mudah diterapkan pada pohon.
+    </p>
+    
+    <p>
+      Proposisi pertama memberikan definisi alternatif bagi pohon. Artinya, proposisi ini memberikan syarat perlu dan cukup agar suatu graf merupakan pohon.
+    </p>
+    
+    <proposition xml:id="prop-unique-paths-trees">
+      <statement>
+        <p>
+          Graf <m>T</m> merupakan pohon jika dan hanya jika terdapat lintasan tunggal di antara setiap pasangan simpul berbeda pada <m>T</m>.
+        </p>
+      </statement>
+      
+      <proof>
+        <p>
+          Ini merupakan pernyataan <q>jika dan hanya jika</q>, sehingga kita harus membuktikan dua implikasi. Kita mulai dengan membuktikan bahwa jika <m>T</m> merupakan pohon, maka terdapat lintasan tunggal di antara setiap pasangan simpul berbeda.
+        </p>
+        
+        <p>
+          Asumsikan <m>T</m> merupakan pohon, dan misalkan <m>u</m> serta <m>v</m> merupakan simpul yang berbeda (jika <m>T</m> hanya memiliki satu simpul, kesimpulannya terpenuhi secara otomatis). Untuk menunjukkan bahwa terdapat lintasan tunggal di antara <m>u</m> dan <m>v</m>, kita harus menunjukkan dua hal: terdapat suatu lintasan, dan tidak terdapat lebih dari satu lintasan. Hal pertama berlaku secara langsung; karena <m>T</m> merupakan pohon, pohon tersebut terhubung, sehingga terdapat lintasan di antara setiap pasangan simpul.  
+        </p>
+        
+        <p>
+          Untuk menunjukkan bahwa lintasan tersebut tunggal, andaikan terdapat dua lintasan di antara <m>u</m> dan <m>v</m>, lalu kita peroleh kontradiksi. Kedua lintasan mungkin berawal dengan cara yang sama, tetapi karena keduanya berbeda, terdapat simpul pertama <m>u'</m> yang setelahnya kedua lintasan berpisah. Namun, karena kedua lintasan berakhir di <m>v</m>, terdapat simpul pertama setelah <m>u'</m> yang kembali dimiliki keduanya; sebut simpul itu <m>v'</m>. Sekarang tinjau kedua lintasan dari <m>u'</m> ke <m>v'</m>. Jika digabungkan, keduanya membentuk siklus, yang bertentangan dengan asumsi bahwa <m>T</m> merupakan pohon.
+        </p>
+        
+        <p>
+          Sekarang kita meninjau konversnya: Jika terdapat lintasan tunggal di antara setiap pasangan simpul berbeda pada <m>T</m>, maka <m>T</m> merupakan pohon. Jadi, asumsikan hipotesis berikut: Terdapat lintasan tunggal di antara setiap pasangan simpul berbeda pada <m>T</m>. Untuk membuktikan bahwa <m>T</m> merupakan pohon, kita harus menunjukkan bahwa pohon tersebut terhubung dan tidak memuat siklus.
+        </p>
+        
+        <p>
+          Bagian pertama mudah: <m>T</m> terhubung karena terdapat lintasan di antara setiap pasangan simpul. Untuk menunjukkan bahwa <m>T</m> tidak memiliki siklus, demi memperoleh kontradiksi kita asumsikan bahwa graf tersebut memiliki suatu siklus. Misalkan <m>u</m> dan <m>v</m> merupakan dua simpul berbeda pada suatu siklus dari <m>T</m>. Karena kita dapat berpindah dari <m>u</m> ke <m>v</m> dengan mengikuti siklus searah atau berlawanan arah jarum jam, terdapat dua lintasan dari <m>u</m> ke <m>v</m>, yang bertentangan dengan asumsi kita.
+        </p>
+        
+        <p>
+          Kita telah membuktikan kedua arah, sehingga pembuktian selesai.
+        </p>
+      </proof>
+    </proposition>
+    
+    <p>
+      Bacalah pembuktian di atas dengan sangat cermat. Perhatikan bahwa kedua arahnya memiliki dua bagian: keberadaan lintasan dan ketunggalan lintasan (yang berkaitan dengan tidak adanya siklus). Dalam kasus ini, kedua bagian tersebut benar-benar terpisah. Bahkan, jika kita hanya meninjau graf tanpa siklus (hutan), kita tetap dapat menjalankan bagian pembuktian yang membahas ketunggalan lintasan di antara simpul-simpul, meskipun lintasan di antara simpul-simpul tersebut mungkin <em>tidak ada</em>.
+    </p>
+    
+    <p>
+      Pengamatan ini memungkinkan kita menyatakan <em>korolari</em> berikut.<fn>Korolari merupakan jenis pernyataan yang dapat dibuktikan, seperti proposisi atau teorema, tetapi mengikuti secara langsung dari pernyataan lain yang telah ditetapkan atau dari pembuktiannya.</fn>
+    </p>
+    
+    <corollary xml:id="cor-unique-paths-forests">
+      <statement>
+        <p>
+          Graf <m>F</m> merupakan hutan jika dan hanya jika terdapat paling banyak satu lintasan di antara setiap pasangan simpul pada <m>F</m>.
+        </p>
+      </statement>
+    </corollary>
+    
+    <p>
+      Kita tidak memberikan pembuktian korolari ini (bagaimanapun juga, korolari tersebut seharusnya mengikuti langsung dari proposisi), tetapi sebagai latihan, Anda diminta memberikan pembuktian yang cermat dalam bagian latihan. Ketika melakukannya, cobalah menggunakan pembuktian melalui kontraposisi alih-alih pembuktian dengan kontradiksi.
+    </p>
+    
+    <p>
+    <idx><h>daun</h></idx>
+      Proposisi kedua memberi tahu kita bahwa semua pohon memiliki <term>daun</term>: simpul berderajat satu.
+    </p>
+    
+    <proposition xml:id="prop-leaves-in-trees">
+      <statement>
+        <p>
+          Setiap pohon dengan sedikitnya dua simpul memiliki sedikitnya dua simpul berderajat satu.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Kita memberikan pembuktian dengan kontradiksi. Misalkan <m>T</m> merupakan pohon dengan sedikitnya dua simpul, dan andaikan, bertentangan dengan pernyataan yang hendak dibuktikan, bahwa tidak terdapat dua simpul berderajat satu.  
+        </p>
+        
+        <p>
+          Misalkan <m>P</m> merupakan lintasan terpanjang yang mungkin dalam <m>T</m>. Misalkan <m>u</m> dan <m>v</m> merupakan kedua ujung lintasan tersebut. Karena <m>T</m> tidak memiliki dua simpul berderajat satu, sedikitnya salah satu dari kedua ujung ini harus berderajat dua atau lebih. Misalkan simpul tersebut adalah <m>u</m>. Kita mengetahui bahwa <m>u</m> bertetangga dengan suatu simpul pada lintasan <m>P</m>, tetapi simpul itu juga harus bertetangga dengan simpul lain; sebut simpul tersebut <m>u'</m>.  
+        </p>
+        
+        <p>
+          Di manakah <m>u'</m>? Simpul tersebut tidak mungkin merupakan simpul pada <m>P</m>, sebab jika demikian, akan terdapat dua lintasan berbeda dari <m>u</m> ke <m>u'</m>: sisi di antara keduanya dan bagian awal <m>P</m> (hingga <m>u'</m>). Namun, <m>u'</m> juga tidak mungkin berada di luar <m>P</m>, sebab jika demikian, akan terdapat lintasan dari <m>u'</m> ke <m>v</m> yang lebih panjang daripada <m>P</m>, padahal lintasan semula memiliki panjang maksimum.  
+        </p>
+        
+        <p>
+          Kontradiksi ini membuktikan bahwa harus terdapat sedikitnya dua simpul berderajat satu. Bahkan, kita dapat mengatakan lebih banyak: <m>u</m> dan <m>v</m> <em>keduanya</em> harus berderajat satu.  
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      Proposisi tersebut sangat berguna ketika membuktikan pernyataan tentang pohon, sebab pernyataan mengenai pohon sering kita buktikan dengan <term>induksi</term>. Teknik pembuktian ini akan kita pelajari secara menyeluruh dalam <xref ref="sec_seq-induction"/>, tetapi untuk saat ini kita hanya perlu memahami bahwa membandingkan suatu pohon dengan pohon-pohon yang lebih kecil itu berguna. Untuk menunjukkan bahwa sesuatu berlaku bagi pohon dengan <m>v</m> simpul, kita akan mengasumsikan bahwa hal tersebut berlaku bagi semua pohon dengan <m>v-1</m> simpul. Dengan menghapus satu simpul berderajat 1, kita memperoleh pohon yang lebih kecil ini; selanjutnya kita hanya perlu menunjukkan bahwa mengembalikan simpul tersebut tidak merusak sifat yang sedang dibuktikan.
+    </p>
+    
+    <!-- <p>
+      Untuk sementara, jangan khawatir dahulu apakah penalaran semacam ini sah. Mari kita lihat contoh pembuktian seperti itu, lalu kita periksa logikanya untuk meyakinkan diri bahwa penalaran tersebut benar.
+    </p> -->
+
+    <p>
+      Adakah pohon yang memiliki tepat 7 simpul dan 7 sisi? Cobalah menggambarnya. Mungkinkah pohon dengan 7 simpul hanya memiliki 5 sisi? Ada alasan kuat mengapa gambar-gambar tersebut tampaknya mustahil dibuat.
+    </p>
+    
+    <proposition xml:id="prop-tree-edge-vertex">
+      <idx><h>pohon</h><h>banyak sisi dan simpul</h></idx>
+      <statement>
+        <p>
+          Misalkan <m>T</m> adalah pohon dengan <m>v</m> simpul dan <m>e</m> sisi. Maka <m>e = v-1</m>.
+        </p>
+      </statement>
+    </proposition>
+      <p>
+        Kita akan membuktikan bahwa proposisi ini benar untuk semua nilai yang mungkin dari <m>v \ge 1</m>. Perhatikan bahwa jika <m>v = 1</m>, pohon tersebut harus memiliki <m>0</m> sisi, sehingga memang <m>e = v-1</m>. Selanjutnya kita dapat memeriksa pohon dengan <m>v=2</m> simpul (hanya ada satu, dan pohon itu memiliki <m>e = 1 = v-1</m> sisi), lalu semua pohon dengan <m>v=3</m> simpul, kemudian <m>v=4</m>, dan seterusnya. Namun, cara itu tidak akan pernah selesai. Benar-benar tidak pernah!
+      </p>
+
+      <p>
+        <idx><h>penjahat minimal</h></idx>
+        Sebagai gantinya, kita akan menggunakan suatu bentuk <em>pembuktian dengan kontradiksi</em> yang disebut metode <term>penjahat minimal</term>. Kita akan mengasumsikan bahwa proposisi tersebut tidak benar (seperti ketika memulai pembuktian dengan kontradiksi pada umumnya). Artinya, ada suatu pohon <em>terkecil</em> yang tidak memenuhi proposisi tersebut. Jika contoh penyangkal terkecil ini (yakni, penjahat minimal) memiliki <m>v</m> simpul, kita memperoleh jaminan bahwa <em>semua</em> pohon dengan <m>v-1</m> simpul <em>bukan</em> contoh penyangkal. Mari kita lihat bagaimana gagasan ini bekerja.
+      </p>
+      <proof>
+        
+        <p>
+          Untuk memperoleh kontradiksi, andaikan proposisi tersebut tidak benar bagi semua pohon. Misalkan <m>T</m> adalah pohon yang tidak memenuhi proposisi itu dan memiliki banyak simpul paling sedikit di antara semua contoh penyangkal. Misalkan <m>v</m> adalah banyak simpul pada <m>T</m>.
+        </p>
+
+        <p>
+          Karena satu-satunya pohon dengan satu simpul memiliki nol sisi, pohon tersebut tidak mungkin merupakan <m>T</m>. Jadi, kita dapat mengasumsikan <m>v \ge 2</m>. Secara khusus, dari <xref ref="prop-leaves-in-trees" /> kita mengetahui bahwa <m>T</m> harus memuat sedikitnya satu simpul berderajat 1; namakan simpul itu <m>v_0</m>.
+      </p>
+        
+        <p>
+          Misalkan <m>T'</m> adalah pohon yang diperoleh dengan menghapus <m>v_0</m> dari <m>T</m> (beserta sisi yang terkait dengannya). Karena yang kita hapus adalah sebuah daun, <m>T'</m> tetap merupakan pohon (lintasan unik di antara setiap pasangan simpul pada <m>T'</m> sama dengan lintasan unik di antara pasangan tersebut pada <m>T</m>).
+        </p>
+        
+        <p>
+          Sekarang <m>T'</m> memiliki <m>v-1</m> simpul. Karena <m>T</m> merupakan pohon terkecil yang tidak memenuhi proposisi, kita mengetahui bahwa proposisi itu benar bagi <m>T'</m>. Jadi, banyak sisi pada <m>T'</m> harus satu lebih sedikit daripada banyak simpulnya; dengan kata lain, <m>T'</m> memiliki <m>v-2</m> sisi. Akan tetapi, <m>T</m> memiliki satu sisi lebih banyak daripada <m>T'</m>, sehingga pohon tersebut memiliki <m>v-1</m> sisi. Hal ini bertentangan dengan asumsi bahwa <m>T</m> tidak memenuhi proposisi dan dengan demikian menyelesaikan pembuktian kita.
+        </p>
+      </proof>
+
+
+      <!-- TODO: add something more about the style of proof. -->
+  </subsection>
+
+
+
+
+  <subsection>
+    <title>Pohon Merentang</title>
+    <idx><h>pohon merentang</h></idx>
+    <idx><h>pohon</h><h>merentang</h></idx>
+    <p>
+      Salah satu kelebihan pohon ialah tersedianya beberapa cara sederhana untuk menelusuri simpul-simpulnya. Jika suatu graf terhubung bukan pohon, kita tetap dapat menggunakan algoritma penelusuran ini apabila kita menemukan sebuah subgraf yang <em>merupakan</em> pohon.
+    </p>
+    
+    <p>
+      Pertama-tama, kita perlu memastikan bahwa gagasan ini masuk akal. Untuk sembarang graf terhubung <m>G</m>, apakah selalu ada subgraf yang merupakan pohon? Sebenarnya, pertanyaan itu terlalu mudah: kita dapat mengambil satu simpul saja dari <m>G</m>. Jika subgraf tersebut hendak kita gunakan sebagai panduan untuk mengunjungi semua simpul, kita memerlukan subgraf yang memuat seluruh simpul. Pohon seperti itu disebut <term>pohon merentang</term>.
+    </p>
+    
+    <definition xml:id="definition-spanningtree">
+    <idx>
+      <h>pohon merentang</h>
+    </idx>
+    <idx>
+      <h>pohon</h>
+      <h>merentang</h>
+    </idx>
+      <statement>
+      <p>
+        Untuk suatu graf terhubung <m>G</m>, <term>pohon merentang</term> dari <m>G</m> adalah subgraf dari <m>G</m> yang merupakan pohon dan memuat semua simpul <m>G</m>.
+      </p>
+      </statement>
+    </definition>
+    
+    <p>
+      Ternyata setiap graf terhubung memiliki pohon merentang (dan biasanya memiliki banyak pohon merentang).
+    </p>
+
+    <theorem xml:id="thm-spanning-tree">
+      <statement>
+        <p>
+            Setiap graf terhubung memiliki pohon merentang.
+        </p>
+      </statement>
+    </theorem>
+    
+
+    <p>
+      Bagaimana kita mengetahuinya? Kita dapat memberikan algoritma untuk <em>menemukan</em> pohon merentang! Mulailah dengan graf terhubung <m>G</m>. Jika tidak terdapat siklus, <m>G</m> sudah merupakan pohon dan kita selesai. Jika terdapat siklus, misalkan <m>e</m> adalah sembarang sisi pada siklus tersebut dan tinjau graf baru <m>G_1 = G - e</m> (yakni, graf yang diperoleh dengan menghapus <m>e</m>). Graf ini tetap terhubung: karena <m>e</m> merupakan bagian dari suatu siklus, terdapat sedikitnya dua lintasan di antara kedua simpul ujungnya. Sekarang ulangi proses tersebut. Jika <m>G_1</m> tidak memiliki siklus, kita selesai; jika tidak, definisikan <m>G_2</m> sebagai <m>G_1 - e_1</m>, dengan <m>e_1</m> suatu sisi pada siklus di <m>G_1</m>. Teruskan proses ini. Proses tersebut pada akhirnya harus berhenti karena hanya ada berhingga banyak sisi yang dapat dihapus. Hasilnya merupakan pohon dan, karena tidak ada simpul yang pernah kita hapus, merupakan pohon <em>merentang</em>.
+    </p>
+    
+    <p>
+      Ini bukan satu-satunya algoritma untuk menemukan pohon merentang. Kita juga dapat memulai dengan graf kosong, lalu menambahkan sisi-sisi milik <m>G</m> selama penambahan tersebut tidak membentuk siklus. Ada beberapa pilihan mengenai sisi mana yang ditambahkan terlebih dahulu: kita dapat selalu menambahkan sisi yang bertetangga dengan sisi-sisi yang telah ditambahkan (tentu saja setelah sisi pertama), atau menambahkannya menurut urutan lain. Pohon merentang yang akhirnya diperoleh bergantung pada pilihan-pilihan tersebut.
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Temukan dua pohon merentang yang berbeda dari graf berikut.
+        </p>
+        <sidebyside width="35%">
+          <image xml:id="gt-trees-spanning-q">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw (-1,0) \v -- (1,0)\v -- (1,2) \v -- (-1, 2) \v -- (-1,0) -- (1,2) (-1,2) -- (1,0) (0,1) \v;
+                \draw (-1,0) -- (-2,1) \v -- (-1,2) (1,2) -- (2,1) \v -- (1,0);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan tujuh simpul yang tersusun dalam tiga baris: dua di atas, tiga di tengah, dan dua di bawah. Keempat simpul pada baris atas dan bawah dihubungkan oleh sisi-sisi yang membentuk persegi. Simpul di pusat baris tengah bertetangga dengan keempat simpul pada baris atas dan bawah. Simpul di sebelah kiri dan kanan baris tengah masing-masing bertetangga dengan simpul atas dan bawah yang terdekat.
+          </description>
+          </image>
+        </sidebyside>
+      </statement>
+      <solution>
+        <p>
+          Berikut dua pohon merentangnya.
+        </p>
+        
+        <sidebyside widths="30% 30%">
+          <image xml:id="gt-trees-spanning1">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw (-1,0) \v -- (1,0)\v (1,2) \v -- (-1, 2) \v  (-1,0)  (-1,2) -- (0,1) \v;
+                \draw (-1,0) (-2,1) \v -- (-1,2) (1,2) -- (2,1) \v -- (1,0);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan tujuh simpul yang tersusun dalam tiga baris: dua di atas, tiga di tengah, dan dua di bawah. Simpul kiri-tengah bertetangga dengan simpul kiri-atas. Simpul kiri-atas bertetangga dengan simpul di pusat baris tengah dan dengan simpul kanan-atas. Simpul kanan-atas bertetangga dengan simpul kanan-tengah, yang bertetangga dengan simpul kanan-bawah, yang selanjutnya bertetangga dengan simpul kiri-bawah. Jadi, seluruhnya terdapat 6 sisi.
+            </description>
+          </image>
+          
+          <image xml:id="gt-trees-spanning2">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw (-1,0) \v  (1,0)\v  (1,2) \v (-1, 2) \v  (-1,0) -- (1,2) (-1,2) -- (1,0) (0,1) \v;
+                \draw (-2,1) \v -- (-1,2) (1,2) -- (2,1) \v;
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan tujuh simpul yang tersusun dalam tiga baris: dua di atas, tiga di tengah, dan dua di bawah. Simpul di pusat baris tengah bertetangga dengan keempat simpul pada baris atas dan bawah. Setiap simpul pada baris atas bertetangga dengan simpul pada sisi yang sama di baris tengah. Jadi, seluruhnya terdapat 6 sisi.
+            </description>
+          </image>
+        </sidebyside>
+      </solution>
+    </example>
+    
+    <p>
+    <idx>
+      <h>pohon merentang</h><h>minimum</h>
+    </idx>
+    <idx>
+      <h>pohon merentang minimum</h>
+    </idx>
+
+      Meskipun tidak akan membahasnya secara terperinci, algoritma-algoritma ini biasanya diterapkan pada graf <em>berbobot</em>. Di sini setiap sisi diberi suatu bobot atau biaya. Tujuannya adalah menemukan pohon merentang dengan jumlah bobot sekecil mungkin. Pohon seperti itu disebut <term>pohon merentang minimum</term>. Pada dasarnya, pencarian pohon merentang minimum menggunakan algoritma yang sama dengan yang diuraikan di atas, tetapi ketika memilih sisi untuk ditambahkan, kita selalu memilih sisi dengan bobot terkecil (atau ketika menghapus sisi, kita selalu menghapus sisi dengan bobot terbesar).<fn>
+      <idx>
+        <h>algoritma Prim</h>
+      </idx>
+      <idx>
+        <h>algoritma Kruskal</h>
+      </idx>
+      Jika kita menambahkan sisi berbobot terkecil yang bertetangga dengan sisi-sisi yang telah ditambahkan, kita menjalankan <em>algoritma Prim</em>. Jika kita menambahkan sisi berbobot terkecil di seluruh graf, kita mengikuti <em>algoritma Kruskal</em>.</fn>
+    </p>
+    
+    
+    
+
+  </subsection>
+  <subsection xml:id="subsec-rooted-trees">
+    <title>Pohon Berakar</title>
+    <idx><h>pohon berakar</h></idx>
+    <idx><h>pohon</h><h>berakar</h></idx>
+    <p>
+      Sejauh ini, kita hanya memandang pohon sebagai suatu jenis graf.
+      Akan tetapi, penambahan struktur tertentu pada pohon sering membantu kita memecahkan masalah.
+      Data pun sering disusun seperti pohon.
+      Sebagai contoh, buku ini memiliki struktur pohon:
+      gambarlah satu simpul untuk buku itu sendiri.
+      Kemudian gambarlah satu simpul untuk setiap bab,
+      dan hubungkan setiap simpul tersebut dengan simpul buku.
+      Di bawah setiap bab, gambarlah satu simpul untuk setiap subbab,
+      lalu hubungkan simpul itu dengan bab yang memuatnya.
+      Graf tersebut tidak memiliki siklus; graf itu merupakan pohon, tetapi pohon dengan hierarki yang jelas. Hierarki ini tidak akan ada jika kita tidak menetapkan <q>simpul buku</q> sebagai bagian <q>teratas</q>.
+    </p>
+    
+    <p>
+      <idx><h>akar (pada pohon)</h></idx>
+      Begitu salah satu simpul pada pohon ditetapkan sebagai <term>akar</term>, setiap simpul lain pada pohon tersebut dapat dicirikan berdasarkan posisinya terhadap akar. Hal ini dimungkinkan karena terdapat lintasan unik di antara setiap dua simpul pada pohon. Jadi, dari sembarang simpul, kita dapat kembali ke akar melalui tepat satu cara. Struktur ini juga memungkinkan kita menjelaskan hubungan di antara simpul-simpul yang berbeda pada pohon berakar.
+    </p>
+    
+    <p>
+      <idx><h>induk (pada pohon berakar)</h></idx>
+      <idx><h>anak (pada pohon berakar)</h></idx>
+      Jika dua simpul bertetangga, salah satunya disebut <term>induk</term> dari simpul yang lain, sedangkan simpul yang lain disebut <term>anak</term> dari simpul induk tersebut. Di antara keduanya, simpul induk adalah simpul yang lebih dekat dengan akar. Jadi, akar suatu pohon merupakan simpul induk, tetapi bukan anak dari simpul mana pun (dan bersifat unik dalam hal ini: setiap simpul bukan-akar memiliki <em>tepat satu</em> induk).
+    </p>
+    
+    <p>
+      <idx><h>keturunan (pada pohon berakar)</h></idx>
+      <idx><h>leluhur (pada pohon berakar)</h></idx>
+      Tidak mengherankan bahwa anak dari anak suatu simpul disebut <term>cucu</term> dari simpul tersebut (dan simpul tersebut merupakan <term>kakek atau nenek</term> dari cucunya). Secara lebih umum, simpul <m>v</m> disebut <term>keturunan</term> dari simpul <m>u</m> apabila <m>u</m> terletak pada lintasan dari <m>v</m> menuju akar. Dalam hal ini, <m>u</m> disebut <term>leluhur</term> dari <m>v</m>.
+    </p>
+    
+    <p>
+      <idx><h>saudara (pada pohon berakar)</h></idx>
+      Pada hampir semua pohon (tepatnya, pada semua pohon kecuali lintasan yang salah satu ujungnya dijadikan akar), akan terdapat pasangan simpul yang tidak satu pun merupakan keturunan dari yang lain. Kita dapat menganggapnya sebagai sepupu atau saudara. Tepatnya, simpul <m>u</m> dan <m>v</m> disebut <term>saudara</term> apabila keduanya memiliki induk yang sama. Perhatikan bahwa simpul-simpul saudara tidak pernah bertetangga (dapatkah Anda menjelaskan alasannya?).
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Perhatikan pohon berikut.
+        </p>
+        
+        <sidebyside width="35%">
+          <image xml:id="img-labeled-tree">
+            <latex-image>
+              \begin{tikzpicture}
+                {\footnotesize
+                  \coordinate (a) at (0,0);
+                  \coordinate (b) at (1,1);
+                  \coordinate (c) at (1,0);
+                  \coordinate (d) at (1,-1);
+                  \coordinate (e) at (2,0);
+                  \coordinate (f) at (3,1);
+                  \coordinate (g) at (3,-1);
+                  \coordinate (h) at (4,1);
+                  \coordinate (i) at (4,0);
+                  \draw (a) -- (c) -- (e) -- (g) (b) -- (e) (d) -- (e) -- (f) -- (h) (f) -- (i);
+                  \foreach \x in {a,...,i}{
+                  \draw (\x) \vb{\footnotesize $\x$};
+                  }
+                }
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah pohon berlabel. Di tengah gambar terdapat simpul e, yang bertetangga dengan f (kanan-atas), g (kanan-bawah), d (kiri-bawah), c (kiri-tengah), dan b (kiri-atas). Simpul c juga bertetangga dengan simpul a di sebelah kirinya. Simpul f bertetangga dengan h di sebelah kanannya dan i di sebelah kanan-bawahnya.
+            </description>
+          </image>
+        </sidebyside>
+        <p>
+          Jika simpul <m>f</m> kita tetapkan sebagai akar, maka <m>e</m>, <m>h</m>, dan <m>i</m> adalah anak-anak dari <m>f</m> dan saling bersaudara. Hal lain yang dapat kita katakan, antara lain, ialah bahwa <m>a</m> merupakan anak dari <m>c</m> dan keturunan dari <m>f</m>. Simpul <m>g</m> merupakan keturunan dari <m>f</m>; bahkan, simpul tersebut adalah cucu dari <m>f</m>. Simpul <m>g</m> dan <m>d</m> bersaudara karena keduanya memiliki induk yang sama, yaitu <m>e</m>.
+        </p>
+        
+        <p>
+          Perhatikan bagaimana hubungan-hubungan ini berubah jika kita memilih simpul lain sebagai akar. Jika <m>a</m> merupakan akar, satu-satunya anaknya adalah <m>c</m>, yang juga hanya memiliki satu anak, yaitu <m>e</m>. Dengan demikian, <m>f</m> menjadi anak dari <m>e</m> (bukan sebaliknya), dan <m>f</m> merupakan keturunan dari <m>a</m>, bukan leluhurnya. Sekarang <m>f</m> dan <m>g</m> bersaudara.
+        </p>
+      </statement>
+    </example>
+    
+    
+    
+    <p>
+      Seluruh istilah kekerabatan ini membantu kita menjelaskan cara <em>menelusuri</em> sebuah pohon. Penelusuran pohon—mengunjungi setiap simpul menurut suatu urutan—merupakan langkah penting dalam banyak algoritma. Meskipun suatu pohon belum berakar, kita selalu dapat membentuk pohon berakar dengan memilih sembarang simpul sebagai akar. Contoh berikut menunjukkan manfaatnya.
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Jelaskan mengapa setiap pohon merupakan graf bipartit.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Untuk menunjukkan bahwa suatu graf bersifat bipartit, kita harus membagi simpul-simpulnya ke dalam dua himpunan, <m>A</m> dan <m>B</m>, sedemikian sehingga tidak ada dua simpul dalam himpunan yang sama yang bertetangga. Algoritma berikut melakukan tepat hal tersebut.
+        </p>
+        
+        <p>
+          Tetapkan sembarang simpul sebagai akar dan masukkan simpul tersebut ke dalam himpunan <m>A</m>. Selanjutnya, masukkan semua anak dari akar ke dalam himpunan <m>B</m>. Tidak ada dua simpul anak ini yang bertetangga (mereka saling bersaudara), sehingga sejauh ini pembagian kita benar. Sekarang masukkan ke dalam <m>A</m> setiap anak dari setiap simpul dalam <m>B</m> (yakni, setiap cucu dari akar). Lanjutkan hingga semua simpul telah dimasukkan ke dalam salah satu himpunan, dengan bergantian antara <m>A</m> dan <m>B</m> pada setiap <q>generasi</q>. Dengan kata lain, suatu simpul berada dalam himpunan <m>B</m> jika dan hanya jika simpul tersebut merupakan anak dari simpul dalam himpunan <m>A</m>.
+        </p>
+      </solution>
+    </example>
+    
+    <p>
+      <idx><h>pencarian melebar</h></idx>
+      <idx><h>pencarian</h><h>melebar</h></idx>
+      Kunci pembagian pohon pada contoh tersebut adalah mengetahui simpul mana yang selanjutnya harus dimasukkan ke suatu himpunan. Kita memilih untuk mengunjungi semua simpul pada generasi yang sama sebelum mengunjungi simpul mana pun pada generasi berikutnya. Cara ini biasanya disebut <term>pencarian melebar</term>. Istilah <q>pencarian</q> digunakan karena penelusuran pohon sering dilakukan untuk mencari simpul dengan sifat tertentu.
+    </p>
+    
+    <p>
+      <idx><h>pencarian mendalam</h></idx>
+      <idx><h>pencarian</h><h>mendalam</h></idx>
+      Sebaliknya, kita juga dapat membagi pohon menurut urutan yang berbeda. Mulailah dari akar dan masukkan akar ke dalam <m>A</m>. Kemudian cari salah satu anak akar untuk dimasukkan ke dalam <m>B</m>. Selanjutnya, cari satu anak dari simpul tersebut untuk dimasukkan ke dalam <m>A</m>, lalu cari anaknya untuk dimasukkan ke dalam <m>B</m>, dan seterusnya. Ketika kita mencapai simpul tanpa anak, mundurlah ke simpul induknya dan periksa apakah simpul induk tersebut memiliki anak lain. Jadi, kita bergerak menjauhi akar secepat mungkin, lalu menelusuri kembali lintasan hingga dapat bergerak maju lagi. Cara ini disebut <term>pencarian mendalam</term>.
+    </p>
+    
+    <p>
+      Penjelasan algoritmis ini dapat berfungsi sebagai pembuktian bahwa setiap pohon bersifat bipartit, meskipun kita tetap harus membuktikan dengan teliti bahwa algoritmanya <em>benar</em>. Latihan-latihan akan meminta Anda menggunakan pendekatan lain, yaitu induksi, untuk membuktikan bahwa semua pohon bersifat bipartit.
+    </p>
+  </subsection>
+  <reading-questions xml:id="rqs-gt-trees">
+    <exercise label="rq-gt-tree-facts">
+      <statement>
+        <p>
+          Misalkan <m>T</m> adalah pohon dengan 10 simpul. Manakah di antara pernyataan berikut yang harus benar mengenai <m>T</m>? Pilih semua jawaban yang berlaku.
+        </p>
+      </statement>
+      <choices randomize="yes" multiple-correct="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>T</m> memiliki lintasan unik di antara setiap pasangan simpul.
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Jika sembarang sisi dihapus dari <m>T</m>, graf yang dihasilkan menjadi tidak terhubung.
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Jika sembarang sisi ditambahkan di antara dua simpul pada <m>T</m> yang sebelumnya tidak bertetangga, graf yang dihasilkan memiliki siklus.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <m>T</m> memiliki tepat dua simpul berderajat satu.
+            </p>
+          </statement>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rs-rq-gt-trees-edgecount">
+        <statement>
+          <p>
+            Jika suatu pohon memiliki 20 simpul, berapa banyak sisi yang dimilikinya?
+          </p>
+          <p component="interactive">
+            Banyak sisi: <var width="5"/>
+          </p>
+        </statement>
+        <setup>
+          <var>
+            <condition number="19">
+              <feedback>
+                <p>
+                  Benar. Banyak sisi pada pohon selalu satu lebih sedikit daripada banyak simpulnya.
+                </p>
+              </feedback>
+            </condition>
+            <condition string=".*">
+            <feedback>
+              <p>
+                Coba lagi.
+              </p>
+            </feedback>
+          </condition>
+          </var>
+          </setup>
+    </exercise>
+
+    <exercise label="rq-gt-trees-q">
+      <statement>
+        <p> 
+          Pertanyaan apa yang Anda miliki setelah membaca subbab ini? Tuliskan sedikitnya satu pertanyaan mengenai isi subbab ini yang membuat Anda ingin tahu lebih jauh.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+
+  <xi:include href="practice/gt-trees.ptx"/>
+  <xi:include href="exercises/gt-trees.ptx"/>
+</section>

@@ -1,0 +1,1766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_gt-intro">
+  <title>Masalah dan Definisi</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Menggunakan bahasa teori graf untuk mendeskripsikan sifat-sifat graf.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menggunakan berbagai representasi graf.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menerapkan Lema Jabat Tangan untuk menjawab pertanyaan tentang graf dan masalah yang direpresentasikannya.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <clearpage/>
+  <subsection xml:id="subsec-gt-intro-preview">
+    <title>Pratinjau Bagian</title>
+    <investigation>
+      <idx><h>Tujuh Jembatan Königsberg</h></idx>
+      <idx><h>Königsberg, Tujuh Jembatan</h></idx>
+      <idx><h>teka-teki</h><h>tujuh jembatan</h></idx>
+        <p>
+          Pada masa Euler, di kota Königsberg, Prusia,
+          terdapat sebuah sungai dengan dua pulau.
+          Pulau-pulau tersebut terhubung dengan tepian sungai melalui tujuh jembatan
+          (seperti terlihat di bawah).
+          Jembatan-jembatan itu sangat indah, dan pada hari libur,
+          warga kota menghabiskan waktu dengan berjalan melintasinya.
+          Seiring berjalannya waktu, muncul sebuah pertanyaan:
+          Dapatkah direncanakan suatu perjalanan yang melintasi setiap jembatan tepat satu kali?
+          Euler berhasil menjawab pertanyaan ini.
+          Dapatkah Anda?
+        </p>
+  
+        <sidebyside width="75%">
+  
+          <image xml:id="gt-bridges-art">
+  
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \definecolor{land}{HTML}{313106}
+                \definecolor{water}{HTML}{9fc5e8}
+                \definecolor{bridge}{HTML}{989393}
+                \clip (-6,-2.8) rectangle (5.9,2.5);
+                \fill[color=water] (-6,-1.3) rectangle (5.5,1.19);
+                \draw[thick, fill=land] plot[smooth cycle] coordinates {(0,0) (-.5, .5) (-1,.6) (-2, .7) (-3,.5) (-3.3, -.7) (-2.8, -.8) (-1,-.7) (-.3, -.5)};
+                \draw[thick, fill=land] plot[smooth cycle] coordinates {(.5,0) (.4,.5) (1,.6) (2,.5) (2.7,0) (2.9,-.6) (2,-.8) (1,-.5) (.7,-.4)};
+                \shade[bottom color=land, top color=white!90!land] plot[smooth] coordinates {(-6,.2) (-4.5,.4) (-3,1) (0,.8) (1.5,1) (3,.5) (5.5,.2)} -- plot coordinates {(5.5,3) (-6,3)};
+                \draw[thick] plot[smooth] coordinates {(-6,.2) (-4.5,.4) (-3,1) (0,.8) (1.5,1) (3,.5) (5.5,.2)};
+                \shade[top color=land, bottom color=white!75!land] plot[smooth] coordinates {(-6,-.7) (-4.5,-.6) (-3,-1.2) (0,-1) (3,-1.1) (5,-.8) (5.5,-.7)} -- plot coordinates {(5.5,-3) (-6,-3)};
+                \draw[thick] plot[smooth] coordinates {(-6,-.7) (-4.5,-.6) (-3,-1.2) (0,-1) (3,-1.1) (5,-.8) (5.5,-.7)};
+                \path[fill=bridge] (-.3,.1) to[out=-10, in=190] (.8,.1) -- (.7, -.2) to[out=170, in=10] (-.35,-.2) -- cycle;
+                \draw[thick] (-.3,.1) to[out=-10, in=190] (.8,.1) (.7, -.2) to[out=170, in=10] (-.35,-.2);
+                \path[fill=bridge] (1.75,-1.5) to[out=100, in=260] (1.85,-.5) -- (1.55, -.4) to[out=280, in=80] (1.5,-1.4) -- cycle;
+                \draw[thick] (1.75,-1.5) to[out=100, in=260] (1.85,-.5) (1.55, -.4) to[out=280, in=80] (1.5,-1.4);
+  
+                \path[fill=bridge] (1.6,.35) to[out=100, in=280] (1.35,1.3) -- (1.1, 1.2) to[out=300, in=110] (1.4,.3) -- cycle;
+                \draw[thick] (1.6,.35) to[out=100, in=280] (1.35,1.3) (1.1, 1.2) to[out=300, in=110] (1.4,.3);
+  
+                \path[fill=bridge] (-.7,.35) to[out=70, in=240] (-.3,1.1) -- (-.5, 1.2) to[out=250, in=60] (-.9,.45) -- cycle;
+                \draw[thick] (-.7,.35) to[out=70, in=240] (-.3,1.1) (-.5, 1.2) to[out=250, in=60] (-.9,.45);
+  
+                \path[fill=bridge] (-2.05,.5) to[out=105, in=270] (-2.15,1.4) -- (-2.4, 1.35) to[out=280, in=90] (-2.3,.45) -- cycle;
+                \draw[thick] (-2.05,.5) to[out=105, in=270] (-2.15,1.4) (-2.4, 1.35) to[out=280, in=90] (-2.3,.45);
+  
+                \path[fill=bridge] (-2.75,-1.5) to[out=85, in=250] (-2.5,-.6) -- (-2.75, -.5) to[out=260, in=75] (-3,-1.45) -- cycle;
+                \draw[thick] (-2.75,-1.5) to[out=85, in=250] (-2.5,-.6) (-2.75, -.5) to[out=260, in=75] (-3,-1.45);
+  
+                \path[fill=bridge] (-.7,-1.5) to[out=100, in=260] (-.7,-.5) -- (-1, -.55) to[out=280, in=80] (-1,-1.45) -- cycle;
+                \draw[thick] (-.7,-1.5) to[out=100, in=260] (-.7,-.5) (-1, -.55) to[out=280, in=80] (-1,-1.45);
+              \end{tikzpicture}
+            </latex-image>
+            <description>Gambar sebuah sungai (berwarna biru) yang mengalir dari kiri ke kanan dengan dua pulau. Terdapat 7 jembatan di atas sungai: dua dari tepi atas ke pulau kiri, dua dari pulau kiri ke tepi bawah, serta satu jembatan dari pulau kanan ke masing-masing tepi atas, tepi bawah, dan pulau kiri.</description>
+  
+          </image>
+  
+        </sidebyside>
+      </investigation>
+      <p>
+        Teori graf merupakan bidang matematika yang relatif baru,
+        yang pertama kali dipelajari oleh matematikawan sangat terkenal Leonhard Euler pada tahun 1735.
+        Sejak saat itu, teori graf berkembang menjadi alat yang ampuh dan digunakan di hampir setiap cabang ilmu pengetahuan, serta kini menjadi bidang penelitian matematika yang aktif.
+      </p>
+  
+      <p>
+        Masalah di atas, yang dikenal sebagai
+        <em>Tujuh Jembatan Königsberg</em>,
+        merupakan masalah yang mula-mula mengilhami teori graf.
+        Perhatikan suatu masalah yang <q>berbeda</q>: Di bawah ini terdapat gambar empat titik yang dihubungkan oleh beberapa garis.
+        Dapatkah setiap garis ditelusuri tepat satu kali (tanpa mengangkat pensil,
+        dengan mulai dan berakhir pada sebuah titik)?
+      </p>
+  
+  
+        <image width = "20%" xml:id="gt-bridges-graph">
+          <latex-image>
+            \begin{tikzpicture}[scale=0.9, yscale=.5]
+              \draw (-1,-2) \v to [out=120, in=240] (-1,0) \v to [out=120, in=240] (-1,2) \v to [out=300, in=60] (-1,0) to [out=300, in=60] (-1,-2);
+              \draw (1,0) \v -- (-1,2) (-1,0) -- (1,0) -- (-1,-2);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Tiga titik tersusun vertikal di sebelah kiri sebuah titik tunggal di kanan. Garis-garis menghubungkan titik di kanan dengan setiap titik di kiri. Di antara titik-titik di kiri, dua garis lengkung menghubungkan titik bawah dengan titik tengah, dan dua garis lengkung lainnya menghubungkan titik tengah dengan titik atas.
+          </description>
+        </image>
+  
+  
+      <p>
+        Terdapat hubungan yang jelas antara kedua masalah ini.
+        Setiap lintasan pada gambar titik dan garis berpadanan tepat dengan suatu lintasan melalui jembatan-jembatan Königsberg.
+      </p>
+  
+      <p>
+        <idx><h>graf</h></idx>
+        <idx><h>graf</h><h>simpul</h></idx>
+        <idx><h>graf</h><h>sisi</h></idx>
+        <idx><h>graf</h><h>bertetangga</h></idx>
+        Gambar seperti gambar titik dan garis ini disebut <term>graf</term> (meskipun secara teknis, gambar di atas adalah sebuah <term>multigraf</term>).
+        Graf tersusun atas sekumpulan titik yang disebut <term>simpul</term>
+            <idx><h>simpul</h></idx>
+        dan garis yang menghubungkan titik-titik tersebut, yang disebut <term>sisi</term>.
+            <idx><h>sisi</h></idx>
+        Ketika dua simpul dihubungkan oleh sebuah sisi,
+        kita mengatakan bahwa keduanya <term>bertetangga</term>.
+            <idx><h>bertetangga</h><h>simpul</h></idx>
+        Keuntungan mengamati graf alih-alih gambar sungai,
+        pulau, dan jembatan adalah bahwa sekarang kita memiliki objek matematis untuk dipelajari.
+        Kita telah menyaring bagian-bagian yang <q>penting</q>
+        dari gambar jembatan bagi masalah tersebut.
+        Tidak menjadi persoalan seberapa besar pulau-pulaunya,
+        dari bahan apa jembatan-jembatannya dibuat,
+        apakah sungainya berisi buaya, dan sebagainya.
+        Yang penting hanyalah daratan mana yang terhubung dengan daratan lainnya,
+        dan berapa kali.
+        Inilah wawasan penting Euler.
+      </p>
+  
+      <p>
+        Kita akan kembali membahas pencarian lintasan dalam graf pada <xref ref="sec_gt-paths"/>. Pada bagian ini, kita akan mengeksplorasi berbagai cara graf dapat digunakan untuk merepresentasikan, atau <em>memodelkan</em>, masalah dunia nyata. Dalam prosesnya, kita akan memperkenalkan beberapa definisi, istilah, dan notasi dasar yang akan digunakan pada bagian-bagian selanjutnya dalam bab ini.
+
+      </p>
+      <worksheet xml:id="PA-gt-intro">
+        <title>Aktivitas Pratinjau</title>
+        <introduction>
+          <p>
+            Untuk memahami graf dan jenis pertanyaan yang ingin kita ajukan mengenainya, mari kita pelajari empat contoh graf.
+          </p>
+          <sbsgroup width="25%">
+            <sidebyside>
+              <p>
+                <m>G_1</m>:
+              </p>
+              <p>
+                <m>G_2</m>:
+              </p>
+            </sidebyside>
+          <sidebyside valign="middle">
+            <image>
+              <shortdescription>Graf Petersen: sepuluh simpul yang masing-masing memiliki tiga sisi. Lima simpul membentuk bintang bersudut lima, lima lainnya membentuk segilima, dengan sisi-sisi yang menghubungkan simpul-simpul bintang dan segilima.</shortdescription>
+              <latex-image label="img-intro-petersen">
+                \begin{tikzpicture}[scale=.5]
+                \draw  (18:2) -- (90:2) -- (162:2)  -- (234:2) -- (306:2) -- cycle;
+                \draw  (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+                \foreach \x in {18, 90, 162, 234, 306}
+                \draw  (\x:1) \v -- (\x:2) \v;
+              \end{tikzpicture}
+              </latex-image>
+            </image>
+
+            <image>
+              <latex-image label="img-graph-labeled">
+                \begin{tikzpicture}
+                \coordinate (A) at (-1,0);
+                \coordinate (B) at (-1, 1);
+                \coordinate (C) at (0,1);
+                \coordinate (D) at (0,0);
+                \coordinate (E) at (1,0);
+                \coordinate (F) at (1,1);
+      
+                \draw (A) node[below] {\(v_6\)} -- (B) node[above] {\(v_1\)} (C) node[above] {\(v_2\)}
+                -- (D) node[below] {\(v_5\)} (E) node[below] {\(v_4\)} -- (F) node[above] {\(v_3\)} -- (D) -- (B) (A) -- (C) -- (E);
+                \foreach \x in {(A), (B), (C), (D), (E), (F)}{
+                \fill \x \v;
+                }
+                \end{tikzpicture}
+              </latex-image>
+                <shortdescription>
+                Sebuah graf dengan enam simpul yang tersusun dalam dua baris, masing-masing berisi tiga simpul. Simpul-simpul atas diberi label v1,
+                v2, v3 dari kiri ke kanan. Simpul-simpul bawah diberi label v6, v5, v4 dari kiri ke kanan.
+                Tiga sisi menghubungkan setiap simpul pada baris atas dengan simpul di bawahnya. Empat sisi lainnya
+                menghubungkan simpul-simpul pada baris atas dan baris bawah dalam dua konfigurasi berbentuk X.
+              </shortdescription>
+            </image>
+          </sidebyside>
+
+          </sbsgroup>
+
+          <sbsgroup width="35%">
+            <sidebyside>
+              <p>
+                <m>G_3</m>:
+              </p>
+              <p>
+                <m>G_4</m>:
+              </p>
+            </sidebyside>
+            <sidebyside>
+          <tabular>
+            <col right="minor" halign="right"/><col/>
+            <row header="yes" bottom="minor">
+              <cell>simpul</cell><cell>bertetangga dengan</cell>
+            </row>
+            <row>
+              <cell><m>a</m></cell><cell><m>b, c</m></cell>
+            </row>
+            <row>
+              <cell><m>b</m></cell><cell><m>a,f</m></cell>
+            </row>
+            <row>
+              <cell><m>c</m></cell><cell><m>a, d, e</m></cell>
+            </row>
+            <row>
+              <cell><m>d</m></cell><cell><m>c,e,f</m></cell>
+            </row>
+            <row>
+              <cell><m>e</m></cell><cell><m>c,d</m></cell>
+            </row>
+            <row>
+              <cell><m>f</m></cell><cell><m>b,d</m></cell>
+            </row>
+          </tabular>
+
+          <p>
+            <me>
+              \begin{pmatrix}
+                0 \amp 0 \amp 1 \amp 0 \amp 1 \amp 0 \\
+                0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 1 \\
+                1 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \\
+                0 \amp 0 \amp 0 \amp 0 \amp 1 \amp 1 \\
+                1 \amp 0 \amp 0 \amp 1 \amp 0 \amp 0 \\
+                0 \amp 1 \amp 0 \amp 1 \amp 0 \amp 0
+              \end{pmatrix}
+            </me>
+          </p>
+
+          </sidebyside>
+        </sbsgroup>
+        
+        <p>
+          Graf <m>G_3</m> disajikan sebagai <term>daftar ketetanggaan</term>, yaitu setiap simpul diberi daftar simpul-simpul lain yang bertetangga dengannya. Graf <m>G_4</m> disajikan sebagai <term>matriks ketetanggaan</term>, yaitu baris dan kolom berpadanan dengan simpul-simpul, dan entrinya bernilai 1 jika kedua simpul bertetangga dan 0 jika tidak. Sebelum menjawab pertanyaan-pertanyaan di bawah, mungkin akan membantu jika Anda menggambar representasi yang lebih lazim dari graf-graf ini.
+        </p>
+      </introduction>
+
+      <exercise label="pa-gt-intro-1">
+        <webwork>
+          <pg-code>
+            
+          </pg-code>
+        
+          <statement>
+            <p>
+              Pertama, mari kita hitung banyaknya simpul dan sisi pada setiap graf.
+            </p>
+            <p component="interactive">
+              Banyaknya simpul: <m>G_1</m>: <var name="10" width="5"/>; <m>G_2</m>: <var name="6" width="5"/>; <m>G_3</m>: <var name="6" width="5"/>; <m>G_4</m>: <var name="6" width="5"/>.
+            </p>
+            <p component="interactive">
+              Banyaknya sisi: <m>G_1</m>: <var name="15" width="5"/>; <m>G_2</m>: <var name="7" width="5"/>; <m>G_3</m>: <var name="7" width="5"/>; <m>G_4</m>: <var name="5" width="5"/>.
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-intro-2">
+        <webwork>
+          <pg-code>
+            
+          </pg-code>
+        
+          <statement>
+            <p>
+              Banyaknya sisi yang <term>bersisian</term> dengan suatu simpul tertentu (yaitu, banyaknya sisi yang <q>keluar dari</q> simpul tersebut) disebut <term>derajat</term> simpul itu. Daftar derajat semua simpul dalam urutan tak-menaik disebut <term>barisan derajat</term> graf. Tentukan barisan derajat untuk setiap graf.
+            </p>
+            <p component="interactive">
+              <m>G_1</m> memiliki barisan derajat: <var name="List(3,3,3,3,3,3,3,3,3,3)" width="25"/>. 
+            </p>
+            
+            <p component="interactive">
+              <m>G_2</m> memiliki barisan derajat: <var name="List(3,3,2,2,2,2)" width="25"/>. 
+            </p>
+              
+            <p component="interactive">
+              <m>G_3</m> memiliki barisan derajat: <var name="List(3,3,2,2,2,2)" width="25"/>.
+            </p>
+              
+            <p component="interactive">
+              <m>G_4</m> memiliki barisan derajat: <var name="List(2, 2, 2, 2, 1 ,1)" width="25"/>.
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+
+      <exercise label="pa-gt-intro-3">
+        <webwork>
+          <pg-code>
+            $cb1234 = CheckboxList([
+
+                  "\(G_1\)",
+                  "\(G_2\)",
+                  "\(G_3\)",
+                  "\(G_4\)", 
+
+              "Tidak satu pun di atas"
+              ],
+              [0, 1, 2, 3]
+            );
+            $cb123 = CheckboxList(
+              [
+                  "\(G_1\)",
+                  "\(G_2\)",
+                  "\(G_3\)",
+                  "\(G_4\)",
+              "Tidak satu pun di atas"
+              ],
+              [0, 1, 2]
+            );
+          </pg-code>
+        
+          <introduction>
+            <p>
+              Kita sering memperhatikan lintasan di antara simpul-simpul dalam graf. Suatu graf disebut <term>terhubung</term> jika terdapat lintasan di antara setiap pasangan simpul. Kadang-kadang terdapat lintasan yang berawal di suatu simpul dan akhirnya kembali ke simpul itu sendiri; lintasan demikian disebut <term>siklus</term>.  
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                Graf mana saja yang terhubung?
+                
+              </p>
+              <p component="interactive">
+                <var name="$cb1234" form="checkboxes"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Graf mana saja yang memuat siklus?
+
+              </p>
+              <p component="interactive">
+                <var name="$cb123" form="checkboxes"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Graf yang terhubung dan tidak memuat siklus disebut <term>pohon</term>. Untuk setiap graf, berapa banyak sisi yang harus dihapus agar graf tersebut menjadi pohon? (Jika graf itu sudah merupakan pohon, jawabannya adalah 0.)
+              </p>
+              <p component="interactive">
+                <m>G_1</m>: <var name="6" width="5"/>; <m>G_2</m>: <var name="2" width="5"/>; <m>G_3</m>: <var name="2" width="5"/>; <m>G_4</m>: <var name="0" width="5"/>.
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-intro-4">
+        <webwork>
+          <pg-code>
+            $cb234 = CheckboxList([
+            [
+                "\(G_1\)","\(G_2\)","\(G_3\)","\(G_4\)" 
+            ],
+            "Tidak satu pun di atas"
+            ],
+            [1, 2, 3]
+          );
+          </pg-code>
+        
+          <statement>
+            <p>
+              Graf mana saja yang dapat digambar sedemikian rupa sehingga tidak ada sisi yang berpotongan?
+
+            </p>
+            <p component="interactive">
+              <var name="$cb234" form="checkboxes"/>
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-intro-5">
+        <webwork>
+          <pg-code>
+            
+          </pg-code>
+        
+          <statement>
+            <p>
+              Misalkan setiap simpul suatu graf kita warnai sedemikian rupa sehingga simpul-simpul yang bertetangga selalu memiliki warna berbeda. Banyaknya warna paling sedikit yang diperlukan disebut <term>bilangan kromatik</term> graf tersebut. Tentukan bilangan kromatik untuk setiap graf.
+            </p>
+            <p component="interactive">
+              <m>G_1</m>: <var name="3" width="5"/>; <m>G_2</m>: <var name="2" width="5"/>; <m>G_3</m>: <var name="3" width="5"/>; <m>G_4</m>: <var name="2" width="5"/>.
+            </p>
+            <p>
+              Catatan: Jika graf-graf tersebut merepresentasikan hubungan pertemanan antarorang, bilangan kromatik akan memberi tahu kita banyaknya kelompok minimum yang diperlukan apabila kita ingin membagi semua orang ke dalam kelompok-kelompok yang anggotanya belum saling berteman.
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+
+    </worksheet>
+    </subsection>
+
+
+
+
+    <subsection>
+      <title>Apa Itu Graf?</title>
+      
+      
+
+  <p>
+    Sebelum mulai mempelajari graf,
+    kita perlu menyepakati apa yang dimaksud dengan graf. Meskipun kita hampir selalu membayangkan graf sebagai gambar
+    (titik-titik yang dihubungkan oleh garis),
+    gambaran ini cukup ambigu.
+    Haruskah garis-garisnya lurus?
+    Apakah panjang garis atau besar titik berpengaruh?
+    Dapatkah ada dua garis yang menghubungkan pasangan titik yang sama?
+    Dapatkah satu garis menghubungkan tiga titik?
+  </p>
+
+  <p>
+    Cara kita menghindari ambiguitas dalam matematika adalah dengan memberikan <em>definisi</em> yang konkret dan cermat.
+    Merumuskan definisi yang baik tidaklah mudah, tetapi sangat penting. Definisi merupakan
+    titik awal yang disepakati dan menjadi landasan bagi semua kebenaran dalam matematika. Adakah graf
+    tanpa sisi? Kita harus melihat definisinya untuk mengetahui apakah hal ini mungkin. </p>
+
+  <p> 
+    Kita menginginkan
+    definisi yang tepat dan tidak ambigu, tetapi definisi itu juga harus selaras dengan intuisi kita tentang
+    objek yang dipelajari. Definisi tersebut harus berguna: Kita <em>dapat saja</em> mendefinisikan graf sebagai mamalia berkaki enam,
+    tetapi definisi itu tidak akan membantu kita menyelesaikan masalah tentang jembatan. Sebagai gantinya, berikut adalah definisi graf yang
+    kini menjadi standar. 
+  </p>
+
+  <definition>
+    <title>Graf</title>
+    <idx><h>graf</h>
+    </idx>
+    <idx><h>graf</h><h>simpul</h>
+    </idx>
+    <idx><h>
+        graf</h><h>sisi</h>
+    </idx>
+    <idx><h>simpul</h>
+    </idx>
+    <idx><h>sisi</h>
+    </idx>
+    <statement>
+    <p> Sebuah <term>graf</term> adalah
+      pasangan terurut <m>G = (V, E)</m> yang terdiri atas himpunan tak kosong <m>V</m> (disebut himpunan <term>simpul</term>)
+      dan himpunan <m>E</m> (disebut himpunan <term>sisi</term>) yang anggotanya merupakan subhimpunan dua unsur dari <m>V</m>. </p>
+    </statement>
+  </definition>
+
+  <p>
+    Aneh. Definisi tersebut sama sekali tidak menyebut titik atau garis. Berdasarkan definisi itu, sebuah graf
+    dapat berupa <me>
+      (\{a,b,c,d\}, \{\{a,b\}, \{a,c\}, \{b,c\}, \{b,d\}, \{c,d\}\})
+    </me>. Di sini kita memiliki
+    graf dengan empat simpul (huruf-huruf <m>a, b, c, d</m>) dan lima sisi (pasangan-pasangan <m>\{a,b\},
+    \{a,c\}, \{b,c\}, \{b,d\}, \{c,d\})</m>). </p>
+
+  <p>
+  <idx><h>graf</h><h>gambar</h>
+    </idx> Mengamati himpunan dan
+    himpunan yang beranggotakan himpunan dua unsur sulit dipahami. Karena itu, kita sering menggambar representasi
+    himpunan-himpunan tersebut. Kita menempatkan satu titik untuk setiap simpul dan menghubungkan dua titik dengan garis tepat ketika
+    kedua simpul itu merupakan salah satu subhimpunan dua unsur dalam himpunan sisi kita. Jadi, salah satu cara menggambar
+    graf yang dideskripsikan di atas adalah sebagai berikut: </p>
+
+
+    <image label="img-graph-labeled-sqaure-diag" width="20%">
+			<latex-image>
+      \begin{tikzpicture}[scale=0.7]
+      \draw (-1,1) \vl{\(a\)} -- (1,1) \vr{\(b\)} (-1,1) -- (-1,-1) \vl{\(c\)} -- (1,-1) \vr{\(d\)}
+      -- (1,1) -- (-1,-1);
+      \end{tikzpicture}
+    </latex-image>
+      <description>
+      Empat simpul tersusun membentuk persegi, dengan sisi-sisi pada batas persegi dan satu sisi yang menghubungkan
+      simpul kiri bawah dengan simpul kanan atas. Simpul-simpul diberi label a (kiri atas), b (kanan
+      atas), c (kiri bawah), dan d (kanan bawah).
+    </description>
+  </image>
+
+
+  <p>
+    Namun, kita juga dapat menggambar graf tersebut dengan cara berbeda.
+    Misalnya, salah satu dari dua gambar berikut:
+  </p>
+
+  <sidebyside widths="20% 25%" margins="auto" valign="bottom">
+
+    <image label="img-graph-labeled-alt1">
+
+			<latex-image>
+        \begin{tikzpicture}[scale=0.7]
+        \draw (-1,1) \vl{\(a\)} -- (1,-1) \vr{\(b\)} (-1,1) -- (-1,-1) \vl{\(c\)} -- (1,1)
+        \vr{\(d\)} -- (1,-1) -- (-1,-1);
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Empat simpul tersusun membentuk persegi. Simpul-simpul diberi label a (kiri atas), d (kanan atas), c
+        (kiri bawah), dan b (kanan bawah). Sisi-sisi menghubungkan a dengan c dan b, d dengan b dan c, serta c dengan b.
+      </description>
+    </image>
+
+    <image label="img-graph-labeled-alt2">
+      <!-- TODO: fix the labels to make them have the same baseline. -->
+			<latex-image>
+        \begin{tikzpicture}[scale=0.7]
+        \draw (-1.5,0) \v -- (-.5,0) \v (-1.5,0) .. controls (-.5,1) .. (.5,0) \v -- (1.5,0) \v ..
+        controls (.5,1) .. (-.5,0) -- (.5,0);
+        {\footnotesize
+        \draw (-1.5, -.75) node[above]{\(a\)} (-.5,-.75) node[above]{\(b\)} (.5,-.75)
+        node[above]{\(c\)} (1.5, -.75) node[above]{\(d\)};
+        }
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Empat simpul tersusun dalam satu baris horizontal, diberi label a, b, c, dan d dari kiri ke kanan. Sisi-sisi
+        menghubungkan setiap simpul dengan simpul di kanannya. Sebuah sisi lengkung menghubungkan a dengan c, dan sisi
+        lengkung lainnya menghubungkan b dengan d.
+      </description>
+    </image>
+
+  </sidebyside>
+
+  <p>
+    Kita perlu berhati-hati mengenai arti dua graf yang <q>sama.</q> Sebenarnya, berdasarkan
+    definisi kita, hal ini mudah: Apakah himpunan simpulnya sama? Apakah himpunan sisinya sama? Kita mengetahui arti
+    kesamaan dua himpunan, dan graf tidak lain adalah pasangan dari dua jenis himpunan khusus. </p>
+
+  <example>
+  <idx><h>kesamaan
+        graf</h>
+    </idx>
+  <idx><h>graf</h><h>kesamaan</h>
+    </idx>
+    <statement>
+      <p> Apakah graf-graf di bawah ini sama? <me>
+          G_1 = (\{a,b,c\}, \{\{a,b\}, \{b,c\}\}); \qquad G_2 = (\{a,b,c\}, \{\{a,c\}, \{c, b\}\})
+        </me>.
+      </p>
+    </statement>
+    <solution>
+      <p> Tidak. Di sini himpunan simpul kedua graf sama, yang merupakan
+        awal yang baik. Selain itu, kedua graf memiliki dua sisi. Pada graf pertama, kita memiliki sisi <m>\{a,b\}</m>
+        dan <m>\{b,c\}</m>, sedangkan pada graf kedua kita memiliki sisi <m>\{a,c\}</m> dan <m>\{c,b\}</m>. Tentu saja, <m>\{b,c\} = \{c,b\}</m>, jadi itu bukan masalahnya. Masalahnya adalah <m>\{a,b\} \ne
+        \{a,c\}</m>. Karena himpunan sisi kedua graf tidak sama (sebagai himpunan), graf-graf tersebut
+        tidak sama (sebagai graf). </p>
+    </solution>
+  </example>
+
+  <p> Meskipun dua graf tidak <em>sama</em>,
+    keduanya mungkin <em>pada dasarnya</em> sama. Graf-graf pada contoh sebelumnya dapat digambar seperti
+    berikut: </p>
+
+
+    <image label="img-labeled-p2s" width="50%">
+      <latex-image>
+        \begin{tikzpicture}
+        \draw (0,0) \vb{\footnotesize $a$} -- (1,0) \vb{\footnotesize $b$} -- (2,0) \vb{\footnotesize $c$};
+        \node[above] at (0,.4) {$G_1$} ;
+        \begin{scope}[xshift=3cm]
+      \draw (2,0) \vb{\footnotesize $b$} -- (1,0) \vb{\footnotesize $c$} -- (0,0) \vb{\footnotesize $a$};
+      \node[above] at (1, .5) {$G_2$};
+      \end{scope}
+      \end{tikzpicture}
+    </latex-image>
+      <description>
+      Dua graf yang masing-masing memiliki tiga simpul tersusun dalam baris horizontal. Sisi-sisi menghubungkan setiap simpul dengan
+      simpul di sebelahnya. Graf di kiri (G1) memiliki simpul berlabel a, b, c dari
+      kiri ke kanan. Graf di kanan (G2) memiliki simpul berlabel a, c, b dari kiri ke kanan.
+    </description>
+  </image>
+
+
+  <p>
+    Graf-graf yang pada dasarnya sama (tetapi mungkin tidak setara) disebut <term>isomorfik</term>. Kita akan
+    memberikan definisi tepat bagi istilah ini setelah sebuah contoh singkat: </p>
+
+  <example>
+    <statement>
+      <p> Perhatikan graf-graf berikut: <me>
+          G_1 = (V_1, E_1) \text{ dengan }
+          V_1 = \{a, b, c\} \text{ dan } E_1 = \{\{a,b\}, \{a,c\}, \{b,c\}\};
+        </me>
+
+        <me>
+        G_2 = (V_2, E_2) \text{ dengan }
+          V_2 = \{u,v,w\} \text{ dan }E_2 = \{\{u,v\}, \{u,w\}, \{v,w\}\}.
+        </me>
+      </p>
+
+      <p>
+        Apakah graf-graf ini sama?
+      </p>
+    </statement>
+    <solution>
+      <p> Kedua graf tersebut TIDAK sama.
+        Cukup perhatikan bahwa <m>V_1 \ne V_2</m> karena <m>a \in V_1</m>, tetapi <m>a \notin V_2</m>.
+        Namun, kedua graf tersebut terdiri atas tiga simpul dengan sisi yang menghubungkan setiap pasangan
+        simpul. Kita dapat menggambarnya sebagai berikut: </p>
+
+      <sidebyside width="25%" margins="auto" valign="bottom">
+
+        <image label="img-labeled-c3">
+
+					<latex-image>
+            \begin{tikzpicture}
+            \draw (90:1) \va{\(a\)} -- (210:1) \vl{\(b\)} -- (-30:1) \vr{\(c\)} -- (90:1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf dengan tiga simpul yang tersusun membentuk segitiga, dengan sisi-sisi di sepanjang batas
+            segitiga. Simpul-simpulnya diberi label a, b, dan c.
+          </description>
+        </image>
+
+        <image label="img-labeled-c3-alt">
+
+					<latex-image>
+            \begin{tikzpicture}
+            \draw (90:1) \va{\(u\)} -- (210:1) \vl{\(v\)} -- (-30:1) \vr{\(w\)} -- (90:1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf dengan tiga simpul yang tersusun membentuk segitiga, dengan sisi-sisi di sepanjang batas
+            segitiga. Simpul-simpulnya diberi label u, v, dan w.
+          </description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Jelas bahwa kita ingin mengatakan kedua graf ini pada dasarnya sama; jadi meskipun tidak setara,
+        keduanya <em>isomorfik</em>. Kita dapat mengganti nama simpul-simpul pada satu graf dan memperoleh graf
+        kedua sebagai hasilnya. </p>
+    </solution>
+  </example>
+
+  <p>
+  <idx><h>graf</h><h>isomorfik (definisi
+    intuitif)</h>
+    </idx> Secara intuitif, graf-graf disebut <term>isomorfik</term>
+        <idx><h>isomorfik</h><h>definisi
+    intuitif</h>
+    </idx> jika pada dasarnya sama, atau lebih tepatnya, jika keduanya sama
+    kecuali nama simpul-simpulnya. Untuk merumuskan konsep penggantian nama simpul secara tepat, kita memberikan
+    definisi berikut: </p>
+
+  <definition>
+      <idx><h>isomorfisme graf</h>
+    </idx>
+      <idx><h>isomorfik</h><h>definisi
+        tepat</h>
+    </idx>
+      <idx><h>graf</h><h>isomorfik (definisi tepat)</h>
+    </idx>
+    <statement>
+    <p> Sebuah <term>isomorfisme</term> antara dua graf <m>G_1</m> dan <m>G_2</m> adalah bijeksi <m>f:V_1
+      \to V_2</m> antara simpul-simpul kedua graf sedemikian sehingga <m>\{a,b\}</m> merupakan sisi di <m>G_1</m> jika
+      dan hanya jika <m>\{f(a), f(b)\}</m> merupakan sisi di <m>G_2</m>. </p>
+
+    <p> Dua graf disebut <term>isomorfik</term> jika
+      terdapat isomorfisme di antara keduanya. Dalam hal ini kita menulis <m>G_1 \isom G_2</m>. </p>
+    </statement>
+  </definition>
+
+  <p>
+    Isomorfisme tidak lain adalah fungsi yang mengganti nama simpul-simpul.
+    Fungsi tersebut harus berupa bijeksi agar setiap simpul memperoleh nama baru.
+    Simpul-simpul yang baru dinamai ini harus dihubungkan oleh sisi tepat ketika simpul-simpul tersebut dihubungkan oleh
+    sisi saat menggunakan nama lamanya.
+  </p>
+
+  <example>
+    <idx><h>
+        graf</h><h>sama vs. isomorfik</h>
+    </idx>
+    <statement>
+      <p> Tentukan apakah graf <m>G_1 = (V_1, E_1)</m>
+        dan <m>G_2 = (V_2, E_2)</m> sama atau isomorfik. </p>
+
+      <p>
+        <m>V_1 = \{a,b,c,d\}</m>, <m>E_1 =
+        \{\{a,b\}, \{a,c\}, \{a,d\}, \{c,d\}\}</m>
+      </p>
+
+      <p>
+        <m>V_2 = \{a,b,c,d\}</m>, <m>E_2 = \{\{a,b\},
+        \{a,c\}, \{b,c\}, \{c,d\}\}</m>
+      </p>
+    </statement>
+    <solution>
+      <p> Kedua graf TIDAK sama, karena <m>\{a,d\}
+        \in E_1</m>, tetapi <m>\{a,d\} \notin E_2</m>. Namun, karena kedua graf memuat banyak
+        simpul dan sisi yang sama, keduanya <em>mungkin</em> isomorfik (hal ini belum cukup dalam
+        kebanyakan kasus, tetapi merupakan awal yang baik). </p>
+
+      <p> Kita dapat mencoba membangun sebuah isomorfisme. Misalkan kita
+        menetapkan <m>f(a) = b</m>, <m>f(b) = c</m>, <m>f(c) = d</m>, dan <m>f(d) = a</m>. Fungsi ini jelas merupakan
+        bijeksi, tetapi untuk memastikan bahwa fungsi tersebut merupakan isomorfisme, kita harus memastikan bahwa fungsi itu <em>mempertahankan
+        relasi sisi</em>. Di <m>G_1</m>, simpul <m>a</m> dan <m>b</m> dihubungkan oleh sebuah sisi. Di <m>
+        G_2</m>, <m>f(a) = b</m> dan <m>f(b) = c</m> dihubungkan oleh sebuah sisi. Sejauh ini baik, tetapi kita
+        harus memeriksa tiga sisi lainnya. Sisi <m>\{a,c\}</m> di <m>G_1</m> berpadanan dengan <m>\{f(a),
+        f(c)\} = \{b,d\}</m>, tetapi di sini timbul masalah. Tidak ada sisi antara <m>b</m> dan <m>d</m>
+        di <m>G_2</m>. Jadi, <m>f</m> BUKAN isomorfisme. </p>
+
+      <p> Namun, harapan belum hilang. Hanya
+        karena <m>f</m> bukan isomorfisme, bukan berarti sama sekali tidak ada isomorfisme. Kita
+        dapat mencoba lagi. Pada tahap ini, menggambar graf-graf tersebut mungkin membantu untuk melihat bagaimana keduanya seharusnya
+        dipadankan. </p>
+
+      <sidebyside widths="23% 23%" margins="auto" valign="bottom">
+
+        <image label="img-isom-g1">
+
+						<latex-image>
+
+            \begin{tikzpicture}
+            \coordinate (a) at (90:1);
+            \coordinate (b) at (0:1);
+            \coordinate (c) at (-90:1);
+            \coordinate (d) at (180:1);
+
+            \draw (a) -- (b) (a) -- (c) (a) -- (d) (c) --(d);
+            \draw (a) \va{\footnotesize $a$} (b) \vr{\footnotesize $b$} (c)\vb{\footnotesize $c$}
+            (d) \vl{\footnotesize $d$};
+            \node at (-1,1) {$G_1$:};
+            \end{tikzpicture}
+
+          </latex-image>
+            <description>
+            Graf G1 dengan empat simpul yang tersusun membentuk belah ketupat. Simpul atas (a) terhubung
+            dengan tiga simpul lainnya (d di kiri, b di kanan, dan c di bawah). Terdapat satu
+            sisi tambahan antara d dan c.
+          </description>
+        </image>
+
+        <image label="img-isom-g2">
+
+						<latex-image>
+            \begin{tikzpicture}
+            \coordinate (a) at (90:1);
+            \coordinate (b) at (0:1);
+            \coordinate (c) at (-90:1);
+            \coordinate (d) at (180:1);
+
+            \draw (a) -- (b) (a) -- (c) (b) -- (c) (c) --(d);
+            \draw (a) \va{\footnotesize $a$} (b) \vr{\footnotesize $b$} (c)\vb{\footnotesize $c$}
+            (d) \vl{\footnotesize $d$};
+            \node at (-1,1) {$G_2$:};
+            \end{tikzpicture}
+
+          </latex-image>
+            <description>
+            Graf G2 dengan empat simpul yang tersusun membentuk belah ketupat. Simpul atas (a) terhubung
+            dengan simpul c di bawah dan b di kanan. Terdapat dua sisi tambahan: antara d
+            (di kiri) dan c, serta antara b dan c.
+          </description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Sebagai alternatif, perhatikan bahwa di <m>G_1</m>, simpul <m>a</m> bertetangga dengan setiap simpul lainnya.
+        Di <m>G_2</m>, juga terdapat simpul dengan sifat ini, yaitu <m>c</m>. Jadi, bangun bijeksi <m>g:V_1
+        \to V_2</m> dengan terlebih dahulu mendefinisikan <m>g(a) = c</m>. Selanjutnya, ke mana <m>b</m> harus dipetakan? Di <m>G_1</m>,
+        simpul <m>b</m> hanya bertetangga dengan simpul <m>a</m>. Tepat ada satu simpul seperti ini di <m>
+        G_2</m>, yaitu <m>d</m>. Jadi tetapkan <m>g(b) = d</m>. Untuk dua simpul terakhir, dalam contoh ini kita
+        bebas memilih: tetapkan <m>g(c) = b</m> dan <m>g(d) = a</m> (menukar keduanya juga tidak menjadi masalah). </p>
+
+      <p>
+        Kita perlu memeriksa bahwa fungsi ini benar-benar merupakan isomorfisme. Fungsi ini jelas bijektif. Kita harus
+        memastikan bahwa sisi-sisinya dipertahankan. Empat sisi di <m>G_1</m> adalah <me>
+          \{a,b\}, \{a,c\}, \{a,d\}, \{c,d\}
+        </me>. </p>
+
+      <p> Di bawah isomorfisme
+        yang diusulkan, sisi-sisi tersebut menjadi <me>
+          \{g(a), g(b)\}, \{g(a), g(c)\}, \{g(a), g(d)\}, \{g(c), g(d)\}
+        </me>
+        <me>
+        \{c,d\}, \{c,b\}, \{c,a\}, \{b,a\}
+        </me>, yang tepat merupakan sisi-sisi
+        di <m>G_2</m>. Jadi, <m>g</m> adalah isomorfisme, sehingga <m>G_1 \cong G_2</m>
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    <idx><h>kelas
+    isomorfisme</h>
+    </idx>
+    <idx><h>graf</h><h>kelas isomorfisme</h>
+    </idx> Kadang-kadang kita akan membahas graf
+    dengan nama khusus (seperti <m>K_n</m> atau <em>graf Petersen</em>) atau mungkin menggambar graf tanpa
+    label. Dalam hal ini, sebenarnya kita merujuk pada <em>semua</em> graf yang isomorfik dengan setiap salinan
+    graf khusus tersebut. Kumpulan graf yang isomorfik sering disebut <term>kelas isomorfisme</term>.<fn> Hal ini serupa dengan geometri, di mana kita mungkin memiliki lebih dari satu salinan suatu
+    segitiga tertentu. Dalam geometri, alih-alih <em>isomorfik</em>, kita mengatakan <em>kongruen</em>. </fn></p>
+
+  <p>
+    Ada hubungan lain di antara graf yang kita perhatikan,
+    selain kesamaan dan sifat isomorfik.
+    Sebagai contoh, bandingkan pasangan graf berikut:
+  </p>
+
+  <sidebyside width="20%" margins="auto">
+
+    <image label="img-gt-intro-k6">
+
+			<latex-image>
+        \begin{tikzpicture}
+        \foreach \x in {0,...,6}
+        \draw (\x*60:1) \v -- (\x*60+60:1) -- (\x*60+180:1) -- cycle;
+        \end{tikzpicture}
+      </latex-image>
+      <description>Sebuah
+        graf dengan enam simpul yang tersusun membentuk segienam, dengan sisi di antara setiap pasangan
+        simpul yang mungkin.</description>
+    </image>
+
+    <image label="img-gt-intro-k4">
+
+			<latex-image>
+        \begin{tikzpicture}
+        \foreach \x in {0,...,4}
+        \draw (\x*90:1) \v -- (\x*90+90:1) -- (\x*90+180:1) -- cycle;
+        \end{tikzpicture}
+      </latex-image>
+      <description>Empat
+        simpul tersusun membentuk belah ketupat, dengan sisi di antara setiap pasangan simpul yang mungkin.</description>
+    </image>
+
+  </sidebyside>
+
+  <p>
+    Kedua graf ini jelas tidak isomorfik,
+    tetapi perhatikan bahwa graf di kanan tampak seperti bagian dari graf di kiri,
+    khususnya jika kita menggambarnya seperti berikut:
+  </p>
+
+
+  <image label="img-gt-intro-k4-in-k6" width="20%">
+
+			 <latex-image>
+      \begin{tikzpicture}
+      \foreach \x in {0,...,6}
+      \draw[very thin] (\x*60:1) \v -- (\x*60+60:1) -- (\x*60+180:1) -- cycle;
+      \draw[very thick] (0:1) -- (60:1) -- (180:1) -- (240:1) -- (0:1) -- (180:1) (60:1) -- (240:1);
+      \end{tikzpicture}
+    </latex-image>
+      <description>
+      Sebuah graf dengan enam simpul yang tersusun membentuk segienam, dengan sisi di antara setiap pasangan simpul. Enam
+      sisi digambar tebal, membentuk persegi panjang miring dengan sebuah X di dalamnya.
+    </description>
+  </image>
+
+
+
+  <p>
+    Kita ingin mengatakan bahwa graf yang lebih kecil merupakan <em>subgraf</em> dari graf yang lebih besar. </p>
+
+  <p>
+    Kita perlu memberikan definisi yang cermat mengenai hal ini.
+    Sebenarnya, terdapat dua pengertian yang masuk akal tentang makna subgraf.
+  </p>
+
+  <definition>
+    <title>
+      Subgraf</title>
+      <idx><h>subgraf</h>
+    </idx>
+      <idx><h>graf</h><h>subgraf</h>
+    </idx>
+      <idx><h>subgraf terinduksi</h>
+    </idx>
+    <statement>
+    <p>
+      Kita mengatakan bahwa <m>G' = (V', E')</m> merupakan <term>subgraf</term> dari <m>G = (V, E)</m>, dan menulis <m>G' \subseteq G</m>,
+      jika <m>V' \subseteq V</m> dan <m>E' \subseteq E</m>. </p>
+
+    <p> Kita mengatakan bahwa <m>G' = (V', E')</m> merupakan <term>subgraf
+      terinduksi</term> dari <m>G = (V, E)</m> jika <m>V' \subseteq V</m> dan setiap sisi di <m>E</m> yang
+      simpul-simpulnya masih berada di <m>V'</m> juga merupakan sisi di <m>E'</m>. </p>
+    </statement>
+  </definition>
+
+  <p>
+    Perhatikan bahwa setiap subgraf terinduksi juga merupakan subgraf biasa,
+    tetapi kebalikannya tidak selalu berlaku.
+    Bayangkan subgraf sebagai hasil penghapusan beberapa simpul dan sisi dari graf yang lebih besar.
+    Agar subgraf tersebut merupakan subgraf terinduksi,
+    kita masih dapat menghapus simpul,
+    tetapi sekarang kita hanya menghapus sisi-sisi yang memuat simpul yang dihapus.
+  </p>
+
+  <example>
+    <statement>
+      <p>
+        Perhatikan graf-graf berikut:
+      </p>
+
+      <sidebyside widths="18% 18% 18% 18%" margins="auto" valign="bottom">
+        <!-- valigns="bottom bottom bottom bottom"> -->
+
+        <image label="img-subgraph-eg-g1">
+          <latex-image>
+            \begin{tikzpicture}[yscale=.8]
+            \draw (-1,0) \vb{\footnotesize $a$} -- (0,0) \vb{\footnotesize $b$} -- (1,0)
+            \vb{\footnotesize $c$} -- (.5,1) \vb{\footnotesize $e$} -- (0,0) -- (-.5,1)
+            \vb{\footnotesize $d$} -- (0,2) \vb{\footnotesize $f$} -- (.5,1) -- (-.5,1) -- (-1,0);
+            \node[below] at (0,-.5) {$G_1$};
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf G1 terdiri atas enam simpul yang tersusun membentuk segitiga. Dimulai dari simpul
+            kiri bawah dan bergerak mengelilingi segitiga searah jarum jam, simpul-simpul diberi label a, d,
+            f, e, c, b. Sisi-sisi menghubungkan simpul di sudut-sudut segitiga dengan simpul di sepanjang
+            sisinya. Simpul-simpul tengah ini juga saling terhubung satu sama lain.
+          </description>
+        </image>
+
+        <image label="img-subgraph-eg-g2">
+
+          <latex-image>
+            \begin{tikzpicture}[yscale=.8]
+            \draw (-1,0) \vb{\footnotesize $a$} -- (0,0) \vb{\footnotesize $b$} -- (1,0)
+            \vb{\footnotesize $c$} (0,0) -- (-.5,1) \vb{\footnotesize $d$} (-.5,1) -- (-1,0);
+            \node[below] at (0,-.5) {$G_2$};
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf G2 dengan empat simpul: tiga simpul dalam baris horizontal berlabel a, b, c, dan sebuah simpul
+            berlabel d yang berada di tengah, di atas a dan b. Sisi-sisi menghubungkan a, b, dan d (membentuk
+            segitiga), sedangkan sisi keempat menghubungkan b dengan c.
+          </description>
+        </image>
+
+        <image label="img-subgraph-eg-g3">
+          <latex-image>
+            \begin{tikzpicture}[yscale=.8]
+            \draw (-1,0) \vb{\footnotesize $a$} (0,0) \vb{\footnotesize $b$} -- (1,0)
+            \vb{\footnotesize $c$} (0,0) -- (-.5,1) \vb{\footnotesize $d$} -- (0,2)
+            \vb{\footnotesize $f$} (-1,0) -- (-.5,1);
+            \node[below] at (0,-.5) {$G_3$};
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf G3 dengan lima simpul. Simpul a, b, dan c tersusun dalam baris horizontal.
+            Simpul a, d, dan f membentuk garis yang miring ke kanan atas. Terdapat
+            sisi antara a dan d, antara d dan f, antara d dan b, serta antara b dan c.
+          </description>
+        </image>
+
+        <image label="img-subgraph-eg-g4">
+
+          <latex-image>
+            \begin{tikzpicture}[yscale=.8]
+            \draw (-1,0) \vb{\footnotesize $a$} -- (0,0) \vb{\footnotesize $b$} -- (1,0)
+            \vb{\footnotesize $c$} -- (.5,1) (0,0) -- (-.5,1) \vb{\footnotesize $d$} -- (0,2)
+            \vb{\footnotesize $f$} -- (.5,1) (-.5,1) -- (-1,0);
+            \node[below] at (0,-.5) {$G_4$};
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf G4 dengan lima simpul: a, b, dan c membentuk baris horizontal, sedangkan a, d, dan f terletak
+            pada sebuah garis yang miring ke kanan atas. Simpul-simpul tersebut membentuk segitiga, dan sisi-sisinya
+            tersusun mengisi batas luar segitiga. Simpul d dan b juga
+            dihubungkan oleh sebuah sisi.
+          </description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Di sini <m>G_2</m> dan <m>G_3</m> merupakan subgraf dari <m>G_1</m>. Namun, hanya <m>G_2</m> yang merupakan subgraf <em>terinduksi</em>.
+        Setiap sisi di <m>G_1</m> yang menghubungkan simpul-simpul dalam <m>G_2</m> juga merupakan sisi di <m>G_2</m>.
+        Di <m>G_3</m>, sisi <m>\{a,b\}</m> berada di <m>E_1</m>, tetapi tidak di <m>E_3</m>, meskipun simpul <m>a</m>
+        dan <m>b</m> berada di <m>V_3</m>. </p>
+
+      <p> Graf <m>G_4</m> BUKAN subgraf dari <m>G_1</m>, meskipun
+        tampaknya kita hanya menghapus simpul <m>e</m>. Alasannya, di <m>E_4</m> terdapat
+        sisi <m>\{c,f\}</m>, tetapi sisi ini bukan anggota <m>E_1</m>, sehingga syarat <m>E_4
+        \subseteq E_1</m> tidak terpenuhi. </p>
+    </statement>
+  </example>
+
+  <p>
+    <idx><h>graf sederhana</h>
+    </idx>
+    <idx><h>graf</h><h>sederhana</h>
+    </idx>
+    Kembali ke beberapa definisi dasar teori graf. Perhatikan bahwa semua graf yang telah kita gambar di atas memiliki
+    sifat bahwa tidak ada pasangan simpul yang dihubungkan lebih dari satu kali, dan tidak ada simpul yang terhubung dengan
+    dirinya sendiri. Graf seperti ini kadang-kadang disebut <term>sederhana</term>, meskipun kita cukup menyebutnya <em>
+    graf</em>. Hal ini karena definisi graf kita menyatakan bahwa sisi-sisi membentuk suatu himpunan
+    subhimpunan dua unsur dari himpunan simpul. Ingat bahwa tidak masuk akal mengatakan suatu himpunan memuat
+    sebuah unsur lebih dari satu kali. Jadi, tidak ada pasangan simpul yang dapat dihubungkan oleh sisi lebih dari satu kali. Selain itu,
+    karena setiap sisi harus berupa himpunan yang memuat dua simpul, satu simpul tidak dapat dihubungkan
+    dengan dirinya sendiri oleh sebuah sisi. </p>
+
+  <p>
+  <idx><h>multigraf</h>
+    </idx>
+  <idx><h>graf</h><h>multigraf</h>
+    </idx>
+  <idx><h>multihimpunan</h><h>hubungan
+    dengan multigraf</h>
+    </idx> Meskipun demikian, ada kalanya kita ingin mempertimbangkan sisi rangkap (atau lebih)
+    dan gelang berupa satu sisi. Sebagai contoh, <q>graf</q> yang kita gambar untuk masalah Jembatan Königsberg
+    memiliki sisi rangkap karena memang ada dua jembatan yang menghubungkan suatu pulau tertentu dengan
+    tepi sungai terdekat. Objek-objek ini kita sebut <term>multigraf</term>. Nama ini tepat: <em>Multihimpunan</em>
+    adalah himpunan yang memperbolehkan satu unsur dicantumkan beberapa kali. </p>
+
+  <p>
+    <idx><h>graf</h><h>
+    terhubung</h>
+    </idx>
+    <idx><h>graf terhubung</h>
+    </idx> Graf-graf di atas juga <term>terhubung</term>:
+    Anda dapat berpindah dari satu simpul ke simpul lainnya dengan mengikuti suatu lintasan sisi. Graf yang
+    tidak terhubung dapat dianggap sebagai dua graf terpisah yang digambar berdekatan. Sebagai contoh, graf
+    berikut TIDAK terhubung karena tidak ada lintasan dari <m>a</m> ke <m>b</m>: </p>
+
+    <image width="33%" label="ex-gt-non-connected">
+			<latex-image>
+      \begin{tikzpicture}
+      \draw (-1.5,0) \vl{\footnotesize $a$} -- (-.5, 1) \v -- (.5, 0) \v -- (-.5,-1) \v -- cycle;
+      \draw (-.5,0) \v -- (.5,1) \v -- (1.5,0) \vr{\footnotesize $b$} -- (.5,-1) \v -- cycle;
+      \end{tikzpicture}
+    </latex-image>
+      <description>
+      Sebuah graf yang terdiri atas delapan simpul yang tersusun menjadi dua belah ketupat yang saling bertumpang tindih, dengan sisi-sisi membentuk
+      batas kedua belah ketupat tersebut. Simpul paling kiri diberi label a dan simpul paling
+      kanan diberi label b.
+    </description>
+  </image>
+
+
+  <p>
+    <idx><h>graf
+    lengkap</h>
+    </idx>
+    <idx><h>graf</h><h>lengkap</h>
+    </idx>
+    <idx><h sortby="kn"><m>K_n</m>
+      </h>
+    </idx> Simpul-simpul dalam
+    suatu graf tidak selalu memiliki sisi di antaranya. Jika kita menambahkan semua sisi yang mungkin, graf yang dihasilkan
+    disebut <term>lengkap</term>. Artinya, suatu graf lengkap jika setiap pasangan simpul
+    dihubungkan oleh sebuah sisi. Karena suatu graf sepenuhnya ditentukan oleh simpul mana yang bertetangga dengan
+    simpul lainnya, hanya ada satu graf lengkap dengan banyak simpul tertentu. Kita memberi
+    graf-graf tersebut nama khusus: <m>K_n</m>
+
+    <notation>
+      <usage><m>K_n</m>
+      </usage>
+      <description>graf lengkap dengan <m>n</m> simpul</description>
+    </notation>
+    adalah graf lengkap dengan <m>n</m> simpul. </p>
+
+  <p>
+  <idx><h>derajat simpul</h>
+    </idx>
+  <idx><h>derajat</h>
+    </idx>
+  <idx><h>
+    graf</h><h>derajat</h>
+    </idx> Setiap simpul di <m>K_n</m> bertetangga dengan <m>n-1</m> simpul lainnya. Kita
+    menyebut banyaknya sisi yang memancar dari suatu simpul sebagai <term>derajat</term> simpul tersebut. Jadi,
+    setiap simpul di <m>K_n</m> berderajat <m>n-1</m>. Berapa banyak sisi yang dimiliki <m>K_n</m>? Orang mungkin menduga
+    jawabannya <m>n(n-1)</m>, karena kita menghitung <m>n-1</m> sisi sebanyak <m>n</m> kali (satu kali untuk setiap
+    simpul). Namun, setiap sisi bersisian dengan 2 simpul, sehingga kita menghitung setiap sisi tepat dua kali.
+    Jadi, terdapat <m>n(n-1)/2</m> sisi di <m>K_n</m>. Sebagai alternatif, kita dapat mengatakan terdapat <m>{n \choose 2}</m>
+    sisi, karena untuk menggambar sebuah sisi kita harus memilih 2 dari <m>n</m> simpul. </p>
+
+  <p> Secara umum, jika kita mengetahui
+    derajat semua simpul dalam suatu graf, kita dapat menentukan banyaknya sisi. Jumlah
+    derajat semua simpul akan selalu sama dengan <em>dua kali</em> banyaknya sisi, karena setiap sisi menambah
+    derajat dua simpul. Perhatikan bahwa hal ini berarti jumlah derajat semua simpul dalam setiap
+    graf harus genap! </p>
+  
+  <p>
+    Ini adalah contoh pertama kita tentang hasil umum yang berlaku bagi semua graf. Hasil ini tampak sederhana, tetapi kita
+    akan menggunakannya untuk membuktikan berbagai pernyataan lain. Jadi, mari kita beri nama dan nyatakan hasil tersebut
+    secara formal.
+  </p>
+  
+  <lemma xml:id="lem-handshake">
+    <title>Lema Jabat
+      Tangan</title> 
+    <idx><h>lema jabat tangan</h>
+    </idx>   
+    <idx><h>derajat</h><h>rumus jumlah</h>
+    </idx>
+    <idx><h>pencacahan</h><h>sisi
+        dalam graf</h>
+    </idx>
+    <statement>
+      <p>
+        Dalam setiap graf, jumlah derajat simpul-simpul dalam graf selalu sama dengan dua kali banyaknya
+        sisi.
+      </p>
+    </statement>
+  </lemma>
+  
+  <p>
+    Lema jabat tangan<fn>Sebuah <em>lema</em> adalah pernyataan matematis yang penting terutama karena
+    digunakan untuk menetapkan hasil-hasil lain.</fn> kadang-kadang disebut <em>rumus jumlah derajat</em>,
+    dan dapat ditulis secara simbolis sebagai <me>
+      \sum_{v\in V} d(v) = 2e
+    </me>. Di sini kita menggunakan notasi <m>d(v)</m> untuk
+    derajat simpul <m>v</m>. </p>
+  
+  <p>
+    <idx><h>derajat</h><h>barisan derajat</h>
+    </idx>
+    <idx><h>graf</h><h>barisan derajat</h>
+    </idx>
+    <idx><h>derajat
+    simpul</h><h>barisan derajat</h>
+    </idx> Salah satu kegunaan lema ini adalah menentukan banyaknya
+    sisi dalam suatu graf. Untuk melakukannya, Anda harus diberi <term>barisan derajat</term> graf tersebut (atau
+    dapat menentukannya dari informasi lain). Barisan ini memuat derajat setiap simpul dalam
+    graf, dan umumnya ditulis dalam urutan tak-menaik. </p>
+  
+  <example>
+    <statement>
+      <p> Berapa banyak simpul dan sisi yang harus dimiliki suatu graf
+        jika barisan derajatnya adalah <me>
+          (4, 4, 3, 3, 3, 2, 1)
+        </me>? </p>
+    </statement>
+    <solution>
+      <p> Banyaknya simpul mudah ditentukan. Nilainya sama dengan banyaknya derajat dalam barisan, yaitu 7. Untuk menentukan banyaknya
+        sisi, kita menghitung jumlah derajat 
+        <me>
+          4 + 4 + 3 + 3 + 3 + 2 + 1 = 20
+        </me>, sehingga banyaknya sisi adalah setengah
+        dari nilai tersebut, yaitu 10. </p>
+    </solution>
+  </example>
+
+  <p>
+    Lema jabat tangan juga memberi tahu kita apa yang tidak mungkin.
+  </p>
+
+  <example>
+    <statement>
+      <p>
+        Dalam suatu seminar matematika baru-baru ini, 9 matematikawan saling menyapa dengan berjabat tangan.
+        Mungkinkah setiap matematikawan berjabat tangan dengan tepat 7 orang dalam seminar tersebut?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Tampaknya hal ini mungkin. Setiap matematikawan memilih satu orang yang tidak diajak
+        berjabat tangan. Namun, hal ini tidak dapat terjadi. Kita sedang menanyakan apakah suatu graf dengan 9 simpul dapat memiliki
+        setiap simpul berderajat 7. Jika graf semacam itu ada, jumlah derajat simpul-simpulnya
+        adalah <m>9\cdot 7 = 63</m>. Nilai ini seharusnya dua kali banyaknya sisi (jabat tangan), sehingga
+        graf tersebut memiliki <m>31.5</m> sisi. Hal itu mustahil. Jadi, setidaknya satu (bahkan sejumlah ganjil)
+        matematikawan pasti berjabat tangan dengan <em>orang dalam jumlah genap</em> dalam
+        seminar tersebut. </p>
+    </solution>
+  </example>
+
+  <p> Kita dapat menggeneralisasi contoh sebelumnya untuk memperoleh
+    proposisi berikut.<fn>Sebuah <term>proposisi</term> adalah pernyataan umum dalam matematika, serupa dengan
+    teorema, meskipun umumnya dianggap kurang penting.</fn>
+  </p>
+  
+  <proposition xml:id="prop-evensum">
+    <statement>
+      <p>
+        Dalam setiap graf, banyaknya simpul yang berderajat ganjil harus genap.
+      </p>
+    </statement>
+    <proof>
+      <p>
+        Misalkan terdapat graf dengan banyak simpul berderajat ganjil yang ganjil. Maka jumlah
+        derajat dalam graf tersebut akan ganjil, yang mustahil menurut lema jabat tangan.
+      </p>
+    </proof>
+  </proposition>
+
+  <p>
+    Kita akan membahas penerapan lebih lanjut dari lema jabat tangan dalam latihan.
+  </p>
+
+  <p>
+    <idx><h>graf
+    bipartit</h>
+    </idx>
+    <idx><h>graf</h><h>bipartit</h>
+    </idx>
+    <idx><h>graf bipartit lengkap</h>
+    </idx> Satu
+    definisi terakhir: Kita mengatakan suatu graf <term>bipartit</term> jika simpul-simpulnya dapat dibagi menjadi dua
+    himpunan, <m>A</m> dan <m>B</m>, dengan tidak ada dua simpul di <m>A</m> yang bertetangga dan tidak ada dua simpul di <m>B</m>
+    yang bertetangga. Simpul-simpul di <m>A</m> dapat bertetangga dengan sebagian atau seluruh simpul di <m>B</m>. Jika setiap
+    simpul di <m>A</m> bertetangga dengan seluruh simpul di <m>B</m>, graf tersebut merupakan <term>graf bipartit
+    lengkap</term> dan diberi nama khusus: <m>K_{m,n}</m>, dengan <m>|A| = m</m> dan <m>|B| = n</m>. 
+    <!-- The graph in the houses and utilities puzzle is <m>K_{3,3}</m>. -->
+    </p> 
+
+  <!-- TODO: give picture example of bipartite and not bipartite graphs -->
+  <paragraphs>
+    <title>Graf Bernama</title>
+    <idx><h>graf lengkap</h>
+    </idx>
+    <idx><h>graf bipartit
+        lengkap</h>
+    </idx>
+    <idx><h>siklus</h><h>jenis graf</h>
+    </idx>
+    <idx><h>lintasan</h><h>jenis graf</h>
+    </idx>
+    <idx><h>
+        graf</h><h>lengkap</h>
+    </idx>
+    <idx><h>graf</h><h>bipartit lengkap</h>
+    </idx>
+    <idx><h>graf</h><h>lintasan</h>
+    </idx>
+    <idx><h>
+        graf</h><h>siklus</h>
+    </idx>
+    <p> Beberapa graf digunakan lebih sering daripada graf lainnya dan diberi nama khusus. <dl width="narrow">
+        <li>
+          <title><m>
+      K_n</m>
+          </title>
+          <p> Graf lengkap dengan <m>n</m> simpul. 
+
+          </p>
+        </li>
+
+        <li>
+          <title><m>
+      K_{m,n}</m>
+          </title>
+          <p> Graf bipartit lengkap dengan himpunan yang masing-masing memiliki <m>m</m> dan <m>n</m>
+      simpul. <notation>
+              <usage><m>K_{m,n}</m>
+              </usage>
+              <description>graf bipartit lengkap dengan <m>m</m> dan <m>n</m>
+      simpul</description>
+            </notation>
+
+          </p>
+        </li>
+
+        <li>
+          <title><m>C_n</m>
+          </title>
+          <p>
+      Siklus pada <m>n</m> simpul, yakni satu putaran besar. <notation>
+              <usage><m>C_n</m>
+              </usage>
+              <description>siklus pada <m>n</m>
+      simpul</description>
+            </notation>
+
+          </p>
+        </li>
+
+        <li>
+          <title><m>P_n</m>
+          </title>
+          <p>
+      Lintasan pada <m>n+1</m> simpul (jadi memiliki <m>n</m> sisi), yakni satu lintasan panjang. <notation>
+              <usage><m>P_n</m>
+              </usage>
+              <description>lintasan
+      pada <m>n+1</m> simpul</description>
+            </notation>
+
+          </p>
+        </li>
+      </dl>
+    </p>
+
+    <sidebyside widths="18% 20% 15% 24%" margins="auto" valign="bottom">
+
+      <image label="img-gt-intro-k5">
+
+				<latex-image>
+          \begin{tikzpicture}[scale=1]
+          \path (0,0) +(18:1) coordinate (a);
+          \path (0,0) +(90:1) coordinate (b);
+          \path (0,0) +(162:1) coordinate (c);
+          \path (0,0) +(234:1) coordinate (d);
+          \path (0,0) +(306:1) coordinate (e);
+          \draw (a) \v -- (b) \v -- (c) \v -- (d) \v -- (e) \v -- (a) -- (c) -- (e) -- (b) -- (d) --
+          (a);
+          \draw (0,-1.35) node[below]{ \(K_5\)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>Graf
+          K5: lima simpul tersusun membentuk segilima. Setiap simpul dihubungkan dengan setiap
+          simpul lainnya oleh sebuah sisi.</description>
+      </image>
+
+      <image label="img-gt-intro-k-2-3">
+
+				<latex-image>
+          \begin{tikzpicture}[scale=.6, xscale=1.5]
+          \draw (-1, 0) \v -- (-.5,2) \v -- (0,0) \v -- (.5, 2) \v -- (1,0) \v -- (-.5,2) (.5,2) --
+          (-1,0);
+          \draw (0,-.5) node[below]{ \(K_{2,3}\)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>Graf
+          K2,3: dua simpul pada baris atas dan tiga simpul pada baris bawah. Setiap simpul pada baris atas
+          dihubungkan dengan setiap simpul pada baris bawah.</description>
+      </image>
+
+      <image label="img-gt-intro-c6">
+
+				<latex-image>
+          \begin{tikzpicture}[scale=.6]
+          \draw (0:1) \v -- (60:1) \v -- (120:1) \v -- (180:1) \v -- (240:1) \v -- (300:1) \v --
+          cycle;
+          \draw (270:1.5) node[below]{ \(C_6\)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>Graf
+          C6: siklus yang terdiri atas enam simpul yang dihubungkan oleh enam sisi dan tersusun membentuk segienam.</description>
+      </image>
+
+      <image label="img-gt-intro-p5" oldPERMID="gPu">
+
+				<latex-image>
+          \begin{tikzpicture}[scale=.6]
+          \draw (-2,0) \v -- (-1,.5) \v -- (0,0) \v -- (1,.75) \v -- (.5,1.5) \v -- (2,2) \v;
+          \draw (0,-.5) node[below]{ \(P_5\)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>Graf
+          P5: enam simpul yang dihubungkan oleh lima sisi. Simpul pertama dan terakhir masing-masing memiliki satu sisi,
+          sedangkan setiap simpul lainnya memiliki dua sisi (yang menghubungkannya dengan simpul sebelum dan sesudahnya pada lintasan).</description>
+      </image>
+
+    </sidebyside>
+  </paragraphs>
+
+  <paragraphs oldPERMID="drY">
+    <title>Definisi
+      Teori Graf</title>
+    <p> Ada banyak definisi yang perlu diingat dalam teori graf.
+      Berikut adalah glosarium istilah yang telah kita gunakan dan akan segera kita jumpai. <dl width="medium">
+        <li>
+        <idx><h>graf</h>
+          </idx>
+        <idx><h>
+      simpul</h>
+          </idx>
+        <idx><h>sisi</h>
+          </idx>
+          <title>Graf</title>
+          <p> Kumpulan <term>simpul</term>,
+      yang sebagian di antaranya dihubungkan oleh <term>sisi</term>. Lebih tepatnya, pasangan himpunan <m>V</m> dan <m>E</m>,
+      dengan <m>V</m> sebagai himpunan simpul dan <m>E</m> sebagai himpunan subhimpunan dua unsur dari <m>V</m>. </p>
+        </li>
+
+        <li>
+          <title>
+      Bertetangga</title>
+        <idx><h>graf</h><h>bertetangga</h>
+          </idx>
+        <idx><h>bertetangga</h><h>sisi</h>
+          </idx>
+        <idx><h>
+      bertetangga</h><h>simpul</h>
+          </idx>
+          <p> Dua simpul <term>bertetangga</term> jika keduanya
+      dihubungkan oleh sebuah sisi. Dua sisi <term>bertetangga</term> jika keduanya berbagi sebuah simpul. </p>
+        </li>
+
+        <li>
+          <title>Graf
+      bipartit</title>
+          <idx><h>graf</h><h>bipartit</h>
+          </idx>
+        <idx><h>graf bipartit</h>
+          </idx>
+          <p>
+            Graf yang simpul-simpulnya dapat dibagi menjadi dua himpunan saling lepas sedemikian sehingga
+      tidak ada sisi di antara dua simpul dalam himpunan yang sama.
+          </p>
+        </li>
+
+        <li>
+          <title>Graf bipartit
+      lengkap</title>
+          <idx>
+            <h>graf</h>
+            <h>bipartit lengkap</h>
+          </idx>
+
+          <idx><h>graf bipartit lengkap</h>
+          </idx>
+          <p>
+      Graf bipartit yang setiap simpul dalam himpunan pertama bertetangga dengan setiap simpul dalam
+      himpunan kedua.
+          </p>
+        </li>
+
+        <li>
+          <title>Graf
+      lengkap</title>
+        <idx><h>graf lengkap</h>
+          </idx>
+        <idx>
+          <h>graf</h>
+          <h>lengkap</h>
+          </idx>
+
+          <p>
+            Graf yang setiap pasangan simpulnya bertetangga.
+          </p>
+        </li>
+
+        <li>
+          <title>
+      Terhubung</title>
+              <idx><h>graf terhubung</h>
+          </idx>
+              <idx><h>graf</h><h>terhubung</h>
+          </idx>
+          <p> Suatu
+      graf disebut <term>terhubung</term> jika terdapat lintasan dari setiap simpul ke setiap simpul lainnya. </p>
+        </li>
+
+        <li>
+          <title>Bilangan
+      kromatik</title>
+          <idx><h>bilangan kromatik</h>
+          </idx>
+          <idx>
+            <h>graf</h>
+            <h>bilangan kromatik</h>
+          </idx>
+
+          <p>
+      Banyaknya warna minimum yang diperlukan dalam pewarnaan simpul yang tepat pada graf.
+          </p>
+        </li>
+
+        <li>
+          <title>
+      Siklus</title>
+        <idx><h>siklus</h>
+          </idx>
+        <idx>
+          <h>graf</h>
+          <h>siklus</h>
+          </idx>
+
+          <p>
+            Lintasan (lihat di bawah) yang berawal dan berakhir pada simpul yang sama, tetapi tidak memuat
+      simpul berulang lainnya.
+          </p>
+        </li>
+
+        <li>
+          <title>Derajat
+      simpul</title>
+          <idx><h>derajat simpul</h>
+          </idx>
+          <idx><h>derajat</h>
+          </idx>
+          <idx><h>graf</h><h>derajat</h>
+          </idx>
+          <p>
+      Banyaknya sisi yang bersisian dengan sebuah simpul.
+          </p>
+        </li>
+
+        <li>
+          <title>Jejak
+            Euler</title>
+          <idx><h>jejak Euler</h>
+          </idx>
+          <idx><h>graf</h><h>jejak Euler</h>
+          </idx>
+          <p>
+            Perjalanan yang menggunakan setiap sisi tepat satu kali.
+          </p>
+        </li>
+
+        <li>
+          <title>Sirkuit
+      Euler</title>
+        <idx><h>sirkuit Euler</h>
+          </idx>
+        <idx>
+          <h>graf</h>
+          <h>sirkuit Euler</h>
+          </idx>
+
+          <p>
+            Jejak Euler yang berawal dan berakhir pada simpul yang sama.
+          </p>
+        </li>
+
+        <li>
+          <title>
+      Multigraf</title>
+        <idx><h>multigraf</h>
+          </idx>
+        <idx><h>graf</h><h>multigraf</h>
+          </idx>
+          <p> Sebuah <term>
+      multigraf</term> serupa dengan graf, tetapi dapat memuat beberapa sisi di antara dua simpul serta
+      gelang satu sisi (yaitu sisi dari suatu simpul ke dirinya sendiri). </p>
+        </li>
+
+        <li>
+          <title>Lintasan</title>
+              <idx><h>
+      lintasan</h>
+          </idx>
+              <idx><h>siklus</h>
+          </idx>
+          <idx><h>graf</h><h>lintasan</h>
+          </idx>
+          <idx><h>graf</h><h>
+      siklus</h>
+          </idx>
+
+          <p> Sebuah <term>lintasan</term> adalah perjalanan yang tidak mengulangi simpul (atau sisi)
+      apa pun, kecuali mungkin simpul pertama dan terakhir. Jika suatu lintasan berawal dan berakhir pada simpul yang sama, lintasan itu disebut
+      <term>siklus</term>. </p>
+        </li>
+
+        <li>
+          <title>Planar</title>
+          <idx><h>graf planar</h>
+          </idx>
+          <idx><h>graf</h><h>planar</h>
+          </idx>
+          <p>
+      Graf yang dapat digambar (pada bidang) tanpa ada sisi yang berpotongan.
+          </p>
+        </li>
+
+        <li>
+          <title>
+      Subgraf</title>
+          <idx><h>subgraf</h>
+          </idx>
+          <idx><h>subgraf terinduksi</h>
+          </idx>
+          <idx><h>graf</h><h>
+      subgraf</h>
+          </idx>
+          <idx><h>graf</h><h>subgraf terinduksi</h>
+          </idx>
+          <p> Kita mengatakan bahwa <m>H</m> merupakan
+      <term>subgraf</term> dari <m>G</m> jika setiap simpul dan sisi <m>H</m> juga merupakan simpul atau sisi <m>G</m>.
+      Kita mengatakan <m>H</m> merupakan subgraf <term>terinduksi</term> dari <m>G</m> jika setiap simpul <m>H</m> merupakan simpul <m>G</m>
+      dan setiap pasangan simpul di <m>H</m> bertetangga di <m>H</m> jika dan hanya jika keduanya bertetangga di <m>G</m>
+      . </p>
+        </li>
+
+        <li>
+          <title>Pohon</title>
+        <idx><h>pohon</h>
+          </idx>
+        <idx><h>hutan</h>
+          </idx>
+        <idx><h>
+              daun</h>
+          </idx>
+        <idx><h>graf</h><h>pohon</h>
+          </idx>
+        <idx><h>graf</h><h>hutan</h>
+          </idx>
+        <idx><h>
+      graf</h><h>daun</h>
+          </idx>
+          <p> Graf terhubung tanpa siklus. (Jika kita menghilangkan
+      syarat bahwa graf harus terhubung, graf tersebut disebut <term>hutan</term>.) Simpul-simpul dalam
+      pohon yang berderajat 1 disebut <term>daun</term>. </p>
+        </li>
+
+        <li>
+          <title>Pewarnaan simpul</title>
+              <idx><h>pewarnaan
+      simpul</h>
+          </idx>
+              <idx><h>pewarnaan simpul yang tepat</h>
+          </idx>
+              <idx><h>graf</h><h>pewarnaan simpul</h>
+          </idx>
+          <p>
+      Pemberian warna kepada setiap simpul suatu graf. Pewarnaan simpul disebut <term>tepat</term>
+      jika simpul-simpul yang bertetangga selalu diberi warna berbeda. </p>
+        </li>
+
+        <li>
+          <title>Perjalanan</title>
+        <idx><h>perjalanan</h>
+          </idx>
+        <idx><h>
+      jejak</h>
+          </idx>
+        <idx><h>lintasan</h>
+          </idx>
+        <idx><h>graf</h><h>perjalanan</h>
+          </idx>
+        <idx><h>graf</h><h>
+      jejak</h>
+          </idx>
+        <idx><h>graf</h><h>lintasan</h>
+          </idx>
+          <p> Barisan simpul sedemikian sehingga
+      simpul-simpul yang berurutan (dalam barisan) bertetangga (dalam graf). Perjalanan yang tidak mengulangi sisi
+      disebut <term>jejak</term>, dan jejak yang tidak mengulangi simpul (kecuali mungkin
+      simpul pertama dan terakhir) disebut <term>lintasan</term>. </p>
+        </li>
+      </dl>
+    </p>
+  </paragraphs>
+
+
+  <!-- <example>
+    <statement>
+      <p>
+        Al, Bob, Cam, Dan,
+        and Euler are all members of the social networking website <em>Facebook</em>.
+        The site allows members to be <q>friends</q> with each other.
+        It turns out that Al and Cam are friends, as are Bob and Dan.
+        Euler is friends with everyone.
+        Represent this situation with a graph.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Each person will be represented by a vertex and each friendship will be represented by an edge.
+        That is, two vertices will be adjacent
+        (there will be an edge between them)
+        if and only if the people represented by those vertices are friends.
+        We get the following graph:
+      </p>
+
+
+
+        <image width="20%" xml:id="gt-facebook">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.7]
+              \draw(-1, 0) \vl{C} &mdash;&mdash; (0,1) \vb{E} &mdash;&mdash; (-1,2) \vl{A} &mdash;&mdash; (-1,0)(1,0) \vr{D} &mdash;&mdash; (0,1)  &mdash;&mdash; (1,2) \vr{B} &mdash;&mdash; (1,0);
+            \end{tikzpicture}
+          </latex-image>
+          <shortdescription>
+            A graph with 4 vertices forming a square and fifth vertex centered between them.  Vertices are labeled: A (top left), B (top right), C (bottom right), D (bottom left), and E (center).
+          </shortdescription>
+        </image>
+
+    </solution>
+  </example>
+
+  <example>
+    <idx><h>houses and utilities puzzle</h></idx>
+    <idx><h>puzzle</h><h>houses and utilities</h></idx>
+    <statement>
+      <p>
+        Each of three houses must be connected to each of three utilities.
+        Is it possible to do this without any of the utility lines crossing?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We will answer this question in <xref ref="sec_gt-planar"/>.
+        For now, notice how we would ask this question in the context of graph theory.
+        We are really asking whether it is possible to redraw the graph below without any edges crossing.
+        Think of the top row as the houses,
+        bottom row as the utilities.
+      </p>
+
+      <image width="20%" xml:id="gt-k33">
+
+        <latex-image>
+          \begin{tikzpicture}[yscale=.8]
+            \draw (-1,1) \v  &mdash;&mdash; (-1,0)\v   &mdash;&mdash; (0,1) \v  &mdash;&mdash; (0,0) \v  &mdash;&mdash; (1,1) \v  &mdash;&mdash; (1,0) \v  &mdash;&mdash; (0,1)  &mdash;&mdash; (-1,0)  &mdash;&mdash; (1,1) (1,0)  &mdash;&mdash; (-1,1)  &mdash;&mdash; (0,0);
+          \end{tikzpicture}
+        </latex-image>
+        <shortdescription>
+          A graph with six vertices arranged in two rows of three.  There are nine edges, connecting each dot in the top row to each dot in the bottom row.
+        </shortdescription>
+      </image>
+
+    </solution>
+  </example> -->
+</subsection>
+
+
+  <reading-questions xml:id="rqs-gt-intro">
+    <exercise label="rq-gt-intro-same">
+      <statement>
+        <p>
+          Adakah lebih dari satu graf dengan lima simpul dan enam sisi? Jelaskan apa sebenarnya arti pertanyaan ini
+          dan bagaimana Anda akan menjawabnya.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="ww-rq-gt-intro-edgecount">
+      <webwork>
+        <statement>
+          <p>
+            Jika suatu graf memiliki 10 simpul yang masing-masing berderajat 4, berapa banyak sisi yang dimilikinya?
+          </p>
+          <p component="interactive">
+            Banyaknya sisi: <var name="'20'" width="5"/>
+          </p>
+        </statement>
+      </webwork>
+    </exercise>
+
+    <exercise label="rq-gt-intro-q">
+      <statement>
+        <p> 
+          Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu lebih lanjut. 
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/gt-intro.ptx"/>
+  <xi:include href="exercises/gt-intro.ptx"/>
+</section>

@@ -1,0 +1,1289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_addtops-numbth">
+  <title>Pengantar Teori Bilangan</title>
+
+  <idx><h>teori bilangan</h></idx>
+  <introduction>
+    <p>
+      Kita telah menggunakan bilangan asli untuk menyelesaikan berbagai masalah.
+      Himpunan bilangan ini tepat digunakan dalam matematika diskret karena banyaknya benda yang kita tangani selalu berupa bilangan bulat.
+      Selama ini, bilangan asli menjadi alat bagi kita.
+      Sekarang, mari kita luangkan waktu sejenak untuk menelaah alat tersebut.
+      Penemuan matematis apa yang dapat kita peroleh <em>tentang</em> bilangan asli itu sendiri?
+    </p>
+
+    <p>
+      Inilah pertanyaan utama teori bilangan, cabang matematika yang luas, kuno, rumit, dan terutama, indah.
+      Dalam sejarahnya, teori bilangan dikenal sebagai Ratu Matematika dan sangat lekat dengan matematika <em>murni</em>: teori ini dipelajari demi teori itu sendiri, bukan sebagai sarana untuk memahami penerapan di dunia nyata.
+      Namun, keadaan ini telah berubah dalam beberapa tahun terakhir seiring ditemukannya berbagai penerapan teori bilangan.
+      Contoh yang mungkin paling dikenal ialah kriptografi RSA, salah satu metode untuk mengenkripsi data di internet.
+      Teori bilanganlah yang memungkinkan metode tersebut.
+    </p>
+
+    <p>
+      Pertanyaan seperti apa yang termasuk dalam ranah teori bilangan? Berikut sebuah contoh sebagai motivasi.
+      Ingat bahwa dalam pembahasan tentang induksi, kita pernah bertanya:
+    </p>
+
+    <blockquote>
+      <p>
+        Nilai ongkos kirim berapa saja yang dapat dibentuk secara tepat hanya dengan menggunakan perangko 5 sen dan 8 sen?
+      </p>
+    </blockquote>
+
+    <p>
+      Kita berhasil membuktikan bahwa <em>setiap</em> nilai ongkos kirim yang lebih besar dari 27 sen dapat dibentuk.
+      Anda mungkin bertanya-tanya apa yang terjadi jika nominal perangkonya diubah.
+      Bagaimana jika kita memiliki perangko 4 sen dan 9 sen? Apakah ada suatu nilai tertentu yang membuat semua nilai sesudahnya dapat dibentuk? Sekali lagi, kita dapat mengganti dua perangko 4 sen dengan satu perangko 9 sen, atau tiga perangko 9 sen dengan tujuh perangko 4 sen.
+      Dalam kedua kasus, kita dapat menambah nilai ongkos kirim sebesar satu sen.
+      Dengan menggunakan fakta ini sebagai kasus induktif, kita dapat membuktikan bahwa setiap nilai ongkos kirim yang lebih besar dari 23 sen dapat dibentuk.
+    </p>
+
+    <p>
+      Bagaimana jika kita memiliki perangko 2 sen dan 4 sen?
+      Kali ini kemungkinannya tampak kurang menjanjikan.
+      Jika kita mengambil sejumlah perangko 2 sen dan sejumlah perangko 4 sen, apa yang dapat dikatakan tentang jumlah nilainya? Mungkinkah jumlah itu ganjil? Tampaknya tidak.
+    </p>
+
+    <p>
+      <em>Mengapa</em> pasangan 5 dan 8 berhasil, pasangan 4 dan 9 berhasil, tetapi pasangan 2 dan 4 tidak? Sifat apa yang dimiliki bilangan-bilangan ini? Jika Anda diberi sepasang bilangan, dapatkah Anda langsung menentukan apakah pasangan itu akan berhasil? Kita akan menjawab pertanyaan-pertanyaan ini dan pertanyaan lainnya setelah terlebih dahulu menyelidiki beberapa sifat bilangan yang lebih sederhana.
+    </p>
+  </introduction>
+
+
+  <subsection>
+    <idx><h>relasi keterbagian</h></idx>
+    <title>Keterbagian</title>
+
+    <p>
+      Bilangan asli mudah dijumlahkan dan dikalikan.
+      Jika cakupan kita diperluas ke semua bilangan bulat, pengurangan juga menjadi mudah (kita memerlukan bilangan negatif agar dapat mengurangkan sembarang bilangan dari bilangan lain, bahkan bilangan yang lebih besar dari bilangan yang lebih kecil).
+      Pembagian merupakan operasi pertama yang menimbulkan tantangan.
+      Jika kita ingin memperluas himpunan bilangan agar setiap pembagian dapat dilakukan (mungkin dengan mengecualikan pembagian oleh 0), kita harus beralih ke bilangan rasional, yaitu himpunan semua bilangan yang dapat ditulis sebagai pecahan.
+      Langkah itu akan membawa kita terlalu jauh, jadi pilihan tersebut tidak akan kita ambil.
+    </p>
+
+    <p>
+      Bahkan, fakta bahwa tidak setiap bilangan habis dibagi oleh bilangan lain justru menguntungkan.
+      Fakta ini membantu kita memahami struktur bilangan asli dan membuka jalan menuju banyak pertanyaan serta penerapan yang menarik.
+    </p>
+
+    <p>
+      Untuk bilangan <m>a</m> dan <m>b \ne 0</m>, mungkin saja <m>a \div b</m> menghasilkan bilangan bulat.
+      Dalam hal ini, kita mengatakan bahwa <m>b</m> <em>membagi</em>
+      <idx><h>membagi</h></idx>
+      <m>a</m>; secara simbolis, kita menulis <m>b \mid a</m>. Jika ini berlaku, <m>b</m> adalah pembagi atau faktor dari <m>a</m>, sedangkan <m>a</m> adalah kelipatan dari <m>b</m>. Secara umum, <m>b \mid a</m> berarti <m>a = bk</m> untuk suatu bilangan bulat <m>k</m> (artinya, <m>a</m> merupakan suatu kelipatan dari <m>b</m>).
+    </p>
+
+    <assemblage>
+      <title>Relasi Keterbagian</title>
+
+      <p>
+        <idx><h>relasi keterbagian</h></idx>
+        <idx><h>membagi</h></idx>
+        Untuk bilangan bulat <m>m</m> dan <m>n</m>, kita mengatakan <q><m>m</m> membagi <m>n</m></q> dan menulis
+        <me>
+          m \mid n
+        </me>
+        apabila <m>n = mk \text{ untuk suatu } k\in\Z</m>.
+        Dengan demikian, pernyataan-pernyataan berikut memiliki arti yang sama:
+        <ol>
+          <li>
+            <m>m \mid n</m>.
+          </li>
+
+          <li>
+            <m>n = mk</m> untuk suatu bilangan bulat <m>k</m>.
+          </li>
+
+          <li>
+            <m>m</m> adalah faktor (atau pembagi) dari <m>n</m>.
+          </li>
+
+          <li>
+            <m>n</m> adalah kelipatan dari <m>m</m>.
+          </li>
+        </ol>
+      </p>
+    </assemblage>
+
+    <p>
+      Perhatikan bahwa <m>m \mid n</m> merupakan suatu pernyataan.
+      Pernyataan itu bernilai benar atau salah.
+      Sebaliknya, jika penyebutnya tak nol, <m>n \div m</m> atau <m>n/m</m> merupakan suatu bilangan.
+      Untuk pembagi tak nol, jika kita ingin menyatakan bahwa <m>n/m</m> bukan bilangan bulat, sehingga <m>m</m> tidak membagi <m>n</m>, kita dapat menulis <m>m \nmid n</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan apakah setiap pernyataan berikut benar atau salah.
+          <ol cols="3">
+            <li>
+              <m>4 \mid 20</m>
+            </li>
+
+            <li>
+              <m>20 \mid 4</m>
+            </li>
+
+            <li>
+              <m>0 \mid 5</m>
+            </li>
+
+            <li>
+              <m>5 \mid 0</m>
+            </li>
+
+            <li>
+              <m>7 \mid 7</m>
+            </li>
+
+            <li>
+              <m>1 \mid 37</m>
+            </li>
+
+            <li>
+              <m>-3 \mid 12</m>
+            </li>
+
+            <li>
+              <m>8 \mid 12</m>
+            </li>
+
+            <li>
+              <m>1642 \mid 136299</m>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Benar.
+                4 <q>termuat dalam</q> 20 sebanyak lima kali tanpa sisa.
+                Dengan kata lain, <m>20 \div 4 = 5</m>, yang merupakan bilangan bulat.
+                Kita juga dapat membenarkannya dengan mengatakan bahwa <m>20</m> merupakan kelipatan 4: <m>20 = 4\cdot 5</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah.
+                Meskipun 20 merupakan kelipatan 4, <m>4</m> bukan kelipatan 20.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah.
+                Tidak ada nilai bulat bagi peubah dalam persamaan <m>5 = 0\cdot k</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                Bahkan, <m>x \mid 0</m> benar untuk setiap <m>x</m>.
+                Alasannya, 0 merupakan kelipatan setiap bilangan: <m>0 = x\cdot 0</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                Bahkan, <m>x \mid x</m> benar untuk setiap <m>x</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                1 membagi setiap bilangan, termasuk 0.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                Bilangan negatif juga berlaku tanpa masalah dalam relasi keterbagian.
+                Di sini, <m>12 = -3 \cdot 4</m>.
+                Selain itu, <m>3 \mid -12</m> dan <m>-3 \mid -12</m> juga benar.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah.
+                Baik 8 maupun 12 habis dibagi 4, tetapi ini tidak berarti bahwa <m>12</m> habis dibagi <m>8</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah.
+                Lihat pembahasan berikut.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Contoh terakhir ini menimbulkan pertanyaan: Bagaimana kita dapat menentukan apakah <m>m \mid n</m>? Tentu saja, jika Anda memiliki kalkulator yang tepercaya, Anda dapat menggunakannya untuk menghitung <m>n \div m</m>.
+      Jika hasilnya bukan bilangan bulat, Anda tahu bahwa <m>m \nmid n</m>.
+      Namun, cara ini terasa sedikit curang: kita belum memiliki pembagian, jadi apakah kita patut menggunakan pembagian untuk memeriksa keterbagian?
+    </p>
+
+    <p>
+      Meskipun kita belum benar-benar tahu cara membagi, kita tahu cara mengalikan.
+      Kita dapat mencoba mengalikan <m>m</m> dengan bilangan-bilangan yang semakin besar hingga hasilnya mendekati <m>n</m>.
+      Seberapa dekat? Kita ingin memastikan bahwa jika <m>m</m> dikalikan dengan bilangan bulat berikutnya yang lebih besar, hasilnya akan melampaui <m>n</m>.
+    </p>
+
+    <p>
+      Sebagai contoh, mari gunakan cara ini untuk menentukan apakah <m>1642 \mid 136299</m>.
+      Mulailah dengan mencari kelipatan 1642:
+      <me>
+        1642 \cdot 2 = 3284 \qquad 1642 \cdot 3 = 4926 \qquad 1642\cdot 4 = 6568 \qquad \cdots
+      </me>.
+    </p>
+
+    <p>
+      Semua hasil ini masih jauh lebih kecil daripada 136299.
+      Kita dapat melompat sedikit lebih jauh:
+      <me>
+        1642 \cdot 50 = 82100 \qquad 1642 \cdot 80 = 131360 \qquad 1642 \cdot 85 = 139570
+      </me>.
+    </p>
+
+    <p>
+      Jadi, kita perlu memeriksa bilangan di antara 80 dan 85.
+      Cobalah 83:
+      <me>
+        1642 \cdot 83 = 136286
+      </me>.
+    </p>
+
+    <p>
+      Apakah ini hasil terbaik yang dapat kita peroleh? Seberapa jauh hasil ini dari 136299 yang kita inginkan? Dengan mengurangkan, kita memperoleh <m>136299 - 136286 = 13</m>.
+      Jadi, kita tahu bahwa pengali 84 tidak dapat digunakan karena hasilnya akan terlalu besar.
+      Dengan kata lain, kita telah menemukan bahwa
+      <me>
+        136299 = 83 \cdot 1642 + 13
+      </me>.
+    </p>
+
+    <p>
+      Karena <m>13 \lt 1642</m>, sekarang kita dapat memastikan bahwa <m>1642 \nmid 136299</m>.
+    </p>
+
+    <p>
+      <idx><h>pembagian dengan sisa</h><see>algoritma pembagian</see></idx>
+      <idx><h>algoritma pembagian</h></idx>
+      Ternyata, proses yang kita lakukan di atas dapat diulangi untuk sembarang pasangan bilangan bulat dengan komponen kedua tidak nol.
+      Dalam keadaan itu, kita selalu dapat menuliskan bilangan <m>a</m> sebagai suatu kelipatan bilangan <m>b</m> ditambah suatu sisa.
+      Kita mengetahui hal ini karena sejak sekolah dasar kita telah mengenal <term>pembagian dengan sisa</term>.
+      Cara di atas hanya menyatakannya dengan menggunakan perkalian.
+      Karena sisa dapat ditemukan melalui suatu prosedur, fakta ini biasanya disebut <term>algoritma pembagian</term>:
+    </p>
+
+    <assemblage>
+      <title>Algoritma Pembagian</title>
+
+      <p>
+        <idx><h>algoritma pembagian</h></idx>
+        Untuk sembarang bilangan bulat <m>a</m> dan <m>b \ne 0</m>, terdapat bilangan bulat <m>q,r</m> yang unik sedemikian sehingga
+        <me>
+          a = qb + r
+        </me>
+        dengan <m>r</m> memenuhi <m>0 \le r \lt  |b|</m>.
+      </p>
+    </assemblage>
+
+    <p>
+      Gagasannya adalah bahwa kita selalu dapat mengambil kelipatan <m>b</m> yang sesuai agar sisa <m>r</m> sekecil mungkin.
+      Kita juga mengizinkan kemungkinan <m>r = 0</m>; dalam hal ini, berlaku <m>b \mid a</m>.
+    </p>
+  </subsection>
+
+
+  <subsection>
+    <title>Kelas Sisa</title>
+
+    <idx><h>kelas sisa</h></idx>
+    <idx><h>kelas residu</h><see>kelas sisa</see></idx>
+    <p>
+      Algoritma pembagian menyatakan bahwa hanya ada <m>|b|</m> kemungkinan sisa ketika membagi dengan <m>b \ne 0</m>.
+      Jika pembagi tak nol ini ditetapkan, kita dapat mengelompokkan bilangan bulat berdasarkan sisanya.
+      Setiap kelompok disebut <term>kelas sisa modulo <m>b</m></term> (atau kadang-kadang <term>kelas residu</term>).
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Deskripsikan kelas-kelas sisa modulo <m>5</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita ingin mengelompokkan bilangan berdasarkan sisa pembagiannya oleh <m>5</m>.
+          Berdasarkan algoritma pembagian, kita tahu bahwa akan ada tepat 5 kelas sisa karena hanya ada 5 kemungkinan nilai <m>r</m> (<m>0 \le r \lt 5</m>).
+        </p>
+
+        <p>
+          Mula-mula, perhatikan <m>r = 0</m>.
+          Di sini, kita mencari semua bilangan yang habis dibagi <m>5</m> karena <m>a = 5q+0</m>.
+          Dengan kata lain, kita mencari kelipatan 5.
+          Kita memperoleh himpunan tak berhingga
+          <me>
+            \{\ldots, -15, -10, -5, 0, 5, 10, 15, 20, \ldots\}
+          </me>.
+        </p>
+
+        <p>
+          Perhatikan bahwa kita juga menyertakan bilangan bulat negatif.
+        </p>
+
+        <p>
+          Selanjutnya, perhatikan <m>r = 1</m>.
+          Bilangan bulat apa yang bersisa 1 ketika dibagi 5? Jelas bahwa 1, 6, dan 11 memenuhi.
+          Bagaimana dengan bilangan negatif? Di sini kita harus berhati-hati: <m>-6</m> TIDAK bersisa 1.
+          Kita dapat menulis <m>-6 = -2\cdot 5 + 4</m> atau <m>-6 = -1 \cdot 5 - 1</m>, tetapi hanya salah satunya yang merupakan penerapan algoritma pembagian yang <q>benar</q>, yaitu <m>r = 4</m>, karena <m>r</m> harus tak negatif.
+          Jadi, untuk memperoleh <m>r = 1</m>, kita justru memiliki <m>-4</m>, <m>-9</m>, dan seterusnya.
+          Dengan demikian, kita memperoleh kelas sisa
+          <me>
+            \{\ldots, -14, -9, -4, 1, 6, 11, 16, 21, \ldots\}
+          </me>.
+        </p>
+
+        <p>
+          Masih ada tiga kelas lagi.
+          Kelas-kelas sisa untuk <m>2</m>, <m>3</m>, dan <m>4</m> berturut-turut adalah
+          <me>
+            \{\ldots, -13, -8, -3, 2, 7, 12, 17, 22,\ldots\}
+          </me>
+          <me>
+            \{\ldots, -12, -7, -2, 3, 8, 13, 18, 23, \ldots\}
+          </me>
+          <me>
+            \{\ldots, -11, -6, -1, 4, 9, 14, 19, 24, \ldots\}
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      <idx><h>partisi</h></idx>
+      <idx><h>relasi ekuivalensi</h></idx>
+      Perhatikan bahwa dalam contoh di atas, <em>setiap</em> bilangan bulat berada tepat dalam satu kelas sisa.
+      Secara teknis, kita mengatakan bahwa kelas-kelas sisa modulo <m>b</m> membentuk <term>partisi</term> dari himpunan bilangan bulat.<fn> Kita dapat mengembangkan teori matematis tentang partisi, membuktikan pernyataan mengenai semua partisi secara umum, lalu menerapkan hasil tersebut pada kasus yang sedang kita bahas.
+      </fn> Fakta terpenting tentang partisi ialah bahwa suatu <term>relasi ekuivalensi</term> dapat didefinisikan dari sebuah partisi: relasi ini menghubungkan pasangan-pasangan bilangan dan berperilaku seperti relasi <q>sama dengan</q> dalam semua hal yang penting.<fn> Sekali lagi, terdapat teori matematis tentang relasi ekuivalensi yang berlaku pada jauh lebih banyak kasus daripada yang kita bahas di sini. Lihat <xref ref="subsec_equivalence-relations"/>.
+      </fn>
+    </p>
+
+    <p>
+      Terlepas dari semua istilah teknis yang menarik tadi, gagasannya sebenarnya sangat sederhana.
+      Jika dua bilangan berada dalam kelas sisa yang sama, keduanya dapat dianggap sama dalam arti tertentu.
+      Artinya, keduanya sama <em>jika ditinjau dari pembagian oleh <m>b</m></em>.
+      Pada kasus <m>b = 5</m> di atas, bilangan <m>8</m> dan <m>23</m> memang bukan bilangan yang sama, tetapi keduanya sama jika ditinjau dari pembagian oleh 5 karena sama-sama bersisa <m>3</m>.
+    </p>
+
+    <p>
+      Pembagi yang digunakan sangat menentukan: <m>8</m> dan <m>23</m> sama jika ditinjau dari pembagian oleh <m>5</m>, tetapi tidak sama jika ditinjau dari pembagian oleh <m>7</m>, karena <m>8</m> bersisa 1 ketika dibagi 7, sedangkan 23 bersisa 2.
+    </p>
+
+    <p>
+      Dengan mempertimbangkan semua hal ini, mari kita perkenalkan suatu notasi.
+      Kita ingin mengatakan bahwa <m>8</m> dan 23 pada dasarnya sama, meskipun keduanya tidak sama.
+      Menulis <m>8 = 23</m> tentu keliru.
+      Sebagai gantinya, kita menulis <m>8 \equiv 23</m>.
+      Namun, pernyataan ini tidak selalu benar.
+      Pernyataan itu berlaku jika kita sedang mempertimbangkan pembagian oleh 5, sehingga pembagi tersebut perlu dicantumkan dalam notasi.
+      Jadi, yang sebenarnya kita tulis adalah
+      <me>
+        8 \equiv 23 \pmod{5}
+      </me>
+      yang dibaca, <q>8 kongruen dengan 23 modulo 5</q> (atau cukup <q>mod 5</q>).
+      <idx><h>mod</h></idx>
+      Tentu saja, kita kemudian dapat mengamati bahwa
+      <me>
+        8 \not\equiv 23 \pmod{7}
+      </me>.
+    </p>
+
+    <assemblage>
+      <title>Kongruensi Modulo <m>n</m></title>
+
+      <idx><h>kongruensi</h></idx>
+      <idx><h>modulo <m>n</m></h></idx>
+      <p>
+        Untuk modulus positif, kita mengatakan bahwa <term><m>a</m> kongruen dengan <m>b</m> modulo <m>n</m></term>, dan menulis
+        <me>
+          a \equiv b \pmod{n}
+        </me>
+        apabila <m>a</m> dan <m>b</m> memiliki sisa yang sama ketika dibagi <m>n</m>.
+        Dengan kata lain, apabila <m>a</m> dan <m>b</m> berada dalam kelas sisa yang sama modulo <m>n</m>.
+      </p>
+    </assemblage>
+
+    <p>
+      Banyak buku mendefinisikan kongruensi modulo <m>n</m> dengan cara yang sedikit berbeda.
+      Buku-buku tersebut menyatakan bahwa <m>a \equiv b \pmod{n}</m> jika dan hanya jika <m>n \mid a-b</m>.
+      Dengan kata lain, dua bilangan kongruen modulo <m>n</m> jika selisihnya merupakan kelipatan <m>n</m>.
+      Jadi, definisi mana yang benar? Ternyata tidak menjadi soal karena keduanya ekuivalen.
+    </p>
+
+    <p>
+      Untuk mengetahui alasannya, perhatikan dua bilangan <m>a</m> dan <m>b</m> yang kongruen modulo <m>n</m>.
+      Maka <m>a</m> dan <m>b</m> memiliki sisa yang sama ketika dibagi <m>n</m>.
+      Kita peroleh
+      <me>
+        a = q_1 n + r \qquad\qquad b = q_2 n + r
+      </me>.
+    </p>
+
+    <p>
+      Di sini, kedua <m>r</m> tersebut benar-benar sama.
+      Perhatikan hasil yang diperoleh ketika kita mengambil selisih <m>a</m> dan <m>b</m>:
+      <me>
+        a-b = q_1n + r - (q_2n + r) = q_1n - q_2 n = (q_1-q_2)n
+      </me>.
+    </p>
+
+    <p>
+      Jadi, <m>a-b</m> merupakan kelipatan <m>n</m>, atau secara ekuivalen, <m>n \mid a-b</m>.
+    </p>
+
+    <p>
+      Sebaliknya, jika mula-mula kita mengasumsikan <m>n \mid a-b</m>, sehingga <m>a-b = kn</m>, perhatikan apa yang terjadi jika setiap suku dibagi <m>n</m>.
+      Pembagian <m>a</m> oleh <m>n</m> akan menyisakan suatu nilai, demikian pula pembagian <m>b</m> oleh <m>n</m>.
+      Akan tetapi, pembagian <m>kn</m> oleh <m>n</m> akan bersisa 0.
+      Selisih kedua sisa itu harus merupakan kelipatan modulus, sedangkan nilai mutlaknya lebih kecil daripada modulus.
+      Satu-satunya kemungkinan adalah selisih 0; artinya, kedua sisa tersebut sama.
+    </p>
+
+    <p>
+      Dengan demikian, kita memperoleh:
+    </p>
+
+    <assemblage>
+      <title>Kongruensi dan Keterbagian</title>
+
+      <idx><h>kongruensi</h><h>keterbagian</h></idx>
+      <idx><h>keterbagian</h></idx>
+      <p>
+        Untuk sembarang bilangan bulat <m>a</m> dan <m>b</m>, serta bilangan bulat positif <m>n</m>, berlaku
+        <me>
+          a \equiv b \pmod{n} \qquad \text{ jika dan hanya jika }  \qquad n \mid (a-b)
+        </me>.
+      </p>
+    </assemblage>
+
+    <p>
+      Beralih antara kongruensi dan persamaan biasa juga akan berguna.
+      Fakta di atas membantu kita melakukannya.
+      Kita tahu bahwa <m>a \equiv b \pmod{n}</m> jika dan hanya jika <m>n \mid a-b</m>, yang pada gilirannya berlaku jika dan hanya jika <m>a-b = kn</m> untuk suatu bilangan bulat <m>k</m>.
+      Dengan menyusun ulang persamaan itu, kita memperoleh <m>a = b + kn</m>.
+      Dengan kata lain, jika <m>a</m> dan <m>b</m> kongruen modulo <m>n</m>, maka <m>a</m> sama dengan <m>b</m> ditambah suatu kelipatan <m>n</m>.
+      Hal ini sesuai dengan pengamatan sebelumnya bahwa semua bilangan dalam suatu kelas sisa tertentu mempunyai selisih yang sama terhadap kelipatan-kelipatan <m>n</m>.
+    </p>
+
+    <assemblage>
+      <title>Kongruensi dan Kesamaan</title>
+
+      <idx><h>kongruensi</h><h>kesamaan</h></idx>
+      <p>
+        Untuk sembarang bilangan bulat <m>a</m> dan <m>b</m>, serta bilangan bulat positif <m>n</m>, berlaku
+        <me>
+          a \equiv b \pmod{n} \qquad \text{ jika dan hanya jika }  \qquad a = b + kn \mbox{ untuk suatu bilangan bulat } k
+        </me>.
+      </p>
+    </assemblage>
+  </subsection>
+
+
+  <subsection>
+    <title>Sifat-Sifat Kongruensi</title>
+
+    <p>
+      Sebelumnya kita mengatakan bahwa, dalam banyak hal penting, kongruensi modulo <m>n</m> berperilaku sama seperti kesamaan.
+      Secara khusus, kita dapat membuktikan bahwa kongruensi modulo <m>n</m> merupakan <term>relasi ekuivalensi</term>, yang mengharuskan kita memeriksa tiga fakta berikut:
+    </p>
+
+    <assemblage>
+      <title>Kongruensi Modulo <m>n</m> Merupakan Relasi Ekuivalensi</title>
+
+      <idx><h>kongruensi</h><h>relasi ekuivalensi</h></idx>
+      <idx><h>relasi ekuivalensi</h></idx>
+      <p>
+        Untuk sembarang bilangan bulat <m>a</m>, <m>b</m>, dan <m>c</m>, serta sembarang bilangan bulat positif <m>n</m>, pernyataan berikut berlaku:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <m>a \equiv a \pmod{n}</m>.
+          </li>
+
+          <li>
+            <p>
+              Jika <m>a \equiv b \pmod{n}</m>, maka <m>b \equiv a \pmod{n}</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika <m>a \equiv b \pmod{n}</m> dan <m>b \equiv c \pmod{n}</m>, maka <m>a \equiv c \pmod{n}</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Dengan kata lain, kongruensi modulo <m>n</m> bersifat refleksif, simetris, dan transitif, sehingga merupakan relasi ekuivalensi.
+      </p>
+    </assemblage>
+
+    <p>
+      Luangkan waktu sejenak untuk meyakinkan diri bahwa setiap sifat di atas memang berlaku bagi kongruensi.
+      Cobalah menjelaskan masing-masing sifat dengan menggunakan definisi berdasarkan sisa maupun definisi berdasarkan keterbagian.
+    </p>
+
+    <p>
+      Selanjutnya, perhatikan perilaku kongruensi ketika kita melakukan aritmetika dasar.
+      Kita sudah tahu bahwa jika dua bilangan yang kongruen dikurangkan, hasilnya akan kongruen dengan 0 (yakni merupakan kelipatan <m>n</m>).
+      Bagaimana jika suatu bilangan yang kongruen dengan 1 dijumlahkan dengan bilangan yang kongruen dengan 2? Apakah hasilnya akan kongruen dengan 3?
+    </p>
+
+    <assemblage>
+      <title>Kongruensi dan Aritmetika</title>
+
+      <idx><h>kongruensi</h><h>aritmetika</h></idx>
+      <p>
+        <idx><h>aritmetika modular</h></idx>
+        Misalkan <m>a \equiv b \pmod{n}</m> dan <m>c \equiv d \pmod{n}</m>.
+        Maka pernyataan berikut berlaku:
+      </p>
+
+      <p>
+        <ol>
+          <li>
+            <m>a+c \equiv b+d \pmod{n}</m>.
+          </li>
+
+          <li>
+            <m>a-c \equiv b-d \pmod{n}</m>.
+          </li>
+
+          <li>
+            <m>ac \equiv bd \pmod{n}</m>.
+          </li>
+        </ol>
+      </p>
+    </assemblage>
+
+    <p>
+      Fakta-fakta di atas mungkin tampak ditulis dengan cara yang agak janggal, tetapi gagasannya sederhana.
+      Jika kita memiliki kongruensi yang benar lalu menambahkan hal yang sama pada kedua ruas, hasilnya tetap merupakan kongruensi yang benar.
+      Ini terdengar seolah-olah kita menyatakan:
+    </p>
+
+    <blockquote>
+      <p>
+        Jika <m>a \equiv b \pmod{n}</m>, maka <m>a+c \equiv b+c \pmod{n}</m>.
+      </p>
+    </blockquote>
+
+    <p>
+      Tentu saja pernyataan ini juga benar; ini merupakan kasus khusus ketika <m>c = d</m>.
+      Namun, hasil yang kita miliki berlaku secara lebih umum.
+      Anggaplah kongruensi berarti <q>pada dasarnya sama.</q> Jika kita memiliki dua bilangan yang pada dasarnya sama, lalu menambahkan sesuatu yang juga pada dasarnya sama pada kedua ruas, hasilnya akan tetap pada dasarnya sama.
+    </p>
+
+    <p>
+      Hal ini tampak masuk akal.
+      Namun, apakah benar demikian? Mari kita buktikan fakta pertama:
+    </p>
+
+
+    <proof>
+      <p>
+        Misalkan <m>a \equiv b \pmod{n}</m> dan <m>c \equiv d \pmod{n}</m>.
+        Ini berarti <m>a = b + kn</m> dan <m>c = d + jn</m> untuk bilangan bulat <m>k</m> dan <m>j</m>.
+        Jumlahkan kedua persamaan ini:
+        <me>
+          a+c = b+d + kn + jn
+        </me>.
+      </p>
+
+      <p>
+        Namun, <m>kn + jn = (k+j)n</m>, yang merupakan kelipatan <m>n</m>.
+        Jadi, <m>a+c = b+d + (j+k)n</m>, atau dengan kata lain, <m>a+c \equiv b+d \pmod{n}</m>.
+      </p>
+    </proof>
+
+    <p>
+      Dua fakta lainnya dapat dibuktikan dengan cara serupa.
+      <!-- \todo{put as exercise?} -->
+    </p>
+
+    <p>
+      Salah satu akibat penting dari fakta-fakta mengenai kongruensi ini ialah bahwa pada dasarnya kita dapat mengganti sembarang bilangan dalam suatu kongruensi dengan bilangan lain yang kongruen dengannya.
+      Berikut beberapa contoh untuk melihat bagaimana (dan mengapa) hal itu berlaku:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan sisa pembagian <m>3491</m> oleh <m>9</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita dapat menggunakan pembagian bersusun, tetapi ada cara lain.
+          Kita ingin menemukan <m>x</m> sedemikian sehingga <m>x \equiv 3491 \pmod{9}</m>.
+          Sekarang, <m>3491 = 3000 + 400 + 90 + 1</m>.
+          Tentu saja, <m>90 \equiv 0 \pmod 9</m>, sehingga kita dapat mengganti 90 dalam penjumlahan itu dengan 0.
+          Mengapa hal ini dibenarkan? Sebenarnya, kita mengurangkan sesuatu yang <q>sama</q> dari kedua ruas:
+          <me>
+            \begin{aligned}x \amp  \equiv 3000 + 400 + 90 + 1 \pmod 9 \\ - ~~ 0 \amp  \equiv 90 \pmod 9 \\ x \amp  \equiv 3000 + 400 + 0 + 1\pmod 9.
+            \end{aligned}
+          </me>
+        </p>
+
+        <p>
+          Selanjutnya, perhatikan bahwa <m>400 = 4 \cdot 100</m> dan <m>100 \equiv 1 \pmod 9</m> (karena <m>9 \mid 99</m>).
+          Jadi, kita dapat mengganti 400 hanya dengan 4.
+          Sekali lagi, kita menggunakan pernyataan bahwa unsur-unsur yang kongruen dapat saling menggantikan, tetapi sebenarnya kita menggunakan sifat 3 dalam aritmetika kongruensi: kita tahu bahwa <m>100 \equiv 1 \pmod{9}</m>, sehingga dengan mengalikan kedua ruas dengan <m>4</m>, kita memperoleh <m>400 \equiv 4 \pmod 9</m>.
+        </p>
+
+        <p>
+          Dengan cara serupa, kita dapat mengganti 3000 dengan 3 karena <m>1000 = 1 + 999 \equiv 1 \pmod 9</m>.
+          Dengan demikian, kongruensi semula menjadi
+          <me>
+            x \equiv 3 + 4 + 0 + 1 \pmod 9
+          </me>
+          <me>
+            x \equiv 8 \pmod 9
+          </me>.
+          Jadi, pembagian <m>3491</m> oleh 9 bersisa 8.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Contoh di atas semestinya meyakinkan Anda bahwa uji keterbagian oleh 9 yang terkenal memang benar: jumlah digit suatu bilangan bulat tak negatif dalam representasi desimal habis dibagi 9 jika dan hanya jika bilangan semula habis dibagi 9.
+      Bahkan, sekarang kita mengetahui sesuatu yang lebih kuat: setiap bilangan bulat tak negatif kongruen dengan jumlah digit desimalnya modulo 9.<fn> Hal ini juga berlaku untuk 3, tetapi tentu tidak berlaku untuk sembarang modulus secara umum.
+      </fn>
+    </p>
+
+    <p>
+      Mari kita coba contoh lain.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan sisa pembagian <m>3^{123}</m> oleh 7.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Tentu saja, kita menggunakan kongruensi karena ingin mencari <m>x</m> tak negatif terkecil sedemikian sehingga <m>x \equiv 3^{123} \pmod 7</m>.
+          Mula-mula, tuliskan <m>3^{123} = (3^3)^{41}</m>.
+          Kita peroleh:
+          <me>
+            3^{123} = 27^{41} \equiv 6^{41} \pmod 7
+          </me>,
+          karena <m>27 \equiv 6 \pmod 7</m>.
+          Perhatikan pula bahwa <m>6^2 = 36</m> kongruen dengan 1 modulo 7.
+          Dengan demikian, kita dapat menyederhanakannya lebih lanjut:
+          <me>
+            6^{41} = 6\cdot (6^2)^{20} \equiv 6 \cdot 1^{20} \pmod 7
+          </me>.
+        </p>
+
+        <p>
+          Namun, <m>1^{20} = 1</m>, sehingga kita selesai:
+          <me>
+            3^{123} \equiv 6 \pmod 7
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Dalam contoh di atas, kita menggunakan fakta bahwa untuk setiap eksponen bilangan bulat tak negatif, jika <m>a \equiv b \pmod n</m>, maka <m>a^p \equiv b^p \pmod n</m>.
+      Ini hanyalah penerapan sifat 3 secara berulang.
+    </p>
+
+    <p>
+      Sejauh ini, kita telah melihat cara menjumlahkan, mengurangkan, dan mengalikan dalam kongruensi.
+      Bagaimana dengan pembagian? Ada alasan mengapa kita menunda pembahasannya.
+      Ternyata, kita tidak dapat begitu saja melakukan pembagian.
+      Dengan kata lain, meskipun <m>ad \equiv bd \pmod n</m>, kita belum tentu memiliki <m>a \equiv b \pmod n</m>.
+      Sebagai contoh, perhatikan
+      <me>
+        18 \equiv 42 \pmod 8
+      </me>.
+    </p>
+
+    <p>
+      Kongruensi ini benar.
+      Sekarang, <m>18</m> dan <m>42</m> sama-sama habis dibagi 6.
+      Namun,
+      <me>
+        3 \not\equiv 7 \pmod 8
+      </me>.
+    </p>
+
+    <p>
+      Meskipun pembagian tadi tidak berlaku, perhatikan bahwa <m>3 \equiv 7 \pmod 4</m>.
+      Kita tidak dapat membagi <m>8</m> dengan 6, tetapi kita dapat membagi 8 dengan faktor persekutuan terbesar dari <m>8</m> dan <m>6</m>.
+      Apakah hal ini selalu berlaku?
+    </p>
+
+    <p>
+      Misalkan <m>ad \equiv bd \pmod n</m>.
+      Dengan kata lain, kita memiliki <m>ad = bd + kn</m> untuk suatu bilangan bulat <m>k</m>.
+      Tentu saja, <m>ad</m> habis dibagi <m>d</m>, demikian pula <m>bd</m>.
+      Jadi, <m>kn</m> juga harus habis dibagi <m>d</m>.
+      Jika <m>n</m> dan <m>d</m> tidak memiliki faktor persekutuan selain 1, kita harus memiliki <m>d \mid k</m>.
+      Namun, secara umum, jika kita mencoba membagi <m>kn</m> dengan <m>d</m>, kita tidak tahu apakah hasilnya akan berupa kelipatan bulat dari <m>n</m>.
+      Sebagian faktor dari <m>n</m> mungkin ikut terbagi.
+      Agar aman, mari kita bagi <m>n</m> sebanyak mungkin.
+      Ambil faktor terbesar yang dimiliki bersama oleh <m>d</m> dan <m>n</m>, lalu coret faktor tersebut dari <m>n</m>.
+      Faktor-faktor <m>d</m> yang tersisa akan berasal dari <m>k</m>, sehingga tidak ada masalah.
+    </p>
+
+    <p>
+      Faktor terbesar yang dimiliki bersama oleh <m>d</m> dan <m>n</m> disebut <m>\gcd(d,n)</m>, yaitu <em>faktor persekutuan terbesar (FPB)</em>.
+      <idx><h>gcd</h><see>faktor persekutuan terbesar</see></idx>
+      <idx><h>faktor persekutuan terbesar</h></idx>
+      Dalam contoh di atas, <m>\gcd(6,8) = 2</m> karena faktor terbesar yang dimiliki bersama oleh 6 dan 8 adalah 2.
+    </p>
+
+    <assemblage>
+      <title>Kongruensi dan Pembagian</title>
+
+      <idx><h>kongruensi</h><h>pembagian</h></idx>
+      <p>
+        Misalkan keempat peubah dalam kongruensi berikut berupa bilangan bulat dan modulusnya positif: <m>ad \equiv bd \pmod n</m>.
+        Maka <m>a \equiv b \pmod{\frac{n}{\gcd(d,n)}}</m>.
+      </p>
+
+      <p>
+        Jika <m>d</m> dan <m>n</m> tidak memiliki faktor persekutuan selain 1, maka <m>\gcd(d,n) = 1</m>, sehingga <m>a \equiv b \pmod n</m>.
+      </p>
+    </assemblage>
+
+    <example>
+      <statement>
+        <p>
+          Sederhanakan kongruensi berikut dengan menggunakan pembagian: (a) <m>24 \equiv 39 \pmod 5</m> dan (b) <m>24 \equiv 39 \pmod{15}</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          (a) <m>24</m> dan <m>39</m> sama-sama habis dibagi <m>3</m>, sedangkan <m>3</m> dan <m>5</m> tidak memiliki faktor persekutuan selain 1, sehingga kita memperoleh
+          <me>
+            8 \equiv 13 \pmod 5
+          </me>.
+        </p>
+
+        <p>
+          (b) Sekali lagi, kita dapat membagi dengan 3.
+          Namun, jika pembagian dilakukan begitu saja, kita memperoleh <m>8 \equiv 13 \pmod{15}</m>, yang tidak lagi benar.
+          Sebagai gantinya, kita juga harus membagi modulus 15 dengan faktor persekutuan terbesar dari <m>3</m> dan <m>15</m>, yaitu <m>3</m>.
+          Kita kembali memperoleh
+          <me>
+            8 \equiv 13 \pmod 5
+          </me>.
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+
+  <subsection>
+    <title>Menyelesaikan Kongruensi</title>
+
+    <idx><h>kongruensi</h><h>penyelesaian</h></idx>
+    <!-- \todo[inline]{This would be a good place for an activity.} -->
+    <p>
+      Setelah memiliki beberapa aturan aljabar yang mengatur relasi kongruensi, kita dapat mencoba mencari nilai peubah yang tidak diketahui dalam suatu kongruensi.
+      Sebagai contoh, adakah nilai <m>x</m> yang memenuhi
+      <me>
+        3x + 2 \equiv 4 \pmod{5}
+      </me>,
+      dan jika ada, berapakah nilainya?
+    </p>
+
+    <p>
+      Dalam contoh ini, karena modulusnya kecil, kita dapat mencoba setiap nilai <m>x</m> yang mungkin.
+      Sebenarnya hanya ada 5 nilai yang perlu dipertimbangkan karena setiap bilangan bulat yang memenuhi kongruensi dapat diganti dengan bilangan bulat lain yang kongruen dengannya modulo 5.
+      Di sini, ketika <m>x = 4</m>, kita memperoleh <m>3x + 2 = 14</m>, yang memang kongruen dengan 4 modulo 5.
+      Ini berarti bahwa <m>x = 9</m>, <m>x = 14</m>, <m>x = 19</m>, dan seterusnya juga merupakan solusi karena, sebagaimana kita lihat di atas, mengganti suatu bilangan dalam kongruensi dengan bilangan yang kongruen tidak mengubah nilai kebenaran kongruensi tersebut.
+    </p>
+
+    <p>
+      Jadi, dalam contoh ini, cukup hitung <m>3x + 2</m> untuk nilai-nilai <m>x \in \{0,1,2,3,4\}</m>.
+      Hasilnya berturut-turut adalah 2, 5, 8, 11, dan 14; hanya 14 yang kongruen dengan 4.
+    </p>
+
+    <p>
+      Mari kita lihat pula cara menyelesaikannya menggunakan aturan aljabar kongruensi.
+      Jika modulusnya lebih besar, pendekatan ini jauh lebih sederhana daripada cara coba-coba.
+      Pertama, kita tahu bahwa 2 dapat dikurangkan dari kedua ruas:
+      <me>
+        3x \equiv 2 \pmod{5}
+      </me>.
+    </p>
+
+    <p>
+      Kemudian, untuk membagi kedua ruas dengan 3, mula-mula kita tambahkan 0 pada kedua ruas.
+      Tentu saja, pada ruas kanan kita ingin menuliskan 0 tersebut sebagai 10 (ya, <m>10</m> memang setara dengan 0 karena keduanya kongruen modulo 5).
+      Ini menghasilkan
+      <me>
+        3x \equiv 12 \pmod{5}
+      </me>.
+    </p>
+
+    <p>
+      Sekarang, bagi kedua ruas dengan 3.
+      Karena <m>\gcd(3,5) = 1</m>, kita tidak perlu mengubah modulus:
+      <me>
+        x \equiv 4 \pmod{5}
+      </me>.
+    </p>
+
+    <p>
+      Perhatikan bahwa hasil ini sebenarnya memberikan <em>solusi umum</em>: bukan hanya <m>x = 4</m>, melainkan <m>x</m> dapat berupa sembarang bilangan yang kongruen dengan 4.
+      Kita dapat membiarkannya dalam bentuk ini, atau menulis <q><m>x = 4 + 5k</m> untuk sembarang bilangan bulat <m>k</m>.</q>
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Selesaikan kongruensi berikut untuk <m>x</m>.
+        </p>
+
+        <p>
+          <ol>
+            <li>
+              <m>7x \equiv 12 \pmod{13}</m>.
+            </li>
+
+            <li>
+              <m>84x - 38 \equiv 79 \pmod{15}</m>.
+            </li>
+
+            <li>
+              <m>20x \equiv 23 \pmod{14}</m>.
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Di sini, kita hanya perlu membagi kedua ruas dengan 7.
+                Tambahkan 13 berulang kali pada ruas kanan sampai kita memperoleh kelipatan 7 (menambahkan 13 sama dengan menambahkan 0, sehingga langkah ini sah).
+                Kita memperoleh <m>25</m>, <m>38</m>, <m>51</m>, <m>64</m>, <m>77</m> <ndash/> berhasil.
+                Jadi, kita memiliki:
+                <me>
+                  \begin{aligned}7x \amp  \equiv 12 \pmod{13} \\ 7x \amp  \equiv 77 \pmod{13} \\ x \amp  \equiv 11 \pmod{13}.
+                  \end{aligned}
+                </me>
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Di sini, karena terdapat bilangan yang lebih besar daripada modulus, kita dapat mereduksinya sebelum menerapkan operasi aljabar apa pun.
+                Kita memiliki <m>84 \equiv 9 \pmod{15}</m>, <m>38 \equiv 8 \pmod{15}</m>, dan <m>79 \equiv 4 \pmod{15}</m>.
+                Dengan demikian,
+                <me>
+                  \begin{aligned}84x - 38 \amp  \equiv 79 \pmod{15} \\ 9x - 8 \amp  \equiv 4 \pmod{15} \\ 9x \amp  \equiv 12 \pmod{15} \\ 9x \amp  \equiv 72 \pmod{15}.
+                  \end{aligned}
+                </me>
+                Kita memperoleh 72 dengan menambahkan <m>0 \equiv 60 \pmod{15}</m> pada kedua ruas kongruensi.
+                Sekarang, bagi kedua ruas dengan 9.
+                Namun, karena <m>\gcd(9, 15) = 3</m>, modulusnya juga harus dibagi 3:
+                <me>
+                  x \equiv 8 \pmod 5
+                </me>.
+                Jadi, solusinya adalah nilai-nilai yang kongruen dengan 8, atau secara ekuivalen dengan 3, modulo 5.
+                Ini berarti bahwa, dalam arti tertentu, terdapat 3 solusi modulo 15: 3, 8, dan 13.
+                Kita dapat menuliskan solusinya sebagai berikut:
+                <me>
+                  x \equiv 3 \pmod{15}; ~~ x \equiv 8 \pmod{15}; ~~x \equiv 13 \pmod{15}
+                </me>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Mula-mula, lakukan reduksi modulo 14:
+                <me>
+                  20x \equiv 23 \pmod{14}
+                </me>
+                <me>
+                  6x \equiv 9 \pmod{14}
+                </me>.
+                Sekarang kita dapat membagi kedua ruas dengan 3 atau mencoba menambah 9 dengan suatu kelipatan 14 agar memperoleh kelipatan 6.
+                Jika kita membagi dengan 3, kita memperoleh
+                <me>
+                  2x \equiv 3 \pmod{14}
+                </me>.
+                Sekarang, cobalah menambahkan kelipatan 14 pada 3 dengan harapan memperoleh bilangan yang dapat dibagi 2.
+                Cara ini tidak akan berhasil! Setiap kali kita menambahkan 14 pada ruas kanan, hasilnya akan tetap ganjil.
+                Kita tidak akan pernah memperoleh bilangan genap, sehingga tidak akan pernah dapat membaginya dengan 2.
+                Jadi, kongruensi tersebut tidak memiliki solusi.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Kongruensi terakhir di atas menunjukkan bagaimana suatu kongruensi dapat tidak memiliki solusi.
+      Sebenarnya, kita dapat langsung mengetahuinya.
+      Perhatikan kongruensi semula:
+      <me>
+        20x \equiv 23 \pmod{14}
+      </me>.
+    </p>
+
+    <p>
+      Jika ditulis sebagai persamaan, kita memperoleh
+      <me>
+        20x = 23 + 14k
+      </me>,
+      atau secara ekuivalen <m>20x - 14k = 23</m>.
+      Kita dapat dengan mudah melihat bahwa persamaan ini tidak memiliki solusi bilangan bulat.
+      Ruas kiri akan selalu genap, sedangkan ruas kanan ganjil.
+      Masalah serupa muncul jika ruas kiri selalu habis dibagi oleh <em>suatu</em> bilangan yang tidak membagi ruas kanan.
+    </p>
+
+    <p>
+      Jadi, secara umum, untuk kongruensi
+      <me>
+        ax \equiv b \pmod{n}
+      </me>,
+      jika <m>a</m> dan <m>n</m> habis dibagi oleh suatu bilangan yang tidak membagi <m>b</m>, kongruensi tersebut tidak memiliki solusi.
+      Bahkan, kita hanya perlu memeriksa FPB dari <m>a</m> dan <m>n</m>.
+      Dengan demikian, pernyataan ini dapat ditulis secara lebih ringkas sebagai berikut:
+    </p>
+
+    <assemblage>
+      <title>Kongruensi Tanpa Solusi</title>
+
+      <idx><h>kongruensi</h><h>tanpa solusi</h></idx>
+      <p>
+        Jika <m>\gcd(a,n) \nmid b</m>, maka <m>ax \equiv b \pmod{n}</m> tidak memiliki solusi.
+      </p>
+    </assemblage>
+  </subsection>
+
+
+  <subsection>
+    <title>Menyelesaikan Persamaan Diofantin Linear</title>
+
+    <idx><h>persamaan Diofantin</h></idx>
+    <p>
+      <idx><h>persamaan Diofantin</h></idx>
+      <idx><h>tripel Pythagoras</h></idx>
+      Matematika diskret membahas situasi ketika banyaknya benda berupa bilangan bulat.
+      Jadi, ketika ingin menyelesaikan persamaan, kita biasanya mencari solusi berupa <em>bilangan bulat</em>.
+      Persamaan yang solusinya hanya dicari dalam bilangan bulat pertama kali dipelajari pada abad ketiga oleh matematikawan Yunani Diofantos dari Aleksandria, sehingga disebut <em>persamaan Diofantin</em>.
+      Contoh persamaan Diofantin yang mungkin paling terkenal ialah <m>a^2 + b^2 = c^2</m>.
+      Solusi bilangan bulat dari persamaan ini disebut <term>tripel Pythagoras</term>.
+      Secara umum, menyelesaikan persamaan Diofantin itu sulit (bahkan, dapat dibuktikan bahwa tidak ada algoritma umum untuk menentukan apakah suatu persamaan Diofantin memiliki solusi; hasil ini dikenal sebagai Teorema Matiyasevich).
+      Kita akan membatasi pembahasan pada persamaan Diofantin <em>linear</em>, yang jauh lebih mudah ditangani.
+    </p>
+
+    <assemblage>
+      <title>Persamaan Diofantin</title>
+
+      <idx><h>persamaan Diofantin</h></idx>
+      <idx><h>persamaan Diofantin linear</h><see>persamaan Diofantin</see></idx>
+      <p>
+        Persamaan polinomial berkoefisien bilangan bulat dalam satu peubah atau lebih disebut <term>persamaan Diofantin</term> jika hanya solusi bilangan bulat yang dicari.
+        Persamaan Diofantin <term>linear</term> berbentuk <m>a_1x_1 + a_2x_2 + \cdots + a_nx_n = b</m> untuk konstanta <m>a_1,\ldots, a_n, b</m>.
+      </p>
+
+      <p>
+        <idx><h>persamaan Diofantin</h><h>solusi</h></idx>
+        <term>Solusi</term> persamaan Diofantin adalah solusi persamaan yang seluruh komponennya berupa bilangan bulat.
+      </p>
+    </assemblage>
+
+    <p>
+      Kita telah memiliki alat yang diperlukan untuk menyelesaikan persamaan Diofantin linear.
+      Sebagai contoh utama, kita akan membahas persamaan
+      <me>
+        51x + 87y = 123
+      </me>.
+    </p>
+
+    <p>
+      <idx><h>algoritma Euklides</h></idx>
+      Strategi umumnya adalah mengubah persamaan menjadi kongruensi, lalu menyelesaikan kongruensi tersebut.<fn> Ini tentu bukan satu-satunya cara yang dapat digunakan.
+      Teknik yang lebih umum ialah menerapkan <term>algoritma Euklides</term>.
+      Cara kita dapat sedikit lebih cepat dan disajikan di sini terutama untuk memberikan variasi.
+      </fn> Mari kita kerjakan contoh ini untuk melihat prosesnya.
+    </p>
+
+    <p>
+      Pertama, periksa apakah persamaan mungkin tidak memiliki solusi karena suatu pembagi dari <m>51</m> dan <m>87</m> tidak membagi <m>123</m>.
+      Sebenarnya, kita hanya perlu memeriksa apakah <m>\gcd(51, 87) \mid 123</m>.
+      FPB ini adalah 3, dan memang <m>3 \mid 123</m>.
+      Pada tahap ini, sebaiknya kita mengeluarkan faktor persekutuan terbesar tersebut.
+      Jadi, kita akan menyelesaikan:
+      <me>
+        17x + 29y = 41
+      </me>.
+    </p>
+
+    <p>
+      Sekarang, perhatikan bahwa jika solusi memang ada, maka untuk nilai <m>x</m> dan <m>y</m> tersebut, kedua ruas persamaan harus memiliki sisa yang sama, apa pun pembagi yang digunakan.
+      Secara khusus, jika kedua ruas dibagi 17, sisanya harus sama.
+      Dengan demikian, kita dapat menulis
+      <me>
+        17x + 29y \equiv 41 \pmod{17}
+      </me>.
+    </p>
+
+    <p>
+      Kita memilih 17 karena <m>17x</m> akan bersisa 0.
+      Hal ini memungkinkan kita mereduksi kongruensi menjadi kongruensi dengan satu peubah saja.
+      Kita juga dapat beralih ke kongruensi modulo 29, tetapi biasanya ada alasan yang baik untuk memilih bilangan yang lebih kecil karena pilihan ini memungkinkan kita mereduksi koefisien yang lain.
+      Dalam kasus ini, kita mereduksi kongruensi sebagai berikut:
+      <me>
+        \begin{aligned}17x + 29y \amp  \equiv 41 \pmod{17} \\ 0x + 12y \amp  \equiv 7 \pmod{17} \\ 12 y \amp  \equiv 24 \pmod{17} \\ y \amp  \equiv 2 \pmod{17}.
+        \end{aligned}
+      </me>
+    </p>
+
+    <p>
+      Pada tahap ini, kita tahu bahwa <m>y = 2 + 17k</m> akan memenuhi kongruensi tersebut untuk sembarang bilangan bulat <m>k</m>.
+      Jika tidak melakukan kesalahan, kita dapat menyubstitusikannya kembali ke persamaan Diofantin semula untuk mencari <m>x</m>:
+      <me>
+        \begin{aligned}17x + 29(2 + 17k) \amp  = 41\\ 17x \amp  = -17 - 29\cdot 17k\\ x \amp  = -1-29k.
+        \end{aligned}
+      </me>
+    </p>
+
+    <p>
+      Sekarang kita telah menemukan semua solusi persamaan Diofantin tersebut.
+      Untuk setiap <m>k</m>, <m>x = -1-29k</m> dan <m>y = 2 + 17k</m> akan memenuhi persamaan.
+      Kita dapat memeriksanya untuk beberapa kasus.
+      Jika <m>k = 0</m>, solusinya adalah <m>(-1,2)</m>, dan memang <m>-17 + 2\cdot 29 = 41</m>.
+      Jika <m>k = 3</m>, solusinya adalah <m>(-88, 53)</m>.
+      Jika <m>k = -2</m>, kita memperoleh <m>(57, -32)</m>.
+    </p>
+
+    <p>
+      Sebagai rangkuman, untuk menyelesaikan <m>ax + by = c</m> dengan kedua koefisien tak nol, kita dapat mengubah tanda peubah jika perlu agar kedua koefisien positif, lalu melakukan langkah-langkah berikut.
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Bagi kedua ruas persamaan dengan <m>\gcd(a,b)</m> (jika ruas kanan tidak menjadi bilangan bulat, persamaan tidak memiliki solusi).
+            Untuk langkah-langkah selanjutnya, asumsikan bahwa <m>ax + by = c</m> sudah direduksi dengan cara ini.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Pilih yang lebih kecil di antara <m>a</m> dan <m>b</m> (di sini, asumsikan yang lebih kecil adalah <m>b</m>), lalu ubah menjadi kongruensi modulo <m>b</m>:
+            <me>
+              ax + by \equiv c \pmod{b}
+            </me>.
+            Bentuk ini akan tereduksi menjadi kongruensi dengan satu peubah, yaitu <m>x</m>:
+            <me>
+              ax \equiv c \pmod{b}
+            </me>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Selesaikan kongruensi sebagaimana dilakukan pada bagian sebelumnya.
+            Tuliskan solusi sebagai persamaan, misalnya
+            <me>
+              x = n + kb
+            </me>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Substitusikan hasil ini ke persamaan Diofantin semula, lalu selesaikan untuk <m>y</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jika kita ingin mengetahui solusi dalam rentang tertentu (misalnya, <m>0 \le x, y \le 20</m>), pilih berbagai nilai <m>k</m> hingga semua solusi yang diminta ditemukan.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Berikut contoh lainnya:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Bagaimana Anda dapat membentuk nilai US$6,37 hanya dengan perangko 5 sen dan 8 sen? Berapakah jumlah perangko paling sedikit dan paling banyak yang dapat digunakan?
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Pertama, kita memerlukan persamaan Diofantin.
+          Kita akan menggunakan satuan sen.
+          Misalkan <m>x</m> adalah banyaknya perangko <m>5</m> sen dan <m>y</m> adalah banyaknya perangko 8 sen.
+          Kita memperoleh:
+          <me>
+            5x + 8y = 637
+          </me>.
+        </p>
+
+        <p>
+          Ubah menjadi kongruensi dan selesaikan:
+          <me>
+            \begin{aligned}8y \amp  \equiv 637 \pmod{5}\\ 3y \amp  \equiv 2 \pmod 5\\ 3y \amp  \equiv 12 \pmod 5\\ y \amp  \equiv 4 \pmod 5.
+            \end{aligned}
+          </me>
+        </p>
+
+        <p>
+          Dengan demikian, <m>y = 4 + 5k</m>.
+          Selanjutnya, <m>5x + 8(4+5k) = 637</m>, sehingga <m>x = 121 - 8k</m>.
+        </p>
+
+        <p>
+          Ini menyatakan bahwa salah satu cara membentuk nilai US$6,37 adalah menggunakan 121 perangko 5 sen dan 4 perangko 8 sen.
+          Untuk mencari jumlah perangko paling sedikit dan paling banyak, cobalah berbagai nilai <m>k</m>.
+        </p>
+
+        <tabular>
+          <col right="minor"/> <col right="minor"/> <col/>
+          <row>
+            <cell><m>k</m></cell>
+            <cell><m>(x,y)</m></cell>
+            <cell>Jumlah perangko</cell>
+          </row>
+
+          <row bottom="minor">
+            <cell/>
+            <cell/>
+            <cell/>
+          </row>
+
+          <row>
+            <cell>-1</cell>
+            <cell>(129, -1)</cell>
+            <cell>tidak mungkin</cell>
+          </row>
+
+          <row>
+            <cell>0</cell>
+            <cell>(121, 4)</cell>
+            <cell>125</cell>
+          </row>
+
+          <row>
+            <cell>1</cell>
+            <cell>(113, 9)</cell>
+            <cell>122</cell>
+          </row>
+
+          <row>
+            <cell>2</cell>
+            <cell>(105, 14)</cell>
+            <cell>119</cell>
+          </row>
+
+          <row>
+            <cell><m>\vdots</m></cell>
+            <cell><m>\vdots</m></cell>
+            <cell><m>\vdots</m></cell>
+          </row>
+        </tabular>
+
+        <p>
+          Hasil ini tidak mengejutkan.
+          Jumlah perangko terbanyak diperoleh ketika kita menggunakan sebanyak mungkin perangko 5 sen, sedangkan jumlah perangko paling sedikit mengharuskan kita menggunakan sesedikit mungkin perangko 5 sen.
+          Untuk meminimalkan banyaknya perangko 5 sen, kita ingin memilih <m>k</m> agar <m>121-8k</m> sekecil mungkin (tetapi tetap tak negatif).
+          Ketika <m>k = 15</m>, kita memiliki <m>x = 1</m> dan <m>y = 79</m>.
+        </p>
+
+        <p>
+          Jadi, untuk membentuk nilai US$6,37, Anda dapat menggunakan sedikitnya 80 perangko (1 perangko 5 sen dan 79 perangko 8 sen) atau sebanyak-banyaknya 125 perangko (121 perangko 5 sen dan 4 perangko 8 sen).
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Dengan metode ini, selama Anda dapat menyelesaikan kongruensi linear dalam satu peubah, Anda dapat menyelesaikan persamaan Diofantin linear dalam dua peubah.
+      Namun, adakalanya penyelesaian kongruensi linear memerlukan banyak pekerjaan.
+      Sebagai contoh, misalkan Anda perlu menyelesaikan
+      <me>
+        13x \equiv 6 \pmod{51}
+      </me>.
+    </p>
+
+    <p>
+      Anda <em>dapat</em> terus menambahkan 51 pada ruas kanan sampai memperoleh kelipatan 13: hasilnya adalah 57, 108, 159, 210, 261, 312, dan 312 merupakan bilangan pertama dalam daftar ini yang habis dibagi 13.
+      Cara ini berhasil, tetapi benar-benar terlalu merepotkan.
+      Sebagai gantinya, kita dapat mengubahnya <em>kembali</em> menjadi persamaan Diofantin:
+      <me>
+        13x = 6 + 51k
+      </me>.
+    </p>
+
+    <p>
+      Sekarang, selesaikan persamaan <em>ini</em> seperti yang telah dilakukan dalam bagian ini.
+      Tuliskan sebagai kongruensi modulo 13:
+      <me>
+        \begin{aligned}0 \amp \equiv 6 + 51k \pmod{13}\\ -12k \amp \equiv 6 \pmod{13}\\ 2k \amp \equiv -1 \pmod{13}\\ 2k \amp \equiv 12 \pmod{13}\\ k \amp \equiv 6 \pmod{13}.
+        \end{aligned}
+      </me>
+      sehingga <m>k = 6 + 13j</m>.
+      Sekarang, kembali dan tentukan <m>x</m>:
+      <me>
+        \begin{aligned}13x \amp  = 6 + 51(6+13j)\\ x \amp  = 24 + 51j.
+        \end{aligned}
+      </me>
+    </p>
+
+    <p>
+      Tentu saja, Anda dapat beralih bolak-balik antara kongruensi dan persamaan Diofantin sebanyak yang diperlukan.
+      Jika Anda <em>hanya</em> menggunakan teknik ini, pada dasarnya Anda akan mereplikasi algoritma Euklides, yaitu cara yang lebih baku untuk menyelesaikan persamaan Diofantin.
+    </p>
+  </subsection>
+
+  <xi:include href="exercises/addtops-numbth.ptx"/>
+</section>

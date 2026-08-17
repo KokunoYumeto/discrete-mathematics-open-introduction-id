@@ -1,0 +1,70 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Permutations)
+## Level(5)
+## KEYWORDS('counting','permutations')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do { $n = random(30,45);} until ($n !=40);
+$a = $n-1;
+$b = $n-2;
+$ans = Compute("P([$n],3)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Sebuah kunci kombinasi memiliki cakram putar dengan [$n] angka. Untuk membukanya, Anda memutar cakram ke kanan hingga mencapai angka pertama, lalu ke kiri hingga mencapai angka kedua, kemudian ke kanan lagi hingga mencapai angka ketiga. Ketiga angka harus berbeda. Ada berapa kombinasi berbeda yang mungkin?
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Meskipun namanya kunci kombinasi, yang kita hitung di sini bukanlah kombinasi dalam arti matematis. Urutan kemunculan ketiga angka penting. Ada [`P([$n],3) = [$n]\cdot [$a] \cdot [$b]`] kemungkinan berbeda untuk "kombinasi" kunci tersebut. Perhitungan ini menganggap tidak ada angka yang boleh diulang (jika pengulangan diperbolehkan, jawabannya adalah [`[$n]^3`]).
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

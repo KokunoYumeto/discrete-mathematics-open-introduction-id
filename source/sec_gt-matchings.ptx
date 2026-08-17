@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_matchings">
+  <title>Pencocokan pada Graf Bipartit</title>
+  <idx>
+    <h>pencocokan</h>
+  </idx>
+  <idx>
+    <h>graf</h>
+    <h>pencocokan</h>
+  </idx>
+  <idx>
+    <h>pencocokan sempurna</h>
+    <see>pencocokan</see>
+  </idx>
+  <idx><h>masalah perkawinan</h><see>pencocokan</see></idx>
+  <investigation>
+    <p>
+      Untuk suatu graf bipartit,
+      <term>pencocokan</term> adalah subhimpunan sisi sedemikian sehingga setiap simpul bersisian dengan tepat satu sisi dalam subhimpunan tersebut.
+      Tujuan kegiatan ini adalah menemukan beberapa kriteria yang menentukan kapan suatu graf bipartit memiliki pencocokan.
+    </p>
+
+    <p>
+      Apakah graf berikut memuat suatu pencocokan?
+      Jika ya, temukan salah satunya.
+    </p>
+
+      <image width="50%">
+        <latex-image>
+          \begin{tikzpicture}
+            \foreach \x in {0,...,5} {
+            \coordinate (a\x) at (\x,0);
+            \coordinate (b\x) at (\x,2);
+            \draw (a\x) \v (b\x) \v;
+            }
+            \draw (a0) -- (b0) (a0) -- (b1) (a0) -- (b5);
+            \draw (a1) -- (b0) (a1) -- (b3);
+            \draw (a2) -- (b1) (a2) -- (b2) (a2) -- (b3);
+            \draw (a3) -- (b0) (a3) -- (b5);
+            \draw (a4) -- (b2) (a4) -- (b3) (a4) -- (b4) (a4) -- (b5);
+            \draw (a5) -- (b4);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf bipartit dengan 12 simpul yang terbagi menjadi dua himpunan beranggotakan enam simpul. Jika simpul-simpul bawah dinamai a0 sampai a5 dan simpul-simpul atas dinamai b0 sampai b5, dari kiri ke kanan, graf tersebut memiliki sisi-sisi berikut: (a0,b0), (a0,b1), (a0,b5), (a1,b0), (a1,b3), (a2,b1), (a2,b2), (a2,b3), (a3,b0), (a3,b5), (a4,b2), (a4,b3), (a4,b4), (a4,b5), (a5,b4).
+        </description>
+      </image>
+
+    <p>
+      Tidak semua graf bipartit memiliki pencocokan.
+      Gambarlah sebanyak mungkin contoh graf bipartit yang berbeda secara mendasar dan TIDAK memiliki pencocokan.
+      Tujuan Anda adalah menemukan semua kemungkinan penghalang bagi keberadaan pencocokan sempurna pada suatu graf.
+      Tuliskan syarat-syarat yang <em>perlu</em>
+      agar suatu graf memiliki pencocokan
+      (yakni, isilah bagian kosong berikut: Jika suatu graf memiliki pencocokan,
+      maka <fillin/>).
+      Selanjutnya, tanyakan apakah syarat-syarat tersebut juga cukup
+      (apakah benar bahwa jika <fillin/>, maka graf tersebut memiliki pencocokan?).
+    </p>
+  </investigation>
+  <p>
+    Kita mengakhiri bab ini dengan satu contoh tambahan masalah teori graf untuk menggambarkan keragaman dan keluasan bidang tersebut.
+  </p>
+
+  <p>
+    <idx><h>pencocokan</h></idx>
+    <idx><h>graf</h><h>pencocokan</h></idx>
+    Misalkan Anda memiliki graf bipartit <m>G</m>.
+    Graf ini terdiri atas dua himpunan simpul <m>A</m> dan <m>B</m>, dengan sejumlah sisi yang menghubungkan beberapa simpul dalam <m>A</m> dengan beberapa simpul dalam <m>B</m>
+    (dan, tentu saja,
+    tidak ada sisi di antara dua simpul yang keduanya berada dalam <m>A</m> atau keduanya berada dalam <m>B</m>).
+    <term>Pencocokan dari <m>A</m></term>
+    adalah subhimpunan sisi sedemikian sehingga setiap simpul <m>A</m> bersisian dengan tepat satu sisi dalam subhimpunan itu,
+    dan tidak ada simpul dalam <m>B</m> yang bersisian dengan lebih dari satu sisi dalam subhimpunan tersebut.
+    Dalam penerapannya, kita akan mengasumsikan bahwa <m>|A| = |B|</m>
+    (kedua himpunan memiliki jumlah simpul yang sama),
+    sehingga setiap simpul pada graf bersisian dengan tepat satu sisi dalam pencocokan.<fn>
+    Apa yang kita sebut <em>pencocokan</em>
+    kadang-kadang disebut <em>pencocokan sempurna</em>
+    atau <em>pencocokan lengkap</em>.
+    Istilah tersebut digunakan karena pencocokan yang tidak sempurna juga menarik untuk dipelajari.
+    Kita akan menyebutnya pencocokan <em>parsial</em>.
+    </fn></p>
+
+  <p>
+    Sedikit konteks dapat mempermudah pemahaman.
+    Anggap simpul-simpul dalam <m>A</m> merepresentasikan mahasiswa dalam suatu kelas,
+    dan simpul-simpul dalam <m>B</m> merepresentasikan topik presentasi.
+    Kita menempatkan sisi dari simpul <m>a \in A</m> ke simpul <m>b \in B</m> jika mahasiswa <m>a</m> ingin mempresentasikan topik <m>b</m>.
+    Tentu saja, beberapa mahasiswa ingin mempresentasikan lebih dari satu topik,
+    sehingga simpul mereka akan berderajat lebih dari 1.
+    Sebagai pengajar,
+    Anda ingin memberikan satu topik tersendiri kepada setiap mahasiswa.
+    Jadi, Anda ingin menemukan pencocokan dari <m>A</m>:
+    Anda memilih suatu subhimpunan sisi sedemikian sehingga setiap mahasiswa dipasangkan dengan tepat satu topik,
+    dan tidak ada topik yang dipasangkan dengan dua mahasiswa.<fn>
+    Dahulu, contoh baku untuk pencocokan adalah
+    <em>masalah perkawinan</em>,
+    dengan <m>A</m> terdiri atas para lelaki di suatu kota, <m>B</m> terdiri atas para perempuan,
+    dan suatu sisi merepresentasikan perkawinan yang disetujui kedua pihak.
+    Pencocokan kemudian merepresentasikan cara para tetua kota menikahkan semua orang di kota tersebut,
+    tanpa memperbolehkan poligami.
+    Demi kepekaan politis, kita memilih konteks yang lebih progresif.
+    </fn></p>
+
+  <p>
+    Pertanyaannya adalah:
+    kapan suatu graf bipartit memuat pencocokan dari <m>A</m>?
+    Untuk mulai menjawab pertanyaan ini,
+    perhatikan hal-hal yang dapat menghalangi suatu graf memuat pencocokan.
+    Pengamatan ini belum tentu memberi kita syarat yang menjamin bahwa graf
+    <em>memang</em> memiliki pencocokan,
+    tetapi setidaknya merupakan titik awal.
+  </p>
+
+  <p>
+    Salah satu alasan <m>G</m> tidak dapat memiliki pencocokan ialah adanya simpul dalam <m>A</m> yang tidak bertetangga dengan simpul mana pun dalam <m>B</m>
+    (sehingga berderajat 0).
+    Apa lagi yang dapat menghalanginya?
+    Bagaimana jika dua mahasiswa sama-sama hanya menyukai satu topik yang sama?
+    Setelah topik tersebut diberikan kepada mahasiswa pertama,
+    tidak ada lagi topik yang disukai mahasiswa kedua,
+    sehingga keadaannya sama saja seolah-olah mahasiswa kedua berderajat 0.
+    Atau, bagaimana jika tiga mahasiswa hanya menyukai dua topik di antara mereka?
+    Sekali lagi, setelah satu mahasiswa diberi suatu topik,
+    keadaan ini berkurang menjadi kasus sebelumnya, yaitu dua mahasiswa hanya menyukai satu topik.
+    Penalaran ini dapat diteruskan untuk semakin banyak mahasiswa.
+<!-- \todo{write exercise asking for a proof by induction for this} -->
+  </p>
+
+  <p>
+    Sekarang seharusnya jelas bahwa jika terdapat sekelompok <m>n</m> mahasiswa yang secara bersama-sama menyukai paling banyak <m>n-1</m> topik,
+    maka pencocokan mustahil dibentuk.
+    Pernyataan ini berlaku untuk setiap nilai <m>n</m>
+    dan setiap kelompok yang terdiri atas <m>n</m> mahasiswa.
+  </p>
+
+  <p>
+    <idx><h>tetangga simpul</h></idx>
+    <idx><h>graf</h><h>tetangga</h></idx>
+    Untuk menyatakannya dalam bahasa teori graf,
+    misalkan Anda memiliki himpunan simpul <m>S \subseteq A</m>.
+    Definisikan <m>N(S)</m>
+
+    <notation>
+      <usage><m>N(S)</m></usage>
+      <description>himpunan tetangga dari <m>S</m></description>
+    </notation>
+
+    sebagai himpunan semua <term>tetangga</term>
+    dari simpul-simpul dalam <m>S</m>.
+    Dengan kata lain, <m>N(S)</m> memuat semua simpul
+    (dalam <m>B</m>)
+    yang bertetangga dengan sedikitnya satu simpul dalam <m>S</m>. (Dalam graf mahasiswa/topik,
+    <m>N(S)</m> adalah himpunan topik yang disukai mahasiswa-mahasiswa dalam <m>S</m>.) Pembahasan di atas dapat diringkas sebagai berikut.
+  </p>
+
+  <assemblage>
+    <title>Syarat Pencocokan</title>
+      <idx><h>syarat pencocokan</h></idx>
+      <idx><h>graf</h><h>pencocokan</h></idx>
+      <idx><h>tetangga simpul</h></idx>
+      <idx><h>graf</h><h>tetangga</h></idx>
+    <p>
+      Jika graf bipartit <m>G = \{A, B\}</m> memiliki pencocokan dari <m>A</m>, maka
+      <me>
+        |N(S)| \ge |S|
+      </me>
+      untuk semua <m>S \subseteq A</m>.
+    </p>
+  </assemblage>
+
+  <p>
+    Apakah konversnya benar?
+    Misalkan <m>G</m> memenuhi syarat pencocokan
+    <m>|N(S)| \ge |S|</m> untuk semua <m>S \subseteq A</m>
+    (setiap himpunan simpul memiliki tetangga yang jumlahnya paling sedikit sama dengan jumlah simpul dalam himpunan tersebut).
+    Apakah ini berarti bahwa suatu pencocokan ada?
+    Ternyata, ya.
+    Syarat perlu yang jelas tersebut juga merupakan syarat cukup.<fn>
+    Hal semacam ini sering terjadi dalam teori graf.
+    Jika contoh-contoh penyangkal yang jelas dapat dihindari,
+    kita sering memperoleh hasil yang diinginkan.
+    </fn> Teorema ini pertama kali dibuktikan oleh Philip Hall pada 1935.<fn>
+    Terdapat pula versi tak hingga dari teorema ini, yang dibuktikan oleh Marshall Hall, Jr.
+    Kesamaan nama mereka hanyalah kebetulan; kedua Hall tersebut tidak memiliki hubungan keluarga.
+    </fn></p>
+
+  <theorem>
+    <title>Teorema Perkawinan Hall</title>
+      <idx><h>teorema perkawinan Hall</h></idx>
+      <idx><h>syarat pencocokan</h></idx>
+      <idx><h>graf</h><h>pencocokan</h></idx>
+      <idx><h>tetangga simpul</h></idx>
+      <idx><h>graf</h><h>tetangga</h></idx>
+    <statement>
+      <p>
+        Misalkan <m>G</m> adalah graf bipartit dengan himpunan <m>A</m> dan <m>B</m>.
+        Maka <m>G</m> memiliki pencocokan dari <m>A</m> jika dan hanya jika
+        <me>
+          |N(S)| \ge |S|
+        </me>
+        untuk semua <m>S \subseteq A</m>.
+      </p>
+    </statement>
+  </theorem>
+
+  <p>
+    Terdapat cukup banyak pembuktian yang berbeda untuk teorema ini <ndash/> pencarian singkat di internet dapat menjadi titik awal.
+  </p>
+
+  <p>
+    Selain penerapannya pada masalah perkawinan dan topik presentasi mahasiswa,
+    pencocokan memiliki berbagai macam penerapan.
+    Kita mengakhiri pembahasan dengan salah satu contohnya.
+  </p>
+
+  <example>
+    <statement>
+      <p>
+        Misalkan Anda membagikan 52 kartu remi standar ke dalam 13 tumpukan yang masing-masing terdiri atas 4 kartu.
+        Buktikan bahwa Anda selalu dapat memilih satu kartu dari setiap tumpukan sehingga memperoleh masing-masing satu dari 13 nilai kartu: As, 2, 3, <ellipsis/>, 10, Jack, Queen,
+        dan King.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Menyelesaikan masalah ini secara langsung akan sulit,
+        tetapi syarat pencocokan dapat membantu.
+        Bentuklah graf <m>G</m> dengan 13 simpul dalam himpunan <m>A</m>,
+        yang masing-masing merepresentasikan salah satu dari 13 nilai kartu,
+        dan 13 simpul dalam himpunan <m>B</m>,
+        yang masing-masing merepresentasikan salah satu dari 13 tumpukan.
+        Gambarlah sisi di antara simpul <m>a \in A</m> dan simpul <m>b \in B</m> jika kartu bernilai <m>a</m> terdapat dalam tumpukan <m>b</m>.
+        Perhatikan bahwa kita hanya mencari pencocokan dari <m>A</m>;
+        setiap nilai harus ditemukan tepat satu kali di antara tumpukan-tumpukan tersebut.
+      </p>
+
+      <p>
+        Kita akan memperoleh pencocokan jika syarat pencocokan terpenuhi.
+        Untuk sembarang himpunan nilai kartu (suatu himpunan
+        <m>S \subseteq A</m>), kita harus menunjukkan bahwa <m>|N(S)| \ge |S|</m>.
+        Artinya, banyak tumpukan yang memuat nilai-nilai tersebut sedikitnya sama dengan banyak nilai yang berbeda.
+        Bagaimana jika tidak demikian?
+        Misalkan <m>|S| = k</m>.
+        Jika <m>|N(S)| \lt k</m>,
+        maka dalam tumpukan-tumpukan tersebut terdapat kurang dari <m>4k</m> kartu
+        (karena setiap tumpukan memuat 4 kartu).
+        Akan tetapi, terdapat <m>4k</m> kartu yang memiliki <m>k</m> nilai berbeda tersebut,
+        sehingga sedikitnya satu dari kartu-kartu ini harus berada dalam tumpukan lain,
+        suatu kontradiksi.
+        Jadi, syarat pencocokan terpenuhi,
+        sehingga terdapat pencocokan seperti yang diperlukan.
+      </p>
+    </solution>
+  </example>
+
+  <xi:include href="exercises/gt-matchings.ptx"/>
+</section>

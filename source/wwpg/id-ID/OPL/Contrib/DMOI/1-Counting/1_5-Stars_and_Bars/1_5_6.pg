@@ -1,0 +1,78 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(5)
+## KEYWORDS('counting','stars and bars','combinations')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(6)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(3,7);} until ($n !=5); #choose number of dice
+do {$s = random(4,12);} until ($s !=6); #choose number of sides on the dice
+
+$t = $s+$n-1; #total stars and bars
+$b = $s - 1; #total bars (switches between numbers on the dice)
+
+$ans1 = Compute("C(10,5)");
+
+$ans2 = Compute("C($t,$b)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Ketika bermain Yahtzee, Anda melempar lima dadu biasa bersisi 6. Ada berapa hasil berbeda yang mungkin diperoleh dari satu lemparan? Urutan dadu tidak penting.
+
+[_____]{$ans1}
+
+Ketika bermain Super-Yahtzee, Anda melempar [$n] dadu biasa bersisi [$s]. Sekarang ada berapa hasil berbeda yang mungkin diperoleh dari satu lemparan? 
+
+[_____]{$ans2}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Dalam Yahtzee biasa, terdapat [`{10 \choose 5}`] hasil yang mungkin. Setiap dadu direpresentasikan oleh satu batu; nilainya ditentukan oleh letak batu itu relatif terhadap batang.
+
+Untuk Super-Yahtzee, terdapat [`{[$t] \choose [$b]}`] hasil. Kita memiliki [$n] batu (untuk [$n] dadu) dan [$b] batang (untuk [$b] perpindahan di antara bilangan 1 sampai [$s]).
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

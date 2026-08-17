@@ -1,0 +1,1388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_logic-statements">
+	<title>Pernyataan Matematis</title>
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+
+		<ol>
+			<li>
+				<p>
+					Mengidentifikasi struktur logis pernyataan untuk menentukan nilai kebenarannya berdasarkan nilai kebenaran bagian-bagiannya.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Mengidentifikasi penggunaan kuantor dalam suatu pernyataan, dan menentukan nilai kebenaran pernyataan tersebut berdasarkan kuantor-kuantor itu.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menerjemahkan pernyataan dari bahasa alami ke simbol logika dan sebaliknya.
+				</p>
+			</li>
+
+
+		</ol>
+	</objectives>
+	<subsection>
+		<title>Pratinjau Bagian</title>
+		<!-- Should this be swapped out for something else? -->
+		<investigation>
+		<idx><h>kesatria dan penipu</h></idx>
+		<idx><h>teka-teki</h><h>kesatria dan penipu</h></idx>
+		<p>
+			Ketika berjalan melewati sebuah hutan rekaan,
+			Anda bertemu tiga troll yang menjaga sebuah jembatan.
+			Masing-masing adalah seorang <em>kesatria</em>,
+			yang selalu berkata benar, atau seorang
+			<em>penipu</em>, yang selalu berdusta.
+			Para troll tidak akan membiarkan Anda lewat sampai Anda dapat mengidentifikasi dengan tepat mana yang kesatria dan mana yang penipu.
+			Setiap troll membuat satu pernyataan:
+		</p>
+
+		<blockquote>
+			<p>
+				Troll 1: Jika saya seorang penipu, maka tepat ada dua kesatria di sini.
+			</p>
+
+			<p>
+				Troll 2: Troll 1 sedang berdusta.
+			</p>
+
+			<p>
+				Troll 3: Entah kami semua penipu, atau setidaknya salah satu dari kami adalah kesatria.
+			</p>
+		</blockquote>
+
+		<p>
+			Troll mana berperan sebagai apa?
+			<idx><h>rujukan diri</h><see>rujukan, diri</see></idx>
+			<idx><h>rujukan, diri</h><see>rujukan diri</see></idx>
+		</p>
+		</investigation>
+
+    <exercise label="ip_sec_logic-statements">
+      <statement>
+        <p>
+          Luangkan beberapa menit untuk memikirkan masalah Penyelidikan di atas. Apa yang dapat Anda simpulkan jika Anda mengetahui bahwa Troll 1 memang seorang penipu (yaitu, pernyataannya salah)? Sampaikan pemikiran awal Anda tentang hal ini.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+
+		<p>
+			Untuk <em>mengerjakan</em> matematika,
+			kita harus mampu <em>berbicara</em> dan
+			<em>menulis</em> tentang matematika.
+			Mungkin pengalaman Anda dengan matematika sejauh ini sebagian besar berkaitan dengan mencari jawaban numerik atas berbagai soal.
+			Ketika kita mulai memasuki matematika yang lebih lanjut dan abstrak,
+			menulis akan memainkan peran yang lebih menonjol dalam proses matematis.
+		</p>
+
+		<p>
+			Sebenarnya, tujuan utama matematika sebagai disiplin akademik tersendiri adalah menetapkan kebenaran-kebenaran matematis yang umum.
+			Bagaimana kita dapat mengetahui apakah fakta-fakta ini, yang mungkin disebut <em>teorema</em> atau <em>proposisi</em>, benar? Kita menyusun argumen yang sahih, yang disebut <em>bukti</em>, untuk menetapkan kebenaran pernyataan tersebut.
+			Di sini, argumen bukanlah pertengkaran seperti yang mungkin Anda alami dengan ibu Anda ketika berbeda pendapat mengenai menu makan malam.
+			Sebaliknya, istilah ini memiliki definisi teknis.
+		</p>
+
+		<definition xml:id="def-argument">
+			<title>Argumen</title>
+			<idx><h>argumen</h></idx>
+			<idx><h>premis</h></idx>
+			<idx><h>kesimpulan</h></idx>
+			<idx><h>sahih</h></idx>
+			<idx><h>kukuh</h></idx>
+			<idx><h>bukti</h></idx>
+			<statement>
+				<p>
+					Sebuah <term>argumen</term> <idx><h>argumen</h></idx> adalah rangkaian pernyataan; pernyataan terakhir disebut <term>kesimpulan</term> <idx><h>kesimpulan</h></idx>, sedangkan pernyataan lainnya disebut <term>premis</term>.
+					<idx><h>premis</h></idx>
+				</p>
+
+				<p>
+					Suatu argumen disebut <term>sahih</term> <idx><h>sahih</h></idx> apabila kesimpulannya pasti benar setiap kali semua premisnya benar.
+					Suatu argumen <term>tidak sahih</term> jika argumen tersebut tidak sahih; artinya, semua premis dapat benar, tetapi kesimpulannya masih mungkin salah.
+				</p>
+
+				<p>
+					Suatu argumen disebut <term>kukuh</term> apabila argumen itu sahih dan semua premisnya benar.
+					Sebuah <term>bukti</term> atas suatu pernyataan adalah argumen kukuh yang kesimpulannya merupakan pernyataan tersebut.
+				</p>
+			</statement>
+		</definition>
+		<aside>
+		<p>
+			Definisi kita untuk <term>argumen</term>, <term>argumen sahih</term>, dan <term>argumen kukuh</term> sama dengan definisi yang digunakan dalam filsafat, disiplin akademik utama lainnya yang mengkaji logika dan penalaran.
+		</p>
+		</aside>
+
+		<p>
+			Untuk menentukan apakah kita memiliki bukti atas suatu pernyataan, kita harus memutuskan apakah setiap premis benar dan apakah argumennya sahih: apakah kesimpulan <em>mengikuti</em> premis-premis tersebut.
+			Bagaimana kita dapat melakukannya?
+		</p>
+
+		<example>
+			<idx><h>kue</h></idx>
+			<statement>
+				<p>
+					Perhatikan dua argumen berikut:
+				</p>
+
+				<tabular>
+					<row>
+					<cell/>
+					<cell>Jika Edith memakan sayurannya, maka ia boleh mendapat kue.</cell>
+					</row>
+					<row bottom="minor">
+					<cell/>
+					<cell>Edith memakan sayurannya.</cell>
+					</row>
+					<row>
+					<cell><m>\therefore</m></cell>
+					<cell>Edith mendapat kue.</cell>
+					</row>
+				</tabular>
+
+				<tabular>
+					<row>
+					<cell/>
+					<cell>Florence harus memakan sayurannya untuk mendapat kue.</cell>
+					</row>
+					<row bottom="minor">
+					<cell/>
+					<cell>Florence memakan sayurannya.</cell>
+					</row>
+					<row>
+					<cell><m>\therefore</m></cell>
+					<cell>Florence mendapat kue.</cell>
+					</row>
+				</tabular>
+
+				<p>
+					(Simbol <q><m>\therefore</m></q>
+					<notation>
+					<usage><m>\therefore</m></usage>
+					<description><q>oleh karena itu</q></description>
+					</notation>
+					berarti <q>oleh karena itu</q>)
+				</p>
+
+				<p>
+					Apakah argumen-argumen ini sahih?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Apakah Anda setuju bahwa argumen pertama sahih, sedangkan argumen kedua tidak?
+					Kita akan segera mengembangkan pemahaman yang lebih baik tentang logika dalam analisis ini, tetapi jika intuisi Anda sejalan dengan penilaian tersebut, berarti Anda sudah berada di jalur yang tepat.
+				</p>
+
+				<p>
+					Perhatikan bahwa kedua argumen tersebut tampak hampir identik.
+					Edith dan Florence sama-sama memakan sayuran mereka.
+					Dalam kedua kasus, ada hubungan antara memakan sayuran dan memperoleh kue.
+					Namun, kita menyatakan bahwa menyimpulkan Edith mendapat kue itu sahih, sedangkan menyimpulkan Florence mendapat kue tidak sahih.
+					Perbedaannya pasti terletak pada hubungan antara memakan sayuran dan memperoleh kue.
+					Kita perlu terampil membaca dan memahami kalimat-kalimat ini.
+					Apakah kedua kalimat itu memiliki arti yang sama?
+				</p>
+
+				<p>
+					Sayangnya, dalam bahasa sehari-hari kita sering kurang cermat, dan Anda mungkin tergoda untuk mengatakan bahwa keduanya ekuivalen.
+					Namun, perhatikan bahwa hanya karena Florence <em>harus</em> memakan sayurannya, kita tidak menyatakan bahwa tindakan tersebut sudah <em>cukup</em> (misalnya, ia mungkin juga perlu membersihkan kamarnya).
+					Dalam praktik sehari-hari (nonmatematis), Anda mungkin tergoda untuk mengatakan bahwa <q>arah sebaliknya</q> ini tersirat.
+					Dalam matematika, kita tidak pernah mendapat kemewahan semacam itu.
+				</p>
+			</solution>
+		</example>
+
+		<remark>
+			<p>
+				Argumen-argumen dalam contoh di atas menggambarkan pokok penting lainnya: Sekalipun Anda tidak peduli pada kemajuan pengetahuan manusia di bidang matematika, kemahiran menganalisis argumen tetaplah berguna.
+				Begitu pula sekalipun Anda tidak ingin memberi nenek Anda kue.
+				Jika Anda <em>menggunakan</em> matematika untuk memecahkan masalah dalam disiplin lain, Anda tetap perlu menunjukkan bahwa solusi Anda benar.
+				Anda sebaiknya memiliki argumen yang bagus untuk itu!
+			</p>
+		</remark>
+
+		<p>
+			Karena argumen tersusun dari pernyataan, kita harus menyepakati apa yang dianggap sebagai pernyataan.
+		</p>
+
+		<definition xml:id="def-statement">
+			<idx><h>pernyataan</h></idx>
+			<statement>
+				<p>
+					Sebuah <term>pernyataan</term> adalah kalimat deklaratif yang bernilai benar atau salah.
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Jika kalimat-kalimat dalam suatu argumen tidak dapat bernilai benar atau salah, tidak akan ada cara untuk menentukan apakah argumen itu sahih, karena kesahihan menggambarkan hubungan antara nilai kebenaran premis dan kesimpulan.
+		</p>
+
+		<p>
+			Tujuan bagian ini adalah mengeksplorasi berbagai <q>bentuk</q> yang dapat dimiliki sebuah pernyataan.
+			Kita akan melihat bahwa pernyataan yang lebih rumit dapat disusun dari pernyataan yang lebih sederhana dengan cara yang sepenuhnya menentukan nilai kebenarannya berdasarkan nilai kebenaran bagian-bagiannya.
+		</p>
+
+
+
+		<worksheet xml:id="PA-logic-statements">
+		<title>Kegiatan Pratinjau</title>
+		<introduction>
+			<p>
+				Sebelum melanjutkan ke isi utama bagian ini, selesaikan kegiatan pratinjau berikut untuk mulai memikirkan jenis pertanyaan yang akan dibahas.
+			</p>
+		</introduction>
+
+		<exercise label="pa-logic-statements-vs-sentences">
+			<statement>
+				<p>
+					Manakah di antara kalimat berikut yang seharusnya dianggap sebagai pernyataan? Dengan kata lain, untuk kalimat mana di bawah ini Anda <em>mungkin</em> dapat menyatakan bahwa kalimat tersebut benar atau salah? Pilih semua yang sesuai.
+				</p>
+			</statement>
+			<choices randomize="yes">
+			<choice>
+			<statement>
+				<p>
+					Jumlah 100 bilangan bulat positif pertama.
+				</p>
+			</statement>
+
+			<feedback>
+				<p>
+					Ini bukan pernyataan.
+					Ini bahkan bukan kalimat lengkap (tidak ada verba).
+				</p>
+			</feedback>
+			</choice>
+			<choice>
+			<statement>
+				<p>
+					Berapakah jumlah 100 bilangan bulat positif pertama?
+				</p>
+			</statement>
+
+			<feedback>
+				<p>
+					Ini adalah pertanyaan.
+					Ini bukan pernyataan.
+				</p>
+			</feedback>
+			</choice>
+			<choice correct="yes">
+			<statement>
+				<p>
+					Jumlah 100 bilangan bulat positif pertama adalah 5050.
+				</p>
+			</statement>
+
+			<feedback>
+				<p>
+					Ini adalah pernyataan.
+					Pernyataan ini bernilai benar atau salah (kebetulan nilainya benar).
+				</p>
+			</feedback>
+			</choice>
+			<choice>
+			<statement>
+				<p>
+					Apakah jumlah 100 bilangan bulat positif pertama adalah 5050?
+				</p>
+			</statement>
+
+			<feedback>
+				<p>
+					Ini adalah pertanyaan.
+					Jawabannya kebetulan <q>ya</q>, tetapi itu tidak sama dengan mengatakan <q>benar</q>.
+					Pertanyaan tidak pernah merupakan pernyataan.
+				</p>
+			</feedback>
+			</choice>
+			<choice correct="yes">
+			<statement>
+				<p>
+					Jumlah 100 bilangan bulat positif pertama adalah 17.
+				</p>
+			</statement>
+
+			<feedback>
+				<p>
+					Ini jelas salah.
+					Namun, justru karena nilainya salah, kalimat ini merupakan pernyataan!
+				</p>
+			</feedback>
+			</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa-logic-statements-tf-and">
+			<statement>
+				<p>
+					Anda dan teman sekamar Anda sedang berdebat, dan ia dengan berani menyatakan bahwa nanas enak baik di atas piza maupun dalam smoothie. Manakah tanggapan berikut yang masuk akal terhadap pernyataan ini dari sudut pandang logika?
+				</p>
+			</statement>
+			<choices randomize="yes" multiple-correct="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena meskipun nanas enak dalam smoothie, nanas TIDAK enak di atas piza.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Jika Anda benar-benar berpendapat bahwa nanas tidak enak di atas piza, Anda harus mengatakan bahwa pernyataan itu salah. Pernyataan tersebut mengklaim bahwa keduanya benar.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="no">
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena meskipun nanas enak di atas piza dan nanas enak dalam smoothie, smoothie piza tidak pernah enak.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Klaim bahwa nanas enak baik di atas piza maupun dalam smoothie tidak menyatakan bahwa nanas hanya enak jika keduanya digabungkan. Klaim tersebut justru menyatakan bahwa kedua fakta terpisah ini sama-sama benar.
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pernyataan tersebut setengah benar karena apa pun pendapat Anda tentang nanas di atas piza, setidaknya kita semua dapat sepakat bahwa nanas enak dalam smoothie.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Pernyataan bernilai benar atau salah. Tidak ada <q>setengah benar.</q>.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena setiap orang yang menyukai nanas di atas piza TIDAK menyukai nanas dalam smoothie.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Jika memang setiap orang yang menyukai nanas di atas piza tidak menyukai nanas dalam smoothie, maka pernyataan tersebut memang salah.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa-logic-statements-tf-if-then">
+			<statement>
+				<p>
+					Teman sekamar Anda kini membuat klaim yang lebih keterlaluan lagi: Jika sebuah film pahlawan super merupakan bagian dari Marvel Cinematic Universe, maka film itu bagus. Manakah tanggapan berikut yang masuk akal terhadap klaim ini dari sudut pandang logika?
+				</p>
+			</statement>
+			<choices randomize="yes" multiple-correct="yes">
+				<choice>
+					<statement>
+						<p>
+							Pernyataan ini salah karena ada film pahlawan super yang bagus, seperti Wonder Woman dan Dark Knight, yang diangkat dari DC Comics sehingga bukan bagian dari Marvel Cinematic Universe.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Klaim tersebut menyatakan bahwa <em>jika</em> sebuah film merupakan film Marvel, maka film itu bagus. Klaim itu tidak menyatakan bahwa jika sebuah film bagus, maka film tersebut merupakan film Marvel.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena setidaknya ada satu film pahlawan super yang merupakan bagian dari Marvel Cinematic Universe tetapi tidak bagus.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Tepat. Inilah makna sebuah pernyataan jika-maka bernilai salah.
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena, sebagai contoh, Green Lantern bukan film Marvel dan juga tidak bagus.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Sebenarnya, saya belum pernah menonton film itu, tetapi sekalipun film tersebut buruk, hal itu tidak mengatakan apa pun tentang pernyataan semula karena film tersebut bukan film Marvel.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="no">
+					<statement>
+						<p>
+							Pernyataan tersebut benar karena lebih dari separuh film Marvel bagus.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Klaimnya adalah bahwa pernyataan ini berlaku untuk <em>setiap</em> film pahlawan super, bukan hanya untuk sebagian besar film tersebut.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa-logic-statement-tf-or-all">
+			<statement>
+				<p>
+					Teman sekamar Anda tidak juga berhenti melontarkan klaim yang keterlaluan. Kini ia menyatakan bahwa entah setiap troll adalah penipu, atau setidaknya ada satu troll yang merupakan kesatria. Apa yang dapat Anda katakan tentang hal ini?
+				</p>
+			</statement>
+			<choices randomize="yes" multiple-correct="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Ya, pernyataan ini benar karena setiap troll adalah kesatria atau penipu. Jika tidak <em>semua</em> troll merupakan penipu, maka pasti ada <em>setidaknya satu</em> troll yang merupakan kesatria.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Tepat!
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pernyataan ini salah karena beberapa troll merupakan kesatria dan troll lainnya merupakan penipu.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Jika memang demikian, akan ada setidaknya satu kesatria.
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena tidak ada cara untuk memastikan mana dari kedua pilihan itu yang terjadi.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Dapat atau tidaknya kita memastikan bagian mana dari suatu pernyataan <q>atau</q> yang benar tidak mengubah nilai kebenaran pernyataan tersebut.
+						</p>
+					</feedback>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pernyataan tersebut salah karena tidak mungkin ada troll yang mengatakan bahwa semua troll adalah penipu, sebab penipu selalu berdusta.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Memang benar bahwa jika seorang troll mengatakan bahwa semua troll adalah penipu, troll itu sendiri haruslah penipu dan dengan demikian pernyataan bahwa semua troll adalah penipu menjadi salah. Namun untungnya ada pilihan lain.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+		</worksheet>
+	</subsection>
+
+	<subsection xml:id="atomic-molecular-statements">
+		<title>Pernyataan Atomik dan Molekuler</title>
+		<p>
+			<idx><h>pernyataan</h></idx>
+			<idx><h>pernyataan atomik</h></idx>
+			<idx><h>pernyataan molekuler</h></idx>
+			Sebuah <term>pernyataan</term> adalah kalimat deklaratif yang bernilai benar atau salah. Suatu pernyataan disebut <term>atomik</term> jika tidak dapat diuraikan menjadi pernyataan-pernyataan yang lebih kecil; jika dapat, pernyataan tersebut disebut <term>molekuler</term>.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Berikut ini merupakan pernyataan (bahkan,
+					pernyataan <em>atomik</em>):
+					<ul>
+						<li>
+							<p>
+								Nomor telepon di Amerika Serikat terdiri atas 10 digit.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Bulan terbuat dari keju.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								42 adalah bilangan kuadrat sempurna.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Setiap bilangan genap yang lebih besar dari 2 dapat dinyatakan sebagai jumlah dua bilangan prima.
+							</p>
+						</li>
+
+						<li>
+							<p>
+								<m>3+7 = 12</m>
+							</p>
+						</li>
+					</ul>
+					Sementara itu, berikut ini bukan pernyataan:
+					<ul>
+						<li>
+							<p>
+								Apakah Anda mau kue?
+							</p>
+						</li>
+
+						<li>
+							<p>
+								Jumlah dua bilangan kuadrat.
+							</p>
+						</li>
+
+						<li>
+							<m>1+3+5+7+\cdots+2n+1</m>.
+						</li>
+
+						<li>
+							<p>
+								Pergilah ke kamar Anda!
+							</p>
+						</li>
+
+						<li>
+							<p>
+								<m>3+x = 12</m>
+							</p>
+						</li>
+					</ul>
+				</p>
+			</statement>
+		</example>
+
+		<p>
+			<idx><h>kalimat (dibandingkan dengan pernyataan)</h></idx>
+			Alasan kalimat <q><m>3 + x = 12</m></q> bukan merupakan pernyataan adalah karena kalimat tersebut memuat sebuah variabel. Bergantung pada nilai <m>x</m>, kalimat itu dapat bernilai benar atau salah, tetapi saat ini tidak bernilai keduanya. Salah satu cara untuk mengubah <em>kalimat</em> tersebut menjadi <em>pernyataan</em> adalah menentukan nilai variabelnya dengan suatu cara. Hal ini dapat dilakukan dengan menetapkan substitusi tertentu, misalnya <q><m>3+x = 12</m> dengan <m>x = 9</m>,</q> yang merupakan pernyataan benar. Atau, Anda dapat <em>mengikat</em> variabel bebas tersebut dengan memberinya <em>kuantor</em>, seperti dalam <q>Untuk semua nilai <m>x</m>, <m>3+x = 12</m>,</q> yang bernilai salah. Kita akan membahas kuantor secara lebih terperinci dalam subbagian <xref ref="subsec_logic-statements-quant" text="title"/> di bawah ini.
+		</p>
+
+		<p>
+			<idx><h>penghubung</h></idx>
+			<idx><h>penghubung logis</h></idx>
+			Anda dapat menyusun pernyataan (molekuler) yang lebih rumit dari pernyataan (atomik atau molekuler) yang lebih sederhana dengan menggunakan <term>penghubung logis</term>. Sebagai contoh, berikut ini adalah pernyataan molekuler:
+		</p>
+
+		<blockquote>
+			<p>
+				Nomor telepon di Amerika Serikat terdiri atas 10 digit, dan 42 adalah bilangan kuadrat sempurna.
+			</p>
+		</blockquote>
+
+		<p>
+			<idx><h>penghubung biner</h></idx>
+			<idx><h>penghubung uner</h></idx>
+			Perhatikan bahwa kita dapat menguraikannya menjadi dua pernyataan yang lebih kecil. Kedua pernyataan yang lebih pendek tersebut <em>dihubungkan</em> oleh kata <q>dan.</q> Kita akan membahas 5 penghubung: <q>dan</q> (Sam adalah seorang laki-laki, dan Chris adalah seorang perempuan), <q>atau</q> (Sam adalah seorang laki-laki, atau Chris adalah seorang perempuan), <q>jika<ellipsis/>, maka<ellipsis/></q> (jika Sam adalah seorang laki-laki, maka Chris adalah seorang perempuan), <q>jika dan hanya jika</q> (Sam adalah seorang laki-laki jika dan hanya jika Chris adalah seorang perempuan), dan <q>tidak</q> (Sam bukan seorang laki-laki). Empat penghubung pertama disebut <term>penghubung biner</term> (karena menghubungkan dua pernyataan), sedangkan <q>tidak</q> merupakan contoh <term>penghubung uner</term> (karena diterapkan pada satu pernyataan).
+		</p>
+
+		<p>
+			<idx><h>nilai kebenaran</h></idx>
+			<idx><h>variabel proposisional</h></idx>
+			<idx><h>variabel, proposisional</h></idx>
+			<idx><h>variabel kalimat</h><see>variabel proposisional</see></idx>
+			<idx><h>variabel Boolean</h><see>variabel proposisional</see></idx>
+			Pernyataan molekuler ini tentu saja tetap merupakan pernyataan, sehingga harus bernilai benar atau salah. Pengamatan penting di sini adalah bahwa <term>nilai kebenaran</term> pernyataan molekuler sepenuhnya ditentukan oleh jenis penghubung dan nilai kebenaran bagian-bagiannya. Kita tidak perlu mengetahui apa yang sebenarnya dinyatakan oleh bagian-bagian tersebut atau apakah terdapat hubungan materiil di antara keduanya; kita hanya perlu mengetahui apakah bagian-bagian itu benar atau salah. 
+		</p>
+			
+		
+		<p>
+			<idx><h>variabel proposisional</h></idx>
+			Untuk menganalisis penghubung logis, cukup dengan mempertimbangkan <term>variabel proposisional</term> (kadang-kadang disebut variabel <em>kalimat</em>), yang biasanya berupa huruf kapital di bagian tengah alfabet: <m>P, Q, R, S, \ldots</m>. Kita memandang variabel-variabel ini sebagai pengganti pernyataan (biasanya atomik), tetapi hanya ada dua <em>nilai</em> yang dapat dimiliki variabel tersebut: benar atau salah.<fn> Dalam pemrograman komputer, variabel semacam ini disebut
+			<term>variabel Boolean</term>.
+			</fn><notation>
+			<usage><m>P, Q, R, S, \ldots</m></usage>
+			<description>variabel proposisional (kalimat)</description>
+			</notation>
+			Kita juga memiliki simbol untuk penghubung logis: <m>\wedge</m>, <m>\vee</m>, <m>\imp</m>, <m>\iff</m>, <m>\neg</m>.
+		</p>
+
+		<definition>
+			<title>Penghubung Logis</title>
+			<idx><h>penghubung logis</h></idx>
+			<idx><h>penghubung</h></idx>
+			<statement>
+				<p>
+					Kita mendefinisikan <term>penghubung logis</term> berikut.
+					<ul>
+						<li>
+							<m>P \wedge Q</m> dibaca <q><m>P</m> dan <m>Q</m>,</q>
+							dan disebut <term>konjungsi</term>.
+							<idx><h>konjungsi</h></idx>
+							<idx><h>dan (penghubung logis)</h></idx>
+							<notation>
+							<usage><m>\wedge</m></usage>
+							<description><q>dan</q> logis (konjungsi)</description>
+							</notation>
+						</li>
+
+						<li>
+							<idx><h>disjungsi</h></idx>
+							<idx><h>atau (penghubung logis)</h></idx>
+							<m>P \vee Q</m> dibaca <q><m>P</m> atau <m>Q</m>,</q>
+							dan disebut <term>disjungsi</term>.
+							<notation>
+							<usage><m>\vee</m></usage>
+							<description><q>atau</q> logis (disjungsi)</description>
+							</notation>
+						</li>
+
+						<li>
+							<m>P \imp Q</m> dibaca <q>jika <m>P</m> maka <m>Q</m>,</q>
+							dan disebut <term>implikasi</term>
+							atau <term>kondisional</term>.
+							<idx><h>implikasi</h></idx>
+							<idx><h>kondisional</h></idx>
+							<idx><h>mengimplikasikan (penghubung logis)</h></idx>
+							<idx><h>jika<ellipsis/>, maka<ellipsis/> (penghubung logis)</h></idx>
+						</li>
+
+						<li>
+							<m>P \iff Q</m> dibaca <q><m>P</m> jika dan hanya jika <m>Q</m>,</q>
+							dan disebut <term>bikondisional</term>.
+							<idx><h>bikondisional</h></idx>
+							<idx><h>jika dan hanya jika (penghubung logis)</h></idx>
+							<idx><h>jhj</h><see>jika dan hanya jika</see></idx>
+						</li>
+
+						<li>
+							<m>\neg P</m> dibaca <q>tidak <m>P</m>,</q>
+							dan disebut <term>negasi</term>.
+							<idx><h>negasi</h></idx>
+							<idx><h>tidak (penghubung logis)</h></idx>
+							<notation>
+							<usage><m>\neg</m></usage>
+							<description>negasi logis</description>
+							</notation>
+						</li>
+					</ul>
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			<idx><h>nilai kebenaran</h></idx>
+			<term>Nilai kebenaran</term> suatu pernyataan ditentukan oleh nilai kebenaran bagian-bagiannya,
+			bergantung pada penghubung yang digunakan:
+		</p>
+
+		<definition xml:id="def-connectives-truth">
+			<title>Syarat Kebenaran untuk Penghubung</title>
+			<idx><h>syarat kebenaran</h></idx>
+			<statement>
+				<p>
+					<term>Syarat kebenaran</term> untuk penghubung logis didefinisikan sebagai berikut.
+					<ul>
+						<li>
+							<m>P \wedge Q</m> benar ketika <m>P</m> dan <m>Q</m> keduanya benar.
+							<idx>
+							<h>dan (penghubung logis)</h>
+							<h>syarat kebenaran untuk</h>
+							</idx>
+							<idx><h>syarat kebenaran</h><h>untuk dan</h></idx>
+						</li>
+
+						<li>
+							<m>P \vee Q</m> benar ketika <m>P</m> atau <m>Q</m>, atau keduanya, benar.
+							<idx>
+							<h>atau (penghubung logis)</h>
+							<h>syarat kebenaran untuk</h>
+							</idx>
+							<idx><h>syarat kebenaran</h><h>untuk atau</h></idx>
+						</li>
+
+						<li>
+							<m>P \imp Q</m> benar ketika <m>P</m> salah atau <m>Q</m> benar (atau keduanya).
+							<idx>
+							<h>mengimplikasikan (penghubung logis)</h>
+							<h>syarat kebenaran untuk</h>
+							</idx>
+							<idx>
+							<h>jika<ellipsis/>, maka<ellipsis/> (penghubung logis)</h>
+							<h>syarat kebenaran untuk</h>
+							</idx>
+							<idx><h>syarat kebenaran</h><h>untuk jika<ellipsis/>, maka<ellipsis/></h></idx>
+						</li>
+
+						<li>
+							<m>P \iff Q</m> benar ketika <m>P</m> dan <m>Q</m> keduanya benar,
+							atau keduanya salah.
+							<idx>
+							<h>jika dan hanya jika (penghubung logis)</h>
+							<h>syarat kebenaran untuk</h>
+							</idx>
+							<idx><h>syarat kebenaran</h><h>untuk jika dan hanya jika</h></idx>
+						</li>
+
+						<li>
+							<m>\neg P</m> benar ketika <m>P</m> salah.
+							<idx><h>tidak (penghubung logis)</h><h>syarat kebenaran untuk</h></idx>
+							<idx><h>syarat kebenaran</h><h>untuk tidak</h></idx>
+						</li>
+					</ul>
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			<idx><h>tabel kebenaran</h></idx>
+			Setiap definisi di atas dapat disajikan dalam sebuah tabel yang disebut <term>tabel kebenaran</term>. Kita cukup mencantumkan nilai kebenaran pernyataan untuk setiap kemungkinan kombinasi nilai kebenaran bagian-bagiannya.
+		</p>
+		<figure xml:id="fig-truth-tables">
+			<caption>Tabel kebenaran untuk penghubung logis.</caption>
+			<sidebyside width="20%" margins="auto"> <tabular halign="center"> <col right="minor" /> <col right="medium" /> <col /> <row bottom="minor"> <cell><m>P</m> </cell> <cell><m>Q</m> </cell> <cell><m>P\wedge Q</m> </cell> </row> <row> <cell> B</cell> <cell>B</cell> <cell>B</cell> </row> <row> <cell>B</cell> <cell>S</cell> <cell>S</cell> </row> <row> <cell>S</cell> <cell>B</cell> <cell> S</cell> </row> <row> <cell>S</cell> <cell>S</cell> <cell>S</cell> </row>
+			</tabular>
+			
+			<tabular halign="center"> <col right="minor" /> <col right="medium" /> <col /> <row bottom="minor"> <cell><m>P</m> </cell> <cell><m>Q</m> </cell> <cell><m>P\vee Q</m> </cell> </row> <row> <cell> B</cell> <cell>B</cell> <cell>B</cell> </row> <row> <cell>B</cell> <cell>S</cell> <cell>B</cell> </row> <row> <cell>S</cell> <cell>B</cell> <cell> B</cell> </row> <row> <cell>S</cell> <cell>S</cell> <cell>S</cell> </row>
+		</tabular>
+
+		<tabular halign="center"> <col right="minor" /> <col right="medium" /> <col /> <row bottom="minor"> <cell><m>P</m> </cell> <cell><m>Q</m> </cell> <cell><m>P\imp Q</m> </cell> </row> <row> <cell> B</cell> <cell>B</cell> <cell>B</cell> </row> <row> <cell>B</cell> <cell>S</cell> <cell>S</cell> </row> <row> <cell>S</cell> <cell>B</cell> <cell> B</cell> </row> <row> <cell>S</cell> <cell>S</cell> <cell>B</cell> </row>
+		</tabular>
+
+		<tabular halign="center"> <col right="minor" /> <col right="medium" /> <col /> <row bottom="minor"> <cell><m>P</m> </cell> <cell><m>Q</m> </cell> <cell><m>P\iff Q</m> </cell> </row> <row> <cell> B</cell> <cell>B</cell> <cell>B</cell> </row> <row> <cell>B</cell> <cell>S</cell> <cell>S</cell> </row> <row> <cell>S</cell> <cell>B</cell> <cell> S</cell> </row> <row> <cell>S</cell> <cell>S</cell> <cell>B</cell> </row>
+		</tabular>
+	</sidebyside>
+
+
+		<tabular halign="center"> <col right="medium" /> <col /> <row bottom="minor"> <cell><m>P</m> </cell> <cell><m>\neg P</m> </cell> </row> <row> <cell>B</cell> <cell>S</cell> </row> <row> <cell> S</cell> <cell>B</cell> </row> <row> <cell /> </row>
+		</tabular>
+</figure>
+	
+	<p>
+		Sebagai contoh, kita dapat menggunakan tabel kebenaran untuk <m>P \imp Q</m> guna menentukan apakah pernyataan <q>Jika 5 genap, maka 6 genap</q> benar atau salah. Di sini <m>P</m> adalah pernyataan <q>5 genap</q>, dan <m>Q</m> adalah pernyataan <q>6 genap.</q> Karena 5 tidak genap, pernyataan <m>P</m> salah. Karena 6 genap, pernyataan <m>Q</m> benar. Tabel kebenaran memberi tahu kita bahwa pernyataan <m>P \imp Q</m> benar ketika <m>P</m> salah dan <m>Q</m> benar (baris ke-3). Jadi, pernyataan <q>Jika 5 genap, maka 6 genap</q> benar. (Jika Anda kurang berkenan dengan kenyataan bahwa pernyataan itu benar, simpan dahulu pikiran tersebut; semoga kita segera dapat menjelaskannya.)
+	</p>
+
+		<p>
+			<idx><h>atau (penghubung logis)</h><h>inklusif dibandingkan dengan eksklusif</h></idx>
+			<idx><h>atau inklusif</h></idx>
+			<idx><h>atau eksklusif</h></idx>
+			Perhatikan bahwa bagi kita, <em>atau</em> adalah
+			<term>atau inklusif</term>
+			(dan bukan <em>atau eksklusif</em> yang kadang-kadang digunakan), yang berarti bahwa
+			<m>P \vee Q</m> benar ketika <m>P</m> atau <m>Q</m> <em>atau baik <m>P</m> maupun <m>Q</m></em> benar.
+			Untuk penghubung lainnya,
+			<q>dan</q> berperilaku seperti yang Anda harapkan, demikian pula negasi.
+			Bikondisional
+			(jika dan hanya jika)
+			mungkin tampak sedikit aneh,
+			tetapi Anda sebaiknya memandangnya sebagai pernyataan bahwa kedua bagian tersebut <em>ekuivalen</em>
+			karena memiliki nilai kebenaran yang sama.
+		</p>
+		
+		<p>
+			Dengan demikian, hanya tersisa implikasi
+			<m>P \imp Q</m>, yang dalam matematika memiliki arti sedikit berbeda dari penggunaannya dalam bahasa sehari-hari.
+			Namun, implikasi begitu umum dan berguna dalam matematika sehingga
+			kita perlu mengembangkan kelancaran dalam penggunaannya; karena itulah topik ini layak mendapat satu bagian penuh (<xref ref="sec_logic-implications"/>).
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Dengan menggunakan syarat kebenaran untuk penghubung logis, tentukan pernyataan mana di bawah ini yang benar dan mana yang salah.
+					<ol>
+						<li>
+							<p>
+								17 adalah bilangan prima, dan 17 adalah bilangan ganjil.
+							</p>
+						</li>
+						<li>
+							<p>
+								17 adalah bilangan prima, dan 18 adalah bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								17 adalah bilangan prima, atau 18 adalah bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								17 adalah bilangan prima, atau 19 adalah bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								Jika 17 adalah bilangan prima, maka 19 adalah bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								Jika 18 adalah bilangan prima, maka bilangan favorit saya adalah 17.
+							</p>
+						</li>
+					<li>
+							<p>
+								17 adalah bilangan prima jika dan hanya jika 19 adalah bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								17 bukan bilangan prima jika dan hanya jika 19 bukan bilangan prima.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Pertama, mari kita sepakati beberapa fakta: 17 memang prima dan ganjil, 18 bukan prima maupun ganjil, dan 19 prima.  
+					<ol>
+						<li>
+							<p>
+								Benar. Kedua bagian konjungsi benar, sehingga seluruh pernyataan benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Salah. Bagian pertama benar, tetapi bagian kedua salah, sehingga seluruh pernyataan salah.
+							</p>
+						</li>
+						<li>
+							<p>
+								Benar.	Bagian pertama benar, sehingga seluruh pernyataan benar. Begitu menemukan satu pernyataan benar dalam suatu disjungsi, kita dapat berhenti memeriksa dan menyatakan bahwa seluruh pernyataan benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Benar. Karena kita menggunakan atau inklusif, pernyataan tersebut benar ketika kedua bagiannya benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Benar. Jangan khawatir bahwa tidak ada alasan kuat mengapa keprimaan 17 <em>menyebabkan</em> keprimaan 19. Bukan itu yang kita maksud dengan pernyataan kondisional. Karena bagian <q>maka</q> benar, kita mengetahui bahwa pernyataan secara keseluruhan benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Benar. Bagian <q>jika</q> dari pernyataan tersebut salah. Hanya itu yang kita perlukan. Saya yakin Anda bahkan tidak mengetahui bilangan favorit saya, dan Anda juga tidak perlu mengetahuinya.	Pernyataan tersebut benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Benar. Apakah kedua bagian memiliki nilai kebenaran yang sama? Ya, karena keduanya benar. Jadi, seluruh pernyataan benar.
+							</p>
+						</li>
+						<li>
+							<p>
+								Ini juga benar. Sekarang kedua bagian salah (karena keduanya merupakan negasi dari pernyataan benar), sehingga seluruh pernyataan benar.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Cara kita mendefinisikan penghubung logis dan nilai kebenarannya sangat presisi dan teknis. Bahasa sering kali tidak demikian. Bagian dari belajar mengomunikasikan matematika adalah mempelajari kaidah bahasa matematika dan cara menerjemahkan pernyataan dalam bahasa sehari-hari menjadi pernyataan teknis tersebut. Hal ini akan menjadi lebih mudah dengan latihan, jadi pastikan Anda banyak berbicara dengan orang lain tentang matematika yang sedang Anda pelajari.
+		</p>
+
+		<p>
+			Berikut beberapa contoh yang menunjukkan mengapa bahasa sehari-hari mungkin sulit diterjemahkan.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Identifikasi struktur logis setiap pernyataan berikut.
+					<ol>
+						<li>
+							<p>
+								4 dan 5 keduanya bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								Hanya satu di antara 4 atau 5 yang merupakan bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								Anda harus hadir setiap hari dan mengerjakan pekerjaan rumah agar lulus mata kuliah ini.
+							</p>
+						</li>
+						<li>
+							<p>
+								Setiap bilangan adalah genap atau ganjil.
+							</p>
+						</li>
+					</ol>
+				</p>
+			</statement>
+			<solution>
+				<p>
+					<ol>
+						<li>
+							<p>
+								Apakah Anda setuju bahwa ini sama dengan pernyataan <q>4 adalah bilangan prima, <em>dan</em> 5 adalah bilangan prima</q>? Perhatikan bahwa menuliskannya sebagai <m>P \wedge Q</m>, dengan <m>P</m> adalah <q>4</q> dan <m>Q</m> adalah <q>5 adalah bilangan prima</q>, tidaklah masuk akal. Namun, jika kita menetapkan <m>P</m> sebagai pernyataan <q>4 adalah bilangan prima</q>, maka kedua bagian konjungsi merupakan pernyataan.
+							</p>
+						</li>
+						<li>
+							<p>
+								Sekali lagi, kita tidak dapat begitu saja menjadikan apa yang berada di salah satu sisi kata <q>atau</q> sebagai pernyataan. Namun, jika kita menetapkan <m>P</m> sebagai <q>4 adalah bilangan prima</q> dan <m>Q</m> sebagai <q>5 adalah bilangan prima</q>, kita dapat menuliskannya sebagai <m>(P \vee Q) \wedge \neg (P \wedge Q)</m>. Artinya, 4 adalah bilangan prima atau 5 adalah bilangan prima, dan tidak benar bahwa baik 4 maupun 5 keduanya bilangan prima.
+							</p>
+						</li>
+						<li>
+							<p>
+								Berikut cara lain untuk mengungkapkan pernyataan yang sama: Jika Anda lulus mata kuliah ini, maka Anda pasti hadir setiap hari dan mengerjakan pekerjaan rumah. Jika kita sepakat bahwa ini hanyalah cara yang lebih jelas untuk menyatakan pernyataan semula, kita dapat menggambarkan strukturnya sebagai <m>P \imp (Q \wedge R)</m>.
+							</p>
+						</li>
+						<li>
+							<p>
+								Perhatikan bahwa ini tidak sama dengan mengatakan <q>Setiap bilangan adalah genap, atau setiap bilangan adalah ganjil.</q> Tentu saja, mengatakan <q>3 adalah genap atau ganjil</q> <em>sama</em> dengan mengatakan <q>3 adalah genap, atau 3 adalah ganjil.</q> Bahasa memang membingungkan!  
+							</p>
+							<p>
+								Kita belum memiliki perangkat logika untuk menerjemahkan pernyataan ini menjadi sesuatu yang lebih dari <m>P</m>, dengan <m>P</m> sebagai pernyataan <q>Setiap bilangan adalah genap atau ganjil.</q> Untungnya, perangkat itu tersedia, mulai... sekarang!
+							</p>
+						</li>
+					</ol>
+				</p>
+			</solution>
+		</example>
+
+		</subsection>
+		<subsection xml:id="subsec_logic-statements-quant">
+
+		<title>Kuantor dan Predikat</title>
+
+		<p>
+			Tahukah Anda bahwa semua mamalia memiliki rambut? Bahwa setiap bilangan bulat adalah genap atau ganjil? Bahwa beberapa bilangan ganjil bukan bilangan prima?  
+		</p>
+
+		<p>
+			Tujuan kita adalah mengeksplorasi cara menulis pernyataan semacam ini dalam notasi matematika agar struktur logisnya tampak jelas.  
+		</p>
+		
+		<p>
+			<idx><h>predikat</h></idx>
+			<idx><h>variabel bebas</h></idx>
+			Untuk itu, kita perlu mempertimbangkan jenis kalimat dasar baru yang disebut <term>predikat</term>, yang menyerupai pernyataan tetapi memuat <term>variabel bebas</term>. Ketika Anda mengganti variabel tersebut dengan suatu konstanta, kalimat itu menjadi pernyataan yang sesungguhnya. Anggaplah predikat sebagai klaim tentang nilai-nilai yang disubstitusikan untuk variabel <q>penampung</q> tersebut.
+		</p>
+
+		<p>
+			Predikat dapat dijadikan pernyataan (benar atau salah) dengan mengevaluasinya pada konstanta tertentu, atau kita dapat mengklaim bahwa sebagian atau semua konstanta yang mungkin akan membuat pernyataan yang dihasilkan benar atau salah. Hal ini dilakukan dengan menggunakan <term>kuantor</term>. 
+		</p>
+
+		<definition xml:id="def-quantifiers">
+			<title>Kuantor</title>
+			<idx><h>kuantor</h></idx>
+			<idx><h>kuantor universal</h></idx>
+			<idx><h>kuantor eksistensial</h></idx>
+			<idx><h>untuk semua</h></idx>
+			<idx><h>ada</h></idx>
+			<statement>
+				<p>
+					<term>Kuantor universal</term> ditulis <m>\forall</m> dan dibaca <q>untuk semua.</q>
+					<term>Kuantor eksistensial</term> ditulis <m>\exists</m> dan dibaca <q>terdapat</q> atau <q>untuk suatu.</q>
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Kita biasanya menulis predikat dengan cara yang serupa dengan penulisan fungsi, tetapi menggunakan huruf kapital. Sebagai contoh, kita dapat menggunakan predikat <m>P(x)</m> untuk menyatakan <q><m>x</m> adalah bilangan prima</q>. Kemudian kita dapat mengatakan bahwa <m>P(7)</m> benar (karena 7 adalah bilangan prima) dan <m>P(8)</m> salah. Atau, dengan menggunakan kuantor, kita dapat menyatakan (secara keliru) bahwa semua bilangan adalah prima dengan menulis <m>\forall x P(x)</m>, atau menyatakan (secara benar) bahwa terdapat setidaknya satu bilangan prima dengan menulis <m>\exists x P(x)</m>.
+		</p>
+
+		<example>
+			<idx><h>cakupan kuantor</h></idx>
+			<idx><h>kuantor</h><h>cakupan</h></idx>
+			<statement>
+				<p>
+					Terjemahkan pernyataan <q>Setiap bilangan adalah genap atau ganjil</q> ke dalam simbol.
+				</p>
+			</statement>
+			<solution>
+				<p>
+					Bahkan sebelum mulai menggunakan simbol, akan membantu jika kita menyatakannya kembali dengan cara yang menangkap struktur logis pernyataan tersebut. Apa yang dinyatakan oleh klaim ini? Untuk sembarang bilangan, bilangan tersebut genap atau ganjil. Secara khusus, kita tidak menyatakan bahwa semua bilangan genap atau bahwa semua bilangan ganjil. 
+				</p>
+				<p>
+					<idx><h>cakupan (kuantor)</h></idx>
+					Mari kita gunakan <m>E(x)</m> untuk menyatakan bahwa <m>x</m> genap, dan <m>O(x)</m> untuk menyatakan bahwa <m>x</m> ganjil. Kemudian kita dapat menulis,
+					<me>
+						E(x) \vee O(x)
+					</me>
+					untuk menyatakan bahwa <m>x</m> genap atau <m>x</m> ganjil. Untuk nilai <m>x</m> mana pernyataan itu benar (menurut klaim tersebut)? Untuk <em>semuanya</em>. Jadi, kita menulis pernyataan itu sebagai,
+					<me>
+						\forall x (O(x) \vee E(x))
+					</me>.
+					Kita menambahkan tanda kurung untuk menegaskan bahwa <term>cakupan</term> kuantor universal mencakup kedua predikat.  
+				</p>
+
+				<p>
+					Perhatikan bahwa jika kita secara keliru menafsirkan pernyataan itu sebagai klaim bahwa semua bilangan genap atau semua bilangan ganjil, kita dapat menuliskannya sebagai <m>\forall x O(x) \vee \forall x E(x)</m>. Ini tidak sama!
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Sama seperti yang kita lakukan untuk logika proposisional dan penghubung logis, kita perlu menentukan apa artinya predikat berkuantor bernilai benar atau salah.	Kita mengatakan <m>\forall x P(x)</m> benar jika <m>P(a)</m> benar untuk setiap konstanta <m>a</m> yang kita substitusikan bagi <m>x</m>. Demikian pula, <m>\exists x P(x)</m> benar jika terdapat setidaknya satu nilai <m>a</m> yang membuat <m>P(a)</m> benar.
+		</p>
+			
+		
+		
+		<p>
+			Namun, kita harus berhati-hati di sini. Perhatikan pernyataan
+				<me>
+					\forall x \exists y (y \lt x)
+				</me>.
+				Pernyataan ini dibaca,
+				<q>Untuk setiap <m>x</m>, terdapat suatu <m>y</m> sedemikian sehingga <m>y</m> lebih kecil daripada <m>x</m>.</q> Perhatikan bahwa <m>\lt</m> adalah predikat dengan dua variabel bebas; kita memilih menuliskannya dengan simbol di antara kedua variabel, alih-alih bentuk <m>L(y,x)</m> atau <m>\lt\!(y,x)</m> yang tampak ganjil.
+			</p>
+			
+			<p>
+				<idx><h>semesta pembicaraan</h></idx>
+				Apakah pernyataan ini benar?
+				Jawabannya bergantung pada <term>semesta pembicaraan</term> kita.
+				Ketika mengatakan <q>untuk semua</q> <m>x</m>,
+				apakah yang kita maksud semua bilangan bulat positif, semua bilangan real, semua gajah, atau...?
+				Biasanya, informasi ini tersirat dari konteks pernyataan.
+				Dalam matematika diskret,
+				kita hampir selalu memberikan kuantor atas
+				<em>bilangan asli</em>, <m>0, 1, 2,\ldots </m>, jadi mari kita gunakan himpunan tersebut sebagai semesta pembicaraan di sini.
+			</p>
+	
+			<p>
+				Agar pernyataan itu benar,
+				untuk setiap bilangan asli yang kita pilih, harus ada
+				suatu bilangan asli yang benar-benar lebih kecil.
+				Mungkin kita dapat menetapkan
+				<m>y</m> sebagai
+				<m>x-1</m>?
+				Namun, inilah masalahnya: bagaimana jika
+				<m>x = 0</m>?
+				Maka
+				<m>y = -1</m>, dan itu
+				<em>bukan bilangan!</em>
+				(dalam semesta pembicaraan kita).
+				Dengan demikian, kita melihat bahwa pernyataan tersebut salah karena ada suatu bilangan yang kurang dari atau sama dengan semua bilangan lainnya.
+				Dalam simbol,
+				<me>
+					\exists x \forall y (y \ge x)
+				</me>.
+		</p>
+
+		<p>
+			Kita akan mengeksplorasi beberapa aturan untuk bekerja dengan kuantor dan penghubung lainnya dalam <xref ref="sec_logic-rules"/>. Untuk saat ini, kita akan berfokus pada penerjemahan antara pernyataan informal dalam bahasa sehari-hari dan bahasa logika yang lebih presisi. Tidak ada algoritma sempurna untuk melakukan penerjemahan ini, tetapi berikut beberapa pedoman praktis yang berguna.
+		</p>
+
+		<assemblage xml:id="assemblage-universal-rot">
+			<title>Setiap _____ adalah _____</title>
+			<p>
+				Setiap pernyataan berbentuk <q>Setiap objek yang bersifat <m>P</m> merupakan objek yang bersifat <m>Q</m></q> dapat ditulis sebagai <me>\forall x(P(x) \imp Q(x))</me>.
+			</p>
+			<p>
+				Contoh: semua mamalia memiliki rambut menjadi <m>\forall x (M(x) \imp H(x))</m>, dengan <m>M(x)</m> berarti <m>x</m> adalah mamalia, dan <m>H(x)</m> berarti <m>x</m> memiliki rambut.
+			</p>
+		</assemblage>
+
+		<p>
+			Untuk memahaminya, pikirkan makna pernyataan semacam ini dalam konteks himpunan. Kita menyatakan bahwa himpunan mamalia termuat dalam, atau merupakan himpunan bagian dari, himpunan objek yang berambut. Makna <q><m>A</m> adalah himpunan bagian dari <m>B</m></q> tepatnya adalah bahwa setiap elemen <m>A</m> merupakan elemen <m>B</m>. Hal ini juga dapat dinyatakan dengan mengatakan bahwa <q>jika <m>x</m> adalah elemen <m>A</m>, maka <m>x</m> juga merupakan elemen <m>B</m>.</q>   
+		</p>
+
+		<assemblage xml:id="assemblage-existential-rot">
+			<title>Sebagian _____ adalah _____</title>
+			<p>
+				Setiap pernyataan berbentuk <q>Sebagian objek yang bersifat <m>P</m> merupakan objek yang bersifat <m>Q</m></q> dapat ditulis sebagai 
+				<me>
+					\exists x (P(x) \wedge Q(x))
+				</me>.
+			</p>
+			<p>
+				Contoh: Beberapa kucing dapat berenang menjadi <m>\exists x (C(x) \wedge S(x))</m>, dengan <m>C(x)</m> berarti <m>x</m> adalah kucing, dan <m>S(x)</m> berarti <m>x</m> dapat berenang.
+			</p>
+		</assemblage>
+
+		<p>
+			Sekali lagi, akan membantu jika kita memikirkan cara menyatakan pernyataan semacam itu dalam konteks himpunan. Mengatakan bahwa beberapa kucing dapat berenang berarti mengatakan bahwa ada objek yang termasuk baik dalam himpunan kucing maupun dalam himpunan objek yang dapat berenang. Hewan semacam itu termasuk dalam <em>irisan</em> kedua himpunan, yang dapat Anda gambarkan sebagai keanggotaan dalam himpunan pertama <em>dan</em> himpunan kedua. Pernyataan eksistensial berbentuk ini menyatakan bahwa irisan kedua himpunan tersebut tidak kosong.
+		</p>
+
+		<paragraphs xml:id="pars-implicituantifiers">
+			<title>Kuantor Implisit</title>
+			<idx><h>kuantor implisit</h></idx>
+			<idx><h>kuantor</h><h>implisit</h></idx>
+			<idx><h>generalisasi universal</h></idx>
+			<p>
+				Bersikap presisi dalam matematika selalu merupakan gagasan yang baik.
+				Namun, kadang-kadang kita dapat sedikit longgar selama kita semua menyepakati suatu konvensi.
+				Salah satu contoh konvensi semacam itu adalah menganggap bahwa kalimat yang memuat predikat dengan variabel bebas dimaksudkan sebagai pernyataan, dengan variabel-variabel tersebut diberi kuantor universal.  
+			</p>
+
+			<p>
+				Sebagai contoh, apakah Anda percaya bahwa jika suatu bangun merupakan persegi, maka bangun itu merupakan persegi panjang? Namun, bagaimana kalimat itu dapat benar jika bukan pernyataan? Agar sedikit lebih presisi, kita memiliki dua predikat: <m>S(x)</m> untuk <q><m>x</m> adalah persegi</q> dan <m>R(x)</m> untuk <q><m>x</m> adalah persegi panjang</q>.
+				<em>Kalimat</em> yang sedang kita tinjau adalah
+				<me>
+					S(x) \imp R(x)
+				</me>.
+				Kalimat ini tidak benar maupun salah karena bukan merupakan pernyataan.
+				Namun, ayolah! Kita semua tahu bahwa yang kita maksud adalah pernyataan,
+				<me>
+					\forall x (S(x) \imp R(x))
+				</me>,
+				dan inilah yang menurut konvensi kita perlu dipertimbangkan. Pernyataan yang dihasilkan disebut <term>generalisasi universal</term> dari kalimat semula.  
+			</p>
+
+			<definition xml:id="def-univerals-generalization">
+				<idx><h>generalisasi universal</h></idx>
+				<statement>
+					<p>
+						Untuk suatu kalimat dengan variabel bebas, <term>generalisasi universal</term> kalimat tersebut adalah pernyataan yang diperoleh dengan menambahkan kuantor universal secukupnya pada awal kalimat sehingga semua variabel bebas menjadi terikat.
+					</p>
+				</statement>
+			</definition>
+
+			<p>
+				Demikian pula, kita akan sering sedikit longgar dalam membedakan predikat dan pernyataan.
+				Sebagai contoh, kita mungkin menulis, <em>misalkan <m>P(n)</m> adalah <em>pernyataan</em> <q><m>n</m> adalah bilangan prima</q></em>, yang secara teknis tidak tepat.
+				Secara implisit, yang kita maksud adalah mendefinisikan <m>P(n)</m> sebagai predikat yang untuk setiap <m>n</m> menjadi pernyataan <m>n</m> adalah bilangan prima.
+			</p>
+		</paragraphs>
+	</subsection>
+	
+
+	<reading-questions xml:id="rqs-logic-statements">
+
+		<exercise label="rq-logic-statements-connective-type">
+			<statement>
+				<p>
+					Pasangkan setiap pernyataan dalam simbol dengan jenis pernyataannya.
+				</p>
+			</statement>
+			<matches>
+				<match order="3">
+					<premise>
+						<m>P \wedge Q</m>
+					</premise>
+					<response>
+						<m>P</m> dan <m>Q</m> (konjungsi)
+					</response>
+				</match>
+				<match order="1">
+					<premise>
+						<m>P \imp Q</m>
+					</premise>
+					<response>Jika <m>P</m>, maka <m>Q</m> (implikasi)</response>
+				</match>
+				<match order="2">
+					<premise>
+						<m>P \vee Q</m>
+					</premise>
+					<response>
+						<m>P</m> atau <m>Q</m> (disjungsi)
+					</response>
+				</match>
+				<match order="4">
+					<premise><m>\neg P</m></premise>
+					<response>Tidak <m>P</m> (negasi)</response>
+				</match>
+			</matches>
+		</exercise>
+
+	<exercise label="rq-logic-statements-free-vars">
+		<statement>
+			<p>
+				Perhatikan kalimat <q>Jika <m>x \gt 3</m>, maka <m>x</m> genap.</q>
+			</p>
+			<p>
+				Manakah di antara pernyataan berikut yang benar mengenai kalimat tersebut? Pilih semua yang sesuai.
+			</p>
+		</statement>
+		<choices>
+			<choice correct="no">
+				<statement>
+					<p>
+						Kalimat tersebut merupakan pernyataan salah karena memiliki variabel bebas.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Untuk nilai variabel bebas <m>x</m> yang mana? 
+					</p>
+				</feedback>
+			</choice>
+			<choice correct="yes">
+				<statement>
+					<p>
+						Generalisasi universal kalimat tersebut merupakan pernyataan.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Satu-satunya hal yang membuat kalimat tersebut belum menjadi pernyataan adalah variabel bebas <m>x</m>. Generalisasi universal memberi kuantor pada variabel bebas ini.
+					</p>
+				</feedback>
+			</choice>
+			<choice correct="yes">
+				<statement>
+					<p>
+						Jika Anda menyubstitusikan <m>10</m> untuk <m>x</m>, pernyataan yang dihasilkan benar.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Dengan substitusi ini, baik bagian <q>jika</q> maupun bagian <q>maka</q> benar.
+					</p>
+				</feedback>
+			</choice>
+			<choice>
+				<statement>
+					<p>
+						Kalimat tersebut menjadi pernyataan benar untuk bilangan asli apa pun yang Anda substitusikan bagi <m>x</m>.
+					</p>
+				</statement>
+				<feedback>
+					<p>
+						Jika Anda mengganti <m>x</m> dengan <m>5</m>, maka bagian <q>jika</q> benar dan bagian <q>maka</q> salah.
+					</p>
+				</feedback>
+			</choice>
+		
+		</choices>
+	</exercise>	
+
+	<exercise label="rq-logic-statements-q">
+		<statement>
+			<p>
+				Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang
+				isi bagian ini yang membuat Anda penasaran.
+			</p>
+		</statement>
+		<response />
+	</exercise>
+	</reading-questions>
+	<!-- <xi:include href="practice/intro-statements.ptx"/> -->
+	<xi:include href="practice/logic-statements.ptx"/>
+	<xi:include href="exercises/logic-statements.ptx"/>
+	<!--
+	<conclusion>
+		<title>Proyek</title>
+		<project>
+			<statement>
+				<p>
+					Ini adalah proyek uji pertama.
+				</p>
+			</statement>
+		</project>
+
+
+		<project>
+			<introduction>
+				<p>
+					Perhatikan pernyataan <q>Untuk semua bilangan asli <m>n</m>, jika <m>n</m> prima, maka <m>n</m> soliter.</q> Untuk soal ini, Anda tidak perlu mengetahui arti <em>soliter</em>; cukup ketahui bahwa sifat tersebut dimiliki oleh beberapa bilangan dan tidak dimiliki oleh bilangan lainnya.
+				</p>
+			</introduction>
+
+
+			<task>
+				<statement>
+					<p>
+						Tuliskan konvers dan kontraposisi pernyataan tersebut, serta nyatakan mana yang merupakan konvers dan mana yang merupakan kontraposisi.
+						Catatan: pernyataan semula menyatakan bahwa suatu implikasi benar untuk semua <m>n</m>, dan implikasi itulah yang kita ambil konvers serta kontraposisinya.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Konvers: Untuk semua bilangan <m>n</m>, jika <m>n</m> soliter, maka <m>n</m> prima.
+						Kontraposisi: Untuk semua bilangan <m>n</m>, jika <m>n</m> tidak soliter, maka <m>n</m> tidak prima.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Tuliskan negasi dari pernyataan semula.
+						Apa yang perlu Anda tunjukkan untuk membuktikan bahwa pernyataan tersebut salah?
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Negasi: Terdapat bilangan asli <m>n</m> yang prima <em>dan</em> tidak soliter.
+						Jadi, untuk membuktikan bahwa pernyataan semula salah, kita perlu menemukan satu contoh bilangan yang prima tetapi tidak soliter.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Meskipun Anda tidak mengetahui apakah 10 soliter (sebenarnya, tidak seorang pun mengetahuinya), apakah pernyataan <q>jika 10 prima, maka 10 soliter</q> benar atau salah? Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Pernyataan ini benar.
+						Hipotesis pernyataan tersebut salah (10 bukan bilangan prima), sehingga implikasinya otomatis benar.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Ternyata 8 soliter.
+						Apakah hal ini memberi tahu Anda sesuatu tentang benar atau salahnya pernyataan semula, konversnya, atau kontraposisinya? Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Hal ini tidak memberi tahu kita apa pun tentang implikasi semula atau kontraposisinya (karena kontraposisi ekuivalen dengan pernyataan semula).
+						Yang dapat kita katakan hanyalah bahwa ada bilangan yang tidak prima dan soliter.
+						Namun, contoh ini membuktikan bahwa konversnya salah karena ada bilangan (8) yang soliter sekaligus tidak prima.
+					</p>
+				</solution>
+			</task>
+
+
+			<task>
+				<statement>
+					<p>
+						Dengan menganggap bahwa pernyataan semula benar, apa yang dapat Anda katakan tentang hubungan antara <em>himpunan</em> <m>P</m> bilangan prima dan <em>himpunan</em> <m>S</m> bilangan soliter?
+						Jelaskan.
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Kita dapat mengatakan bahwa <m>P \subseteq S</m>, karena hal ini menyatakan bahwa setiap elemen himpunan bilangan prima juga merupakan elemen himpunan bilangan soliter.
+						Berdasarkan informasi bahwa 8 bukan bilangan prima, kita mengetahui bahwa <m>P \ne S</m>, sehingga sebenarnya <m>P \subset S</m> juga benar.
+					</p>
+				</solution>
+			</task>
+		</project>
+	</conclusion>
+	-->
+</section>

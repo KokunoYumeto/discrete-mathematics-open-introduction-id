@@ -1,0 +1,78 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques','multisets')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$a =random(4,9); #how many elements we want in the set
+$b = $a + 9; #total number of spots for $a elements and 9 bars
+$ans1 = Compute("C(10,$a)");
+$ans2 = Compute("C($b,$a)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Multihimpunan adalah koleksi objek, sama seperti himpunan, tetapi dapat memuat suatu objek lebih dari sekali (urutan elemennya tetap tidak penting). Sebagai contoh, [`\{1,1, 2, 5, 5, 7\}`] merupakan multihimpunan berukuran 6.
+a.  Ada berapa _himpunan_ berukuran [$a] yang dapat dibentuk dengan menggunakan 10 digit 0 sampai 9?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa _multihimpunan_ berukuran [$a] yang dapat dibentuk dengan menggunakan 10 digit 0 sampai 9?
+
+    [_____]{$ans2}
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{10\choose [$a]}`] himpunan. Kita harus memilih [$a] dari 10 digit untuk dimasukkan ke dalam himpunan.
+
+
+b.  Gunakan batang dan batu: Setiap batu merepresentasikan salah satu dari [$a] elemen multihimpunan; setiap batang merepresentasikan perpindahan antar-digit. Jadi terdapat [$a] batu dan 9 batang, yang menghasilkan [`{[$b] \choose [$a]}`] multihimpunan.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

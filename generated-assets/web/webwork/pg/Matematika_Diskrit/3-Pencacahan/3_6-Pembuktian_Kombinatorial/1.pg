@@ -1,0 +1,144 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:35:20+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$ans1 = Compute("C(7,3)");
+$ans2 = Compute("C(6,2)");
+$ans3 = Compute("C(5,2)");
+$ans4 = Compute("C(4,2)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Perhatikan himpunan string 7-bit berbobot 3. Artinya, string 0 dan 1 yang panjangnya tujuh karakter dan memuat tepat tiga angka 1. Ada berapa string seperti itu?
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Nyatakan jawabannya sebagai satu koefisien binomial.
+
+[_]{$ans1}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 1. Ada berapa?
+
+[_]{$ans2}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 01. Ada berapa?
+
+[_]{$ans3}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang hitung hanya string 7-bit berbobot 3 yang diawali dengan 001. Ada berapa?
+
+[_]{$ans4}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Lanjutkan proses ini hingga Anda telah menghitung semua string 7-bit berbobot 3 sebagai _jumlah_ koefisien-koefisien binomial. Berapakah jumlah ini?
+
+[_]{$ans1}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

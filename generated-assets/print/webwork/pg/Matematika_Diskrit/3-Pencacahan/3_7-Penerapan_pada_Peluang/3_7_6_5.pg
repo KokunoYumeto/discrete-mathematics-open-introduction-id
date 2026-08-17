@@ -1,0 +1,101 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.6.5)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$a = Compute(C(26,2)/C(52,2));
+$b = Compute(1/4);
+Context("LimitedNumeric");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Dalam setumpuk kartu standar yang berisi 52 kartu, terdapat 26 kartu merah dan 26 kartu hitam. Jadi, peluang mengambil kartu merah adalah [`0.5\text{.}`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa peluang memperoleh sisi ekor pada kedua pelemparan ketika sebuah koin dilempar dua kali?
+
+[_]{$b}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika Anda dibagikan dua kartu dari setumpuk kartu standar, berapa peluang bahwa kedua kartu tersebut berwarna merah?
+
+[_]{$a}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,83 @@
+
+      #DESCRIPTION
+##  Discrete Mathematics: Graph Theory
+##ENDDESCRIPTION
+
+
+## DBsubject(Graph theory)
+## DBchapter(Terminology)
+## Date(11/11/2016)
+## Institution(NUI Galway)
+## Author(Niall Madden)
+## Language(id-ID)
+## MLT(groups)
+## MLTleader(1)
+## Level(3)
+## MO(1)
+## KEYWORDS('combinatorics', 'graph theory', ;planar graphs')
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "PGchoicemacros.pl",
+  "PGcourse.pl"
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 1;
+TEXT(beginproblem());
+
+# Create and use pop up lists 
+$tf = new_select_list();
+$tf->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$tf->ra_pop_up_list( 
+[ No_answer => "?", "T"=>"Benar", "F"=>"Salah"] );
+
+# Questions and answers
+$tf -> qa ( 
+"\(  K_5 \) adalah graf planar ", "F",
+"\(  K_6 \) bukan graf planar ", "T",
+"\(  K_7 \) adalah graf planar ", "F",
+"\(  K_8 \) bukan graf planar ", "T",
+"\(  K_{3,3} \) adalah graf planar ", "F",
+"\(  K_{3,4} \) bukan graf planar ", "T",
+"\(  K_{4,3} \) adalah graf planar ", "F",
+"\(  K_{4,4} \) bukan graf planar ", "T",
+"\(  K_{4,5} \) adalah graf planar ", "F",
+"\(  K_3 \) adalah graf planar ", "T",
+"\(  K_4 \) bukan graf planar ", "F",
+"\(  K_{2,2} \) adalah graf planar ", "T",
+"\(  K_{2,3} \) bukan graf planar ", "F",
+"\(  K_{3,2} \) adalah graf planar ", "T",
+"\(  K_{2,4} \) adalah graf planar ", "T",
+"\(  K_{2,5} \) bukan graf planar ", "F",
+"\(  K_{3,6} \) adalah graf planar ", "F",
+"\(  K_{2,10} \) bukan graf planar ", "F",
+"\(  K_{3,10} \) bukan graf planar ", "T",
+);
+
+# How many questions to use
+$tf->choose(8);
+
+
+BEGIN_TEXT
+Tentukan apakah setiap pernyataan berikut benar atau salah.
+$BR
+\{ $tf-> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($tf->ra_correct_ans));
+
+ENDDOCUMENT();
+
+    

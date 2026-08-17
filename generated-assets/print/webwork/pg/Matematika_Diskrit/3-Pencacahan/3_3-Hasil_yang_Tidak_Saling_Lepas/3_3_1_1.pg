@@ -1,0 +1,136 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add(111 => {}, 110 => {}, 101 => {}, 100 => {},'011' => {}, '001' => {}, '010' => {}, '000' => {});
+$start1 = List(String(111), String(110), String(101), String(100));
+$weight2 = List(String(110), String(101), String('011'));
+$either = List(String(111), String(110), String(101), String(100), String('011'));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Perhatikan delapan string bit berpanjang 3.  Mari kita tentukan banyaknya string yang diawali dengan 1 atau berbobot 2 (yakni, memuat tepat dua angka 1).
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Daftarkan semua string bit berpanjang 3 yang diawali dengan 1.
+
+[_]{$start1}{40}
+
+[@KeyboardInstructions('(pisahkan string dengan koma)')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Daftarkan semua string bit berpanjang 3 yang berbobot 2.
+
+[_]{$weight2}{40}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang daftarkan semua string bit berpanjang 3 yang diawali dengan 1 atau berbobot 2.  Namun, bekerjalah dengan hemat: jangan menyusunnya dari awal. Gunakan daftar Anda dari kedua tugas di atas.
+
+[_]{$either}{50}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak string dalam daftar-daftar tersebut?
+* String yang diawali dengan 1: [_]{4}{5}
+
+* String berbobot 2: [_]{3}{5}
+
+* String yang diawali dengan 1 atau berbobot 2: [_]{5}{5}
+
+* String yang diawali dengan 1 _dan_ berbobot 2: [_]{2}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

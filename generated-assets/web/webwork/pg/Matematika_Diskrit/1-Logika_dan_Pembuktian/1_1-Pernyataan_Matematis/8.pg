@@ -1,0 +1,118 @@
+
+## DBsubject('Set theory and logic')
+## DBchapter('First order logic')
+## DBsection('Predicates')
+## Level(2)
+## KEYWORDS('predicates','statement','truth-value','implication','quantifier')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(13)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserPopUp.pl",
+  "parserRadioButtons.pl",
+  "PGcourse.pl",
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+
+#SRAND($psvn);
+$x = random(1,10); #for witness (to be made odd)
+$n = random(3,21,2); #for coefficient.  
+
+$x = 2*$x+1; #Make n odd.
+
+$true = PopUp(
+["?","Benar","Salah","Bukan keduanya (bukan pernyataan)"],
+"Benar",
+);
+$false = PopUp(
+["?","Benar","Salah","Bukan keduanya (bukan pernyataan)"],
+"Salah",
+);
+$existsOdd = RadioButtons(
+["\(\exists x P(x)\) pasti benar.","\(\exists x P(x)\) pasti salah.","\(\exists x P(x)\) dapat benar atau salah."],
+"\(\exists x P(x)\) pasti benar.", # jawaban benar
+);
+$forallOdd = RadioButtons(
+["\(\forall x P(x)\) pasti benar.","\(\forall x P(x)\) pasti salah.","\(\forall x P(x)\) dapat benar atau salah."],
+"\(\forall x P(x)\) dapat benar atau salah." # jawaban benar
+);
+$existsEven = RadioButtons(
+["\(\exists x P(x)\) pasti benar.","\(\exists x P(x)\) pasti salah.","\(\exists x P(x)\) dapat benar atau salah."],
+"\(\exists x P(x)\) dapat benar atau salah.", # jawaban benar
+);
+$forallEven = RadioButtons(
+["\(\forall x P(x)\) pasti benar.","\(\forall x P(x)\) pasti salah.","\(\forall x P(x)\) dapat benar atau salah."],
+"\(\forall x P(x)\) pasti salah." # jawaban benar
+);
+
+# Decide which version of the problem we are in and set answers accordingly.
+if ( $n % 2 == 1 ) {
+  $ans1 = $true;
+  $ans2 = $existsOdd;
+  $ans3 = $forallOdd;
+} else {
+  $ans1 = $false;
+  $ans2 = $existsEven;
+  $ans3 = $forallEven;
+}
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan [`P(x)`] adalah predikat, "[`[$n]x+1`] genap."
+a.  Apakah [`P([$x])`] benar atau salah? [_____]{$ans1}
+
+a.  Apakah ada sesuatu yang dapat Anda simpulkan tentang [`\exists x P(x)`] dari nilai kebenaran [`P([$x])\text{?}`]
+
+    [_____]{$ans2}
+
+a.  Apakah ada sesuatu yang dapat Anda simpulkan tentang [`\forall x P(x)`] dari nilai kebenaran [`P([$x])\text{?}`]
+
+    [_____]{$ans3}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+if ($n % 2 == 1) {
+BEGIN_PGML_SOLUTION
+[`P([$x])`] adalah pernyataan "[`[$n]\cdot [$x] + 1`] genap", yang bernilai benar. Dengan demikian, pernyataan [`\exists x P(x)`] benar (misalnya, [$x] merupakan salah satu [`x`] tersebut). Namun, kita tidak dapat menyimpulkan apa pun tentang [`\forall x P(x)`] karena kita tidak mengetahui nilai kebenaran [`P(x)`] untuk _semua_ unsur semesta pembicaraan. Dalam kasus ini, [`\forall x P(x)`] ternyata salah (misalnya, karena [`P(4)`] salah).
+END_PGML_SOLUTION
+} else {
+  BEGIN_PGML_SOLUTION
+[`P([$x])`] adalah pernyataan "[`[$n]\cdot [$x] + 1`] genap", yang bernilai salah. Dengan demikian, pernyataan [`\forall x P(x)`] salah (misalnya, [$x] merupakan contoh penyangkal). Namun, kita tidak dapat menyimpulkan apa pun tentang [`\exists x P(x)`] karena kita tidak mengetahui nilai kebenaran [`P(x)`] untuk unsur semesta pembicaraan lainnya. Dalam kasus ini, [`\exists x P(x)`] ternyata benar (misalnya, karena [`P(1)`] benar).
+END_PGML_SOLUTION
+}
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

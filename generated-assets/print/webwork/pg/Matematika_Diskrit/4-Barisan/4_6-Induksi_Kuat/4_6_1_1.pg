@@ -1,0 +1,158 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.6.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(n => "Real", a => "Real", b => "Real");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Perhatikan teka-teki berikut:
+
+Anda memiliki sebatang cokelat berbentuk persegi panjang yang tersusun atas [`n`] petak cokelat identik. Anda dapat mematahkan batang tersebut sepanjang garis di antara sembarang baris atau kolom. Berapa kali Anda harus mematahkan batang itu agar terurai menjadi [`n`] petak cokelat tunggal?
+
+Pada awalnya, pertanyaan ini mungkin tampak mustahil dijawab. Mungkin yang dimaksud adalah jumlah _paling sedikit_ pematahan yang diperlukan. Mari kita selidiki.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Misalkan Anda memulai dengan batang berukuran [`1\times 3\text{.}`] Berapa kali Anda perlu mematahkannya agar terurai menjadi petak-petak tunggal?
+
+[_]{2}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika Anda memiliki batang berukuran [`1\times 4\text{,}`] berapa kali pematahan yang diperlukan?
+
+[_]{3}{5}
+
+Jika Anda memiliki 4 petak yang tersusun sebagai persegi [`2\times 2\text{,}`] pematahan pertama akan membagi cokelat menjadi dua batang berukuran [`1 \times 2\text{.}`] Kemudian masing-masing batang memerlukan [_]{1}{5} kali pematahan lagi, sehingga diperlukan total [_]{3}{5} kali pematahan untuk menguraikan persegi [`2\times 2`] menjadi petak-petak tunggal.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Batang yang terdiri atas [`6`] petak dapat berukuran [`1 \times 6\text{,}`] yang memerlukan [_]{5}{5} kali pematahan, atau berukuran [`2 \times 3\text{.}`]
+
+Sekarang ada dua cara untuk melanjutkan.
+a.  Patahkan batang menjadi dua batang berukuran [`1 \times 3\text{.}`] Masing-masing memerlukan [_]{2}{5} kali pematahan lagi, sehingga semuanya memerlukan [_]{5}{5} kali pematahan.
+
+a.  Patahkan batang menjadi satu batang berukuran [`1\times 2`] dan satu batang berukuran [`2 \times 2\text{.}`] Batang [`1 \times 2`] memerlukan [_]{1}{5} kali pematahan lagi dan batang [`2 \times 2`] memerlukan [_]{3}{5} kali pematahan lagi, sehingga semuanya memerlukan [_]{5}{5} kali pematahan.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berdasarkan data di atas, apa dugaan kita mengenai jumlah pematahan yang diperlukan untuk menguraikan batang yang terdiri atas [`n`] petak menjadi petak-petak tunggal, jika dinyatakan dalam [`n\text{?}`]
+
+Diperlukan [_]{Compute('n-1')}{10} kali pematahan untuk menguraikan batang yang terdiri atas [`n`] petak menjadi petak-petak tunggal.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Apakah kita memercayai dugaan ini? Misalkan satu pematahan membagi batang menjadi dua batang yang lebih kecil, masing-masing terdiri atas [`a`] dan [`b`] petak. Jika dugaan tersebut benar, berapa kali pematahan lagi yang diperlukan untuk menguraikan batang berukuran [`a\text{?}`]
+
+[_]{Compute('a-1')}{10}
+
+Berapa kali pematahan lagi yang diperlukan untuk menguraikan batang berukuran [`b\text{?}`]
+
+[_]{Compute('b-1')}{10}
+
+Dengan menyertakan pematahan pertama, berapa jumlah seluruh pematahan tersebut jika dinyatakan dalam [`a`] dan [`b\text{?}`]
+
+[_]{Compute('1+a-1+b-1')}{10}
+
+Namun, berapakah [`a+b\text{?}`] Kita memperoleh [`a`] dan [`b`] dengan membagi [`n`] petak menjadi dua bagian, sehingga [`a+b = `][_]{Compute('n')}{5}. Jadi, jumlah seluruh pematahan adalah [_]{Compute('n-1')}{10}.
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

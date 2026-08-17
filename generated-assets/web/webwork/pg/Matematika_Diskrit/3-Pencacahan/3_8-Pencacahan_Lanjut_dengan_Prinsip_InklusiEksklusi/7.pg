@@ -1,0 +1,76 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(5)
+## KEYWORDS('counting','permutations','derangements','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(9)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(8,15);} until ($n !=10);
+do {$h = random(5,12);} until ($h < $n-1);
+$nh = $n-$h;
+$next = 0;
+for ($j=1; $j<=$nh; $j++)
+{
+$next =  $next +Compute(" (-1)^($j+1)C($nh,$j)($nh-$j)!") ;
+}
+
+$ans = Compute("C($n,$h)*($nh! - $next)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Sebanyak [$n] perempuan menitipkan topi merah mereka di tempat penitipan barang sebuah museum. Ketika mereka hendak pulang, petugas mengembalikan topi-topi itu secara acak. Ada berapa cara agar tepat [$h] perempuan menerima topinya sendiri (sedangkan [$nh] lainnya tidak)?
+
+[__]{$ans}{width => 15}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Terdapat [` {[$n] \choose [$h]}\left([$nh]! - \left[{[$nh] \choose 1} [$nh-1]! - {[$nh] \choose 2}[$nh-2]! + \cdots + (-1)^{[$nh]+1}{[$nh] \choose [$nh]}0! \right]\right)=[$ans] `] cara. Kita memilih [$h] dari [$n] perempuan untuk menerima topinya sendiri, lalu mengalikannya dengan banyak cara untuk membagikan topi yang tersisa tanpa seorang pun menerima topinya sendiri.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

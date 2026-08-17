@@ -1,0 +1,188 @@
+
+      ##DESCRIPTION
+## DBsubject(Graph theory)
+## DBchapter(Walks)
+## DBsection(Eulerian)
+## Institution(NAU)
+## Author(Edgar Fisher)
+## Language(id-ID)
+## Level(2)
+## KEYWORDS('graph', 'Euler', 'trail')
+##ENDDESCRIPTION
+
+# File Created: 6/14/05
+# Location: Northern Arizona University
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "PGnauGraphtheory.pl",
+  "PGcourse.pl"
+);
+
+TEXT(&beginproblem);
+$showPartialCorrectAnswers = 1;
+
+$size        = random(5,7,1);  # number of vertices
+$graph       = GReulertrail_size($size);
+$letters     = join '', 'A'..'Z';
+$offset      = random (0, 26 - $size, 1);
+$labels      = substr $letters, $offset, $size ;
+$vertices    = GRvertices_labels_size($labels, $size);
+$graph       = GRshuffledgraph_graph($graph);
+
+do {
+  @slice = NchooseK($size,2);
+  $new = ChangeWeight(@slice, 0, $graph);
+} while ($new eq $graph);
+
+$graph = $new;
+
+$pic         = GRpic_graph_labels($graph,$labels);
+$GoodFirstAns= 0;
+
+######################################
+
+$evaledge = sub {
+  my $orig_in = shift;
+
+  my ($poss, @vert, $intex, $score, $message, @vertlables);
+
+  @vertlabels = GRvertexlist_edgesstr_labels($orig_in, $labels);
+
+  $understood_in = join ', ', @vertlabels;
+
+  foreach $val (@vertlabels){
+    push @vert, GRvertex_label_labels($val, $labels);
+  }
+
+  $intex = join ',', @vertlabels;
+
+  if ($orig_in eq '' || scalar @vertlabels < 2){
+    $score = 0;
+  } else {
+    $score = 1;
+    @matrix = GRmatrix_graph($graph);
+
+    if ($matrix[$vert[0]][$vert[1]] != 0){
+      $score = 0;
+      $message = 'Sisi tersebut sudah ada.';
+    } else {
+      $poss = ChangeWeight(@vert, 1, $graph);
+    }
+
+    if ($score != 0){
+      ($GoodFirstAns, $message) = GRhaseulertrail_graph($poss);
+      if ($GoodFirstAns != 0){
+        $graph = $poss;
+      }  else {
+      $score = 0;
+      $message = 'Jejak Euler tidak mungkin dibentuk.';
+      }
+    }
+  }
+
+  my $ans_hash = new AnswerHash;
+  $ans_hash->setKeys(
+  score => $score,
+  correct_ans => 'Jawaban dapat bervariasi; setiap sisi baru yang menghasilkan jejak Euler diterima.',
+  student_ans => "$understood_in",
+  preview_latex_string => $intex,
+  # original_student_ans => $orig_in,
+  ans_message => ($score) ? '' : $message
+  );
+  return $ans_hash;
+
+};
+
+######################################
+
+$evalgraph = sub {
+  my $orig_in = shift;
+
+  my ($poss, @vert, $intex, $score, $message, @vertlables);
+
+  @vertlabels = GRvertexlist_edgesstr_labels($orig_in, $labels);
+
+  $understood_in = join ', ', @vertlabels;
+
+  foreach $val (@vertlabels){
+    push @vert, GRvertex_label_labels($val, $labels);
+  }
+
+  $intex = join ',', @vertlabels;
+
+  if ($orig_in eq '' || scalar @vertlabels < 2){
+    $score = 0;
+    $message = '';
+  }elsif ($GoodFirstAns != 1){
+    $score = 0;
+    $message = 'Jawaban untuk bagian pertama belum benar';
+  } else {
+    ($score, $message) = GRiseulertrail_graph_vertices($graph, @vert);
+  }
+
+  my $ans_hash = new AnswerHash;
+  $ans_hash->setKeys(
+  score => $score,
+  correct_ans => 'Jawaban dapat bervariasi; setiap jejak Euler yang valid pada graf baru diterima.',
+  student_ans => "$understood_in",
+  preview_latex_string => $intex, 
+  # original_student_ans => $orig_in,
+  ans_message => ($score) ? '' : $message
+  );
+  return $ans_hash;
+};
+
+$edge_ans_eval = new AnswerEvaluator(
+  correct_ans => 'Jawaban dapat bervariasi; setiap sisi baru yang menghasilkan jejak Euler diterima.'
+);
+$edge_ans_eval->install_evaluator(
+  sub {
+    my $ans     = shift;
+    my $checker = shift;
+    my @args    = ($ans->{student_ans});
+    push(@args, ans_label => $ans->{ans_label}) if defined($ans->{ans_label});
+    $checker->(@args);
+  },
+  $evaledge
+);
+
+$graph_ans_eval = new AnswerEvaluator(
+  correct_ans => 'Jawaban dapat bervariasi; setiap jejak Euler yang valid pada graf baru diterima.'
+);
+$graph_ans_eval->install_evaluator(
+  sub {
+    my $ans     = shift;
+    my $checker = shift;
+    my @args    = ($ans->{student_ans});
+    push(@args, ans_label => $ans->{ans_label}) if defined($ans->{ans_label});
+    $checker->(@args);
+  },
+  $evalgraph
+);
+
+######################################
+
+BEGIN_TEXT
+$PAR
+\{image(insertGraph($pic),alt=>"graf yang dapat memiliki jejak Euler setelah satu sisi ditambahkan")\}
+
+$PAR
+Perhatikan graf di atas. Tambahkan satu sisi agar graf yang dihasilkan memiliki
+jejak Euler (tanpa mengulang sisi yang sudah ada).
+\{ ans_rule(15) \}
+$PAR
+Sekarang berikan sebuah jejak Euler pada graf yang memuat sisi baru tersebut dengan
+menuliskan semua simpul menurut urutan kunjungannya.$BR
+\{ ans_rule(40) \} $BR
+END_TEXT
+
+ANS($edge_ans_eval);
+ANS($graph_ans_eval);
+
+
+ENDDOCUMENT();
+
+    

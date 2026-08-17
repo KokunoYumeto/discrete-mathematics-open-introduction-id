@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-logic-structures" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Soal Latihan</title>
+
+  <exercise label="mc-logic-strucutres-first-line-direct">
+    <statement>
+      <p>
+        Diberikan himpunan <m>A</m> dan <m>B</m>, <term>irisan</term> <m>A</m> dan <m>B</m>, ditulis <m>A \cap B</m>, adalah himpunan semua elemen yang terdapat dalam <m>A</m> dan <m>B</m> sekaligus.
+      </p>
+      <p>
+        Misalkan Anda ingin membuktikan bahwa jika <m>A \cap B = B</m>, maka <m>B \subseteq A</m>.
+      </p>
+      <p>
+        Manakah yang merupakan awal yang baik bagi bukti ini jika Anda menggunakan bukti langsung?
+      </p>
+    </statement>
+
+      <choices randomize="yes">
+        <choice>
+          <statement>
+          <p>
+            Misalkan <m>a</m> merupakan elemen <m>A \cap B</m>.
+          </p>
+        </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Misalkan <m>b</m> merupakan elemen <m>B</m>.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Misalkan <m>a</m> merupakan elemen <m>A</m>.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Misalkan terdapat elemen <m>b</m> dalam <m>B</m> yang tidak terdapat dalam <m>A</m>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Ini merupakan awal yang baik bagi bukti dengan kontradiksi atau kontraposisi, bukan bagi bukti langsung.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+  </exercise>
+
+  <exercise label="mc-logic-structures-contradiction">
+    <statement>
+      <p>
+        Misalkan Anda ingin membuktikan bahwa untuk semua himpunan <m>A</m> dan <m>B</m>, berlaku <m>A \cap B \subseteq A</m>. Manakah di antara pilihan berikut yang merupakan awal yang baik bagi bukti dengan kontradiksi?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice>
+        <statement>
+          <p>
+            Misalkan terdapat elemen <m>a</m> dalam <m>A</m> yang tidak terdapat dalam <m>A \cap B</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            Misalkan terdapat elemen <m>a</m> dalam <m>A \cap B</m> yang tidak terdapat dalam <m>A</m>.
+          </p>
+        </statement>
+        </choice>
+        <choice>
+        <statement>
+          <p>
+            Misalkan <m>a</m> merupakan elemen <m>A</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Misalkan <m>a</m> merupakan elemen <m>A \cap B</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Ini merupakan awal yang baik bagi bukti langsung, bukan bagi bukti dengan kontradiksi.
+          </p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="parsons-subset-proof-intersection" adaptive="yes">
+    <statement>
+      <p>
+        Susunlah beberapa pernyataan di bawah ini sehingga membentuk bukti yang benar bagi pernyataan berikut: <q>Untuk sebarang himpunan <m>A</m> dan <m>B</m>, jika <m>B \subseteq A \cap B</m>, maka <m>B \subseteq A</m>.</q>
+      </p>
+    </statement>
+    <blocks>
+      <block order="4">
+        <p>
+          Andaikan <m>B \subseteq A \cap B</m>, dan misalkan <m>b</m> merupakan elemen <m>B</m>.
+        </p>
+      </block>
+      <block order="2">
+        <p>
+          Maka, <m>b</m> merupakan elemen <m>A \cap B</m> karena <m>B \subseteq A \cap B</m>.
+        </p>
+      </block>
+      <block order="1">
+        <p>
+          Karena <m>A \cap B</m> memuat semua elemen yang terdapat dalam <m>A</m> dan <m>B</m> sekaligus, <m>b</m> merupakan elemen <m>A</m>.
+        </p>
+      </block>
+      <block order="5">
+        <p>
+          Oleh karena itu, <m>B \subseteq A</m>.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Oleh karena itu, <m>B \subseteq A \cap B</m>
+        </p>
+      </block>
+      <block correct="no" order="4">
+        <p>
+          Maka, <m>b</m> merupakan elemen <m>B</m> karena <m>B \subseteq A \cap B</m>.
+        </p>
+      </block>
+      <block correct="no" order="3">
+        <p>
+          Misalkan <m>b</m> merupakan elemen <m>A \cap B</m>.
+        </p>
+      </block>
+      <block correct="no" order="3">
+        <p>
+          Andaikan <m>B \subseteq A</m>.
+        </p>
+      </block>
+      <block correct="no" order="7">
+        <p>
+          Andaikan <m>A \subseteq B</m>.
+        </p>
+      </block>
+      </blocks>
+  </exercise>
+  
+
+  <exercise label="parsons-logic-structures-set-equality" adaptive="yes">
+    <statement>
+      <p>
+        Buktikan bahwa untuk sebarang himpunan <m>A</m> dan <m>B</m>, berlaku <m>(A \cap B) \cup A = A</m>
+      </p>
+      <p>
+        Susunlah pernyataan-pernyataan di bawah ini sehingga membentuk bukti yang benar.
+      </p>
+    </statement>
+    <blocks>
+      <block order="4">
+        <p>
+          Pertama, kita akan membuktikan bahwa <m>(A \cap B) \cup A \subseteq A</m>.
+        </p>
+      </block>
+      <block order="3">
+        <p>
+          Misalkan <m>x</m> merupakan elemen <m>(A \cap B) \cup A</m>.
+        </p>
+      </block>
+      <block order="7">
+        <p>
+          Maka, <m>x</m> merupakan elemen <m>A \cap B</m>, atau <m>x</m> merupakan elemen <m>A</m>.
+        </p>
+      </block>
+      <block order="1">
+        <p>
+          Jadi, khususnya, <m>x</m> merupakan elemen <m>A</m>.
+        </p>
+      </block>
+      <block order="5">
+        <p>
+          Oleh karena itu, <m>(A \cap B) \cup A \subseteq A</m>.
+        </p>
+      </block>
+      <block order="2">
+        <p>
+          Kedua, kita akan membuktikan bahwa <m>A \subseteq (A \cap B) \cup A</m>.
+        </p>
+      </block>
+      <block order="9">
+        <p>
+          Misalkan <m>x</m> merupakan elemen <m>A</m>.
+        </p>
+      </block>
+      <block order="6">
+        <p>
+          Maka, <m>x</m> merupakan elemen <m>(A \cap B) \cup A</m> karena <m>x</m> terdapat dalam <m>A</m> atau dalam himpunan yang lain.
+        </p>
+      </block>
+      <block order="3">
+        <p>
+          Oleh karena itu, <m>A \subseteq (A \cap B) \cup A</m>.
+        </p>
+      </block>
+      <block order="5">
+        <p>
+          Karena <m>(A \cap B) \cup A \subseteq A</m> dan <m>A \subseteq (A \cap B) \cup A</m>, kita memperoleh <m>(A \cap B) \cup A = A</m>.
+        </p>
+      </block>
+    </blocks>
+  </exercise>
+
+
+
+  <exercise label="parsons-logic-structures-function-image" adaptive="yes">
+    <statement>
+      <p>
+        Misalkan <m>f:X \to Y</m> adalah fungsi dan <m>B \subseteq Y</m> merupakan himpunan bagian dari kodomain. Definisikan <term>citra invers</term> <m>B</m> oleh <m>f</m> sebagai himpunan <m>f\inv(B) = \{x \in X \st f(x) \in B\}</m>. Artinya, himpunan ini memuat semua elemen domain yang dipetakan ke elemen-elemen dalam <m>B</m>.
+      </p>
+
+      <p>
+        Buktikan bahwa untuk himpunan-himpunan bagian kodomain yang memenuhi <m>B_1 \subseteq B_2</m>, berlaku <m>f\inv(B_1) \subseteq f\inv(B_2)</m>.
+      </p>
+      <p>
+        Susunlah beberapa pernyataan di bawah ini sehingga membentuk bukti yang benar.
+      </p>
+    </statement>
+    <blocks>
+      <block order="3">
+        <p>
+          Andaikan <m>B_1 \subseteq B_2</m>.
+        </p>
+      </block>
+      <block order="7">
+        <p>
+          Misalkan <m>a</m> merupakan elemen <m>f\inv(B_1)</m>.
+        </p>
+      </block>
+      <block order="1">
+        <p>
+          Ini berarti bahwa <m>f(a)</m> merupakan elemen <m>B_1</m>.
+        </p>
+      </block>
+      <block order="4">
+        <p>
+          Karena <m>B_1 \subseteq B_2</m>, <m>f(a)</m> merupakan elemen <m>B_2</m>.
+        </p>
+      </block>
+      <block order="5">
+        <p>
+          Dengan demikian, <m>a</m> merupakan elemen <m>f\inv(B_2)</m>.
+        </p>
+      </block>
+      <block order="2">
+        <p>
+          Oleh karena itu, <m>f\inv(B_1) \subseteq f\inv(B_2)</m>.
+        </p>
+      </block>
+      <block correct="no" order="6">
+        <p>
+          Misalkan <m>b</m> merupakan elemen <m>B_1</m>.
+        </p>
+      </block>
+      <block correct="no" order="1">
+        <p>
+          Oleh karena itu, <m>b</m> merupakan elemen <m>B_2</m>.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Jadi, <m>B_1 \subseteq B_2</m>.
+        </p>
+      </block>
+    </blocks>
+  </exercise>
+</exercises>

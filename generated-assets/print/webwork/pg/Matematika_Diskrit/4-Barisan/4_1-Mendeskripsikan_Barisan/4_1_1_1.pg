@@ -1,0 +1,146 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.1.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserFunction.pl",
+  "contextForm.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Numeric")->variables->are(n=>"Real");
+parserFunction(a => "cos(pi^n)+e");
+$an = Formula("2 a(n-1) + 1");
+
+############################################################
+# Body
+############################################################
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 2 cakram ke tiang lain?
+
+[_]{3}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 3 cakram ke tiang lain?
+
+[_]{7}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa jumlah minimum langkah yang diperlukan untuk memindahkan 4 cakram ke tiang lain?
+
+[_]{15}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Untuk menentukan jumlah minimum langkah yang diperlukan untuk memindahkan 5 cakram ke tiang lain, mari kaitkan tugas ini dengan tugas memindahkan 4 cakram. Berapa langkah yang diperlukan untuk masing-masing tugas berikut?
+a.  Pindahkan 4 cakram terkecil ke tiang kedua: [_]{15}{5} langkah.
+
+a.  Pindahkan cakram terbesar ke tiang ketiga: [_]{1}{5} langkah.
+
+a.  Pindahkan 4 cakram terkecil ke tiang ketiga (di atas cakram terbesar): [_]{15}{5} langkah.
+
+Jadi, jumlah minimum langkah yang diperlukan untuk memindahkan lima cakram adalah: [_]{31}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Generalisasikan pengamatan terakhir. Misalkan [`a_n`] menyatakan jumlah minimum langkah yang diperlukan untuk memindahkan [`n`] cakram dari tiang awal ke tiang lain. Dengan demikian, [`a_{n-1}`] menyatakan jumlah langkah yang diperlukan untuk memindahkan [`n-1`] cakram ke tiang lain.
+
+Berikan rumus untuk [`a_{n}`] berdasarkan [`a_{n-1}\text{.}`]
+
+[@KeyboardInstructions('Masukkan [|a(n-1)|]* untuk [`a_{n-1}\text{.}`]')@]**
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

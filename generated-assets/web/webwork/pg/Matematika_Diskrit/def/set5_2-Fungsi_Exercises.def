@@ -1,0 +1,23 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/5_2-Fungsi_Exercises.pg
+screenHeaderFile  = Matematika_Diskrit/header/5_2-Fungsi_Exercises.pg
+description       = Fungsi
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/5-Meninjau_Kembali_Struktur_Diskret/5_2-Fungsi/6.pg
+problem_id = 6
+problem_end
+problem_start
+source_file = Matematika_Diskrit/5-Meninjau_Kembali_Struktur_Diskret/5_2-Fungsi/9.pg
+problem_id = 9
+problem_end
+problem_start
+source_file = Matematika_Diskrit/5-Meninjau_Kembali_Struktur_Diskret/5_2-Fungsi/10.pg
+problem_id = 10
+problem_end
+problem_start
+source_file = Matematika_Diskrit/5-Meninjau_Kembali_Struktur_Diskret/5_2-Fungsi/14.pg
+problem_id = 14
+problem_end

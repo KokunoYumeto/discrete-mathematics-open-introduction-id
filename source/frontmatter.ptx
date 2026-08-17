@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<frontmatter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="frontmatter">
+  <titlepage>
+    <author>
+      <personname>
+      Oscar Levin</personname>
+      <department>Ilmu Matematika</department>
+      <institution>University of Northern Colorado</institution>
+    </author>
+    <date>Musim Gugur 2024</date>
+  </titlepage>
+
+  <colophon>
+    <website>
+      <url href="http://discrete.openmathbooks.org/" visual="discrete.openmathbooks.org"/>
+    </website>
+
+    <copyright>
+      <year>2013<ndash/>
+      2025</year>
+      <holder>Oscar Levin</holder>
+      <!--
+      <minilicense><image source="../images/by-sa.png" />
+      </minilicense>
+      -->
+      <shortlicense>
+        <!-- <image source="../images/by-sa.png" width="15%"/>  --> Karya ini dilisensikan di bawah Lisensi Creative Commons Atribusi-NonKomersial-BerbagiSerupa 4.0 Internasional. Untuk melihat salinan lisensi ini, kunjungi <url href="http://creativecommons.org/licenses/by-nc-sa/4.0/" visual="creativecommons.org/licenses/by-nc-sa/4.0"/>
+      </shortlicense>
+    </copyright>
+    <p>
+      Edisi ini merupakan terjemahan Bahasa Indonesia independen dari edisi keempat karya Oscar Levin, berdasarkan <url href="https://github.com/oscarlevin/discrete-book/commit/82336dc87d77c3f18d2cdbc8ec1e74eb3ba38799" visual="commit sumber 82336dc"/>. Teks telah diterjemahkan, dan setiap koreksi terhadap sumber didokumentasikan dalam catatan asal-usul edisi. Terjemahan ini tidak disusun, disetujui, ataupun didukung oleh Oscar Levin atau University of Northern Colorado.
+    </p>
+    <p>
+      DOI edisi Bahasa Indonesia: <url href="https://doi.org/10.5281/zenodo.21973438" visual="10.5281/zenodo.21973438"/>.
+    </p>
+    <!--
+    <p>
+      Edisi daring ini sama dengan edisi cetak ke-2 yang diterbitkan pada Agustus 2016.
+      <dl width="narrow">
+      <li>
+        <title>ISBN-13:</title>
+
+        978-1534970748
+      </li>
+
+      <li>
+        <title>ISBN-10:</title>
+
+        1534970746
+      </li>
+      </dl>
+    </p>
+
+    <p>
+      Gambar sampul: <em>Pengubinan dengan Fibonacci dan Pascal</em>.
+    </p>
+    -->
+  </colophon>
+
+  <dedication>
+    <p>
+      Untuk Madeline dan Teagan
+    </p>
+  </dedication>
+
+  <acknowledgement>
+    <p>
+      Buku ini tidak akan ada tanpa <q>Discrete and Combinatorial Mathematics,</q> karya Richard Grassl dan Tabitha Mingus.
+      Dari buku itulah saya mempelajari matematika diskret, dan buku itu pula yang saya gunakan untuk mengajar pada semester sebelum saya mulai menulis teks ini.
+      Saya ingin mempertahankan nuansa berbasis penyelidikan dari buku mereka, sembari memperbarui, memperluas, dan menata ulang sebagian materinya.
+      Beberapa pemaparan dan latihan terbaik di sini dengan murah hati disumbangkan dari sumber tersebut.
+    </p>
+
+    <p>
+      Terima kasih kepada para mahasiswa pascasarjana yang selama bertahun-tahun mengajar bersama saya dalam mata kuliah Matematika Diskret, termasuk Evan Czysz, Alees Lee, dan Sarah Sparks, yang turut mengembangkan kegiatan dan latihan baru yang telah dimasukkan ke dalam teks ini.  Michelle Morgan memberikan dukungan penyuntingan naskah, dan Jennifer Zakotnik-Gutierrez membantu menulis kode untuk banyak latihan interaktif dalam versi daring buku ini.
+      Terima kasih juga kepada Katie Morrison, Nate Eldredge, dan Richard Grassl (sekali lagi) atas saran mereka setelah menggunakan bagian-bagian teks ini di kelas mereka.
+    </p>
+
+    <p>
+      Versi daring buku ini ditulis dalam PreTeXt dan dihos di Runestone Academy berkat kerja pengembangan yang luar biasa dari Rob Beezer, Brad Miller, David Farmer, dan Alex Jordan, bersama para peserta lain dalam <url href="https://groups.google.com/g/pretext-support" visual="groups.google.com/g/pretext-support">grup pretext-support</url>.
+    </p>
+
+    <p>
+      Terakhir, terima kasih kepada banyak mahasiswa yang selama bertahun-tahun telah menunjukkan kesalahan ketik dan memberikan saran, serta terima kasih sebelumnya kepada mereka yang akan melakukannya pada masa mendatang.
+    </p>
+  </acknowledgement>
+
+
+  <preface xml:id="preface">
+    <p>
+      Teks ini bertujuan memperkenalkan beberapa topik pilihan dalam matematika diskret pada tingkat yang sesuai bagi mahasiswa tahun pertama atau kedua jurusan matematika dan ilmu komputer, khususnya mereka yang berniat mengajar matematika di sekolah menengah pertama dan atas.
+      Buku ini bermula sebagai kumpulan catatan untuk mata kuliah Matematika Diskret di University of Northern Colorado.
+      Mata kuliah ini berfungsi sekaligus sebagai tinjauan topik-topik matematika diskret dan mata kuliah <q>jembatan</q> bagi mahasiswa jurusan matematika, karena UNC tidak menawarkan mata kuliah <q>pengantar pembuktian</q> secara terpisah.
+      Seiring mata kuliah ini berkembang untuk mendukung program studi ilmu komputer kami, teks ini pun ikut berkembang.  Versi buku saat ini dimaksudkan untuk mendukung pengajaran berbasis penyelidikan demi pemahaman yang sangat penting bagi calon guru, sekaligus menyediakan landasan matematika yang diperlukan dan motivasi berbasis penerapan bagi mahasiswa ilmu komputer.  Saat mengajar mata kuliah ini pada Musim Semi 2024 dengan menggunakan versi awal edisi ini, saya terkejut sekaligus senang karena begitu banyak mahasiswa melaporkan bahwa untuk pertama kalinya mereka melihat betapa bermanfaatnya matematika di <q>dunia nyata.</q>  Saya berharap pengalaman ini dapat diulangi di kelas-kelas lain yang menggunakan teks ini.
+    </p>
+
+    <p>
+      Buku ini dimaksudkan untuk digunakan dalam kelas yang diajar dengan metode berorientasi masalah atau berbasis penyelidikan.  Setiap bagian diawali dengan pratinjau isi yang mencakup pertanyaan pemantik terbuka <em>Selidiki!</em>, serta kegiatan pratinjau yang terstruktur.  Kegiatan pratinjau disusun secara bertahap dan cermat untuk menyediakan titik masuk ke topik bagian tersebut serta mempersiapkan mahasiswa agar terlibat secara mendalam dengan materi.  
+      Bergantung pada laju kelas, saya berhasil dengan hanya menugaskan pratinjau bagian sebelum kelas, menggunakan kegiatan pratinjau sebagai kerja kelompok di kelas, atau menugaskan seluruh bagian untuk dibaca sebelum kelas (setiap bagian diakhiri dengan sejumlah kecil pertanyaan bacaan yang dapat ditugaskan untuk mendorong mahasiswa agar benar-benar membaca).  Bagi pembaca yang menggunakan buku ini untuk belajar mandiri, semoga susunan bagian-bagiannya menyerupai gaya kelas berbasis penyelidikan yang kaya.
+    </p>
+
+    <p>
+      Topik-topik yang dibahas dalam teks ini dipilih agar sesuai dengan kebutuhan mahasiswa yang saya ajar di UNC.
+      Bidang kajian utamanya adalah logika dan pembuktian, teori graf, kombinatorika, dan barisan.
+      Induksi dibahas pada akhir bab tentang barisan.  Struktur diskret diperkenalkan <q>sesuai kebutuhan</q>, tetapi pembahasan yang lebih menyeluruh tentang himpunan dan fungsi disertakan sebagai bab tersendiri yang dapat dipelajari secara terpisah dari isi lainnya.  Bab terakhir membahas dua topik tambahan: fungsi pembangkit dan teori bilangan.
+    </p>
+
+
+    <p>
+      Walaupun saya meyakini bahwa pilihan dan urutan topik ini optimal, silakan melompat ke bagian yang menarik bagi Anda.
+      Sesekali terdapat contoh dan latihan yang bergantung pada materi sebelumnya, tetapi saya telah berusaha membatasinya seminimal mungkin; biasanya materi tersebut dapat dilewati atau dipahami tanpa terlalu banyak pembelajaran tambahan.
+      Jika Anda seorang pengajar, Anda juga dapat membuat versi khusus dengan menyunting sumber <pretext/> agar sesuai dengan kebutuhan Anda.
+    </p>
+
+
+    <paragraphs xml:id="pref_editions">
+      <title>Penyempurnaan pada Edisi Ke-4</title>
+
+      <p>
+        Banyak bagian telah ditulis ulang untuk memperjelas pemaparannya.  
+        <ul>
+          <li>
+            <p>
+              Hampir 300 latihan baru, sehingga jumlah keseluruhannya menjadi lebih dari 750.  Latihan-latihan ini dibagi dengan lebih baik menjadi pertanyaan kegiatan pratinjau, pertanyaan bacaan, soal latihan, dan latihan tambahan. 
+              Sebagian besar latihan baru bersifat interaktif dalam versi daring.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bagian-bagian baru tentang probabilitas, relasi, serta struktur diskret dan pembuktiannya.  Beberapa bagian lain telah dipecah agar satu pertemuan kelas lebih memungkinkan untuk dicurahkan pada satu topik.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Penyajian bab pencacahan disempurnakan dengan lebih menekankan pertimbangan atas himpunan hasil daripada sekadar mengikuti aturan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Kegiatan <em>Selidiki!</em> pada Edisi Ke-3 telah dibagi menjadi dua jenis: pertanyaan <em>Selidiki!</em> dan Kegiatan Pratinjau.  Jenis pertama berupa pertanyaan terbuka yang dirancang agar Anda terlibat dengan topik yang akan segera dibahas.  Jenis kedua berupa kegiatan pratinjau terstruktur yang seharusnya dapat Anda jawab sepenuhnya sebelum membaca bagian tersebut.
+            </p>
+          </li>
+        </ul>
+      </p>
+
+      <p>
+        Edisi-edisi sebelumnya (Edisi Ke-3 yang dirilis pada 2019, Edisi Ke-2 yang dirilis pada 2016, dan Edisi Musim Gugur 2015) akan tetap tersedia bagi pengajar yang ingin menggunakan versi tersebut karena sudah terbiasa dengannya.
+      </p>
+
+      <p>
+        Saya berencana untuk terus menyempurnakan buku ini.  Sebagian penyempurnaan akan berlangsung secara langsung melalui pembaruan versi daring dengan isi baru (penomoran akan tetap konsisten).  
+        Karena itu, saya mendorong Anda untuk mengirimkan saran dan komentar kapan pun Anda memilikinya.
+      </p>
+    </paragraphs>
+    <attribution>
+    <line>Oscar Levin, Ph.D.</line>
+    <line>University of Northern Colorado, 2024</line>
+    </attribution>
+  </preface>
+
+
+  <preface>
+    <title>Cara Menggunakan Buku Ini</title>
+
+    <p>
+      Selain teks pemaparan, buku ini memiliki beberapa fitur yang dirancang untuk mendorong Anda berinteraksi dengan matematika.
+    </p>
+
+
+    <paragraphs>
+      <title>Pertanyaan <em>Selidiki!</em></title>
+
+      <p>
+        Di berbagai bagian (biasanya tepat di awal suatu topik), Anda akan menemukan pertanyaan terbuka yang dirancang agar Anda terlibat dengan topik yang akan segera dibahas.
+        Anda sebaiknya benar-benar meluangkan waktu untuk memikirkan, atau bahkan mengerjakan, soal-soal ini sebelum membaca bagian tersebut.  Namun, jangan khawatir jika Anda belum dapat menemukan penyelesaian yang memuaskan.  Tujuannya adalah membangkitkan minat Anda agar Anda membaca materi berikutnya sambil mencari jawaban.
+      </p>
+    </paragraphs>
+
+    <paragraphs>
+      <title>Kegiatan Pratinjau</title>
+      <p>
+        Sebagian besar bagian memuat kegiatan pratinjau yang terstruktur.  Kegiatan ini berisi pertanyaan penuntun yang seharusnya dapat Anda jawab sepenuhnya sebelum membaca bagian tersebut.  Pertanyaan-pertanyaan itu dimaksudkan untuk mempersiapkan Anda agar terlibat secara bermakna dengan isi baru yang akan dipelajari.  Jika Anda menggunakan versi daring, sebagian besar pertanyaan ini akan memberi Anda umpan balik langsung sehingga Anda dapat melanjutkan dengan yakin.
+      </p>
+    </paragraphs>
+    <paragraphs>
+      <title>Contoh</title>
+
+      <p>
+        Saya telah berusaha menyertakan jumlah contoh yang <q>tepat</q>.
+        Untuk contoh-contoh yang memuat <em>soal</em>, disertakan penyelesaian lengkap.
+        Sebelum membaca penyelesaiannya, usahakan setidaknya memahami apa yang ditanyakan oleh soal tersebut.
+        Berbeda dari beberapa buku teks, contoh-contoh ini tidak dimaksudkan untuk mencakup semua jenis soal yang akan Anda jumpai dalam latihan.
+        Contoh-contoh tersebut tidak boleh digunakan sebagai pola baku untuk menyelesaikan soal lain.
+        Sebaliknya, gunakan contoh untuk memperdalam pemahaman Anda tentang konsep dan teknik yang dibahas dalam setiap bagian.
+        Kemudian gunakan pemahaman tersebut untuk menyelesaikan latihan pada akhir setiap bagian.
+      </p>
+    </paragraphs>
+
+
+    <paragraphs>
+      <title>Latihan</title>
+
+      <p>
+        Anda menjadi mahir dalam matematika melalui latihan.
+        Setiap bagian diakhiri dengan soal latihan yang dimaksudkan untuk memperkuat konsep dan keterampilan dasar yang disajikan dalam bagian tersebut; versi daring memberikan umpan balik langsung untuk soal-soal ini.  Setelah itu terdapat latihan tambahan yang lebih menantang dan terbuka.  Latihan tersebut dapat ditugaskan sebagai pekerjaan rumah tertulis atau digunakan sebagai kerja kelompok di kelas.  Beberapa latihan tambahan memiliki petunjuk atau penyelesaian di bagian belakang buku, tetapi gunakanlah sesedikit mungkin.  Menghadapi kesulitan merupakan bagian penting dari proses belajar.  
+        Pada akhir setiap bab disertakan kumpulan latihan serupa yang lebih banyak (sebagai semacam <q>tinjauan bab</q>), yang dapat menjembatani materi dari berbagai bagian dalam bab tersebut.
+      </p>
+    </paragraphs>
+
+
+    <paragraphs>
+      <title>Versi Daring Interaktif</title>
+
+      <p>
+        Bagi Anda yang membaca buku ini dalam bentuk cetak atau PDF, saya mendorong Anda untuk melihat juga versi daring interaktifnya.  Banyak kegiatan pratinjau dan latihan bersifat interaktif serta dapat memberi Anda umpan balik langsung.  Beberapa di antaranya memiliki komponen yang diacak, sehingga Anda dapat berlatih dengan banyak variasi serupa dari soal yang sama sampai menguasai topiknya.
+      </p>
+
+      <p>
+        Petunjuk dan penyelesaian contoh juga disembunyikan di balik satu klik tambahan untuk mendorong Anda memikirkan soal sebelum membaca penyelesaiannya.  Tersedia pula fitur pencarian yang baik, dan indeks memiliki tautan yang dapat diperluas untuk melihat isi tanpa langsung berpindah ke halaman tersebut.  Tersedia juga papan coretan Python (ikon pensil), sehingga Anda dapat mencoba beberapa kode jika berminat.
+      </p>
+
+        <p>
+        Interaktivitas tambahan sedang direncanakan.
+        Fitur <q>bonus</q> ini akan ditambahkan secara bertahap, jadi nantikanlah!
+      </p>
+
+      <p>
+        Anda dapat melihat versi interaktif Bahasa Indonesia secara gratis di <url href="https://kokunoyumeto.github.io/discrete-mathematics-open-introduction-id/" visual="kokunoyumeto.github.io/discrete-mathematics-open-introduction-id"/> atau dengan memindai kode QR di bawah ini.
+      </p>
+
+      <sidebyside width="25%">
+        <image source="images/qrcode.png">
+          <shortdescription>Kode QR menuju https://kokunoyumeto.github.io/discrete-mathematics-open-introduction-id/</shortdescription>
+        </image>
+      </sidebyside>
+      </paragraphs>
+    </preface>
+  </frontmatter>

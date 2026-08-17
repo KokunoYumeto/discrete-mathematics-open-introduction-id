@@ -1,0 +1,117 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(5)
+## KEYWORDS('counting','combinations', 'paths', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(11)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$s = random(4,8); #choose a starting point
+$f = random(16,20); #choose an ending point
+$steps = $f-$s; #number of steps in each direction between start and end
+$total = 2*$steps; #total number of steps from start to end
+$x1 = random($f-3, $f-1);  #choose coord for middle point
+do {$y1 = random($f-4, $f-1);} until ($y1 != $x1);
+$r1 = $x1-$s; #number of right steps from start to middle
+$u1 = $y1 - $s; #number of up steps from start to middle
+$mtot1 = $r1+$u1; #total steps from start to middle
+$fr1 = $f-$x1; #number of right steps from middle to end
+$fu1 = $f - $y1; # number of up steps from middle to end
+$ftot1 = $fr1 +$fu1; #number of up steps from middle to end
+
+$x2 = random($s+1, $s+3);  #choose coord for early middle point
+do {$y2 = random($s+1, $s+3);} until ($y2 != $x2);
+$r2 = $x2-$s; #number of right steps from start to middle
+$u2 = $y2 - $s; #number of up steps from start to middle
+$mtot2 = $r2+$u2; #total steps from start to middle
+$fr2 = $f-$x2; #number of right steps from middle to end
+$fu2 = $f - $y2; # number of up steps from middle to end
+$ftot2 = $fr2 +$fu2; #number of up steps from middle to end
+$ftot3 = $ftot2-1;
+
+$mtot3 = $total - $mtot2 - $ftot1;
+$r3 = $steps - $r2 - $fr1;
+
+$ans1 = Compute("C($total,$steps)");
+$ans2 = Compute("C($mtot1,$r1)*C($ftot1, $fr1)");
+$ans3 = Compute("C($total,$steps) - C($mtot2,$r2)*C($ftot3,$fr2)");
+$ans4 = Compute("C($mtot2,$r2)*C($ftot2,$fr2) + C($mtot1,$r1)*C($ftot1,$fr1) - C($mtot2,$r2)*C($mtot3,$r3)*C($ftot1,$fr1)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Gridtown, AS, selain memiliki toko donat yang sangat baik, terkenal karena kisi jalan dan jalan rayanya yang tertata tepat. Jalan membentang dari timur ke barat, sedangkan jalan raya dari utara ke selatan, di seluruh kota tanpa berbelok dan tanpa terputus oleh taman, sekolah, atau semacamnya.
+
+Misalkan Anda tinggal di persimpangan Jalan ke-[$s] dan Jalan Raya ke-[$s], serta bekerja di persimpangan Jalan ke-[$f] dan Jalan Raya ke-[$f]. Jadi, agar sampai di tempat kerja secepat mungkin, Anda harus menempuh [$total] blok.
+a.  Ada berapa rute berbeda yang dapat Anda tempuh ke tempat kerja jika ingin sampai secepat mungkin?
+
+[_____]{$ans1}
+
+b.  Sekarang misalkan Anda ingin singgah membeli donat dalam perjalanan ke tempat kerja, di toko donat favorit Anda di persimpangan Jalan Raya ke-[$x1] dan Jalan ke-[$y1]. Ada berapa rute ke tempat kerja yang melewati toko donat itu dan tetap merupakan rute terpendek?
+
+[________]{$ans2}
+
+c.  Bencana melanda Gridtown: ada lubang di Jalan Raya ke-[$x2], di antara Jalan ke-[$y2] dan Jalan ke-[$y2+1]. Ada berapa rute ke tempat kerja yang dapat Anda tempuh sambil menghindari ruas jalan yang buruk (dan berbahaya) itu?
+
+[________]{$ans3}
+
+d.  Lubang itu telah diperbaiki (syukurlah!) dan sebuah toko donat baru dibuka di persimpangan Jalan Raya ke-[$x2] dan Jalan ke-[$y2]. Ada berapa rute ke tempat kerja yang melewati salah satu atau kedua toko donat? Petunjuk: gunakan prinsip inklusi-eksklusi (PIE).
+
+[______________]{$ans4}
+
+
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+# BEGIN_PGML_SOLUTION
+# a.  [$ans1]
+
+# a.  [`[$ans2]`]
+
+# a.  [`[$ans3]`]
+
+# a.  [`[$ans4]`]
+
+# END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

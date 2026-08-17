@@ -1,0 +1,111 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','inclusion exclusion','multiple techniques','functions')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(17)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(4,9);} until ($n !=5);
+
+$A = Set(1..$n);
+$n1= $n -1;
+$n2 = $n-2;
+#part a
+$ansa = Compute("$n^$n1 + $n^$n1 - $n^$n2");
+
+#part b
+$ansb = Compute("$n1*$n^$n1 + $n*$n1*$n^$n2 - $n1*$n1*$n^$n2 "); 
+
+#part c; find total number of injective functions and subtract those in which f(1)=1, f(2) = 2, or both
+$ansc = Compute("$n!-($n1!+$n1!-$n2!) ");
+
+#part d; find total of surjective, and subtract off those for f(x)=x
+$next = 0;
+for ($j = 1; $j <=$n; $j++)
+{
+$next = Compute(" $next + (-1)^($j+1)*C($n,$j)($n-$j)!");
+}
+$ansd = Compute("$n! - $next");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak fungsi [`f: [$A] \to [$A]`] yang memenuhi syarat berikut?
+a.  [`f(1) = 1`] atau [`f(2) = 2`] (atau keduanya)?
+
+    [__________]{$ansa}
+
+
+b.  [`f(1) \ne 1`] atau [`f(2) \ne 2`] (atau keduanya)?
+
+    [__________]{$ansb}
+
+
+c.  [`f(1) \ne 1`] _dan_ [`f(2) \ne 2\text{,}`] serta [`f`] injektif?
+
+    [__________]{$ansc}
+
+
+d.  [`f`] surjektif, tetapi [`\forall x \in \{1,2,\dots, [$n] \} \text{, } f(x) \ne x\text{?}`]
+
+    [__]{$ansd}{width => 15}  
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Terdapat [`[$n]^[$n1] + [$n]^[$n1]  - [$n]^[$n2]=[$ansa] `] fungsi.
+
+
+b.  Terdapat [`[$n1]\cdot [$n]^[$n1] + [$n] \cdot [$n1] \cdot [$n]^[$n2] - [$n1] \cdot [$n1] \cdot [$n]^[$n2]=[$ansb]`] fungsi.
+
+
+c.  Terdapat [`[$n]! - \left[ [$n1]! + [$n1]! - [$n2]! \right]=[$ansc]`] fungsi. Perhatikan bahwa kita menggunakan faktorial, bukan perpangkatan, karena kita mencari fungsi injektif.
+
+
+d.  Karena domain dan kodomain merupakan himpunan berhingga dengan kardinalitas yang sama, surjektif ekuivalen dengan injektif. Jadi, kita dapat memulai dengan semua [`[$n]!`] fungsi injektif dan mengurangkan fungsi-fungsi yang memiliki satu atau lebih titik tetap. Kita memperoleh [`\displaystyle \sum_{j=0}^{[$n]}(-1)^j{[$n] \choose j}([$n]-j)!=[$ansd]`] fungsi.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

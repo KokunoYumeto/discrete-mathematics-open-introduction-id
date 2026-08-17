@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-counting-probability" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Soal Latihan</title>
+
+  <exercise label="ww-probability-coins">
+    <webwork>
+      <pg-code>
+        loadMacros("parserAutoStrings.pl");
+        AutoStrings();
+        $samplespace = List(String(HHH), String(HHT), String(HTH), String(HTT), String(THH), String(THT), String(TTH), String(TTT));
+        $moreheads = List(String(HHH), String(HHT), String(HTH), String(THH));
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Anda melempar sebuah koin yang adil sebanyak tiga kali dan mencatat apakah koin tersebut menghasilkan sisi kepala (H) atau sisi ekor (T).
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Daftarkan semua anggota ruang sampel. Sebagai contoh, salah satu hasilnya adalah HHT.
+          </p>
+          <p>
+            <var name="$samplespace" width="50" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Misalkan Anda bertaruh dengan seorang teman bahwa Anda akan memperoleh lebih banyak sisi kepala daripada sisi ekor. Daftarkan semua anggota kejadian ini.
+          </p>
+          <p>
+            <var name="$moreheads" width="50" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang memperoleh lebih banyak sisi kepala daripada sisi ekor?
+          </p>
+          <p>
+            <var name="Compute(4/8)" width="5" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang memperoleh tepat dua sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(3/8)" width="5" />
+          </p>
+          <p>
+            Berapa peluang memperoleh tepat tiga sisi kepala?
+          </p>
+            <p>
+              <var name="Compute(1/8)" width="5" />
+            </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-probability-manyflips-comp">
+    <webwork>
+      <pg-code>
+        Context("IntegerFunctions");
+        $a = random(8,19);
+        $b = random(3,$a-1);
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan Anda melempar sebuah koin yang adil sebanyak <var name="$a" /> kali.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Berapa banyak anggota ruang sampelnya?
+          </p>
+          <p>
+            <var name="Compute(2**$a)" width="20" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa banyak anggota kejadian memperoleh tepat <var name="$b" /> sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(C($a,$b))" width="20" />
+          </p>
+          <p>
+            Jadi, berapa peluang memperoleh tepat <var name="$b" /> sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(C($a,$b)/2**$a)" width="20" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa banyak anggota kejadian bahwa Anda TIDAK memperoleh tepat <var name="$b" /> sisi kepala?
+          </p>
+          <p>
+            <var name="'2**$a-C($a,$b)'" width="20" />
+          </p>
+          <p>
+            Berapa peluang bahwa Anda TIDAK memperoleh tepat <var name="$b" /> sisi kepala? Gunakan definisi peluang dan jawaban sebelumnya.
+          </p>
+          <p>
+            <var name="Compute(1-C($a,$b)/2**$a)" width="20" />
+          </p>
+          <p>
+            Berapa peluang yang Anda peroleh untuk kejadian yang sama jika menggunakan fakta bahwa peluang suatu kejadian sama dengan 1 dikurangi peluang komplemennya?
+          </p>
+          <p>
+            <var name="Compute(1-C($a,$b)/2**$a)" width="20" />
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-probability-manyflips-sum">
+    <webwork>
+      <pg-code>
+        Context("IntegerFunctions");
+        $a = random(8,19);
+        $b = random(3,$a-1);
+        do {
+          $c = random(3,$a-1);
+        } until ($c != $b);
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan Anda melempar sebuah koin yang adil sebanyak <var name="$a" /> kali.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Berapa banyak anggota ruang sampelnya?
+          </p>
+          <p>
+            <var name="Compute(2**$a)" width="20" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa banyak anggota kejadian memperoleh tepat <var name="$b" /> sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(C($a,$b))" width="20" />
+          </p>
+          <p>
+            Berapa banyak anggota kejadian memperoleh tepat <var name="$c" /> sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(C($a,$c))" width="20" />
+          </p>
+          <p>
+            Berapa banyak anggota kejadian memperoleh tepat <var name="$b" /> sisi kepala ATAU tepat <var name="$c" /> sisi kepala?
+          </p>
+          <p>
+            <var name="Compute(C($a,$b)+C($a,$c))" width="20" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa jumlah peluang memperoleh tepat <var name="$b" /> sisi kepala dan peluang memperoleh tepat <var name="$c" /> sisi kepala?
+          </p>
+          <p>
+            <var name="'C($a,$b)/2**$a'" width="15" /> + <var name="'C($a,$c)/2**$a'" width="15" /> = <var name="Compute(C($a,$b)/2**$a + C($a,$c)/2**$a)" width="15" />
+          </p>
+          <p>
+            Berapa peluang memperoleh tepat <var name="$b" /> sisi kepala ATAU tepat <var name="$c" /> sisi kepala? Hitunglah dengan membagi banyaknya anggota kejadian dengan banyaknya anggota ruang sampel.
+          </p>
+          <p>
+            <var name="Compute(C($a,$b)+C($a,$c))" width="15" /> <m>\div</m> <var name="Compute(2**$a)" width="15" /> <m> = </m> <var name="Compute((C($a,$b)+C($a,$c))/2**$a)" width="15" />.
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-probability-mms-conditional">
+    <webwork>
+      <pg-code>
+        do {
+          $bl = random(1,5);
+          $r = random(1,5);
+          $o = random(1,5);
+          $g = random(1,5);
+          $br = random(1,5);
+          $y = random(1,5);
+          $total = $bl+$r+$o+$g+$br+$y;
+        } until ($total &lt; 20 &amp;&amp; $total &gt; 12);
+        $ans1 = Compute(($bl+$y)/$total);
+        $ans2 = Compute(2*$bl*$y/($total*($total-1)));
+        $ans3 = Compute($bl*$y/($total*($total-1)));
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Anda memiliki sekantong M&amp;M bertema matematika. Menurut keterangan pada kemasan, di dalamnya terdapat <var name="$bl"/> M&amp;M biru, <var name="$r"/> merah, <var name="$o"/> jingga, <var name="$g"/> hijau, <var name="$br"/> cokelat, dan <var name="$y"/> kuning.
+        </p>
+
+        <p>
+          Tentukan peluang kejadian-kejadian berikut.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Jika Anda mengambil satu M&amp;M, berapa peluang bahwa M&amp;M tersebut berwarna biru atau kuning?
+          </p>
+          <p>
+            <var name="$ans1" width="25" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Jika Anda mengambil dua M&amp;M sekaligus, berapa peluang memperoleh satu M&amp;M biru dan satu M&amp;M kuning?
+          </p>
+          <p>
+            <var name="$ans2" width="25" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Jika Anda mengambil dua M&amp;M satu per satu, berapa peluang memperoleh M&amp;M biru terlebih dahulu lalu M&amp;M kuning?
+          </p>
+          <p>
+            <var name="$ans3" width="25" />
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <!-- TODO: ensure this problem only accepts numerical answers -->
+  <exercise label="ww-probability-cards-vs-coins">
+    <webwork>
+      <pg-code>
+        Context("IntegerFunctions");
+        $a = Compute(C(26,2)/C(52,2));
+        $b = Compute(1/4);
+        Context("LimitedNumeric");
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Dalam setumpuk kartu standar yang berisi 52 kartu, terdapat 26 kartu merah dan 26 kartu hitam. Jadi, peluang mengambil kartu merah adalah <m>0.5</m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang memperoleh sisi ekor pada kedua pelemparan ketika sebuah koin dilempar dua kali?
+          </p>
+          <p>
+            <var name="$b" width="5" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Jika Anda dibagikan dua kartu dari setumpuk kartu standar, berapa peluang bahwa kedua kartu tersebut berwarna merah?
+          </p>
+          <p>
+            <var name="$a" width="5" />
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-probability-three-cards">
+    <webwork>
+      <pg-code>
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan Anda hanya mengambil delapan kartu permainan, yaitu empat kartu merah dan empat kartu hitam.
+          Anda juga memiliki sebuah koin yang adil dan dapat melemparkannya sebanyak yang Anda inginkan.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Bandingkan peluang memperoleh sisi ekor ketika melempar koin sekali dengan peluang mengambil satu kartu merah.
+          </p>
+          <p>
+            <m>P(\text{sisi ekor}) =</m><var name="Compute(1/2)" width="10" />; <m>P(\text{kartu merah}) = </m> <var name="Compute(1/2)" width="10" />. Selisih: <var name="'0'" width="10" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Bandingkan peluang memperoleh dua sisi ekor ketika melempar koin dua kali dengan peluang mengambil dua kartu merah (tanpa pengembalian).
+          </p>
+          <p>
+            <m>P(\text{2 sisi ekor}) =</m><var name="Compute(1/4)" width="10" />; <m>P(\text{2 kartu merah}) = </m> <var name="Compute((4*3)/(8*7))" width="10" />. Selisih: <var name="Compute(1/28)" width="10" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Bandingkan peluang memperoleh tiga sisi ekor ketika melempar koin tiga kali dengan peluang mengambil tiga kartu merah (tanpa pengembalian).
+          </p>
+          <p>
+            <m>P(\text{3 sisi ekor}) =</m><var name="Compute(1/8)" width="10" />; <m>P(\text{3 kartu merah}) = </m> <var name="Compute((4*3*2)/(8*7*6))" width="10" />. Selisih: <var name="Compute(3/56)" width="10" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Bandingkan peluang memperoleh empat sisi ekor ketika melempar koin empat kali dengan peluang mengambil empat kartu merah (tanpa pengembalian).
+          </p>
+          <p>
+            <m>P(\text{4 sisi ekor}) =</m><var name="Compute(1/16)" width="10" />; <m>P(\text{4 kartu merah}) = </m> <var name="Compute((4*3*2*1)/(8*7*6*5))" width="10" />. Selisih: <var name="Compute(27/560)" width="10" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Bandingkan peluang memperoleh lima sisi ekor ketika melempar koin lima kali dengan peluang mengambil lima kartu merah (tanpa pengembalian).
+          </p>
+          <p>
+            <m>P(\text{5 sisi ekor}) =</m><var name="Compute(1/32)" width="10" />; <m>P(\text{5 kartu merah}) = </m> <var name="Compute(0)" width="10" />. Selisih: <var name="Compute(1/32)" width="10" />
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-probability-different-dice">
+    <webwork>
+      <pg-code>
+        
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan Anda memiliki tiga dadu: dadu bersisi 4, dadu bersisi 6, dan dadu bersisi 8. Setiap dadu adil dan bernomor dari 1 sampai banyaknya sisi dadu tersebut. Anda melempar ketiga dadu.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang bahwa jumlah angka pada ketiga dadu adalah 3?
+          </p>
+          <p>
+            <var name="'1/(4*6*8)'" width="5" />
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang bahwa jumlah angka pada ketiga dadu adalah 6?
+          </p>
+          <p>
+            <var name="'10/(4*6*8)'" width="5" />
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Anda dapat mendaftarkan semua cara memperoleh jumlah 6 atau menggunakan metode batang dan batu.
+          </p>
+        </hint>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang bahwa ketiga dadu menunjukkan angka yang sama?
+          </p>
+          <p>
+            <var name="'4/(4*6*8)'" width="5"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapa peluang bahwa ketiga dadu menunjukkan angka yang sama <em>dengan syarat</em> jumlah angka pada ketiga dadu adalah 6?
+          </p>
+          <p>
+            <var name="'1/10'" width="5" />
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-probability-dice-no-repeats">
+    <webwork>
+      <pg-code>
+        
+      </pg-code>
+    
+      <statement>
+        <p>
+          Anda melempar 3 dadu bersisi 6 yang adil. Berapa peluang bahwa ketiga dadu menunjukkan angka yang berbeda?
+        </p>
+        <p>
+          <var name="'(6*5*4)/(6^3)'" width="5" />
+        </p>
+        <p>
+          Berapa peluang bahwa ketiga dadu menunjukkan angka yang sama?
+        </p>
+        <p>
+          <var name="'6/(6^3)'" width="5" />
+        </p>
+        <p>
+          Apakah mungkin angka pada ketiga dadu tidak semuanya sama dan juga tidak semuanya berbeda? Berapa peluang terjadinya hal tersebut?
+        </p>
+        <p>
+          <var name="'1-((6*5*4)/(6^3)+6/(6^3))'" width="5" />
+        </p>
+      </statement>
+    </webwork>
+    </exercise>
+
+
+
+</exercises>

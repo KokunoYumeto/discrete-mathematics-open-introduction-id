@@ -1,0 +1,78 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserAutoStrings.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+loadMacros("parserAutoStrings.pl");
+AutoStrings();
+
+$paths1 = List(String(DRDRD), String(DRRDD), String(RDDRD), String(RRDDD), String(RDRDD), String(DDRRD));
+$paths2 = List(String("DDDRR"), String("DDRDR"), String("DRDDR"), String("RDDDR"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Sekarang mari kita tentukan lintasan menuju petak pada baris 4, kolom 3 (tepat di bawah angka 6).
+
+Pertama, tuliskan semua lintasan yang berakhir dengan R.
+
+[_]{$paths2}{30}
+
+Selanjutnya, tuliskan semua lintasan yang berakhir dengan D.
+
+[_]{$paths1}{30}
+
+Adakah lintasan lain? Secara keseluruhan, ada berapa lintasan menuju petak ini?
+
+[_]{10}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

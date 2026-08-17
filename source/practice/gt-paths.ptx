@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_gt-paths">
+<title>Latihan Soal</title>
+
+
+
+  <exercise label="ww-gt-eulertrail" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setGraphTheory/FindEulerTrail.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <p>
+      Temukan suatu lintasan Euler pada graf berikut.
+    </p>
+    <image width="25%">
+      <latex-image>
+      \begin{tikzpicture}
+      \foreach \i/\l in {0/a,1/b,2/c,3/d,4/e,5/f,6/g}{
+        \coordinate (\l) at (\i*360/7:1);
+        \draw (\l) \v;
+        \node at (\i*360/7:1.3) {\footnotesize $\l$};
+      }
+      \draw (a) -- (b) (a) -- (c) (a) -- (d) (a) -- (e) (a) -- (f) (a) -- (g) (b) -- (d) (c) -- (g) (d) -- (e);
+    \end{tikzpicture}
+    </latex-image>
+    <description>Tujuh simpul berlabel a, b, c, d, e, f, dan g disusun melingkar. Sisi-sisinya adalah ab, ac, ad, ae, af, ag, bd, cg, dan de.</description>
+    </image>
+  </exercise>
+
+  <exercise label="ww-gt-eulercirc" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setGraphTheory/IsEuler2.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement>
+      <p>
+        Manakah di antara graf-graf berikut yang memiliki sirkuit Euler? Jika suatu graf memiliki sirkuit Euler, temukan sirkuit tersebut.
+      </p>
+      <ol cols="3">
+        <li>
+          <image width="100%">
+            <latex-image>
+              \begin{tikzpicture}
+              \foreach \i/\l in {0/a,1/b,2/c,3/d,4/e,5/f, 6/g, 7/h, 8/i}{
+                \coordinate (\l) at (\i*360/9:1);
+                \draw (\l) \v;
+                \node at (\i*360/9:1.3) {\footnotesize $\l$};
+              }
+                \draw (a) -- (d) -- (f) -- (a);
+                \draw (b) -- (e) -- (g) -- (c) -- (b) -- (h) -- (e) -- (c) -- (i) -- (b);
+              \end{tikzpicture}
+            </latex-image>
+            <description>Sembilan simpul berlabel a hingga i disusun melingkar. Sisi-sisinya adalah ad, df, fa, be, eg, gc, cb, bh, he, ec, ci, dan ib. Graf terdiri atas dua komponen terhubung.</description>
+          </image>
+        </li>
+        <li>
+          <image width="100%">
+            <latex-image>
+              \begin{tikzpicture}
+              \foreach \i/\l in {0/a,1/b,2/c,3/d,4/e,5/f, 6/g, 7/h, 8/i}{
+                \coordinate (\l) at (\i*360/9:1);
+                \draw (\l) \v;
+                \node at (\i*360/9:1.3) {\footnotesize $\l$};
+              }
+                \draw (a) -- (d) -- (f) -- (a);
+                \draw (b) -- (e) -- (g) -- (c) -- (b) -- (h) -- (e) -- (f) -- (c) -- (i) -- (b);
+              \end{tikzpicture}
+            </latex-image>
+            <description>Sembilan simpul berlabel a hingga i disusun melingkar. Sisi-sisinya adalah ad, df, fa, be, eg, gc, cb, bh, he, ef, fc, ci, dan ib.</description>
+          </image>
+        </li>
+        <li>
+          <image width="100%">
+            <latex-image>
+              \begin{tikzpicture}
+              \foreach \i/\l in {0/a,1/b,2/c,3/d,4/e,5/f, 6/g, 7/h, 8/i}{
+                \coordinate (\l) at (\i*360/9:1);
+                \draw (\l) \v;
+                \node at (\i*360/9:1.3) {\footnotesize $\l$};
+              }
+                \draw (a) -- (d) -- (f) -- (a);
+                \draw (b) -- (e) -- (g) -- (c) -- (b) -- (h) -- (e) -- (c) -- (i) -- (a);
+              \end{tikzpicture}
+            </latex-image>
+            <description>Sembilan simpul berlabel a hingga i disusun melingkar. Sisi-sisinya adalah ad, df, fa, be, eg, gc, cb, bh, he, ec, ci, dan ia.</description>
+          </image>
+        </li>
+      </ol>
+    </statement>
+    <solution>
+      <p>
+        Hanya (b) yang memiliki sirkuit Euler. Graf pada (a) tidak terhubung, sehingga meskipun setiap simpul berderajat genap, graf tersebut tidak memiliki sirkuit Euler. Graf (c) memiliki dua simpul berderajat ganjil, sehingga tidak memiliki sirkuit Euler.
+      </p>
+      <p>
+        Salah satu sirkuit Euler untuk (b) adalah <me>(a,d,f,e,g,c,b,e,h,b,i,c,f,a)</me>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-gt-iseuler" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setGraphTheory/IsEuler.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement>
+      <p>
+        Tentukan mana di antara graf-graf berikut yang memiliki sirkuit Euler atau lintasan Euler.
+        <ol >
+          <li>
+            <p>
+              <md>
+                <mrow>V = \amp \{a,b,c,d,e,f\} </mrow>
+                <mrow>E = \amp \{ab, af, bc, cd, ce, cf, de, ef\} </mrow>
+              </md>
+            </p>
+          </li>
+          <li>
+            <p>
+              Graf yang diberikan oleh daftar ketetanggaan berikut:
+            </p>
+            <tabular>
+              <col right="minor" /><col/>
+              <row>
+                <cell>u</cell>
+                <cell>v,w,y,z</cell>
+              </row>
+              <row>
+                <cell>v</cell>
+                <cell>u,w,x,y</cell>
+              </row>
+              <row>
+                <cell>w</cell>
+                <cell>u,v,x,z</cell>
+              </row>
+              <row>
+                <cell>x</cell>
+                <cell>v,w,y,z</cell>
+              </row>
+              <row>
+                <cell>y</cell>
+                <cell>u,v,x,z</cell>
+              </row>
+              <row>
+                <cell>z</cell>
+                <cell>u,w,x,y</cell>
+              </row>
+            </tabular>
+          </li>
+          <li>
+            <p>
+              Graf yang diberikan oleh matriks ketetanggaan berikut:
+              <me>
+                \begin{pmatrix}
+                0 \amp 1 \amp 1 \amp 0 \amp 0 \amp 1 \\
+                1 \amp 0 \amp 1 \amp 1 \amp 0 \amp 0 \\
+                1 \amp 1 \amp 0 \amp 0 \amp 1 \amp 0 \\
+                0 \amp 1 \amp 0 \amp 0 \amp 1 \amp 1 \\
+                0 \amp 0 \amp 1 \amp 1 \amp 0 \amp 1 \\
+                1 \amp 0 \amp 0 \amp 1 \amp 1 \amp 0
+                \end{pmatrix}
+              </me>
+            </p>
+          </li>
+        </ol>
+      </p>
+
+    </statement>
+    <solution>
+      <p>
+        Graf pertama memiliki lintasan Euler, tetapi tidak memiliki sirkuit Euler. Graf kedua memiliki sirkuit Euler. Graf ketiga tidak memiliki sirkuit Euler maupun lintasan Euler. Hal ini dapat dilihat dengan menggambar graf-graf tersebut ataupun dengan menentukan derajat setiap simpulnya.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-gt-addforeuler" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setGraphTheory/AddToMakeEulerTrail.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <p>
+      Tambahkan sebuah sisi pada graf berikut (di antara sepasang simpul yang belum bertetangga) agar graf tersebut memiliki lintasan Euler. Kemudian, temukan lintasan Eulernya.
+    </p>
+    <image width="25%">
+<latex-image>
+  \begin{tikzpicture}
+  \foreach \i/\l in {0/a,1/b,2/c,3/d,4/e,5/f}{
+    \coordinate (\l) at (\i*360/6:1);
+    \draw (\l) \v;
+    \node at (\i*360/6:1.3) {\footnotesize $\l$};
+  }
+  \draw (a) -- (b) (a) -- (c) (a) -- (d) (a) -- (e) (a) -- (f) (b) -- (c) (b) -- (d) (c) -- (f) (d) -- (f);
+  \end{tikzpicture}
+</latex-image>      
+    <description>Enam simpul berlabel a, b, c, d, e, dan f disusun melingkar. Sisi-sisinya adalah ab, ac, ad, ae, af, bc, bd, cf, dan df.</description>
+    </image>
+  </exercise>
+
+</exercises>

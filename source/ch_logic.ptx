@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ch_logic">
+  <title>Logika dan Pembuktian</title>
+  <idx><h>rujukan diri</h><see>rujukan, diri</see></idx>
+  <idx><h>rujukan, diri</h><see>rujukan diri</see></idx>
+  <introduction>
+    <p>
+      Logika adalah kajian tentang konsekuensi. Jika diberikan beberapa pernyataan atau fakta matematis, kita ingin dapat menarik sejumlah kesimpulan. Sebagai contoh, andaikan saya memberi tahu Anda bahwa suatu fungsi bernilai real kontinu pada interval <m>[0,1]</m>, dengan <m>f(0) = -1</m> dan <m>f(1) = 5</m>. Dapatkah kita menyimpulkan bahwa terdapat suatu titik dalam <m>[0,1]</m> tempat grafik fungsi tersebut memotong sumbu <m>x</m>? Ya, berkat Teorema Nilai Antara dari kalkulus. Dapatkah kita menyimpulkan bahwa terdapat tepat satu titik seperti itu? Tidak. Setiap kali kita menemukan sebuah <q>jawaban</q> dalam matematika, sesungguhnya kita memiliki suatu argumen (yang mungkin tersembunyi). 
+    </p>
+      
+    <p>
+      Matematika pada hakikatnya berkenaan dengan menetapkan pernyataan-pernyataan umum (seperti Teorema Nilai Antara). Hal ini dilakukan melalui suatu argumen yang disebut pembuktian. Kita mulai dengan beberapa syarat yang diberikan, yaitu <em>premis</em> argumen kita, lalu dari premis-premis tersebut kita memperoleh konsekuensi yang menjadi perhatian kita, yaitu <em>kesimpulan</em>.
+    </p>
+
+    <p>
+      Masalahnya, sebagaimana tentu Anda ketahui dari berdebat dengan teman, tidak semua argumen merupakan argumen yang <em>baik</em>. Argumen yang buruk adalah argumen yang kesimpulannya tidak mengikuti premis-premisnya; dengan kata lain, kesimpulannya bukan konsekuensi dari premis-premis tersebut. Logika mengkaji hal-hal yang membuat suatu argumen baik atau buruk. Dengan kata lain, logika bertujuan menentukan kapan suatu kesimpulan merupakan, atau bukan merupakan, konsekuensi dari sekumpulan premis.
+    </p>
+
+<!-- TODO: perbarui ringkasan setelah struktur baru ditetapkan -->
+
+    <p>
+      Kita akan memulai di <xref ref="sec_logic-statements"/> dengan membahas pernyataan, yaitu unsur pembangun argumen. Memahami apa yang tergolong pernyataan dan bentuk apa saja yang dapat dimiliki pernyataan merupakan langkah pertama untuk memahami argumen. Di <xref ref="sec_logic-implications"/>, kita akan mengamati lebih dekat bagaimana pernyataan-pernyataan dapat digabungkan.
+      Kemudian, di <xref ref="sec_logic-rules"/>, kita akan melihat perangkat matematis apa yang dapat kita kembangkan untuk menganalisis pernyataan-pernyataan tersebut dan interaksi di antaranya dengan lebih baik.
+    
+      Terakhir, di <xref ref="sec_logic-proofs"/> dan <xref ref="sec_logic-structures"/> kita akan menyatukan semuanya untuk melihat bagaimana perangkat-perangkat ini dapat digunakan dalam menyusun argumen dan membuktikan pernyataan.
+    </p>
+
+  </introduction>
+  <xi:include href="./sec_logic-statements.ptx"/>
+  <xi:include href="./sec_logic-implications.ptx" />
+  <xi:include href="./sec_logic-rules.ptx"/>
+  <xi:include href="./sec_logic-proofs.ptx"/>
+  <xi:include href="./sec_logic-structures.ptx"/>
+  <xi:include href="./sec_logic-conc.ptx"/>
+</chapter>

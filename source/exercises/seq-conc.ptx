@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq-conc">
+  <title>Tinjauan Bab</title>
+  <exercise label="ww-seq-sum">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_1.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-seq-arith">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_2.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-seq-geom">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_3.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan barisan <m>5, 11, 19, 29, 41, 55,\ldots</m>.
+        Anggap <m>a_1 = 5</m>.
+
+        <ol>
+          <li>
+            <p>
+              Temukan rumus tertutup untuk <m>a_n</m>,
+              suku ke-<m>n</m> barisan tersebut,
+              dengan menuliskan setiap suku sebagai jumlah suatu barisan.
+              Petunjuk: tentukan dahulu <m>a_0</m>, tetapi abaikan suku itu ketika menyederhanakan jumlahnya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan kembali suatu rumus tertutup,
+              kali ini dengan menggunakan pencocokan polinomial atau teknik akar karakteristik
+              (pilih yang sesuai).
+              Tunjukkan langkah-langkah Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan sekali lagi suatu rumus tertutup,
+              kali ini dengan mengenali barisan tersebut sebagai modifikasi dari satu atau beberapa barisan yang terkenal.
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise label="ww-seq-poly">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_5.pg" />
+    </webwork>
+  </exercise>
+      <!-- TODO: make multiple choice for webwork -->
+  <exercise>
+    <statement>
+      <p>
+        Misalkan rumus tertutup suatu barisan tertentu merupakan polinom berderajat 3.
+        Apa yang dapat Anda simpulkan tentang rumus tertutup untuk:
+
+        <ol>
+          <li>
+            <p>
+              Barisan jumlah parsial?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Barisan beda kedua?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Barisan jumlah parsial merupakan polinom berderajat 4
+              (barisan bedanya adalah barisan semula).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Barisan beda kedua merupakan polinom berderajat 1 (sebuah barisan aritmetika).
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan barisan yang diberikan secara rekursif oleh <m>a_1 = 4</m>,
+        <m>a_2 = 6</m>, dan <m>a_n = a_{n-1} + a_{n-2}</m>.
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan 6 suku pertama barisan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mungkinkah rumus tertutup untuk <m>a_n</m> berupa polinom?
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>4, 6, 10, 16, 26, 42, \ldots</m>.</li>
+
+          <li>
+            <p>
+              Tidak. Mengambil beda menghasilkan kembali barisan semula,
+              sehingga bedanya tidak akan pernah tetap.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-seq-relate">
+    <webwork>
+        
+          <pg-code>
+            Context()-&gt;variables-&gt;are(n =&gt; "Real");
+            $ans = Formula("(n+3)*n");
+          </pg-code>
+        
+        <statement>
+          <p>
+            Barisan <m>(a_n)_{n \ge 1}</m> diawali oleh
+            <m>-1, 0, 2, 5, 9, 14\ldots</m> dan memiliki rumus tertutup <me>a_n = \dfrac{(n+1)(n-2)}{2}</me>.
+            Gunakan fakta ini untuk menemukan rumus tertutup bagi barisan
+            <m>(b_n)_{n \ge 1}</m> yang diawali oleh <m>4, 10, 18, 28, 40, \ldots</m>.
+          </p>
+          <instruction>
+            <m>b_n = </m> <var name="$ans" width="10"/>
+          </instruction>
+        </statement>
+        <solution>
+          <p>
+            <m>b_n = (n+3)n</m>.
+          </p>
+        </solution>
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <idx><h sortby="Twelve Days of Christmas"><em>The Twelve Days of Christmas</em></h></idx>
+    <idx><h>Natal</h></idx>
+    <statement>
+      <p>
+        Dalam lagu <em>The Twelve Days of Christmas</em>,
+        kekasih saya mula-mula memberi saya 1 hadiah;
+        kemudian 2 hadiah dan 1 hadiah; lalu 3 hadiah, 2 hadiah, dan 1 hadiah;
+        dan seterusnya.
+        Berapa jumlah seluruh hadiah yang diberikan kekasih saya selama dua belas hari tersebut?
+      </p>
+    </statement>
+        <!-- TODO: needs solution -->
+  </exercise>
+
+  <exercise label="ww-seq-croots1">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_10.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-seq-croots2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_6-Chapter_Summary/2_6_11.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Kelinci cokelat ajaib Anda
+            <idx><h>kelinci cokelat ajaib</h></idx>
+        berkembang biak seperti kelinci:
+        setiap kelinci besar menghasilkan 2 kelinci mini baru setiap hari,
+        dan setiap hari, semua kelinci mini yang lahir pada hari sebelumnya tumbuh menjadi kelinci besar.
+        Anggap Anda mulai dengan 2 kelinci mini dan tidak ada kelinci yang pernah mati
+        (atau dimakan).
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan beberapa suku pertama barisan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berikan definisi rekursif bagi barisan tersebut dan jelaskan mengapa definisi itu benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan rumus tertutup untuk suku ke-<m>n</m> barisan tersebut.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Pada hari pertama, 2 kelinci mini Anda menjadi 2 kelinci besar.
+              Pada hari ke-2, 2 kelinci besar tersebut menghasilkan 4 kelinci mini.
+              Pada hari ke-3, Anda memiliki 4 kelinci mini
+              (yang dihasilkan oleh 2 kelinci besar Anda)
+              ditambah 6 kelinci besar
+              (2 kelinci semula ditambah 4 kelinci yang baru tumbuh dewasa).
+              Pada hari ke-4, Anda memiliki <m>12</m> kelinci mini (masing-masing 2 dari keenam kelinci besar) ditambah 10 kelinci besar
+              (6 kelinci sebelumnya ditambah 4 kelinci yang baru tumbuh dewasa).
+              Barisan jumlah seluruh kelinci adalah
+              <m>2, 2, 6, 10, 22, 42\ldots</m>, dimulai dengan <m>a_0 = 2</m> dan <m>a_1 = 2</m>.
+            </p>
+          </li>
+
+          <li>
+            <m>a_n = a_{n-1} + 2a_{n-2}</m>.
+            Hal ini berlaku karena jumlah kelinci sama dengan jumlah kelinci yang Anda miliki pada hari sebelumnya
+            (baik mini maupun besar)
+            ditambah 2 kali jumlah kelinci yang Anda miliki dua hari sebelumnya
+            (karena semua kelinci yang Anda miliki 2 hari lalu kini sudah besar dan masing-masing menghasilkan 2 kelinci baru).
+          </li>
+
+          <li>
+            <p>
+              Dengan menggunakan teknik akar karakteristik,
+              kita memperoleh <m>a_n = a\mathbin{\cdot}2^n + b(-1)^n</m>,
+              lalu menentukan <m>a</m> dan <m>b</m> sehingga diperoleh <m>a_n = \frac{4}{3}2^n + \frac{2}{3}(-1)^n</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>barisan Fibonacci</h><h>jumlah parsial</h></idx>
+    <idx><h>barisan jumlah parsial</h></idx>
+    <statement>
+      <p>
+        Perhatikan barisan jumlah parsial <em>kuadrat</em> bilangan Fibonacci: <m>F_1^2</m>, <m>F_1^2 + F_2^2</m>, <m>F_1^2 + F_2^2 + F_3^2, \ldots</m>. Barisan tersebut diawali oleh <m>1, 2, 6, 15, 40,\ldots</m>.
+        <ol>
+          <li>
+            <p>
+              Tebak suatu rumus untuk jumlah parsial ke-<m>n</m> yang dinyatakan menggunakan bilangan Fibonacci. Petunjuk: tuliskan setiap suku sebagai hasil kali.
+            </p>
+          </li>
+          <li>
+            <p>
+              Buktikan kebenaran rumus Anda dengan induksi matematika.
+            </p>
+          </li>
+          <li>
+            <p>
+              Jelaskan hubungan masalah ini dengan gambar berikut:
+            </p>
+            <sidebyside width="45%">
+              <image xml:id="goldenrectangles">
+              <shortdescription>Sebuah persegi panjang yang berulang kali dibagi menjadi persegi dan persegi panjang yang dibagi lagi.</shortdescription>
+              <description><p>Sebuah persegi panjang dibagi menjadi persegi di sebelah kiri dan persegi panjang sebangun di sebelah kanan. Persegi panjang sebangun itu dibagi menjadi persegi di bawah dan persegi panjang sebangun di atas. Persegi panjang bagian atas kemudian dibagi menjadi persegi di kanan dan persegi panjang di kiri. Persegi panjang di kiri dibagi menjadi persegi di atas dan persegi panjang di bawah. Persegi panjang paling bawah dibagi menjadi dua persegi yang sama besar.</p></description>
+            <latex-image label="goldenrectangles">
+              \begin{tikzpicture}
+                \draw (0,0) rectangle (13,8) rectangle (8,0) rectangle (13,5) rectangle (10,8) rectangle (8,6) rectangle (9,5);
+              \end{tikzpicture}
+            </latex-image>
+              </image>
+            </sidebyside>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan pernyataan-pernyataan berikut dengan induksi matematika:
+
+        <ol>
+          <li><m>n! \lt n^n</m> untuk <m>n \ge 2</m></li>
+
+          <li>
+            <m>\d\frac{1}{1\cdot 2} + \frac{1}{2\cdot 3} +\frac{1}{3\cdot 4}+\cdots + \frac{1}{n\cdot(n+1)} = \d\frac{n}{n+1}</m> untuk setiap <m>n \in \Z^+</m>.
+          </li>
+
+          <li>
+            <m>4^n - 1</m> merupakan kelipatan 3 untuk setiap <m>n \in \N</m>.
+          </li>
+
+          <li>
+            <p>
+              Nilai perangko <em>terbesar</em> yang <em>tidak dapat</em>
+              Anda bentuk tepat dengan perangko 4 sen dan 9 sen adalah 23 sen.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Kuadrat setiap bilangan genap habis dibagi 4.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <m>(n+1)^{n+1} &gt; (n+1) \cdot n^{n}</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Pembuktian ini seharusnya serupa dengan pembuktian jumlah lainnya.
+              Langkah terakhir bermuara pada penjumlahan pecahan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan <m>4^{k+1} - 1 = 4\cdot 4^k - 4 + 3</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Satu perangko 9 sen bernilai 1 sen lebih besar daripada dua perangko 4 sen,
+              dan tujuh perangko 4 sen bernilai 1 sen lebih besar daripada tiga perangko 9 sen.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Pastikan Anda benar-benar menggunakan induksi di sini.
+              Kasus dasar: <m>2^2 = 4</m>.
+              Kasus induksi:
+              anggap <m>(2n)^2</m> habis dibagi 4, lalu perhatikan <m>(2n+2)^2 = (2n)^2 + 4n + 4</m>.
+              Bilangan ini habis dibagi 4 karena <m>4n +4</m> jelas habis dibagi 4,
+              sedangkan menurut hipotesis induksi kita, <m>(2n)^2</m> juga habis dibagi 4.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan dengan induksi matematika bahwa <m>1^3 + 2^3 + 3^3 + \cdots + n^3 = \left(\frac{n(n+1)}{2}\right)^2</m> berlaku untuk setiap <m>n \ge 1</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Ini merupakan pembuktian induksi yang langsung.
+        Perhatikan bahwa Anda perlu menyederhanakan
+        <m>\left(\frac{n(n+1)}{2}\right)^2 + (n+1)^3</m> hingga memperoleh <m>\left(\frac{(n+1)(n+2)}{2}\right)^2</m>.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>a_0 = 1</m>,
+        <m>a_1 = 1</m> dan <m>a_n = 3a_{n-1} - 2a_{n-2}</m>.
+        Buktikan dengan induksi kuat
+        bahwa <m>a_n = 1</m> untuk setiap <m>n</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Terdapat dua kasus dasar, yaitu <m>P(0)</m> dan <m>P(1)</m>.
+        Kemudian, untuk kasus induksi,
+        anggap <m>P(k)</m> benar untuk setiap <m>k \lt n</m>.
+        Dengan demikian, Anda dapat menganggap <m>a_{n-1} = 1</m> dan <m>a_{n-2} = 1</m>.
+        Terapkan relasi rekurensinya.
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <idx><h>himpunan kuasa</h><h>kardinalitas</h></idx>
+    <idx><h>kardinalitas</h><h>himpunan kuasa</h></idx>
+    <statement>
+      <p>
+        Buktikan dengan induksi bahwa setiap himpunan yang memuat <m>n</m> anggota memiliki <m>2^n</m> himpunan bagian yang berbeda untuk setiap <m>n \ge 1</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Misalkan <m>P(n)</m> adalah pernyataan,
+        <q>Setiap himpunan yang memuat <m>n</m> anggota memiliki <m>2^n</m> himpunan bagian yang berbeda.</q>
+        Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk setiap <m>n \ge 1</m>.
+
+        <u>Kasus dasar</u>: Setiap himpunan dengan 1 anggota, misalnya <m>\{a\}</m>, memiliki tepat 2 himpunan bagian:
+        himpunan kosong dan himpunan itu sendiri.
+        Jadi, banyaknya himpunan bagian adalah <m>2= 2^1</m>.
+        Dengan demikian, <m>P(1)</m> benar.
+
+        <u>Kasus induksi</u>: Misalkan <m>P(k)</m> benar untuk suatu <m>k \ge 1</m> sembarang.
+        Jadi, setiap himpunan yang memuat tepat <m>k</m> anggota memiliki <m>2^k</m> himpunan bagian yang berbeda.
+        Sekarang perhatikan suatu himpunan yang memuat <m>k+1</m> anggota:
+        <m>A = \{a_1, a_2, \ldots, a_k, a_{k+1}\}</m>.
+        Setiap himpunan bagian dari <m>A</m> harus memuat <m>a_{k+1}</m> atau tidak memuatnya.
+        Dengan kata lain, setiap himpunan bagian dari <m>A</m> adalah suatu himpunan bagian dari
+        <m>\{a_1, a_2,\ldots,
+        a_k\}</m>, dengan atau tanpa <m>a_{k+1}</m>.
+        Jadi, terdapat <m>2^k</m> himpunan bagian dari <m>A</m> yang memuat <m>a_{k+1}</m> dan <m>2^k</m> himpunan bagian lain dari <m>A</m> yang tidak memuat <m>a_{k+1}</m>.
+        Jumlah keseluruhannya adalah <m>2^k + 2^k = 2\cdot 2^k = 2^{k+1}</m> himpunan bagian dari <m>A</m>.
+        Karena pilihan <m>A</m> sembarang,
+        argumen ini berlaku bagi setiap himpunan yang memuat <m>k+1</m> anggota,
+        sehingga <m>P(k+1)</m> benar.
+        Oleh karena itu, berdasarkan prinsip induksi matematika,
+        <m>P(n)</m> benar untuk setiap <m>n \ge 1</m>.
+      </p>
+    </solution>
+  </exercise>
+
+</exercises>

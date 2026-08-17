@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_counting-binom">
+
+  <title>Latihan Tambahan</title>
+
+<exercise>
+  <p>
+    Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(8,3)</m>? Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(3,8)</m>? Mengapa wajar jika kedua bilangan ini sama? Jelaskan penalaran Anda.
+  </p>
+</exercise>
+
+
+<exercise>
+  <introduction>
+    <p>
+      Misalkan Anda sedang mencacah lintasan kisi dari <m>(0,0)</m> ke <m>(4,3)</m>. Kita mengetahui bahwa banyaknya lintasan tersebut adalah <m>\binom{4+3}{4} = \binom{7}{4} = 35</m>. Berikut cara lain untuk mencacahnya: perhatikan kasus-kasus berdasarkan letak langkah pertama dalam arah <m>y</m>. Terdapat lima kemungkinan berbeda; hitung banyaknya lintasan untuk setiap kasus.
+    </p>
+  </introduction>
+  <task>
+    <statement>
+      <p>
+        Ada berapa lintasan dari <m>(0,0)</m> ke <m>(4,3)</m> yang langkah pertamanya berada dalam arah <m>y</m> (yaitu lintasan yang melalui titik <m>(0,1)</m>)?
+      </p>
+    </statement>
+  </task>
+  <task>
+    <statement>
+      <p>
+        Ada berapa lintasan dari <m>(0,0)</m> ke <m>(4,3)</m> yang mula-mula bergerak satu langkah dalam arah <m>x</m>, lalu satu langkah dalam arah <m>y</m> (sehingga melalui titik <m>(1,0)</m> lalu <m>(1,1)</m>)?
+      </p>
+    </statement>
+  </task>
+  <task>
+    <statement>
+      <p>
+        Tuliskan tiga kasus yang tersisa beserta banyaknya lintasan untuk setiap kasus.
+      </p>
+    </statement>
+  </task>
+  <task>
+    <statement>
+      <p>
+        Verifikasi bahwa jumlah banyaknya lintasan dari semua kasus adalah 35. Kemudian, jelaskan letak semua bilangan ini pada segitiga Pascal. Temukan contoh lain dari pola tersebut dan verifikasi bahwa pola itu berlaku.
+      </p>
+    </statement>
+  </task>
+</exercise>
+
+
+
+
+  <exercise>
+    <statement>
+      <p>
+        Jelaskan mengapa koefisien <m>x^5y^3</m> sama dengan koefisien <m>x^3y^5</m> dalam
+        pengembangan <m>(x+y)^8</m>. </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <introduction>
+      <p>
+        Perhatikan pengembangan <m>(x+y)^5</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Gunakan teorema binomial untuk menuliskan pengembangan <m>(x+y)^5</m>.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Dengan menggunakan bentuk pengembangan <m>(x+y)^5</m>, kalikan <m>(x+y)^5\cdot (x+y)</m> menggunakan sifat distributif. Sederhanakan jawaban Anda, tetapi tunjukkan semua langkahnya.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Bagaimana hubungan jawaban Anda sebelumnya dengan hasil yang diperoleh ketika teorema binomial diterapkan pada <m>(x+y)^6</m>?
+        </p>
+      </statement>
+    </task>
+  </exercise>
+</exercises>

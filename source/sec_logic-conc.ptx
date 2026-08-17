@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_logic-conc">
+  <title>Ringkasan Bab</title>
+  <introduction>
+    <p>
+      Kita telah mempelajari logika baik sebagai subdisiplin matematika tersendiri
+      maupun sebagai sarana yang membantu kita memahami dan menulis pembuktian dengan lebih baik.
+      Kita telah melihat bahwa pernyataan matematis memiliki bentuk logis tertentu,
+      dan menganalisis bentuk tersebut dapat membantu kita memahami pernyataannya.
+    </p>
+
+    <p>
+      Pada tingkat yang paling dasar,
+      suatu pernyataan dapat menggabungkan pernyataan-pernyataan yang lebih sederhana dengan menggunakan
+      <em>penghubung logis</em>.
+      Kita sering menggunakan variabel
+      dan melakukan <em>kuantifikasi</em> atas variabel-variabel tersebut.
+      Pokok kajian logika adalah cara menentukan benar atau salahnya suatu pernyataan berdasarkan penghubung dan kuantor ini.
+      Dari sini, kita dapat menentukan apakah dua pernyataan ekuivalen secara logis atau apakah satu atau beberapa pernyataan mengimplikasikan pernyataan lain secara logis.
+    </p>
+
+    <p>
+      Ketika menulis pembuktian
+      (dalam bidang matematika apa pun),
+      tujuan kita adalah menjelaskan mengapa suatu pernyataan matematis benar.
+      Karena itu, sangatlah penting agar argumen kita benar-benar mengimplikasikan kebenaran pernyataan tersebut.
+      Untuk memastikannya,
+      pertama-tama kita harus mengetahui apa makna kebenaran pernyataan itu,
+      serta memastikan bahwa pernyataan-pernyataan yang membentuk pembuktian mengimplikasikan kesimpulannya dengan benar.
+      Pemahaman logika yang kukuh diperlukan untuk memeriksa apakah suatu pembuktian benar.
+    </p>
+
+    <p>
+      Namun, terdapat
+      alasan lain mengapa pemahaman logika dapat membantu.
+      Memahami struktur logis suatu pernyataan sering memberi petunjuk tentang cara menulis pembuktiannya.
+    </p>
+
+    <p>
+      Hal ini bukan berarti bahwa menulis pembuktian selalu mudah.
+      Perhatikan kembali <em>konjektur Goldbach</em>:
+          <idx><h>konjektur Goldbach</h></idx>
+    </p>
+
+    <blockquote>
+      <p>
+        Setiap bilangan genap yang lebih besar dari 2 dapat ditulis sebagai jumlah dua bilangan prima.
+      </p>
+    </blockquote>
+
+    <p>
+      Kita tidak akan mencoba membuktikan pernyataan tersebut di sini,
+      tetapi setidaknya kita dapat menggambarkan bentuk pembuktian yang mungkin,
+      berdasarkan bentuk logis pernyataannya.
+      Kita dapat menulis ulang pernyataan itu untuk menonjolkan kuantor dan penghubungnya:
+    </p>
+
+    <blockquote>
+      <p>
+        Untuk setiap bilangan bulat <m>n</m>,
+        jika <m>n</m> genap dan lebih besar dari 2, maka terdapat bilangan bulat <m>p</m> dan <m>q</m> sedemikian sehingga <m>p</m> dan <m>q</m> merupakan bilangan prima, dan <m>n = p+q</m>.
+      </p>
+    </blockquote>
+
+    <p>
+      Seperti apa bentuk pembuktian langsungnya?
+      Karena pernyataan tersebut diawali dengan kuantor universal,
+      kita akan memulai dengan “Misalkan <m>n</m> suatu bilangan bulat sembarang.” Bagian selebihnya dari pernyataan itu merupakan implikasi.
+      Dalam pembuktian langsung, kita mengasumsikan bagian <q>jika</q>,
+      sehingga baris berikutnya berbunyi,
+      <q>Asumsikan <m>n</m> lebih besar dari 2 dan genap.</q>
+      Saya tidak tahu apa yang harus dilakukan selanjutnya, tetapi pada akhirnya
+      kita perlu menemukan dua bilangan prima <m>p</m> dan <m>q</m>
+      (yang bergantung pada <m>n</m>)
+      dan menjelaskan bagaimana kita mengetahui bahwa <m>n = p+q</m>.
+    </p>
+
+    <p>
+      Atau mungkin kita mencoba pembuktian dengan kontradiksi.
+      Untuk melakukannya, pertama-tama kita mengasumsikan negasi dari pernyataan yang ingin dibuktikan.
+      Apakah negasinya?
+      Berdasarkan apa yang telah kita pelajari, kita seharusnya dapat melihat bahwa negasinya adalah,
+    </p>
+
+    <blockquote>
+      <p>
+        Terdapat bilangan bulat <m>n</m> sedemikian sehingga <m>n</m> genap dan lebih besar dari <m>2</m>,
+        tetapi untuk setiap bilangan bulat <m>p</m> dan <m>q</m>,
+        <m>p</m> atau <m>q</m> bukan bilangan prima, atau <m>n \ne p+q</m>.
+      </p>
+    </blockquote>
+
+    <p>
+      Mungkinkah pernyataan ini benar?
+      Pembuktian dengan kontradiksi akan dimulai dengan mengasumsikan bahwa pernyataan ini benar dan pada akhirnya memperoleh suatu kontradiksi,
+      sehingga membuktikan bahwa asumsi kebenaran kita keliru.
+      Jika Anda dapat menemukan kontradiksi semacam itu,
+      Anda telah membuktikan salah satu masalah terbuka paling terkenal dalam matematika.
+      Semoga berhasil.
+    </p>
+  </introduction>
+
+  <xi:include href="exercises/logic-conc.ptx"/>
+</section>

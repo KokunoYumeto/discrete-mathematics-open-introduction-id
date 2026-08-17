@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq-induction">
+
+  <title>Latihan Tambahan</title>
+  
+  
+  <exercise>
+    <statement>
+      <p>
+        Dalam perjalanan ke pasar,
+        Anda menukar sapi Anda dengan sejumlah biji espreso cokelat hitam ajaib.
+        Biji-biji ini memiliki sifat bahwa setiap malam tepat tengah malam,
+        setiap biji membelah menjadi dua sehingga jumlah koleksi Anda berlipat ganda.
+        Anda memutuskan untuk memanfaatkan hal ini, dan setiap pagi (sekitar pukul 08.00) Anda memakan 5 biji.
+
+        <ol>
+          <li>
+            <p>
+              Jelaskan mengapa benar bahwa <em>jika</em>
+              pada tengah hari di hari ke-<m>n</m> jumlah biji Anda berakhiran 5, maka pada tengah hari di hari ke-<m>n+1</m> jumlah biji Anda juga akan berakhiran 5.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mengapa fakta sebelumnya belum cukup untuk menyimpulkan bahwa jumlah biji Anda akan selalu berakhiran 5?
+              Fakta tambahan apa yang Anda perlukan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan mengasumsikan bahwa Anda memiliki fakta tambahan pada bagian (b)
+              dan telah berhasil membuktikan fakta pada bagian (a),
+              bagaimana Anda mengetahui bahwa jumlah biji Anda akan selalu berakhiran 5?
+              Gambarkan apa yang terjadi dengan menjelaskan secara cermat bagaimana kedua fakta di atas membuktikan bahwa jumlah biji Anda akan berakhiran 5, khususnya pada
+              <em>hari ke-4</em>.
+              Dengan kata lain, jelaskan mengapa induksi berlaku dalam konteks ini.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Jika jumlah biji kita berakhiran 5 lalu jumlah itu digandakan,
+              kita akan memperoleh jumlah biji yang berakhiran 0
+              (karena <m>5\cdot 2 = 10</m> ).
+              Jika kemudian kita mengurangkan 5, kita kembali memperoleh jumlah biji yang berakhiran 5.
+              Jadi, jika pada suatu hari jumlahnya berakhiran 5, pada hari berikutnya jumlahnya juga akan berakhiran 5.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika Anda tidak <em>memulai</em> dengan jumlah biji yang berakhiran 5
+              (pada hari pertama),
+              penalaran di atas tetap benar tetapi tidak membantu.
+              Sebagai contoh,
+              jika Anda mulai dengan jumlah yang berakhiran 3, pada hari berikutnya jumlahnya akan berakhiran 1.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bagian (b) adalah kasus dasar, dan bagian (a) adalah langkah induksi.
+              Jika pada hari pertama jumlah kita berakhiran 5 (berdasarkan bagian (b)),
+              maka pada hari kedua jumlahnya juga akan berakhiran 5 (berdasarkan bagian (a)).
+              Kemudian, dengan kembali menggunakan bagian (a), jumlahnya akan berakhiran 5 pada hari ketiga.
+              Dengan sekali lagi menggunakan bagian (a),
+              jumlahnya juga akan berakhiran 5 pada hari keempat.
+            </p>
+
+            <p>
+              Pembuktian dengan induksi menyatakan bahwa pada <em>setiap</em>
+              hari jumlahnya akan berakhiran 5. Hal ini berlaku karena kita dapat memulai dari kasus dasar,
+              lalu menggunakan langkah induksi berulang kali sampai mencapai <m>n</m> yang diinginkan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan induksi untuk membuktikan bahwa untuk semua
+        <m>n \in \N</m>, berlaku <m>\d\sum_{k=0}^n 2^k = 2^{n+1} - 1</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Kita harus membuktikan bahwa <m>1 + 2 + 2^2 + 2^3 + \cdots +2^n = 2^{n+1} - 1</m> untuk semua <m>n \in \N</m>.
+          Maka, misalkan <m>P(n)</m> adalah pernyataan <m>1 + 2 + 2^2 + \cdots + 2^n = 2^{n+1} - 1</m>.
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Pertama, kita membuktikan kasus dasar,
+          <m>P(0)</m>, yang menyatakan bahwa <m>1 = 2^{0+1} -1</m>.
+          Karena <m>2^1 - 1 = 2 - 1 = 1</m>,
+          kita melihat bahwa <m>P(0)</m> benar.
+          Sekarang untuk langkah induksi.
+          Asumsikan bahwa <m>P(k)</m> benar untuk suatu <m>k \in \N</m> sembarang.
+          Artinya, <m>1 + 2 + 2^2 + \cdots + 2^k = 2^{k+1} - 1</m>.
+          Kita harus menunjukkan bahwa <m>P(k+1)</m> benar (yakni bahwa <m>1 + 2 + 2^2 + \cdots + 2^{k+1} = 2^{k+2} - 1</m>).
+          Untuk melakukannya, kita mulai dari ruas kiri <m>P(k+1)</m> dan bergerak menuju ruas kanan:
+          <md>
+            <mrow>1 + 2 + 2^2 + \cdots + 2^k + 2^{k+1} = \amp ~ 2^{k+1} - 1 + 2^{k+1} \amp \text{berdasarkan hipotesis induksi.}</mrow>
+            <mrow>= \amp ~2\cdot 2^{k+1} - 1 \amp</mrow>
+            <mrow>= \amp ~ 2^{k+2} - 1 \amp</mrow>
+          </md>
+        </p>
+
+        <p>
+          Jadi, <m>P(k+1)</m> benar, sehingga berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>7^n - 1</m> merupakan kelipatan 6 untuk semua <m>n \in \N</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan,
+          <q><m>7^n - 1</m> merupakan kelipatan 6.</q>
+          Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Pertama, kita membuktikan kasus dasar, <m>P(0)</m>.
+          Karena <m>7^0 - 1 = 0</m>,
+          dan <m>0</m> merupakan kelipatan 6, <m>P(0)</m> benar.
+          Sekarang untuk langkah induksi.
+          Asumsikan <m>P(k)</m> berlaku untuk suatu <m>k \in \N</m> sembarang.
+          Artinya, <m>7^k - 1</m> merupakan kelipatan 6, atau dengan kata lain,
+          <m>7^k - 1 = 6j</m> untuk suatu bilangan bulat <m>j</m>.
+          Sekarang perhatikan <m>7^{k+1} - 1</m>:
+          <md>
+            <mrow>7^{k+1} - 1 ~ \amp = 7^{k+1} - 7 + 6 \amp \text{dengan trik:} -1 = -7 + 6</mrow>
+            <mrow>\amp = 7(7^k - 1) + 6 \amp \text{keluarkan faktor 7 dari dua suku pertama}</mrow>
+            <mrow>\amp = 7(6j) + 6 \amp \text{berdasarkan hipotesis induksi}</mrow>
+            <mrow>\amp = 6(7j + 1) \amp \text{keluarkan faktor 6}</mrow>
+          </md>
+        </p>
+
+        <p>
+          Oleh karena itu, <m>7^{k+1} - 1</m> merupakan kelipatan 6, atau dengan kata lain,
+          <m>P(k+1)</m> benar.
+          Jadi, berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>1 + 3 + 5 + \cdots + (2n-1) = n^2</m> untuk semua <m>n \ge 1</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan <m>1+3 +5 + \cdots + (2n-1) = n^2</m>.
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+          Pertama, kasus dasar <m>P(1)</m>.
+          Kita memiliki <m>1 = 1^2</m>, yang benar,
+          sehingga <m>P(1)</m> terbukti.
+          Sekarang untuk langkah induksi.
+          Asumsikan bahwa <m>P(k)</m> benar untuk suatu <m>k \ge 1</m> tetap yang sembarang.
+          Artinya, <m>1 + 3 + 5 + \cdots + (2k-1) = k^2</m>.
+          Sekarang kita akan membuktikan bahwa <m>P(k+1)</m> juga benar (yakni bahwa <m>1 + 3 + 5 + \cdots + (2k+1) = (k+1)^2</m>).
+          Kita mulai dari ruas kiri <m>P(k+1)</m> dan bergerak menuju ruas kanan:
+          <md>
+            <mrow>1 + 3 + 5 + \cdots + (2k-1) + (2k+1) ~ \amp = k^2 + (2k+1) \amp \text{berdasarkan hipotesis induksi}</mrow>
+            <mrow>\amp = (k+1)^2 \amp \text{dengan memfaktorkan}</mrow>
+          </md>
+        </p>
+
+        <p>
+          Jadi, <m>P(k+1)</m> berlaku,
+          sehingga berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>barisan Fibonacci</h><h>jumlah parsial</h></idx>
+    <statement>
+      <p>
+        Buktikan bahwa <m>F_0 + F_2 + F_4 + \cdots + F_{2n} = F_{2n+1} - 1</m>, dengan <m>F_n</m> bilangan Fibonacci ke-<m>n</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan <m>F_0 + F_2 + F_4 + \cdots + F_{2n} = F_{2n+1} - 1</m>.
+          Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.
+          Kasus dasarnya mudah karena <m>F_0 = 0</m> dan <m>F_1 = 1</m>, sehingga <m>F_0 = F_1 - 1</m>.
+          Sekarang perhatikan langkah induksi.
+          Asumsikan <m>P(k)</m> benar; artinya,
+          asumsikan <m>F_0 + F_2 + F_4 + \cdots + F_{2k} = F_{2k+1} - 1</m>.
+          Untuk membuktikan <m>P(k+1)</m>, kita bergerak dari kiri ke kanan:
+          <md>
+            <mrow>F_0 + F_2 + \cdots + F_{2k} + F_{2k+2} ~ \amp = F_{2k+1} - 1 + F_{2k+2} \amp \text{berdasarkan hipotesis induksi.}</mrow>
+            <mrow>\amp = F_{2k+1} + F_{2k+2} - 1 \amp</mrow>
+            <mrow>\amp = F_{2k+3} - 1 \amp \text{berdasarkan definisi rekursif.}</mrow>
+          </md>
+        </p>
+
+        <p>
+          Oleh karena itu, <m>F_0 + F_2 + F_4 + \cdots + F_{2k+2} = F_{2k+3} - 1</m>,
+          yang berarti <m>P(k+1)</m> berlaku.
+          Jadi, berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>2^n \lt n!</m> untuk semua <m>n \ge 4</m>.
+        (Ingat, <m>n! = 1\cdot 2 \cdot 3 \cdot \cdots\cdot n</m>.)
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan <m>2^n \lt  n!</m>.
+          Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 4</m>.
+          Pertama, kita memeriksa kasus dasar dan melihat bahwa <m>2^4 \lt  4!</m>
+          (karena <m>16 \lt  24</m>),
+          sehingga <m>P(4)</m> benar.
+          Sekarang untuk langkah induksi.
+          Asumsikan <m>P(k)</m> benar untuk suatu <m>k \ge 4</m> sembarang.
+          Artinya, <m>2^k \lt  k!</m>.
+          Sekarang perhatikan <m>P(k+1)</m>: <m>2^{k+1} \lt  (k+1)!</m>.
+          Untuk membuktikannya,
+          kita mulai dari ruas kiri dan bergerak menuju ruas kanan.
+          <md>
+            <mrow>2^{k+1}~ \amp = 2\cdot 2^k \amp</mrow>
+            <mrow>\amp \lt 2\cdot k! \amp \text{berdasarkan hipotesis induksi}</mrow>
+            <mrow>\amp \lt (k+1) \cdot k! \amp \text{ karena } k+1 \gt 2</mrow>
+            <mrow>\amp = (k+1)! \amp</mrow>
+          </md>
+        </p>
+
+        <p>
+          Oleh karena itu, <m>2^{k+1} \lt (k+1)!</m>, sehingga kita telah membuktikan <m>P(k+1)</m>.
+          Jadi, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \ge 4</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>barisan Fibonacci</h><h>jumlah parsial</h></idx>
+    <statement>
+      <p>
+        Buktikan, dengan induksi matematika,
+        bahwa <m>F_0 + F_1 + F_2 + \cdots + F_{n} = F_{n+2} - 1</m>,
+        dengan <m>F_n</m> bilangan Fibonacci ke-<m>n</m>
+        (<m>F_0 = 0</m>,
+        <m>F_1 = 1</m> dan <m>F_n = F_{n-1} + F_{n-2}</m>).
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>zombi</h></idx>
+    <statement>
+      <p>
+        Zombi Euler dan Zombi Cauchy,
+        dua matematikawan zombi terkenal,
+        baru saja mendaftar akun Myspace.
+        Setelah satu hari, Zombi Cauchy memiliki lebih banyak pengikut daripada Zombi Euler.
+        Setiap hari setelah itu,
+        jumlah pengikut baru Zombi Cauchy persis sama dengan jumlah pengikut baru Zombi Euler
+        (dan keduanya tidak kehilangan pengikut).
+        Jelaskan bagaimana pembuktian dengan induksi matematika dapat menunjukkan bahwa pada setiap hari setelah hari pertama, Zombi Cauchy akan memiliki lebih banyak pengikut daripada Zombi Euler.
+        Artinya, jelaskan kasus dasar dan langkah induksinya,
+        serta mengapa keduanya membuktikan bahwa Zombi Cauchy akan memiliki lebih banyak pengikut pada hari keempat.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>sepak bola Amerika</h></idx>
+    <statement>
+      <p>
+        Tentukan jumlah poin terbesar yang tidak mungkin diperoleh secara tepat oleh sebuah tim sepak bola Amerika hanya dengan gol lapangan bernilai 3 poin dan touchdown bernilai 7 poin
+        (abaikan kemungkinan safety,
+        kegagalan poin tambahan, dan konversi dua poin).
+        Buktikan dengan induksi matematika bahwa jawaban Anda benar.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Tidak mungkin mencetak tepat 11 poin. Dapatkah Anda membuktikan bahwa Anda dapat mencetak <m>n</m> poin untuk setiap <m>n \ge 12</m>?
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa jumlah kuadrat dari <m>n</m> bilangan asli pertama diberikan oleh rumus berikut
+        <me>
+          1^2 +2^2 +3^2+\cdots+n^2 = \frac{n(n+1)(2n+1)}{6}
+        </me>.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>sudut dalam</h></idx>
+    <statement>
+      <p>
+        Buktikan bahwa jumlah sudut dalam segi-<m>n</m> cembung adalah
+        <m>(n-2)\cdot 180^\circ</m>. (Segi-<m>n</m> cembung adalah poligon bersisi <m>n</m> yang setiap sudut dalamnya kurang dari <m>180^\circ</m>.)
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Mulailah dengan segi-<m>(k+1)</m>, lalu bagilah menjadi segi-<m>k</m> dan sebuah segitiga.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apa yang salah dengan
+        <q>pembuktian</q> berikut atas <q>fakta</q>
+        bahwa <m>n+3 = n+7</m> untuk semua nilai <m>n</m> (selain, tentu saja, bahwa pernyataan yang hendak dibuktikannya memang salah)?
+      </p>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan bahwa <m>n + 3 = n + 7</m>.
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Untuk langkah induksi, asumsikan bahwa <m>P(k)</m> benar.
+          Artinya, <m>k+3 = k+7</m>.
+          Kita harus menunjukkan bahwa <m>P(k+1)</m> benar.
+          Karena <m>k + 3 = k + 7</m>, tambahkan 1 pada kedua ruas.
+          Ini menghasilkan <m>k + 3 + 1 = k + 7 + 1</m>.
+          Dengan mengelompokkan kembali, diperoleh <m>(k+1) + 3 = (k+1) + 7</m>.
+          Namun, ini tepat merupakan <m>P(k+1)</m>.
+          Jadi, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </statement>
+    <solution>
+      <p>
+        Masalahnya adalah kita tidak pernah membuktikan kasus dasar.
+        Tentu saja, ketika <m>n = 0</m>, berlaku <m>0+3 \ne 0+7</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Pembuktian pada soal sebelumnya tidak berhasil.
+        Namun, jika kita mengubah <q>fakta</q> tersebut,
+        kita dapat memperoleh pembuktian yang benar.
+        Buktikan bahwa <m>n + 3 \lt n + 7</m> untuk semua nilai <m>n \in \N</m>.
+        Anda dapat membuktikannya secara aljabar
+        (tanpa induksi),
+        tetapi tujuan latihan ini adalah menuliskan pembuktian induksi yang sah.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan bahwa <m>n + 3 \lt n + 7</m>.
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Pertama, perhatikan bahwa kasus dasar berlaku: <m>0+3 \lt 0+7</m>.
+          Sekarang, untuk langkah induksi, asumsikan bahwa <m>P(k)</m> benar.
+          Artinya, <m>k+3 \lt k+7</m>.
+          Kita harus menunjukkan bahwa <m>P(k+1)</m> benar.
+          Karena <m>k + 3 \lt k + 7</m>, tambahkan 1 pada kedua ruas.
+          Ini menghasilkan <m>k + 3 + 1 \lt k + 7 + 1</m>.
+          Dengan mengelompokkan kembali, diperoleh <m>(k+1) + 3 \lt (k+1) + 7</m>.
+          Namun, ini tepat merupakan <m>P(k+1)</m>.
+          Jadi, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan kekeliruan dalam <q>pembuktian</q> berikut atas <q>fakta</q>
+        bahwa <m>n \lt 100</m> untuk setiap <m>n \in \N</m>.
+      </p>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan <m>n \lt 100</m>.
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Pertama, kita membuktikan kasus dasar:
+          ketika <m>n = 0</m>, <m>P(n)</m> benar karena <m>0 \lt 100</m>.
+          Sekarang, untuk langkah induksi, asumsikan bahwa <m>P(k)</m> benar.
+          Artinya, <m>k \lt 100</m>.
+          Jika <m>k \lt 100</m>, maka <m>k</m> adalah suatu bilangan, misalnya 80.
+          Tentu saja, <m>80+1 = 81</m>, yang masih kurang dari 100.
+          Jadi, <m>k +1 \lt 100</m> juga berlaku.
+          Namun, inilah yang dinyatakan oleh <m>P(k+1)</m>,
+          sehingga kita telah menunjukkan bahwa <m>P(k) \imp P(k+1)</m>.
+          Jadi, berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </statement>
+    <solution>
+      <p>
+        Masalahnya adalah meskipun <m>P(0)</m> benar,
+        dan meskipun <m>P(k) \imp P(k+1)</m> berlaku untuk
+        <em>beberapa</em> nilai <m>k</m>,
+        terdapat setidaknya satu nilai <m>k</m>
+        (yaitu <m>k = 99</m>)
+        yang membuat implikasi tersebut gagal.
+        Agar pembuktian dengan induksi sah,
+        <m>P(k) \imp P(k+1)</m> harus benar untuk semua nilai <m>k</m> yang lebih besar daripada atau sama dengan nilai pada kasus dasar.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="exc-seq-lessthan-100">
+    <statement>
+      <p>
+        Meskipun pembuktian di atas tidak berhasil
+        (memang tidak mungkin berhasil karena pernyataan yang hendak dibuktikannya salah!),
+        kita dapat membuktikan sesuatu yang serupa.
+        Buktikan bahwa terdapat barisan bilangan <m>a_1, a_2, a_3, \ldots</m> yang naik tegas
+        (bilangan-bilangan itu tidak harus bulat)
+        sedemikian sehingga <m>a_n \lt 100</m> untuk semua <m>n \ge 1</m>.
+        (Yang dimaksud dengan <term>naik tegas</term> adalah
+        <m>a_n \lt a_{n+1}</m> untuk semua <m>n \ge 1</m>.
+        Jadi, setiap suku harus lebih besar daripada suku sebelumnya.)
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk langkah induksi, Anda dapat mengasumsikan bahwa Anda telah memiliki barisan yang naik tegas hingga <m>a_k</m>, dengan <m>a_k \lt 100</m>.  Sekarang Anda hanya perlu menentukan suku berikutnya, <m>a_{k+1}</m>, agar <m>a_{k} \lt a_{k+1} \lt 100</m>.  Berapakah seharusnya <m>a_{k+1}</m>?
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apa yang salah dengan
+        <q>pembuktian</q> berikut atas <q>fakta</q>
+        bahwa untuk semua <m>n \in \N</m>,
+        bilangan <m>n^2 + n</m> adalah ganjil?
+      </p>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan
+          <q><m>n^2 + n</m> adalah ganjil.</q>
+          Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          Untuk langkah induksi, andaikan bahwa <m>P(k)</m> benar,
+          yaitu bahwa <m>k^2 + k</m> adalah ganjil.
+          Sekarang perhatikan pernyataan <m>P(k+1)</m>.
+          Kita mempunyai <m>(k+1)^2 + (k+1) = k^2 + 2k + 1 + k + 1 = k^2 + k + 2k + 2</m>.
+          Berdasarkan hipotesis induksi,
+          <m>k^2 + k</m> adalah ganjil, dan tentu saja <m>2k + 2</m> adalah genap.
+          Bilangan ganjil ditambah bilangan genap selalu ganjil,
+          sehingga <m>(k+1)^2 + (k+1)</m> adalah ganjil.
+          Jadi, berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+        </p>
+      </proof>
+
+    </statement>
+    <solution>
+      <p>
+        Sekali lagi, kita gagal membuktikan kasus dasar:
+        ketika <m>n = 0</m>, berlaku <m>n^2 + n = 0</m>, yang genap, bukan ganjil.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Sekarang berikan pembuktian yang sah
+        (dengan induksi,
+        meskipun Anda mungkin dapat membuktikannya tanpa induksi)
+        untuk pernyataan <q>Untuk semua <m>n \in \N</m>,
+        bilangan <m>n^2 + n</m> adalah genap.</q>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk langkah induksi, Anda perlu menunjukkan bahwa <m>(k+1)^2 + (k+1)</m> adalah genap.  Jabarkan bentuk ini dan temukan bagian yang berupa <m>k^2 + k</m>.  Apa yang telah Anda asumsikan tentang besaran tersebut?
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <idx><h>barisan jumlah parsial</h></idx>
+    <statement>
+      <p>
+        Buktikan bahwa terdapat barisan bilangan real positif
+        <m>a_0, a_1, a_2, \ldots</m> sedemikian sehingga jumlah parsial
+        <m>a_0 + a_1 + a_2 + \cdots + a_n</m> kurang dari <m>2</m> untuk semua <m>n \in \N</m>.
+        Petunjuk: Pikirkan bagaimana Anda dapat mendefinisikan <m>a_{k+1}</m> agar argumen induksi berhasil.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Soal ini serupa dengan <xref ref="exc-seq-lessthan-100"/>. Di sana Anda menunjukkan bahwa semua suku suatu barisan kurang dari suatu nilai, sedangkan di sini Anda menunjukkan bahwa setiap jumlah parsialnya kurang dari suatu nilai. Namun, jumlah-jumlah parsial tersebut membentuk sebuah barisan, sehingga kedua soal ini sebenarnya sangat serupa.
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+  <exercise>
+    <idx><h>jabat tangan</h></idx>
+    <statement>
+      <p>
+        Gunakan induksi untuk membuktikan bahwa jika <m>n</m> orang semuanya berjabat tangan satu sama lain,
+        jumlah seluruh jabat tangan adalah <m>\frac{n(n-1)}{2}</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Kita telah membuktikan hasil ini tanpa menggunakan induksi, tetapi memandang masalah ini secara induktif memberikan wawasan baru (dan juga menyenangkan).
+      </p>
+      <p>
+        Pertanyaan yang perlu Anda jawab untuk melengkapi langkah induksi adalah: berapa banyak jabat tangan baru yang terjadi ketika orang ke-<m>(k+1)</m> memasuki ruangan?  Mengapa penambahan jumlah ini menghasilkan rumus yang benar?
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+  <exercise>
+    <idx><h>segitiga Pascal</h><h>jumlah pada baris</h></idx>
+    <statement>
+      <p>
+        Gunakan induksi untuk membuktikan bahwa <m>\d\sum_{k=0}^n {n \choose k} = 2^n</m>.
+        Dengan kata lain, jumlah pada baris ke-<m>n</m> segitiga Pascal adalah <m>2^n</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Gagasannya adalah sebagai berikut:
+        kita dapat memperoleh baris ke-<m>k+1</m> dengan menjumlahkan pasangan-pasangan entri yang bersebelahan pada baris ke-<m>k</m>, dengan menganggap terdapat entri 0 di kedua ujung baris.
+        Dengan konvensi ini, setiap entri pada baris ke-<m>k</m> digunakan dua kali.
+        Jadi, setiap kali kita turun ke baris berikutnya, jumlah keseluruhannya menjadi dua kali lipat.
+        Tentu saja, baris ke-0 memiliki jumlah <m>1 = 2^0</m>
+        (kasus dasar).
+        Sekarang cobalah menyatakan gagasan ini secara tepat dalam pembuktian induksi formal.
+        Untuk langkah induksi, Anda akan menggunakan fakta bahwa
+        <m>{n \choose k} = {n-1 \choose k-1} + {n-1 \choose k}</m>.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <idx><h>teorema tongkat hoki</h></idx>
+    <statement>
+      <p>
+        Gunakan induksi untuk membuktikan <m>{4 \choose 0} + {5 \choose 1} + {6 \choose 2} + \cdots + {4+n \choose n} = {5+n \choose n}</m>.
+        (Ini merupakan salah satu contoh teorema tongkat hoki.)
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk memahami mengapa ini benar, cobalah pada salinan segitiga Pascal.
+        Kita menjumlahkan entri-entri sepanjang sebuah diagonal,
+        dimulai dari 1 di sisi kiri baris ke-4.
+        Misalkan kita menjumlahkan 5 entri pertama pada diagonal ini.
+        Klaimnya adalah bahwa jumlah tersebut sama dengan entri di bawah dan di sebelah kiri entri terakhir dari kelima entri itu.
+        Perhatikan bahwa jika klaim ini benar dan kemudian kita menjumlahkan 6 entri pertama,
+        kita perlu menambahkan entri yang terletak satu posisi di sebelah kanan jumlah sebelumnya.
+        Namun, kedua entri ini jika dijumlahkan menghasilkan entri di bawah keduanya,
+        yang terletak di bawah dan di sebelah kiri entri terakhir dari keenam entri pada diagonal tersebut.
+        Jika Anda mengikuti penjelasan itu, Anda dapat melihat apa yang terjadi.
+        Namun, penjelasan tersebut belum merupakan pembuktian yang baik.
+        Diperlukan pembuktian induksi formal.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan aturan hasil kali logaritma (<m>\log(ab) = \log(a) + \log(b)</m>) untuk membuktikan,
+        dengan induksi pada <m>n</m>,
+        bahwa <m>\log(a^n) = n \log(a)</m>,
+        untuk setiap bilangan real positif <m>a</m> dan setiap bilangan asli <m>n \ge 2</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Gagasannya adalah bahwa jika kita mengambil logaritma dari <m>a^n</m>,
+        kita dapat menaikkan <m>n</m> sebesar 1 dengan mengalikan satu faktor <m>a</m> lagi
+        (di dalam logaritma).
+        Akibatnya, satu <m>\log(a)</m> lagi ditambahkan pada jumlah tersebut.
+      </p>
+
+      <proof>
+        <p>
+          Tetapkan sembarang bilangan real positif <m>a</m>. Misalkan <m>P(n)</m> adalah pernyataan <m>\log(a^n) = n \log(a)</m>.
+          Kasus dasar, <m>P(2)</m>, benar
+          karena <m>\log(a^2) = \log(a\cdot a) = \log(a) + \log(a) = 2\log(a)</m>,
+          berdasarkan aturan hasil kali logaritma.
+          Sekarang, untuk langkah induksi, asumsikan bahwa <m>P(k)</m> benar.
+          Artinya, <m>\log(a^k) = k\log(a)</m>.
+          Perhatikan <m>\log(a^{k+1})</m>.
+          Kita memperoleh
+          <me>
+            \log(a^{k+1}) = \log(a^k\cdot a) = \log(a^k) + \log(a) = k\log(a) + \log(a)
+          </me>,
+          dengan kesamaan terakhir diperoleh dari hipotesis induksi.
+          Bentuk ini menyederhana menjadi <m>(k+1) \log(a)</m>,
+          sehingga membuktikan <m>P(k+1)</m>.
+          Jadi, berdasarkan prinsip induksi matematika,
+          <m>P(n)</m> benar untuk semua <m>n \ge 2</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>fungsi terdiferensialkan</h><h>aturan penjumlahan umum</h></idx>
+    <statement>
+      <p>
+        Misalkan <m>f_1, f_2,\ldots, f_n</m> adalah fungsi-fungsi terdiferensialkan.
+        Buktikan, dengan menggunakan induksi, bahwa
+        <me>
+          (f_1 + f_2 + \cdots + f_n)' = f_1' + f_2' + \cdots + f_n'
+        </me>.
+      </p>
+
+      <p>
+        Anda boleh mengasumsikan <m>(f+g)' = f' + g'</m> untuk sembarang fungsi terdiferensialkan <m>f</m> dan <m>g</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda boleh mengasumsikan bahwa kasus dasar berlaku.
+        Untuk langkah induksi,
+        kelompokkan semua fungsi kecuali fungsi terakhir menjadi satu jumlah fungsi, lalu
+        terapkan aturan turunan untuk jumlah dua fungsi,
+        kemudian terapkan hipotesis induksi.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <idx><h>fungsi terdiferensialkan</h><h>aturan hasil kali umum</h></idx>
+    <statement>
+      <p>
+        Misalkan <m>f_1, f_2, \ldots, f_n</m> adalah fungsi-fungsi terdiferensialkan.
+        Gunakan induksi matematika untuk membuktikan aturan hasil kali umum:
+        <me>
+          (f_1 f_2 f_3 \cdots f_n)' = f_1' f_2 f_3 \cdots f_n + f_1 f_2' f_3 \cdots f_n + f_1 f_2 f_3' \cdots f_n + \cdots + f_1 f_2 f_3 \cdots f_n'
+        </me>.
+      </p>
+
+      <p>
+        Anda boleh mengasumsikan bahwa aturan hasil kali untuk dua fungsi berlaku.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk langkah induksi, berdasarkan aturan hasil kali untuk dua fungsi, kita mengetahui bahwa
+        <me>
+          (f_1f_2f_3 \cdots f_k f_{k+1})' = (f_1f_2f_3\cdots f_k)'f_{k+1} + (f_1f_2f_3\cdots f_k)f_{k+1}'
+        </me>.
+      </p>
+
+      <p>
+        Kemudian gunakan hipotesis induksi pada suku pertama,
+        lalu terapkan sifat distributif.
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Dalam <xref ref="exercises-logic-rules"/>, kita telah membuktikan bahwa berikut ini merupakan aturan deduksi yang sah:
+
+      </p>
+      <tabular halign="center">
+        <row>
+          <cell />
+          <cell><m>P
+              \imp Q</m>
+          </cell>
+        </row>
+        <row bottom="minor">
+          <cell />
+          <cell><m>Q \imp R</m>
+          </cell>
+        </row>
+        <row>
+          <cell><m>
+              \therefore</m>
+          </cell>
+          <cell><m>P \imp R</m>
+          </cell>
+        </row>
+      </tabular>
+
+      <p>
+        Sekarang gunakan induksi matematika untuk membuktikan bahwa sebanyak apa pun implikasi semacam ini dapat dirangkai. Dengan kata lain, buktikan untuk setiap <m>n \ge 3</m> bahwa berikut ini merupakan aturan deduksi yang sah:
+      </p>
+      <tabular halign="center">
+        <row>
+          <cell />
+          <cell><m>P_1 \imp P_2</m>
+          </cell>
+        </row>
+        <row>
+          <cell />
+          <cell><m>P_2
+              \imp P_3</m>
+          </cell>
+        </row>
+        <row>
+          <cell />
+          <cell><m>\vdots</m>
+          </cell>
+        </row>
+        <row bottom="minor">
+          <cell />
+          <cell><m>P_{n-1}
+              \imp P_n</m>
+          </cell>
+        </row>
+        <row>
+          <cell><m>\therefore</m>
+          </cell>
+          <cell><m>P_1
+\imp P_n</m>.</cell>
+        </row>
+      </tabular>
+    </statement>
+    <hint>
+      
+      <p>
+        Anda dapat mengasumsikan secara induktif bahwa dari <m>n-2</m> implikasi pertama, Anda
+        dapat menyimpulkan <m>P_1 \imp P_{n-1}</m>. Kemudian Anda dapat menggunakan tabel kebenaran untuk memverifikasi bahwa aturan deduksi yang telah disederhanakan ini sah. </p>
+    </hint> 
+  </exercise>
+
+
+</exercises>

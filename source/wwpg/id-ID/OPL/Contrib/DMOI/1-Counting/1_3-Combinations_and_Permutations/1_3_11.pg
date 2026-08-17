@@ -1,0 +1,65 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Permutations)
+## Level(5)
+## KEYWORDS('counting','permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(11)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$knights = random(5,20); } until ($knights != 9); #makes diff to textbook
+$ans = Compute("$knights!");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Ada berapa susunan tempat duduk berbeda yang mungkin bagi Raja Arthur dan [$knights] kesatrianya di sekeliling meja bundar mereka?
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+[`[$knights]!\text{.}`] Ada [$knights+1] orang yang duduk mengelilingi meja, tetapi posisi Raja Arthur tidak penting. Yang penting hanyalah siapa yang duduk di sebelah kirinya, dua kursi di sebelah kirinya, dan seterusnya.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

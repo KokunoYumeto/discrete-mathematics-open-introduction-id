@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_counting-binom">
+
+<title>Soal Latihan</title>
+
+
+<!-- TODO: randomize-->
+<exercise label="ww-pascal-numbers" component="interactive">
+  <webwork>
+    <pg-code>
+      Context("LimitedNumeric");
+    </pg-code>
+  
+    <statement>
+      <p>
+        Gunakan segitiga Pascal untuk menentukan nilai numerik berikut.
+        <ol cols="3">
+          <li>
+            <p>
+              <m>\binom{7}{2}</m>
+            </p>
+          <p>
+            <var name="21" width="20" />
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>\binom{7}{3}</m>
+          </p>
+          <p>
+            <var name="35" width="20" />
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>\binom{8}{3}</m>
+          </p>
+          <p>
+            <var name="56" width="20" />
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>\binom{10}{5}</m>
+          </p>
+          <p>
+            <var name="252" width="20" />
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>\binom{8}{7}</m>
+          </p>
+          <p>
+            <var name="8" width="20" />
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>\binom{13}{2}</m>
+          </p>
+          <p>
+            <var name="78" width="20" />
+          </p>
+        </li>
+      </ol>
+    </p>
+    </statement>
+  </webwork>
+</exercise>
+<exercise label="ww-pascal-numbers" component="static">
+    <statement>
+      <p>
+        Gunakan segitiga Pascal untuk menentukan nilai numerik berikut.
+        <ol cols="3">
+          <li>
+            <p>
+              <m>\binom{7}{2}</m>
+            </p>
+
+        </li>
+        <li>
+          <p>
+            <m>\binom{7}{3}</m>
+          </p>
+
+        </li>
+        <li>
+          <p>
+            <m>\binom{8}{3}</m>
+          </p>
+
+        </li>
+        <li>
+          <p>
+            <m>\binom{10}{5}</m>
+          </p>
+
+        </li>
+        <li>
+          <p>
+            <m>\binom{8}{7}</m>
+          </p>
+
+        </li>
+        <li>
+          <p>
+            <m>\binom{13}{2}</m>
+          </p>
+
+        </li>
+      </ol>
+    </p>
+    </statement>
+</exercise>
+
+<!-- TODO: randomize -->
+<exercise label="ww-pascal-rowsums">
+  <webwork>
+    <pg-code>
+      $n = random(6,15);
+      $ans = Compute(2**$n);
+    </pg-code>
+  <statement>
+
+    <p>
+      Hitung jumlah baris-baris segitiga Pascal berikut.
+    </p>
+    <p>
+      <me>
+        \binom{2}{0} + \binom{2}{1} + \binom{2}{2}
+      </me>.
+    </p>
+    <p>
+      <var name="4" width="20" />
+    </p>
+      <p>
+        <me>
+          \binom{3}{0} + \binom{3}{1} + \binom{3}{2} + \binom{3}{3}
+        </me>.
+      </p>
+      <p>
+        <var name="8" width="20" />
+      </p>
+      <p>
+        <me>
+          \binom{4}{0} + \binom{4}{1} + \binom{4}{2} + \binom{4}{3} + \binom{4}{4}
+        </me>.
+
+      </p>
+      <p>
+        <var name="16" width="20" />
+      </p>
+      <p>
+       Berdasarkan perhitungan di atas, buatlah dugaan untuk jumlah bilangan pada baris ke-<var name="$n"/> segitiga Pascal.
+      </p>
+      <p>
+        <var name="$ans" width="20" />
+      </p>
+  </statement>
+  </webwork>
+</exercise>
+
+
+
+
+<exercise label="ww-pascal-latice-path">
+  <webwork>
+    <pg-code>
+      Context("LimitedNumeric");
+    </pg-code>
+  <statement>
+    <p>
+      Perhatikan lintasan kisi dari (3,4) ke (8,10).
+    </p>
+    <p>
+      Berapa panjang setiap lintasan tersebut?
+    </p>
+    <p>
+      <var name="11" width="10"/>
+    </p>
+    <p>
+      Ada berapa langkah dalam arah x?
+    </p>
+    <p>
+      <var name="5" width="10"/>
+    </p>
+    <p>
+      Ada berapa lintasan berbeda?
+    </p>
+    <p>
+      <var name="462" width="10" />
+    </p>
+  </statement>
+  </webwork>
+</exercise>
+
+<exercise label="ww-pascal-latice-path-general">
+  <webwork>
+    <pg-code>
+      Context("IntegerFunctions");
+      Context()->variables->are(a=>"Real", b=>"Real", c=>"Real", d=>"Real");
+      $ans = Formula("C(c-a+d-b,c-a)");
+    </pg-code>
+
+  <statement>
+    <p>
+      Ada berapa lintasan kisi dari <m>(a,b)</m> ke <m>(c,d)</m>? Berikan jawaban Anda sebagai koefisien binomial berbentuk <m>\binom{n}{k}</m>, dan nyatakan nilai <m>n</m> serta <m>k</m>.
+    </p>
+    <p>
+      <var name="$ans" width="20"/>
+    </p>
+    <instruction>Dalam soal-soal ini, untuk memasukkan \(\binom{n}{k}\), ketik C(n,k)</instruction>
+  </statement>
+</webwork>
+
+</exercise>
+
+
+<!-- TODO: randomize -->
+<exercise label="ww-pascal-bitstring-basic">
+  <webwork>
+    <pg-code>
+      Context("LimitedNumeric");
+    </pg-code>
+
+    <statement>
+      <p>
+        Perhatikan string bit <m>100110010</m>.
+      </p>
+      <p>
+        Berapakah panjang string bit tersebut?
+      </p>
+      <p>
+        <var name="9" width="10"/>
+      </p>
+      <p>
+        Berapakah bobot string bit tersebut?
+      </p>
+      <p>
+        <var name="4" width="10"/>
+      </p>
+      <p>
+        Ada berapa string bit (termasuk string ini) yang memiliki panjang dan bobot yang sama dengannya?
+      </p>
+      <p>
+        <var name="126" width="10"/>
+      </p>
+    </statement>
+  </webwork>
+</exercise>
+
+<!-- TODO: randomize -->
+<exercise label="ww-pascal-bitstring-complement">
+  <webwork>
+    <pg-code>
+      Context("LimitedNumeric");
+    </pg-code>
+
+    <statement>
+      <p>
+        Perhatikan himpunan <m>\mathbf{B}^8_3</m> yang terdiri atas string 8-bit berbobot 3.
+      </p>
+      <p>
+        Ada berapa angka 1 dalam setiap string bit?  <var name="3" width="5" component="interactive"/>  Ada berapa angka 0 dalam setiap string bit? <var name="5" width="5" component="interactive"/>
+      </p>
+      <p>
+        Ada berapa string bit dalam himpunan tersebut?
+      </p>
+      <p>
+        <var name="56" width="10"/>
+      </p>
+      <p>
+        Ada berapa string 8-bit yang berbobot 5?
+      </p>
+      <p>
+        <var name="56" width="10"/>
+      </p>
+    </statement>
+  </webwork>
+</exercise>
+
+  <exercise label="ww-binom-pizza">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_2-Binomial_Coefficients/1_2_12.pg" />
+    </webwork>
+  </exercise>
+
+  <!-- TODO: randomize -->
+ <exercise label="ww-pascal-sets">
+  <webwork>
+    <pg-code>
+      Context("LimitedNumeric");
+    </pg-code>
+
+    <statement>
+      <p>
+        Ada berapa subhimpunan 6-elemen dari <m>\{1,2,3,4,5,6,7,8\}</m>?
+      </p>
+      <p>
+        <var name="28" width="10" />
+      </p>
+      <p>
+        Di antara subhimpunan tersebut, ada berapa yang memuat bilangan 1?
+      </p>
+      <p>
+        <var name="21" width="10" />
+      </p>
+      <p>
+        Dari seluruh subhimpunan 6-elemen, ada berapa yang TIDAK memuat bilangan 1?
+      </p>
+      <p>
+        <var name="7" width="10"/>
+      </p>
+    </statement>
+  </webwork>
+</exercise>
+
+
+  <exercise label="ww-binom-coef-simple">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_2-Binomial_Coefficients/1_2_8.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-binom-coef-comb">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_2-Binomial_Coefficients/1_2_9.pg" />
+    </webwork>
+  </exercise>
+
+
+</exercises>

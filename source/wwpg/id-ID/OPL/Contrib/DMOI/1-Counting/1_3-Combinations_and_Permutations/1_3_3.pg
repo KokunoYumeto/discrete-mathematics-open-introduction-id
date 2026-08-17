@@ -1,0 +1,99 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(3)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$a = random(3,7);
+
+$ans1 = Compute("8^[$a]");
+$ans2 = Compute("P(8,[$a])");
+$ans3 = Compute("C(8,[$a])");
+$ans4 = Compute("[$a]!");
+############################
+#Original part d of problem; Doesn't make sense here.
+#a.  Which of the above counting questions is a combination and which is a permutation? Explain why this makes sense.
+#a.  The permutation is in part (b), while the combination is in part (c). At first this seems backwards, since usually we use combinations for when order does not matter. Here it looks like in part (c) that order does matter. The better way to distinguish between combinations and permutations is to ask whether we are counting different arrangements as different outcomes. In part (c), there is only one arrangement of any set of 5 digits, while in part (b) each set of 5 digits gives [`5!`] different outcomes.   
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Dengan menggunakan digit 2 hingga 9, tentukan banyak bilangan [$a] digit yang berbeda dengan ketentuan berikut:
+a.  Digit boleh digunakan lebih dari sekali.
+
+    [_____]{$ans1}
+
+
+b.  Digit tidak boleh berulang, tetapi dapat muncul dalam urutan apa pun.
+
+    [_____]{$ans2}
+
+
+c.  Digit tidak boleh berulang dan harus ditulis dalam urutan menaik.
+
+    [_____]{$ans3}
+
+
+ 
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Ini merupakan penerapan langsung prinsip perkalian. Untuk setiap satu dari [$a] posisi, tersedia 8 digit yang dapat dipilih, sehingga terdapat [`8^[$a] = [$ans1]`] bilangan.
+
+
+b.  Sekarang tersedia 8 pilihan untuk digit pertama, 7 untuk digit kedua, dan seterusnya. Jadi, terdapat [`8 \cdot 7 \cdot \dots \cdot (9-[$a]) = P(8,[$a]) = [$ans2]`] bilangan.
+
+
+c.  Untuk membentuk bilangan semacam itu, kita cukup memilih [$a] digit berbeda. Setelah dipilih, hanya ada satu cara untuk menyusunnya dalam urutan menaik. Jadi, terdapat [`{8 \choose [$a]} = [$ans3]`] bilangan.
+
+
+
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

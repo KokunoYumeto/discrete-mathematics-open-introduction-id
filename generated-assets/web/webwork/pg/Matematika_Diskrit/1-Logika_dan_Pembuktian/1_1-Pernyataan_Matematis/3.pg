@@ -1,0 +1,96 @@
+
+      ## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(3)
+## KEYWORDS('proposition','statement','truth-value','implication')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "T" => "Benar", 
+    "F" => "Salah",
+    "NA" => "Tidak mungkin ditentukan",] );
+
+$prime = list_random(3,5,7,11,13,17,19);
+$comp = list_random(4,6,8,9,10,12,14,15,16,18);
+do { $n3 = random(2,20) } until (($n3 != $comp ) and ($n3 != $prime));
+# Questions and answers
+$tf -> qa(
+    "Jika $prime merupakan bilangan prima, maka $prime merupakan bilangan favorit saya.","NA",
+    "Jika $prime merupakan bilangan favorit saya, maka $prime merupakan bilangan prima.","T",
+    "Jika $prime bukan bilangan prima, maka $prime merupakan bilangan favorit saya.","T",
+    "$prime merupakan bilangan favorit saya, atau $prime merupakan bilangan prima.","T",
+    "$prime merupakan bilangan favorit saya, dan $prime merupakan bilangan prima.","NA",
+    "$n3 merupakan bilangan favorit saya, dan $prime bukan bilangan prima.","F",
+    "$prime merupakan bilangan favorit saya, atau $prime bukan bilangan favorit saya.","T",
+    "Jika $comp merupakan bilangan prima, maka $comp merupakan bilangan favorit saya.","T",
+    "Jika $comp merupakan bilangan favorit saya, maka $comp merupakan bilangan prima.","NA",
+    "Jika $comp bukan bilangan prima, maka $comp merupakan bilangan favorit saya.","NA",
+    "$comp merupakan bilangan favorit saya, atau $comp merupakan bilangan prima.","NA",
+    "$comp merupakan bilangan favorit saya, atau $comp bukan bilangan prima.","T",
+    "$comp merupakan bilangan favorit saya, dan $comp merupakan bilangan prima.","F",
+    "$n3 merupakan bilangan favorit saya, dan $comp bukan bilangan prima.","NA",
+    "$comp merupakan bilangan favorit saya, atau $prime bukan bilangan favorit saya.","NA",
+    "$comp merupakan bilangan prima, atau $prime merupakan bilangan prima.", "T",
+    "$prime merupakan bilangan prima, dan $comp bukan bilangan prima.", "T",
+    "$n3 merupakan bilangan favorit saya, dan $n3 bukan bilangan favorit saya.", "F",
+    "Jika $comp merupakan bilangan favorit saya, maka $prime merupakan bilangan prima.", "T",
+    "Jika $comp merupakan bilangan favorit saya, maka \($comp+1\) merupakan bilangan favorit saya.", "NA",
+    "Jika $comp merupakan bilangan prima, maka \(2\cdot$comp\) merupakan bilangan prima.", "T",
+    "Jika $prime merupakan bilangan prima, maka \($prime+1\) merupakan bilangan prima.", "F",
+);
+
+# randomily select some number of items
+$tf -> choose(6);
+
+
+
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Tentukan apakah setiap pernyataan molekuler di bawah ini benar atau salah, atau apakah nilai kebenarannya tidak mungkin ditentukan. Anggaplah Anda tidak mengetahui bilangan favorit saya (tetapi Anda mengetahui bilangan mana yang prima).
+
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

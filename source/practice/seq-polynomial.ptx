@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_seq-polynomial">
+  <title>Soal Latihan</title>
+  
+  
+<!-- Other exercises ideas: -->
+<!-- Find the a_0 term given a_1 and knowledge about the degree of the polynomial -->
+<!-- Find the next term assuming the pattern holds -->
+
+<exercise label="ww-arithgeom-multipart" component="interactive">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_2-Arithmetic_and_Geometric_Sequences/2_2_1.pg" />
+  </webwork>
+</exercise>
+<exercise component="static">
+  <statement>
+    <p>
+      Perhatikan barisan <m>10, 13, 16, 19, 22\ldots</m> dengan <m>a_1 = 10</m>.
+      <ol>
+        <li>
+          <p>
+            Apa definisi rekursif barisan tersebut?
+          </p>
+        </li>
+        <li>
+          <p>
+            Berikan rumus tertutup untuk suku ke-<m>n</m> barisan tersebut.
+          </p>
+        </li>
+        <li>
+          <p>
+            Apakah 1555 merupakan salah satu suku dalam barisan tersebut?
+          </p>
+        </li>
+        <li>
+          <p>
+            Ada berapa suku dalam barisan berhingga <m>10, 13, 16, \ldots, 433</m>?
+          </p>
+        </li>
+        <li>
+          <p>
+            Hitunglah jumlah <m>10+13+16+\ldots+433</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            Gunakan hasil di atas untuk menemukan <m>b_n</m>, yaitu suku ke-<m>n</m> dari <m>3, 13, 26, 42, 61, \ldots</m>.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            <m>a_n = a_{n-1}+3</m>; <m>a_1 = 10</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>a_n = 7+3n</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            Ya, <m>1555 = a_{516}</m>. 
+          </p>
+        </li>
+        <li>
+          <p>
+            Barisan tersebut memiliki 142 suku.
+          </p>
+        </li>
+        <li>
+          <p>
+            Jumlahnya adalah 31453.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>b_n = 3 + \frac{(10+7+3n)n}{2}</m>.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise label="ww-arithgeom-arith-w-sum">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_2-Arithmetic_and_Geometric_Sequences/2_2_2.pg" />
+  </webwork>
+</exercise>
+
+<exercise label="ww-arithgeom-arith-sum">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_2-Arithmetic_and_Geometric_Sequences/2_2_3.pg" />
+  </webwork>
+</exercise>
+
+<exercise label="ww-arithgeom-arith-w-sum2">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_2-Arithmetic_and_Geometric_Sequences/2_2_4.pg" />
+  </webwork>
+</exercise>
+
+<exercise label="ww-arithgoem-arith-sum2">
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_2-Arithmetic_and_Geometric_Sequences/2_2_5.pg" />
+  </webwork>
+</exercise>
+
+
+  <exercise label="ww-poly-1">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_1.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-poly-2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_2.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-poly-3" xml:id="ex-cubic-seq">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_3.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-poly-4">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_4.pg" />
+    </webwork>
+  </exercise>
+
+ 
+
+  <exercise label="ww-poly-diff" xml:id="ex-quad-diff" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_8.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement>
+      <p> 
+      Misalkan <m>a_n = {2n^{2}+3n+2}\text{.}</m> Temukan rumus tertutup untuk barisan selisih dengan menghitung <m>a_n - a_{n-1}\text{.}</m> Sederhanakan jawaban Anda semaksimal mungkin.</p>
+      </statement>
+
+            <solution><p><m>a_{n-1} = 2(n-1)^2 + 3(n-1) + 2 = {2n^{2}-n+1}</m> Dengan demikian, <m>a_n - a_{n-1} = {4n+1}\text{.}</m> 
+      Perhatikan bahwa bentuk ini linear (aritmetika).</p>
+      </solution>
+  </exercise>
+
+  <exercise label="ww-poly-5">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/2-Sequences/2_3-Polynomial_Fitting/2_3_13.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

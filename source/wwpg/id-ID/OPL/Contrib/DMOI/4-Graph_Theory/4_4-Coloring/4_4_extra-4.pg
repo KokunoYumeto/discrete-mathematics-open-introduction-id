@@ -1,0 +1,85 @@
+## DBsubject(Graph theory)
+## DBchapter(Coloring)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.4)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'coloring','chromatic number','true/false')
+
+
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGcourse.pl", 
+  "PGML.pl",
+  "PGauxiliaryFunctions.pl",
+  "PGchoicemacros.pl"
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 1;
+
+# Create and use pop up lists 
+$tf = new_select_list();
+$tf->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$tf->ra_pop_up_list( 
+[ No_answer => "?", "T"=>"Benar", "F"=>"Salah"] );
+
+# some random numbers:
+$al3 = random(3,10,1);
+$al3_2 = random(3,7,1);
+$al5 = random(5,10,1);
+$am4 = random(3,4);
+$more = random(2,8);
+$v = $al3_2 + $more;
+$al3_2p1 = $al3_2+1;
+$al3_2m1 = $al3_2-1;
+
+
+# Questions and answers
+$tf -> qa ( 
+"Untuk setiap graf \(G\), \(\chi'(G) \le \chi(G)\).", "F",
+"Untuk setiap graf \(G\), \(\chi(G) \le \chi'(G)\).", "F",
+"Pada setiap graf bipartit \(G\), \(\chi'(G) = 2\).", "F",
+"Indeks kromatik setiap graf planar paling besar 4.", "F",
+"Untuk setiap siklus, indeks kromatik sama dengan bilangan kromatik.", "T",
+"Jika suatu graf memiliki simpul berderajat $al3, maka indeks kromatik graf tersebut adalah $al3.", "F",
+"Jika suatu graf memiliki simpul berderajat $al3, maka indeks kromatik graf tersebut sekurang-kurangnya $al3.", "T",
+"Jika setiap simpul pada suatu graf berderajat paling besar $al3_2, maka indeks kromatik graf tersebut sekurang-kurangnya $al3_2.", "F",
+"\(\chi'(G) \ge \Delta(G)\).", "T",
+"Untuk setiap \(n \ge 3\), \(\chi'(K_n) = \Delta(K_n)\).", "F",
+"Untuk setiap \(n \ge 3\), \(\chi'(C_n) = \Delta(C_n)\).", "F",
+"Untuk setiap \(n \ge 3\), \(\chi'(P_n) = \Delta(P_n)\).", "T",
+);
+
+# How many questions to use
+$tf->choose(4);
+
+
+BEGIN_TEXT
+Pernyataan-pernyataan berikut membahas bilangan kromatik \(\chi(G)\) dan indeks kromatik \(\chi'(G)\) suatu graf. Kita menggunakan \(\Delta(G)\) untuk derajat maksimum \(G\).
+
+Apakah pernyataan-pernyataan berikut benar atau salah? 
+$BR
+\{ $tf-> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($tf->ra_correct_ans));
+
+ENDDOCUMENT();

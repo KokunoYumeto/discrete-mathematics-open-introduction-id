@@ -1,0 +1,647 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_addtops-genfun">
+  <title>Fungsi Pembangkit</title>
+  <idx><h>fungsi pembangkit</h></idx>
+  <introduction>
+    <p>
+      Dalam matematika diskret terdapat sebuah alat yang sangat ampuh untuk memanipulasi barisan, yang disebut fungsi pembangkit.
+      Gagasannya adalah sebagai berikut: alih-alih menggunakan suatu barisan tak hingga
+      (misalnya,
+      <m>2, 3, 5, 8, 12, \ldots</m>)
+      kita meninjau satu fungsi yang menyandikan barisan tersebut.
+      Namun, fungsi ini bukanlah fungsi yang menghasilkan suku ke-<m>n</m> sebagai keluarannya.
+      Sebaliknya, deret pangkat fungsi tersebut
+      (seperti yang dijumpai dalam kalkulus)
+      <q>menampilkan</q> suku-suku barisan.
+      Sebagai contoh, kita akan meninjau deret pangkat
+      <m>2 + 3x + 5x^2 + 8x^3 + 12x^4 + \cdots</m>, yang menampilkan barisan <m>2, 3, 5, 8, 12, \ldots</m> sebagai koefisiennya.
+    </p>
+
+    <p>
+      Deret pangkat tak hingga hanyalah jumlah tak hingga dari suku-suku berbentuk <m>c_nx^n</m>, dengan <m>c_n</m> suatu konstanta.
+      Jadi, kita dapat menuliskan deret pangkat seperti ini:
+      <me>
+        \sum_{k=0}^\infty c_k x^k
+      </me>.
+      Atau, jika dijabarkan, seperti ini:
+      <me>
+        c_0 + c_1x + c_2x^2 + c_3x^3 + c_4x^4 + c_5x^5 + \cdots
+      </me>.
+    </p>
+
+    <p>
+      Dalam konteks fungsi pembangkit,
+      deret pangkat semacam ini disebut <em>deret pembangkit</em>.
+      Deret pembangkit tersebut membangkitkan barisan
+      <me>
+        c_0, c_1, c_2, c_3, c_4, c_5, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Dengan kata lain,
+      barisan yang dibangkitkan oleh suatu deret pembangkit hanyalah barisan <em>koefisien</em>
+      dari deret pangkat formal tersebut.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Barisan apakah yang direpresentasikan oleh deret pembangkit <m>3 + 8x^2 + x^3 + \frac{x^5}{7} + 100x^6 + \cdots</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita cukup membaca koefisien setiap suku <m>x^n</m>.
+          Jadi, <m>a_0 = 3</m> karena koefisien <m>x^0</m> adalah 3
+          (<m>x^0 = 1</m>, sehingga ini merupakan suku konstan).
+          Berapakah <m>a_1</m>?
+          Nilainya BUKAN 8 karena 8 merupakan koefisien <m>x^2</m>;
+          dengan demikian, 8 adalah suku <m>a_2</m> pada barisan tersebut.
+          Untuk menemukan <m>a_1</m>, kita perlu mencari koefisien <m>x^1</m>, yang dalam kasus ini bernilai 0.
+          Jadi, <m>a_1 = 0</m>.
+          Dengan melanjutkan cara ini, kita memperoleh <m>a_2 = 8</m>,
+          <m>a_3 = 1</m>, <m>a_4 = 0</m>,
+          dan <m>a_5 = \frac{1}{7}</m>.
+          Jadi, kita memperoleh barisan
+          <me>
+            3, 0, 8, 1, 0, \frac{1}{7}, 100, \ldots
+          </me>.
+        </p>
+
+        <p>
+          Perhatikan bahwa ketika membahas fungsi pembangkit,
+          kita selalu memulai barisan dengan <m>a_0</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Anda mungkin bertanya-tanya mengapa kita melakukan hal seperti ini.
+      Salah satu alasannya adalah bahwa menyandikan suatu barisan dengan deret pangkat membantu kita mengetahui indeks setiap suku dalam barisan.
+      Sebagai contoh, jika kita menuliskan barisan
+      <m>1, 3, 4, 6, 9, \ldots, 24, 41,\ldots</m>, mustahil menentukan indeks suku <m>24</m>
+      (sekalipun kita sepakat bahwa suku pertama dinyatakan sebagai <m>a_0</m>).
+      Namun, jika kita menuliskan deret pembangkitnya,
+      kita memperoleh <m>1 + 3x + 4x^2 + 6x^3 + 9x^4 + \cdots + 24 x^{17} + 41 x^{18} + \cdots</m>.
+      Sekarang jelas bahwa 24 adalah suku berindeks 17 dalam barisan tersebut
+      (yakni, <m>a_{17} = 24</m>).
+      Tentu saja, untuk memperoleh manfaat ini kita dapat menampilkan barisan dengan berbagai cara,
+      misalnya <m>\fbox{1}_0 \fbox{3}_1 \fbox{4}_2 \fbox{6}_3 \fbox{9}_4 \cdots \fbox{24}_{17}\fbox{41}_{18}\cdots</m>,
+      tetapi kita tidak melakukannya.
+      Alasannya, deret pembangkit tampak seperti deret pangkat biasa
+      (meskipun kita menafsirkannya secara berbeda),
+      sehingga kita dapat memperlakukannya sebagaimana kita biasa memperlakukan deret pangkat, misalnya dengan menuliskan fungsi yang menjadi tujuan konvergensinya.
+    </p>
+
+    <p>
+      Sebagai contoh, dari kalkulus kita mengetahui bahwa deret pangkat
+      <m>1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \frac{x^4}{24} + \cdots + \frac{x^n}{n!} + \cdots</m> konvergen ke fungsi <m>e^x</m>.
+      Jadi, kita dapat menggunakan <m>e^x</m> untuk membicarakan barisan koefisien dari deret pangkat <m>e^x</m>.
+      Ketika kita menuliskan suatu fungsi ringkas yang memiliki deret pangkat tak hingga yang kita pandang sebagai deret pembangkit,
+      fungsi tersebut kita sebut <em>fungsi pembangkit</em>.
+      Dalam contoh ini, kita dapat mengatakan
+      <me>
+        1, 1, \frac{1}{2}, \frac{1}{6}, \frac{1}{24}, \ldots, \frac{1}{n!}, \ldots \mbox{ memiliki fungsi pembangkit }  e^x
+      </me>.
+    </p>
+  </introduction>
+
+  <subsection>
+    <title>Menyusun Fungsi Pembangkit</title>
+    <p>
+      Contoh <m>e^x</m> di atas sangat khusus.
+      Kita mempunyai barisan yang agak tidak lazim,
+      dan satu-satunya alasan kita mengetahui fungsi pembangkitnya adalah karena kita kebetulan mengetahui deret Taylor untuk <m>e^x</m>.
+      Sekarang tujuan kita adalah mengumpulkan beberapa alat untuk menyusun fungsi pembangkit dari suatu barisan tertentu.
+    </p>
+
+    <p>
+      Mari kita lihat fungsi pembangkit untuk beberapa barisan yang sangat sederhana.
+      Yang paling sederhana adalah 1, 1, 1, 1, 1, <ellipsis/>.
+      Seperti apakah <em>deret pembangkitnya</em>?
+      Deret tersebut hanyalah <m>1 + x + x^2 + x^3 + x^4 + \cdots</m>.
+      Dapatkah kita menemukan rumus tertutup untuk deret pangkat ini?
+      Tentu!
+      Deret ini sebenarnya hanyalah deret geometri dengan rasio tetap <m>x</m>.
+      Jadi, jika kita menggunakan teknik <q>kalikan,
+      geser, lalu kurangkan</q> dari <xref ref="sec_seq-exponential"/>, kita memperoleh
+      <md>
+        <mrow>S \amp  = 1 + x + x^2 + x^3 + \cdots</mrow>
+        <mrow>\underline{-\qquad xS} \amp  \underline{\,\, = ~~~~~~ x + x^2 + x^3 + x^4 + \cdots}</mrow>
+        <mrow>(1-x)S \amp  = 1</mrow>
+      </md>
+    </p>
+
+    <p>
+      Dengan demikian, kita melihat bahwa
+      <me>
+        1 + x + x^2 + x^3 + \cdots = \dfrac{1}{1-x}
+      </me>.
+    </p>
+
+    <p>
+      Anda mungkin ingat dari kalkulus bahwa identitas ini, jika dipandang sebagai persamaan fungsi analitik, hanya berlaku pada interval konvergensi deret pangkat tersebut,
+      yang dalam kasus ini adalah ketika <m>|x| \lt 1</m>.
+      Di sini kita memandang kedua ruas sebagai deret pangkat formal.
+      Karena itu, kita tidak perlu menyubstitusikan nilai apa pun untuk <m>x</m>:
+      yang diperlukan adalah kesamaan koefisien pada setiap pangkat <m>x</m>.
+      Dalam pengertian formal tersebut, identitas ini berlaku.
+    </p>
+
+    <assemblage>
+      <title><m>1,1,1,\ldots</m></title>
+      <p>
+        Fungsi pembangkit untuk
+        <m>1,1,1,1,1,1,\ldots</m> adalah <m>\dfrac{1}{1-x}</m>.
+      </p>
+    </assemblage>
+
+    <p>
+      Mari kita gunakan fungsi pembangkit dasar ini untuk menemukan fungsi pembangkit bagi lebih banyak barisan.
+      Bagaimana jika kita mengganti <m>x</m> dengan <m>-x</m>?
+      Kita memperoleh
+      <me>
+        \frac{1}{1+x} = 1 - x + x^2 - x^3 + \cdots \mbox{ yang membangkitkan }  1, -1, 1, -1, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Jika kita mengganti <m>x</m> dengan <m>3x</m>, kita memperoleh
+      <me>
+        \frac{1}{1-3x} = 1 + 3x + 9x^2 + 27x^3 + \cdots \mbox{ yang membangkitkan }  1, 3, 9, 27, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Dengan mengganti <m>x</m> pada
+      <m>\frac{1}{1-x}</m>, kita dapat memperoleh fungsi pembangkit bagi bermacam-macam barisan,
+      tetapi tidak bagi semuanya.
+      Sebagai contoh,
+      Substitusi sederhana yang hanya menskalakan <m>x</m> dengan suatu konstanta tidak dapat menghasilkan fungsi pembangkit bagi <m>2,2,2,2, \ldots</m>,
+      sebab substitusi semacam itu tidak mengubah suku konstannya yang bernilai 1.
+      Namun, kita masih dapat menanganinya.
+      Perhatikan bahwa setiap suku <m>2, 2, 2, 2, \ldots</m> diperoleh dengan mengalikan suku-suku <m>1, 1, 1, 1, \ldots</m> dengan konstanta 2.
+      Jadi, kalikan pula fungsi pembangkitnya dengan 2.
+      <me>
+        \frac{2}{1-x} = 2 + 2x + 2x^2 + 2x^3 + \cdots \mbox{ yang membangkitkan }  2, 2, 2, 2, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Demikian pula, untuk menemukan fungsi pembangkit bagi barisan <m>3, 9, 27, 81, \ldots</m>,
+      kita mencatat bahwa barisan ini diperoleh dengan mengalikan setiap suku <m>1, 3, 9, 27, \ldots</m> dengan 3.
+      Karena kita telah memiliki fungsi pembangkit untuk <m>1, 3, 9, 27, \ldots</m>, kita dapat menuliskan
+      <me>
+        \frac{3}{1-3x} = 3\cdot 1 + 3\cdot 3x + 3\cdot 9x^2 + 3\cdot 27x^3 + \cdots \mbox{ yang membangkitkan }  3, 9, 27, 81, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Bagaimana dengan barisan <m>2, 4, 10, 28, 82, \ldots</m>?
+      Di sini setiap suku selalu satu lebih besar daripada suatu pangkat dari 3.
+      Artinya, kita telah menjumlahkan barisan
+      <m>1,1,1,1,\ldots</m> dan <m>1,3,9, 27,\ldots</m> suku demi suku.
+      Oleh karena itu, kita dapat memperoleh fungsi pembangkitnya dengan menjumlahkan fungsi pembangkit masing-masing:
+      <md>
+        <mrow>2 + 4x + 10x^2 + 28x^3 + \cdots  \amp  = (1 + 1) + (1 + 3)x + (1 + 9)x^2 + (1 + 27)x^3 + \cdots</mrow>
+        <mrow>\amp  = 1 + x + x^2 + x^3 + \cdots + 1 + 3x + 9x^2 + 27x^3 + \cdots</mrow>
+        <mrow>\amp  = \frac{1}{1-x} + \frac{1}{1-3x}</mrow>
+      </md>
+    </p>
+
+    <p>
+      Masih ada kemungkinan lain:
+      jika kita mengganti <m>x</m> dalam fungsi pembangkit semula dengan <m>x^2</m>, kita memperoleh
+      <me>
+        \frac{1}{1-x^2} = 1 + x^2  + x^4 + x^6 + \cdots \mbox{ yang membangkitkan }  1, 0, 1, 0, 1, 0, \ldots
+      </me>.
+    </p>
+
+    <p>
+      Bagaimana kita dapat memperoleh <m>0,1,0,1,0,1,\ldots</m>?
+      Mulailah dengan barisan sebelumnya, lalu
+      <em>geser</em> barisan itu sejauh 1 posisi.
+      Namun, bagaimana cara melakukannya?
+      Untuk memahami cara kerja pergeseran,
+      mari kita terlebih dahulu mencoba memperoleh fungsi pembangkit bagi barisan <m>0, 1, 3, 9, 27, \ldots</m>.
+      Kita mengetahui bahwa <m>\frac{1}{1-3x} = 1 + 3x + 9x^2 + 27x^3 + \cdots</m>.
+      Untuk menempatkan nol di awal,
+      deret pembangkitnya harus berbentuk <m>x + 3x^2 + 9x^3 + 27x^4+ \cdots</m>
+      (sehingga tidak terdapat suku konstan).
+      Perkalian dengan <m>x</m> memberikan efek ini.
+      Jadi, fungsi pembangkit untuk
+      <m>0, 1, 3, 9, 27, \ldots</m> adalah <m>\frac{x}{1-3x}</m>.
+      Cara ini juga dapat digunakan untuk memperoleh fungsi pembangkit bagi <m>0,1,0,1,0,1,\ldots</m>:
+      <me>
+        \frac{x}{1-x^2} = x + x^3 + x^5 + \cdots \mbox{ yang membangkitkan }  0, 1, 0, 1, 0 , 1 \ldots
+      </me>.
+    </p>
+
+    <p>
+      Bagaimana jika kita menjumlahkan barisan
+      <m>1,0,1,0,1,0,\ldots</m> dan <m>0,1,0,1,0,1,\ldots</m> suku demi suku?
+      Kita seharusnya memperoleh <m>1,1,1,1,1,1\ldots</m>.
+      Apa yang terjadi ketika kita menjumlahkan fungsi pembangkitnya?
+      Hasilnya sesuai (cobalah)!
+      <me>
+        \frac{1}{1-x^2} + \frac{x}{1-x^2} = \frac{1}{1-x}
+      </me>.
+    </p>
+
+    <p>
+      Berikutnya, ada satu cara yang tidak langsung: apa yang terjadi jika kita mengambil
+      <em>turunan</em> dari <m>\frac{1}{1-x}</m>?
+      Kita memperoleh <m>\frac{1}{(1-x)^2}</m>.
+      Di sisi lain,
+      jika kita menurunkan deret pangkat tersebut suku demi suku,
+      kita memperoleh <m>(1 + x + x^2 + x^3 + \cdots)' = 1 + 2x + 3x^2 + 4x^3 + \cdots</m>, yang merupakan deret pembangkit bagi <m>1, 2, 3, 4, \ldots</m>.
+      Hal ini memberikan hasil berikut.
+    </p>
+
+    <assemblage>
+      <title><m>1,2,3,\ldots</m></title>
+      <p>
+        Fungsi pembangkit untuk
+        <m>1, 2, 3, 4, 5, \ldots</m> adalah <m>\d\frac{1}{(1-x)^2}</m>.
+      </p>
+    </assemblage>
+
+    <p>
+      Ambillah turunan kedua:
+      <m>\frac{2}{(1-x)^3} = 2 + 6x + 12x^2 + 20x^3 + \cdots</m>.
+      Jadi, <m>\frac{1}{(1-x)^3} = 1 + 3x + 6x^2 + 10x^3 + \cdots</m> merupakan fungsi pembangkit untuk bilangan segitiga,
+      <m>1,3,6,10\ldots</m>
+      (meskipun di sini kita menetapkan <m>a_0 = 1</m>, sedangkan biasanya <m>T_0 = 0</m>).
+    </p>
+  </subsection>
+
+  <subsection>
+    <idx><h>fungsi pembangkit</h><h>pengambilan selisih</h></idx>
+    <title>Pengambilan Selisih</title>
+    <p>
+      Kita telah melihat cara memperoleh fungsi pembangkit dari <m>\frac{1}{1-x}</m> dengan menggunakan perkalian
+      (dengan suatu konstanta atau dengan <m>x</m>),
+      substitusi, penjumlahan, dan penurunan.
+      Untuk menggunakan setiap operasi tersebut, Anda harus mengenali suatu cara untuk mengubah barisan
+      <m>1,1,1,1,1\ldots</m> menjadi barisan yang diinginkan.
+      Hal ini tidak selalu mudah.
+      Cara tersebut juga tidak sepenuhnya sejalan dengan cara kita menganalisis barisan selama ini.
+      Salah satu hal yang sering kita tinjau adalah barisan selisih antarsuku suatu barisan.
+      Barisan selisih ternyata juga berguna untuk menemukan fungsi pembangkit.
+      Barisan selisih sering kali lebih sederhana daripada barisan semula.
+      Jadi, jika kita mengetahui fungsi pembangkit untuk barisan selisih,
+      kita ingin menggunakannya untuk menemukan fungsi pembangkit bagi barisan semula.
+    </p>
+
+    <p>
+      Sebagai contoh,
+      perhatikan barisan <m>2, 4, 10, 28, 82, \ldots</m>.
+      Bagaimana kita dapat beralih ke barisan selisih pertama
+      <m>2, 6, 18, 54,\ldots</m>?
+      Kita ingin mengurangkan 2 dari 4, 4 dari 10, 10 dari 28, dan seterusnya.
+      Jadi, jika kita mengurangkan
+      (suku demi suku)
+      barisan <m>0, 2, 4, 10, 28,\ldots</m> dari <m>2, 4, 10, 28\ldots</m>,
+      kita akan memperoleh barisan yang diinginkan.
+      Fungsi pembangkit untuk
+      <m>0,2,4,10,28,\ldots</m> dapat diperoleh dari fungsi pembangkit bagi
+      <m>2,4,10,28\ldots</m> dengan mengalikannya dengan <m>x</m>.
+      Gunakan <m>A</m> untuk menyatakan fungsi pembangkit bagi <m>2, 4, 10, 28, 82, \ldots</m>. Dengan demikian,
+      <md>
+        <mrow>A \amp  = 2 + 4x + 10x^2 +28x^3 + 82x^4 + \cdots</mrow>
+        <mrow>\underline{-\qquad xA} \amp  \underline{\,\,= 0 + 2x + 4x^2 + 10x^3 + 28 x^4 + 82x^5 + \cdots}</mrow>
+        <mrow>(1-x)A \amp  = 2 + 2x + 6x^2 + 18x^3 + 54x^4 + \cdots</mrow>
+      </md>
+    </p>
+
+    <p>
+      Meskipun kita tidak memperoleh tepat barisan selisihnya,
+      kita memperoleh sesuatu yang hampir sama.
+      Dalam kasus khusus ini, kita sudah mengetahui fungsi pembangkit <m>A</m>
+      (kita menemukannya pada subbagian sebelumnya),
+      tetapi pada umumnya kita akan menggunakan teknik pengambilan selisih ini untuk <em>menemukan</em> <m>A</m>:
+      jika kita mempunyai fungsi pembangkit untuk barisan selisih,
+      kita dapat menyelesaikan persamaan untuk memperoleh <m>A</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Temukan fungsi pembangkit untuk <m>1, 3, 5, 7, 9,\ldots</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Perhatikan bahwa barisan selisihnya konstan.
+          Kita mengetahui cara menemukan fungsi pembangkit bagi sembarang barisan konstan.
+          Jadi, nyatakan fungsi pembangkit untuk <m>1, 3, 5, 7, 9, \ldots</m> dengan <m>A</m>.
+          Kita memperoleh
+          <md>
+            <mrow>A \amp  = 1 + 3x + 5x^2 + 7x^3 + 9x^4 + \cdots</mrow>
+            <mrow>\underline{-\qquad xA} \amp  \underline{\,\,= 0 + x + 3x^2 +  5x^3 + 7x^4 + 9x^5 + \cdots}</mrow>
+            <mrow>(1-x)A \amp  = 1 + 2x + 2x^2 + 2x^3 + 2x^4 + \cdots</mrow>
+          </md>
+        </p>
+
+        <p>
+          Kita mengetahui bahwa <m>2x + 2x^2 + 2x^3 + 2x^4 + \cdots = \dfrac{2x}{1-x}</m>.
+          Dengan demikian,
+          <me>
+            (1-x)A = 1 + \frac{2x}{1-x}
+          </me>.
+        </p>
+
+        <p>
+          Sekarang selesaikan persamaan untuk memperoleh <m>A</m>:
+          <me>
+            A = \frac{1}{1-x} + \frac{2x}{(1-x)^2} = \frac{1+x}{(1-x)^2}
+          </me>.
+        </p>
+
+        <p>
+          Apakah hasil ini masuk akal?
+          Sebelum menyederhanakan kedua pecahan tersebut menjadi satu,
+          kita menjumlahkan fungsi pembangkit bagi barisan
+          <m>1,1,1,1,\ldots</m> dengan fungsi pembangkit bagi barisan <m>0, 2, 4, 6, 8, 10, \ldots</m> (ingat bahwa
+          <m>\frac{1}{(1-x)^2}</m> membangkitkan <m>1,2,3,4,5, \ldots</m>,
+          sedangkan perkalian dengan <m>2x</m> menggesernya,
+          menempatkan nol di awal, dan menggandakan setiap sukunya).
+          Jika kita menjumlahkan keduanya suku demi suku,
+          kita memperoleh barisan yang benar, yaitu <m>1,3,5,7, 9, \ldots</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Setelah memperoleh fungsi pembangkit untuk bilangan ganjil,
+      kita dapat menggunakannya untuk menemukan fungsi pembangkit bagi bilangan kuadrat:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Temukan fungsi pembangkit untuk <m>1, 4, 9, 16, \ldots</m>.
+          Perhatikan bahwa kita menetapkan <m>1 = a_0</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Sekali lagi, kita menyatakan fungsi pembangkit barisan tersebut dengan <m>A</m>.
+          Dengan mengambil selisih, kita memperoleh
+          <md>
+            <mrow>A \amp  = 1 + 4x + 9x^2 + 16x^3 + \cdots</mrow>
+            <mrow>\underline{-\qquad xA} \amp  \underline{\,\, = 0 + x + 4x^2 + 9x^3 + 16x^4 + \cdots}</mrow>
+            <mrow>(1-x)A \amp  = 1 + 3x + 5x^2 + 7x^3 + \cdots</mrow>
+          </md>
+        </p>
+
+        <p>
+          Karena <m>1 + 3x + 5x^2 + 7x^3 + \cdots = \d\frac{1+x}{(1-x)^2}</m>, kita memperoleh <m>A = \d\frac{1+x}{(1-x)^3}</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Dalam setiap contoh di atas,
+      kita menemukan selisih antarsuku berurutan sehingga memperoleh barisan selisih yang fungsi pembangkitnya telah kita ketahui.
+      Kita dapat memperumum cara ini untuk hubungan antarsuku barisan yang lebih rumit.
+      Sebagai contoh,
+      misalkan kita mengetahui bahwa mulai dari indeks 2 suatu barisan memenuhi relasi rekurensi <m>a_n = 3a_{n-1} - 2a_{n-2}</m>.
+      Dengan kata lain,
+      jika dari suatu suku barisan kita mengurangkan 3 kali suku sebelumnya lalu menambahkan 2 kali suku sebelum itu, kita memperoleh 0
+      (karena <m>a_n - 3a_{n-1} + 2a_{n-2} = 0</m>).
+      Hal ini berlaku untuk semua suku kecuali dua suku pertama barisan tersebut.
+      Jadi, setelah dua suku pertama,
+      barisan hasil perhitungan tersebut adalah barisan nol, yang fungsi pembangkitnya tentu kita ketahui.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Mulai dari indeks 2, barisan <m>1, 3, 7, 15, 31, 63, \ldots</m> memenuhi relasi rekurensi <m>a_n = 3a_{n-1} - 2a_{n-2}</m>.
+          Temukan fungsi pembangkit barisan tersebut.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Nyatakan fungsi pembangkit barisan tersebut dengan <m>A</m>.
+          Kita memperoleh
+          <md>
+            <mrow>A \amp  = 1 + 3x + 7x^2 + 15x^3 + 31x^4 + \cdots + a_nx^n + \cdots</mrow>
+            <mrow>-3xA \amp  = 0 - 3x - 9x^2 - 21x^3 - 45x^4 - \cdots - 3a_{n-1}x^n - \cdots</mrow>
+            <mrow>\underline{+~~~2x^2A_{~}^{~^{~}}} \amp  \underline{\,\, = 0 + 0x + 2x^2 + 6x^3 + 14x^4 + \cdots + 2a_{n-2}x^n + \cdots}</mrow>
+            <mrow>(1-3x+2x^2)A \amp  = 1</mrow>
+          </md>
+        </p>
+
+        <p>
+          Kita mengalikan <m>A</m> dengan <m>-3x</m>, yang menggeser setiap suku sejauh satu posisi dan mengalikannya dengan <m>-3</m>.
+          Pada baris ketiga, kita mengalikan <m>A</m> dengan <m>2x^2</m>,
+          yang menggeser setiap suku sejauh dua posisi dan mengalikannya dengan 2.
+          Ketika menjumlahkan suku-suku yang bersesuaian, kita mengambil setiap suku,
+          mengurangkan 3 kali suku sebelumnya,
+          lalu menambahkan 2 kali suku sebelum itu.
+          Hal ini terjadi untuk setiap suku setelah <m>a_1</m> karena <m>a_n - 3a_{n-1} + 2a_{n-2} = 0</m>.
+          Secara umum, mungkin masih tersisa dua suku dari awal deret pembangkit,
+          meskipun dalam kasus ini suku keduanya kebetulan juga bernilai 0.
+        </p>
+
+        <p>
+          Sekarang kita hanya perlu menyelesaikan persamaan untuk memperoleh <m>A</m>:
+          <me>
+            A = \frac{1}{1 - 3x + 2x^2}
+          </me>.
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection>
+  <idx>
+    <h>fungsi pembangkit</h>
+    <h>perkalian dan jumlah parsial</h>
+  </idx>
+
+    <title>Perkalian dan Jumlah Parsial</title>
+    <p>
+      Apa yang terjadi pada barisan ketika Anda mengalikan dua fungsi pembangkit?
+      Mari kita lihat: <m>A = a_0 + a_1x + a_2x^2 + \cdots</m> dan <m>B = b_0 + b_1x + b_2x^2 + \cdots</m>.
+      Untuk mengalikan <m>A</m> dan <m>B</m>,
+      kita harus berulang kali menggunakan sifat distributif
+      (metode FOIL tak hingga?),
+      tetapi ingatlah bahwa kita akan mengelompokkan suku-suku sejenis dan hanya perlu menuliskan beberapa suku pertama untuk melihat polanya.
+      Suku konstannya adalah <m>a_0b_0</m>.
+      Koefisien <m>x</m> adalah <m>a_0b_1 + a_1b_0</m>.
+      Demikian seterusnya.
+      Kita memperoleh
+      <me>
+        AB = a_0b_0 + (a_0b_1 + a_1b_0)x + (a_0b_2 + a_1b_1 + a_2b_0)x^2 + (a_0b_3 + a_1b_2 + a_2b_1 + a_3b_0)x^3 + \cdots
+      </me>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          <q>Kalikan</q> barisan
+          <m>1, 2, 3, 4, \ldots</m> dengan barisan <m>1, 2, 4, 8, 16, \ldots</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Suku konstan yang baru hanyalah <m>1 \cdot 1</m>.
+          Suku berikutnya adalah <m>1\cdot 2 + 2 \cdot 1 = 4</m>.
+          Suku selanjutnya adalah <m>1 \cdot 4 + 2 \cdot 2 + 3 \cdot 1 = 11</m>.
+          Satu suku lagi adalah <m>1 \cdot 8 + 2 \cdot 4 + 3 \cdot 2 + 4 \cdot 1 = 26</m>.
+          Barisan yang dihasilkan ialah
+          <me>
+            1, 4, 11, 26, 57, \ldots
+          </me>.
+        </p>
+
+        <p>
+          Karena fungsi pembangkit untuk <m>1,2,3,4, \ldots</m> adalah
+          <m>\frac{1}{(1-x)^2}</m> dan fungsi pembangkit untuk
+          <m>1,2,4,8, 16, \ldots</m> adalah <m>\frac{1}{1-2x}</m>,
+          fungsi pembangkit untuk
+          <m>1,4, 11, 26, 57, \ldots</m> adalah <m>\frac{1}{(1-x)^2(1-2x)}</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Perhatikan kasus khusus ketika Anda mengalikan suatu barisan dengan <m>1, 1, 1, \ldots</m>.
+      Sebagai contoh,
+      kalikan <m>1,1,1,\ldots</m> dengan <m>1, 2, 3, 4, 5\ldots</m>.
+      Suku pertamanya adalah <m>1\cdot 1 = 1</m>.
+      Kemudian, <m>1\cdot 2 + 1 \cdot 1 = 3</m>.
+      Setelah itu, <m>1\cdot 3 + 1\cdot 2 + 1 \cdot 1 = 6</m>.
+      Suku berikutnya adalah 10.
+      Kita memperoleh bilangan segitiga.
+      Lebih tepatnya,
+      kita memperoleh barisan jumlah parsial dari <m>1,2,3,4,5, \ldots</m>.
+      Dalam bentuk fungsi pembangkit,
+      kita mengambil <m>\frac{1}{1-x}</m>
+      (yang membangkitkan <m>1,1,1,1,1\ldots</m>)
+      lalu mengalikannya dengan <m>\frac{1}{(1-x)^2}</m>
+      (yang membangkitkan <m>1,2,3,4,5,\ldots</m>),
+      sehingga diperoleh <m>\frac{1}{(1-x)^3}</m>.
+      Hasil ini tidak mengherankan karena sebelumnya kita menemukan fungsi pembangkit yang sama untuk bilangan segitiga.
+    </p>
+
+    <p>
+      Intinya,
+      jika Anda perlu menemukan fungsi pembangkit untuk jumlah <m>n+1</m> suku pertama suatu barisan yang diindeks mulai dari 0
+      dan Anda mengetahui fungsi pembangkit bagi barisan <em>tersebut</em>,
+      Anda dapat mengalikannya dengan <m>\frac{1}{1-x}</m>.
+      Untuk kembali dari barisan jumlah parsial ke barisan semula,
+      pertahankan suku pertama lalu ambil selisih antarsuku berurutan.
+      Ketika memperoleh barisan selisih, pada akhirnya Anda mengalikan dengan <m>1-x</m>,
+      atau, secara ekuivalen,
+      membagi dengan <m>\frac{1}{1-x}</m>.
+      Perkalian dengan <m>\frac{1}{1-x}</m> menghasilkan jumlah parsial,
+      sedangkan pembagian dengan <m>\frac{1}{1-x}</m> menghasilkan selisih.
+    </p>
+  </subsection>
+
+  <subsection>
+    <title>Menyelesaikan Relasi Rekurensi dengan Fungsi Pembangkit</title>
+    <idx>
+      <h>fungsi pembangkit</h>
+      <h>relasi rekurensi</h>
+    </idx>
+    <idx><h>relasi rekurensi</h><h>fungsi pembangkit</h></idx>
+    <p>
+      Sebagai penutup, kita akan melihat sebuah contoh yang menunjukkan salah satu dari banyak manfaat mempelajari fungsi pembangkit.
+      Kita dapat menggunakan fungsi pembangkit untuk menyelesaikan relasi rekurensi.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Selesaikan relasi rekurensi
+          <m>a_n = 3a_{n-1} - 2a_{n-2}</m>, yang berlaku mulai dari indeks 2, dengan syarat awal <m>a_0 = 1</m> dan <m>a_1 = 3</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pada contoh di atas, kita melihat bahwa relasi rekurensi ini menghasilkan barisan
+          <m>1, 3, 7, 15, 31, 63, \ldots</m> yang mempunyai fungsi pembangkit <m>\dfrac{1}{1 - 3x + 2x^2}</m>.
+          Kita memperolehnya dengan menyatakan fungsi pembangkit sebagai <m>A</m>, lalu menghitung
+          <m>A - 3xA + 2x^2A</m>, yang hasilnya hanya 1 karena semua suku lainnya saling menghapus.
+        </p>
+
+        <p>
+          Namun, bagaimana fungsi pembangkit tersebut dapat membantu kita?
+          Pertama, uraikan fungsi pembangkit itu menjadi dua fungsi yang lebih sederhana.
+          Untuk melakukannya, kita dapat menggunakan dekomposisi pecahan parsial.
+          Mulailah dengan memfaktorkan penyebutnya:
+          <me>
+            \frac{1}{1-3x + 2x^2} = \frac{1}{(1-x)(1-2x)}
+          </me>.
+        </p>
+
+        <p>
+          Dekomposisi pecahan parsial menyatakan bahwa kita dapat menuliskan pecahan ini sebagai jumlah dua pecahan (kita mendekomposisi pecahan yang diberikan):
+          <me>
+            \frac{1}{(1-x)(1-2x)} = \frac{a}{1-x} + \frac{b}{1-2x} \text{ ~~ untuk konstanta } a \text{ dan } b
+          </me>.
+        </p>
+
+        <p>
+          Untuk menemukan <m>a</m> dan <m>b</m>, kita menjumlahkan kedua pecahan hasil dekomposisi dengan menggunakan penyebut yang sama.
+          Hasilnya adalah
+          <me>
+            \frac{1}{(1-x)(1-2x)} = \frac{a(1-2x) + b(1-x)}{(1-x)(1-2x)}
+          </me>.
+          Dengan demikian,
+          <me>
+            1 = a(1-2x) + b(1-x)
+          </me>.
+        </p>
+
+        <p>
+          Persamaan ini harus benar untuk setiap nilai <m>x</m>.
+          Jika <m>x = 1</m>,
+          persamaan tersebut menjadi <m>1 = -a</m>, sehingga <m>a = -1</m>.
+          Ketika <m>x = \frac{1}{2}</m>, kita memperoleh <m>1 = b/2</m>, sehingga <m>b = 2</m>.
+          Jadi, kita dapat mendekomposisi pecahan tersebut sebagai berikut:
+          <me>
+            \frac{1}{(1-x)(1-2x)} = \frac{-1}{1-x} + \frac{2}{1-2x}
+          </me>.
+        </p>
+
+        <p>
+          Dengan demikian, dekomposisi pecahan parsial telah selesai.
+          Perhatikan bahwa kedua pecahan ini merupakan fungsi pembangkit yang telah kita kenal.
+          Kita dapat menjabarkan masing-masing pecahan tersebut.
+          <me>
+            \frac{-1}{1-x} = -1 - x - x^2 -x^3 - x^4 - \cdots \mbox{ yang membangkitkan }  -1, -1, -1, -1, -1, \ldots
+          </me>.
+          <me>
+            \frac{2}{1-2x} = 2 + 4x + 8x^2 + 16x^3 + 32x^4 + \cdots \mbox{ yang membangkitkan }  2, 4, 8, 16, 32, \ldots
+          </me>.
+        </p>
+
+        <p>
+          Kita dapat memberikan rumus tertutup untuk suku ke-<m>n</m> dari masing-masing barisan ini.
+          Barisan pertama mempunyai rumus <m>a_n = -1</m>.
+          Barisan kedua mempunyai rumus <m>a_n = 2^{n+1}</m>.
+          Barisan yang kita cari hanyalah jumlah kedua barisan tersebut,
+          sehingga penyelesaian relasi rekurensinya adalah
+          <me>
+            a_n = 2^{n+1} - 1
+          </me>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Sekarang kita dapat menambahkan fungsi pembangkit ke dalam daftar metode untuk menyelesaikan relasi rekurensi.
+    </p>
+  </subsection>
+  
+  <xi:include href="exercises/addtops-genfun.ptx" />
+
+</section>

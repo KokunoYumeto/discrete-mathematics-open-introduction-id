@@ -1,0 +1,88 @@
+
+      ## DBsubject(Set theory and logic)
+## DBchapter(First order logic)
+## DBsection(Proofs)
+## Level(6)
+## KEYWORDS('number theory','parity','odd/even','proof techniques','proof','proof by contradiction')
+## Institution(Northern Colorado)
+## Author(Oscar Levin)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## AuthorText1(Oscar Levin)
+## EditionText1(4)
+## Section1('3.2')
+## Problem1('')
+## Language(id-ID)
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGcourse.pl", 
+  "PGML.pl",
+  "PGauxiliaryFunctions.pl",
+   "PGchoicemacros.pl"
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 0;
+
+
+@direct = ( ["Jika suatu bangun merupakan segi lima, maka jumlah sudut dalamnya adalah 480 derajat.", "Perhatikan sembarang bangun, dan asumsikan bangun tersebut merupakan segi lima."],
+            ["Untuk setiap bilangan bulat \(n\), jika \(n\) prima, maka \(n\) soliter", "Misalkan \(n\) bilangan bulat, dan asumsikan \(n\) prima."],
+            ["Setiap bilangan tiga digit memiliki jumlah digit paling banyak 27.", "Misalkan \(n\) bilangan bulat dan asumsikan \(n\) memiliki tiga digit."],
+            ["Untuk setiap bilangan bulat \(n\), jika \(n\) genap dan merupakan kelipatan 3, maka \(n\) merupakan kelipatan 6.", "Misalkan \(n\) bilangan bulat dan asumsikan \(n\) genap serta merupakan kelipatan 3."]);
+
+$d = random(0,$#direct,1);
+
+@contrapositive = ( ["Untuk setiap segitiga, jumlah sudut dalamnya adalah 180 derajat.", "Perhatikan suatu bangun datar dan asumsikan jumlah sudut dalamnya bukan 180 derajat."],
+                    ["Jika \(f\) merupakan fungsi yang dapat didiferensialkan, maka \(f\) kontinu.", "Misalkan \(f\) suatu fungsi dan asumsikan \(f\) tidak kontinu."],
+            ["Untuk setiap bilangan bulat \(n\), jika \(n\) prima, maka \(n\) soliter", "Misalkan \(n\) bilangan bulat, dan asumsikan \(n\) tidak soliter."],
+            ["Untuk setiap bilangan bulat \(n\), jika \(\sqrt{n}\) rasional, maka \(n\) merupakan kuadrat sempurna.", "Misalkan \(n\) bilangan bulat dan asumsikan \(n\) bukan kuadrat sempurna."]);
+
+$cp = random(0,$#contrapositive,1);
+
+@contradiction = ( ["Untuk setiap segitiga, jumlah sudut dalamnya adalah 180 derajat.", "Andaikan ada segitiga yang jumlah sudut dalamnya tidak sama dengan 180 derajat"],
+                    ["Jika \(f\) merupakan fungsi yang dapat didiferensialkan, maka \(f\) kontinu.", "Andaikan ada fungsi yang dapat didiferensialkan tetapi tidak kontinu."],
+            ["Setiap bilangan tiga digit memiliki jumlah digit paling banyak 27.", "Asumsikan ada suatu bilangan tiga digit \(n\) yang jumlah digitnya lebih dari 27."],
+            ["Untuk setiap bilangan bulat \(n\), jika \(n\) prima, maka \(n\) soliter", "Andaikan terdapat suatu bilangan yang prima tetapi tidak soliter."],
+            ["Terdapat tak hingga banyak bilangan soliter", "Andaikan hanya ada berhingga banyak bilangan soliter."],
+            ["Untuk setiap bilangan bulat \(n\), bilangan \(7n-1\) habis dibagi 6.", "Andaikan ada suatu bilangan bulat \(n\) yang membuat \(7n-1\) tidak habis dibagi 6."]);
+
+$cd = random(0,$#contradiction,1);
+
+# Create and use pop up lists 
+$tf = new_select_list();
+$tf->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$tf->ra_pop_up_list( 
+[ No_answer => "?", "Direct"=>"Pembuktian langsung", "Contrapositive"=>"Pembuktian melalui kontraposisi", "Contradiction"=>"Pembuktian dengan kontradiksi"] );
+
+# Questions and answers
+$tf -> qa ( 
+"${BBOLD}Pernyataan:${EBOLD} $direct[$d][0] ${BR}${BBOLD}Baris pertama:${EBOLD} $direct[$d][1]", "Direct",
+"${BBOLD}Pernyataan:${EBOLD} $contrapositive[$cp][0] ${BR}${BBOLD}Baris pertama:${EBOLD} $contrapositive[$cp][1]", "Contrapositive",
+"${BBOLD}Pernyataan:${EBOLD} $contradiction[$cd][0] ${BR}${BBOLD}Baris pertama:${EBOLD} $contradiction[$cd][1]", "Contradiction",
+);
+
+# How many questions to use
+$tf->choose(3);
+
+
+BEGIN_TEXT
+Di bawah ini terdapat tiga pernyataan beserta salah satu kemungkinan baris pertama pembuktian untuk pernyataan tersebut. Dalam setiap kasus, tentukan apakah baris pertama itu merupakan awal pembuktian langsung, pembuktian melalui kontraposisi, atau pembuktian dengan kontradiksi.
+$BR
+\{ $tf-> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($tf->ra_correct_ans));
+
+ENDDOCUMENT();
+
+    

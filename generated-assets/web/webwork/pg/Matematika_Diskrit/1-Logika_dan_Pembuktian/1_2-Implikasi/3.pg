@@ -1,0 +1,87 @@
+
+      
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(2)
+## KEYWORDS('proposition','statement','converse','contrapositive','implication')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(7)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "Converse" => "Konvers", 
+    "Contrapositive" => "Kontraposisi",
+    "Neither" => "Bukan keduanya",] );
+@things = ('seekor sapi', 'kacang ajaib');
+$i = random(0,1);
+$thing1 = $things[$i];
+$thing2 = $things[$i-1];
+
+$tf -> qa(
+    "Jika Anda memberi saya $thing1, maka saya tidak akan memberi Anda $thing2.", "Neither",
+    "Jika saya tidak memberi Anda $thing2, maka Anda tidak akan memberi saya $thing1.", "Contrapositive",
+    "Jika saya memberi Anda $thing2, maka Anda akan memberi saya $thing1.", "Converse",
+    "Jika Anda tidak memberi saya $thing1, maka saya tidak akan memberi Anda $thing2.", "Neither",
+    "Anda akan memberi saya $thing1, dan saya tidak akan memberi Anda $thing2.", "Neither",
+    "Jika saya memberi Anda $thing2, maka Anda tidak akan memberi saya $thing1.", "Neither",
+);
+
+$tf -> choose(6);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Perhatikan pernyataan $BITALIC "Jika Anda memberi saya $thing1, maka saya akan memberi Anda $thing2."$EITALIC
+Tentukan apakah setiap pernyataan di bawah ini merupakan konvers, kontraposisi, atau bukan keduanya.
+
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+Konversnya adalah "Jika saya memberi Anda $thing2, maka Anda akan memberi saya $thing1." Kontraposisinya adalah "Jika saya tidak memberi Anda $thing2, maka Anda tidak akan memberi saya $thing1." Semua pernyataan lainnya bukan konvers maupun kontraposisi.
+
+
+END_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

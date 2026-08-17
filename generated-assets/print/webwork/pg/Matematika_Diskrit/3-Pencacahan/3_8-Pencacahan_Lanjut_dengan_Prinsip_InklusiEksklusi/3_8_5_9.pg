@@ -1,0 +1,78 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(4)
+## KEYWORDS('counting','permutations','derangements','inclusion exclusion','functions')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(11)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$n = random(5,10);
+$A = Set(1..$n);
+$n1 = $n-1;
+$n2 = $n-2;
+$ans = Compute("5*6^{$n1} + 5*6^{$n1} - 5^2*6^{$n2}");
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan fungsi-fungsi [`f: [$A] \to \{a,b,c,d,e,f\}\text{.}`] Berapa banyak fungsi yang memenuhi [`f(1) \ne c`] atau [`f(2) \ne f\text{,}`] atau keduanya?
+
+[__________]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Ada [`5 \cdot 6^{[$n1]}`] fungsi yang memenuhi [`f(1) \ne c`] dan [`5 \cdot 6^{[$n1]}`] fungsi lainnya yang memenuhi [`f(2) \ne f\text{.}`] Ada [`5^2 \cdot 6^{[$n2]}`] fungsi yang memenuhi [`f(1) \ne c`] sekaligus [`f(2) \ne f\text{.}`] Jadi, banyaknya fungsi yang memenuhi [`f(1) \ne c`] atau [`f(2) \ne f`] atau keduanya adalah
+
+>> [``
+                5 \cdot 6^{[$n1]}+ 5 \cdot 6^{[$n1]} - 5^2 \cdot 6^{[$n2]} = [$ans].
+              ``] <<
+
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

@@ -1,0 +1,79 @@
+#######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:04-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(4)
+## KEYWORDS('counting','permutations','surjective','functions','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(12)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$a = random(7,12);} until ($a !=10);
+do {$b = random(4,9);} until ($b < $a-1);
+$more = 0;
+for ($j = 1; $j <= $b-1; $j++) #count the number of functions in which 1 or more elements of B are not in the range of A
+{
+$more = Compute("$more + (-1)^($j+1)*C($b,$j)*($b-$j)^($a)"); 
+}
+
+$ans = Compute("$b^$a - $more");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan himpunan [`A`] dan [`B`] dengan [`|A| = [$a]`] dan [`|B| = [$b]\text{.}`] Berapa banyak fungsi surjektif [`f: A \to B`]?
+
+[__]{$ans}{width => 15}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Terdapat [`[$b]^{[$a]} - \left[{[$b] \choose 1}[$b-1]^{[$a]} - {[$b] \choose 2}[$b-2]^{[$a]} + {[$b] \choose 3}[$b-3]^{[$a]} + \cdots +(-1)^{[$b]}{[$b] \choose [$b-1]}1^{[$a]}\right]`] fungsi. Suku [`[$b]^{[$a]}`] menghitung semua fungsi dari [`A`] ke [`B\text{.}`] Kita mengurangi fungsi-fungsi yang tidak surjektif. Pilih satu anggota [`B`] yang tidak termasuk dalam daerah hasil (dengan [`{[$b] \choose 1}`] cara), lalu hitung semua fungsi semacam itu ([`[$b-1]^{[$a]}`]). Namun, cara ini menghitung terlalu banyak fungsi yang mengecualikan dua anggota [`B`] dari daerah hasil, sehingga fungsi-fungsi tersebut harus dikurangi. Lanjutkan dengan cara yang sama menggunakan prinsip inklusi–eksklusi (PIE).
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

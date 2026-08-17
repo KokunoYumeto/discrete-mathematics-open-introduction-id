@@ -1,0 +1,917 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-intro">
+<title>Latihan Tambahan</title>
+
+<exercise>
+  <idx><h>jabat tangan</h><h>kaitan dengan graf</h> </idx>
+  <statement>
+    <p>
+      Jika 10 orang masing-masing berjabat tangan dengan setiap orang lainnya, berapa banyak jabat tangan yang terjadi? Apa kaitan pertanyaan ini dengan teori graf?
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      Pertanyaan ini menanyakan banyaknya sisi pada <m>K_{10}</m>.
+      Setiap simpul (orang) berderajat 9 (berjabat tangan dengan 9 orang).
+      Jadi, jumlah derajatnya adalah <m>90</m>.
+      Namun, jumlah derajat menghitung setiap sisi (jabat tangan) dua kali, sehingga terdapat 45 sisi pada graf tersebut.
+      Jadi, terjadi 45 jabat tangan.
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Dalam sekelompok 5 orang, mungkinkah setiap orang berteman dengan tepat 2 orang lain dalam kelompok tersebut? Bagaimana jika tepat 3 orang?
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      Setiap orang mungkin saja berteman dengan tepat 2 orang.
+      Anda dapat mengatur kelima orang dalam lingkaran dan menetapkan bahwa setiap orang berteman dengan dua orang di kedua sisinya (sehingga diperoleh graf <m>C_5</m>).
+      Namun, tidak mungkin setiap orang berteman dengan tepat 3 orang.
+      Hal itu akan menghasilkan graf dengan simpul berderajat ganjil dalam jumlah ganjil, padahal ini mustahil karena jumlah derajat harus genap.
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Mungkinkah dua graf yang <em>berbeda</em> (tidak isomorfik) memiliki jumlah simpul dan jumlah sisi yang sama? Bagaimana jika derajat simpul-simpul pada kedua graf juga sama (misalnya, kedua graf memiliki simpul-simpul berderajat 1, 2, 2, 3, dan 4)? Gambarkan dua graf semacam itu atau jelaskan mengapa tidak mungkin.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Kedua situasi tersebut mungkin terjadi.
+      Carilah beberapa contohnya.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Apakah kedua graf di bawah ini sama? Apakah keduanya isomorfik? Jika isomorfik, berikan isomorfismenya.
+      Jika tidak, jelaskan.
+    </p>
+
+    <p>
+      Graf 1: <m>V = \{a,b,c,d,e\}</m>, <m>E = \{\{a,b\}, \{a,c\}, \{a,e\}, \{b,d\}, \{b,e\}, \{c,d\}\}</m> .
+      <!-- <footnote>Corrected the last edge of graph 1 to make solution correct</footnote> -->
+    </p>
+
+    <p>
+      Graf 2:
+    </p>
+
+    <sidebyside width="25%">
+      <image>
+        <latex-image>
+            \begin{tikzpicture}
+            \foreach \x in {0,...,4} {
+            \coordinate (v\x) at (90-72*\x:.75);}
+            \draw (v3) \vl{\footnotesize \(d\)} -- (v0) \vr{\footnotesize \(a\)} -- (v2)
+            \vr{\footnotesize \(c\)} -- (v1) \vr{\footnotesize \(b\)} -- (v4) \vl{\footnotesize
+            \(e\)} -- (v3) -- (v2);
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf dengan lima simpul yang tersusun membentuk segilima, berlabel a sampai e mulai dari simpul paling atas dan berlanjut searah jarum jam.
+          Sisi-sisi di antara simpul a, c, dan d membentuk segitiga.
+          Sisi-sisi di antara simpul b, c, d, dan e membentuk segiempat.
+        </description>
+      </image>
+    </sidebyside>
+  </statement>
+
+  <solution>
+    <p>
+      Kedua graf tersebut tidak sama.
+      Sebagai contoh, graf 1 memiliki sisi <m>\{a,b\}</m>, sedangkan graf 2 tidak memiliki sisi tersebut.
+      Keduanya isomorfik.
+      Salah satu isomorfisme yang mungkin adalah <m>f:G_1 \to G_2</m> yang didefinisikan oleh <m>f(a) = d</m>, <m>f(b) = c</m>, <m>f(c) = e</m>, <m>f(d) = b</m>, <m>f(e) = a</m>.
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Perhatikan kedua graf berikut: 
+      <dl>
+      <li>
+        <title><m>G_1</m> </title>
+
+        <p>
+          <m>V_1=\{a,b,c,d,e,f,g\}</m>
+        </p>
+
+        <p>
+          <m> E_1=\{\{a,b\},\{a,d\},\{b,c\},\{b,d\},\{b,e\},</m>
+        </p>
+
+        <p>
+          <m>\quad\{b,f\},\{c,g\},\{d,e\}, \{e,f\},\{f,g\}\}</m>.
+        </p>
+      </li>
+
+      <li>
+        <title><m>G_2</m> </title>
+
+        <p>
+          <m> V_2=\{v_1,v_2,v_3,v_4,v_5,v_6,v_7\}</m>,
+        </p>
+
+        <p>
+          <m> E_2=\{\{v_1,v_4\},\{v_1,v_5\},\{v_1,v_7\},\{v_2,v_3\},\{v_2,v_6\},</m>
+        </p>
+
+        <p>
+          <m> \quad\{v_3,v_5\},\{v_3,v_7\},\{v_4,v_5\},\{v_5,v_6\},\{v_5,v_7\}\}</m>.
+        </p>
+      </li>
+      </dl>
+
+      <ol>
+        <li>
+          <p>
+            Misalkan <m>f:G_1 \rightarrow G_2</m> adalah fungsi yang memetakan simpul-simpul graf 1 ke simpul-simpul graf 2.
+            Fungsi tersebut diberikan oleh tabel berikut:
+          </p>
+
+          <sidebyside>
+            <tabular>
+              <row bottom="minor">
+                <cell right="minor"><m>x</m> </cell>
+                <cell><m> a</m> </cell>
+                <cell><m>b</m> </cell>
+                <cell><m>c</m> </cell>
+                <cell><m>d</m> </cell>
+                <cell><m> e</m> </cell>
+                <cell><m>f</m> </cell>
+                <cell><m>g</m> </cell>
+              </row>
+
+              <row>
+                <cell right="minor"><m> f(x)</m> </cell>
+                <cell><m>v_4</m> </cell>
+                <cell><m>v_5</m> </cell>
+                <cell><m> v_1</m> </cell>
+                <cell><m>v_6</m> </cell>
+                <cell><m>v_2</m> </cell>
+                <cell><m> v_3</m> </cell>
+                <cell><m>v_7</m> </cell>
+              </row>
+            </tabular>
+          </sidebyside>
+
+          <p>
+            Apakah <m>f</m> mendefinisikan suatu isomorfisme antara graf 1 dan graf 2?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Definisikan fungsi baru <m>g</m> (dengan <m>g \ne f</m>) yang mendefinisikan suatu isomorfisme antara graf 1 dan graf 2.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Apakah graf yang digambarkan di bawah ini isomorfik dengan graf 1 dan graf 2? Jelaskan.
+          </p>
+
+          <sidebyside width="20%">
+            <image>
+              <latex-image>
+        \begin{tikzpicture}
+                  \draw (-1, 0) coordinate (v1) -- (0,0) coordinate (v2) -- (1,0) coordinate (v3) --
+        (1,1) coordinate (v4) -- (0,1) coordinate (v5) -- (-1,1) coordinate (v6) -- (v1) --(0,.5)
+        coordinate (v7) -- (v2) (v7) -- (v3) (v7) -- (v5);
+                  \foreach \i in {1,...,7}{
+                  \fill (v\i) \v;
+                  }
+                  \end{tikzpicture}
+              </latex-image>
+
+              <description>
+                Graf dengan tujuh simpul.
+                Enam simpul tersusun membentuk persegi panjang dalam dua baris yang masing-masing berisi tiga simpul, dengan sisi-sisi di sepanjang kelilingnya.
+                Simpul ketujuh berada di tengah, dengan sisi-sisi yang menghubungkannya ke simpul tepat di atas dan di bawahnya, serta ke dua simpul terluar pada baris bawah.
+              </description>
+            </image>
+          </sidebyside>
+        </li>
+      </ol>
+    </p>
+  </statement>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Berapa jumlah sisi terbesar yang mungkin pada graf dengan 10 simpul? Berapa jumlah sisi terbesar yang mungkin pada graf <em>bipartit</em> dengan 10 simpul? Berapa jumlah sisi terbesar yang mungkin pada <em>pohon</em> dengan 10 simpul?
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Bagian graf bipartit sedikit lebih rumit.
+      Anda tentu memerlukan graf bipartit lengkap, tetapi grafnya dapat berupa <m>K_{5,5}</m>, mungkin <m>K_{1,9}</m>, atau <ellipsis />
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Manakah di antara graf di bawah ini yang bipartit? Jelaskan alasan jawaban Anda.
+    </p>
+
+    <sidebyside widths="20% 20% 20% 20%" margins="auto" valign="middle">
+      <image>
+        <latex-image>
+            \begin{tikzpicture}
+            \draw (-1,1) \v -- (0,2) \v -- (1,1) \v -- (0,0) \v -- (-1,1) -- (0,1) \v -- (1,1);
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf dengan lima simpul.
+          Empat simpul menempati sudut-sudut belah ketupat; simpul terakhir berada di tengah.
+          Sisi-sisi membentuk keliling belah ketupat dan menghubungkan simpul tengah ke dua sudut di sebelah kiri dan kanan.
+        </description>
+      </image>
+
+      <image>
+        <latex-image>
+            \begin{tikzpicture}
+            \draw (0:1) \v -- (120:1) \v -- (60:1) \v -- (300:1) \v -- (180:1) \v -- (240:1) \v --
+            cycle;
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf yang terdiri atas enam simpul yang tersusun membentuk segienam.
+          Sisi-sisi menghubungkan setiap simpul ke dua simpul lain, tetapi tidak membentuk siklus di sepanjang keliling segienam.
+          Meskipun demikian, penelusuran sepanjang sisi-sisinya mengunjungi setiap simpul.
+        </description>
+      </image>
+
+      <image>
+        <latex-image>
+            \begin{tikzpicture}
+            \draw (360/7:1) \v -- (2*360/7:1) \v -- (3*360/7:1) \v -- (4*360/7:1) \v -- (5*360/7:1)
+            \v -- (6*360/7:1) \v -- (0:1) \v -- cycle;
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf yang terdiri atas tujuh simpul yang tersusun membentuk segitujuh, dengan sisi-sisi yang membentuk keliling segitujuh tersebut.
+        </description>
+      </image>
+
+      <image>
+        <latex-image>
+            \begin{tikzpicture}
+            \draw (0,0) \v;
+            \foreach \x in {0,...,7}
+            \draw (0,0) -- (\x*360/8+22.5:1) \v;
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf yang terdiri atas satu simpul pusat dengan delapan sisi yang menghubungkannya ke delapan simpul yang tersusun melingkar di sekelilingnya.
+        </description>
+      </image>
+    </sidebyside>
+  </statement>
+
+  <hint>
+    <p>
+      Graf pertama bipartit, sebagaimana terlihat dengan memberi label berikut.
+    </p>
+
+    <sidebyside width="20%">
+      <image xml:id="img-bipartitelabel">
+        <latex-image>
+            \begin{tikzpicture}
+            \draw (-1,1) \vb{\footnotesize $A$} -- (0,2) \vb{\footnotesize $B$} -- (1,1)
+            \vb{\footnotesize $A$} -- (0,0) \vb{\footnotesize $B$} -- (-1,1) -- (0,1)
+            \vb{\footnotesize $B$} -- (1,1);
+            \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Graf dengan lima simpul.
+          Empat simpul menempati sudut-sudut belah ketupat; simpul terakhir berada di tengah.
+          Sisi-sisi membentuk keliling belah ketupat dan menghubungkan simpul tengah ke dua sudut di sebelah kiri dan kanan.
+          Simpul di kiri dan kanan berlabel A, sedangkan ketiga simpul pada kolom tengah masing-masing berlabel B.
+        </description>
+      </image>
+    </sidebyside>
+
+    <p>
+      Dua dari tiga graf lainnya juga bipartit.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Untuk nilai <m>n \ge 3</m> manakah graf <m>C_n</m> bipartit?
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      <m>C_4</m> bipartit, sedangkan <m>C_5</m> tidak. Bagaimana dengan semua nilai <m>n</m> lainnya?
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Untuk setiap kasus berikut, berikan dua graf tak berlabel yang <em>berbeda</em> dengan sifat-sifat yang diberikan, atau jelaskan mengapa hal tersebut mustahil.
+      <ol>
+        <li>
+          <p>
+            Dua pohon berbeda dengan jumlah simpul dan jumlah sisi yang sama.
+            Pohon adalah graf terhubung yang tidak memiliki siklus.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Dua graf berbeda dengan 8 simpul yang semuanya berderajat 2.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Dua graf berbeda dengan 5 simpul yang semuanya berderajat 4.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Dua graf berbeda dengan 5 simpul yang semuanya berderajat 3.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            Sebagai contoh:
+          </p>
+
+          <sidebyside widths="20% 20%" margins="auto" valign="bottom">
+            <image>
+              <latex-image>
+                  \begin{tikzpicture}
+                  \draw (0,0) \v -- (-1,1) \v (0,0) -- (0,1) \v (0,0) -- (1,1) \v;
+                  \end{tikzpicture}
+              </latex-image>
+
+              <description>
+                Graf yang terdiri atas satu simpul dengan tiga sisi yang menghubungkannya ke tiga simpul yang berjajar di atasnya.
+              </description>
+            </image>
+
+            <image>
+              <latex-image>
+                  \begin{tikzpicture}
+                  \draw (0,0) \v -- (-1,1) \v (0,0) -- (.5,.5) \v -- (1,1) \v;
+                  \end{tikzpicture}
+              </latex-image>
+
+              <description>
+                Graf yang terdiri atas empat simpul yang tersusun membentuk huruf V.
+                Titik kiri huruf V terhubung ke sudut bawah huruf V.
+                Simpul tersebut terhubung ke simpul yang berada di pertengahan sisi kanan huruf V, yang kemudian terhubung ke simpul pada titik kanan huruf V.
+              </description>
+            </image>
+          </sidebyside>
+        </li>
+
+        <li>
+          <p>
+            Hal ini tidak mungkin jika graf-graf tersebut disyaratkan terhubung.
+            Jika tidak disyaratkan, kita dapat mengambil <m> C_8</m> sebagai salah satu graf dan dua salinan <m>C_4</m> sebagai graf lainnya.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Tidak mungkin.
+            Jika suatu graf memiliki 5 simpul yang semuanya berderajat 4, setiap simpul harus bertetangga dengan setiap simpul lainnya.
+            Graf tersebut adalah <m>K_5</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Hal ini tidak mungkin.
+            Bahkan, tidak ada satu pun graf dengan sifat ini (graf semacam itu akan memiliki <m>5\cdot 3/2 = 7.5</m> sisi).
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Tentukan apakah pernyataan-pernyataan tentang subgraf di bawah ini benar atau salah.
+      Untuk pernyataan yang benar, jelaskan alasannya secara singkat (1 atau 2 kalimat).
+      Untuk setiap pernyataan yang salah, berikan contoh penyangkal.
+      <ol>
+        <li>
+          <p>
+            Setiap subgraf dari graf lengkap juga lengkap.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Setiap subgraf <em>terinduksi</em> dari graf lengkap juga lengkap.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Setiap subgraf dari graf bipartit juga bipartit.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Setiap subgraf dari pohon juga merupakan pohon.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <solution>
+    <p>
+      <ol cols="4">
+        <li>
+          <p>
+            Salah.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Benar.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Benar.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Salah.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+<exercise>
+  <idx><h>graf</h><h>tetangga</h> </idx>
+  <idx><h>tetangga simpul</h> </idx>
+  <statement>
+    <p>
+      Kita sering mendefinisikan konsep-konsep teori graf menggunakan teori himpunan.
+      Sebagai contoh, untuk graf <m>G = (V, E)</m> dan simpul <m>v \in V</m>, kita mendefinisikan
+      <me>
+        N(v) = \{u \in V \st \{v,u\} \in E\}
+      </me>.
+      Kita mendefinisikan <m>N[v] = N(v) \cup \{v\}</m>.
+      Tujuan soal ini adalah memahami makna semua definisi tersebut.
+      <ol>
+        <li>
+          <p>
+            Misalkan <m>G</m> adalah graf dengan himpunan simpul <m>V</m> dan himpunan sisi <m>E</m> yang diberikan oleh
+            <me>
+              V = \{a,b,c,d,e,f\},~~E = \{\{a,b\}, \{a,e\},\{b, c\}, \{b,e\}, \{c,d\}, \{c, f\}, \{d, f\}, \{e,f\}\}
+            </me>.
+            Tentukan <m>N(a)</m>, <m>N[a]</m>, <m>N(c)</m>, dan <m>N[c]</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Berapakah nilai terbesar dan terkecil yang mungkin bagi <m> |N(v)|</m> dan <m>|N[v]|</m> (ukuran himpunan-himpunan tersebut) untuk graf pada bagian (a)? Jelaskan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Berikan contoh graf <m>G = (V, E)</m> (kemungkinan berbeda dari graf di atas) yang memenuhi <m>N[v] = V</m> untuk suatu simpul <m>v \in V</m>.
+            Adakah graf yang memenuhi <m>N[v] = V</m> untuk <em>setiap</em> <m>v \in V</m>? Jelaskan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Berikan contoh graf <m>G = (V,E)</m> yang memenuhi <m>N(v) = \emptyset</m> untuk suatu <m>v \in V</m>.
+            Adakah contoh graf semacam itu yang juga memenuhi <m>N[u] = V</m> untuk suatu simpul lain <m>u \in V</m>? Jelaskan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jelaskan dengan kata-kata makna umum <m>N(v)</m> dan <m>N[v]</m>.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Anda seharusnya dapat menyimpulkan semuanya langsung dari definisi.
+      Namun, mungkin akan membantu jika diketahui bahwa <m>N</m> melambangkan <term>lingkungan</term>.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Graf merupakan salah satu cara untuk merepresentasikan relasi di antara elemen-elemen suatu himpunan: sisi di antara simpul <m>x</m> dan <m>y</m> menunjukkan bahwa <m>x</m> berelasi dengan <m>y</m> (yang dapat ditulis sebagai <m>x \sim y</m>).
+      Namun, tidak semua jenis relasi dapat direpresentasikan oleh graf.
+      Untuk setiap relasi yang dijelaskan di bawah ini, gambarkan grafnya atau jelaskan mengapa relasi tersebut tidak dapat direpresentasikan oleh graf.
+      <ol>
+        <li>
+          <p>
+            Himpunan <m>V = \{1,2, \ldots, 9\}</m> dan relasi <m>x \sim y</m> ketika <m>x-y</m> merupakan kelipatan 3 yang tidak nol.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Himpunan <m>V = \{1,2, \ldots, 9\}</m> dan relasi <m>x \sim y</m> ketika <m>y</m> merupakan kelipatan <m>x</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Himpunan <m>V = \{1,2,\ldots, 9\}</m> dan relasi <m>x \sim y</m> ketika <m>0 \lt |x-y| \lt 3</m>.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Pastikan bahwa sisi-sisinya tidak <q>berarah.</q> Dalam graf, jika <m>a</m> bertetangga dengan <m>b</m>, maka <m>b</m> bertetangga dengan <m>a</m>.
+      Dalam bahasa relasi, kita mengatakan bahwa relasi sisi bersifat <term>simetris</term>.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Perhatikan graf-graf dengan <m>n</m> simpul.
+      Ingatlah bahwa graf tidak harus <em>terhubung</em>.
+      <ol>
+        <li>
+          <p>
+            Berapa banyak sisi yang harus dimiliki graf untuk menjamin bahwa sedikitnya satu simpul berderajat dua atau lebih? Buktikan jawaban Anda.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Berapa banyak sisi yang harus dimiliki graf untuk menjamin bahwa semua simpul berderajat dua atau lebih? Buktikan jawaban Anda.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Anda mungkin perlu menjawab pertanyaan-pertanyaan tersebut untuk beberapa nilai khusus <m>n</m> agar memahami polanya, tetapi jawaban akhir harus dinyatakan dalam <m>n</m>.
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Buktikan bahwa setiap graf dengan sedikitnya dua simpul pasti memiliki dua simpul dengan derajat yang sama.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Cobalah contoh kecil terlebih dahulu: setiap graf dengan 8 simpul pasti memiliki dua simpul dengan derajat yang sama.
+      Jika tidak demikian, seperti apakah barisan derajatnya?
+    </p>
+  </hint>
+</exercise>
+
+<exercise xml:id="exr-degree1handshake">
+  <statement>
+    <p>
+      Misalkan <m>G</m> adalah graf terhubung dengan <m>n &gt; 1</m> simpul dan <m>n-1</m> sisi.
+      Buktikan bahwa <m> G</m> memiliki simpul berderajat 1.
+    </p>
+  </statement>
+
+  <hint>
+    <p>
+      Gunakan <xref ref="lem-handshake">lema jabat tangan</xref>.
+      Apa yang akan terjadi jika semua simpul berderajat 2?
+    </p>
+  </hint>
+</exercise>
+
+<exercise>
+  <p>
+    Manakah (jika ada) di antara graf-graf di bawah ini yang sama?
+  </p>
+
+  <sidebyside width="18%" margins="auto" valign="bottom">
+    <image label="img-graph-k-2-3">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (0,0);
+          \coordinate (C) at (1,0);
+          \coordinate (D) at (-.5,1);
+          \coordinate (E) at (.5,1);
+          \draw (A) -- (D) -- (B) -- (E) -- (C) -- (D) (A) -- (E);
+          \foreach \x in {(A), (B), (C), (D), (E)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan lima simpul yang tersusun dalam dua baris: dua simpul di atas dan tiga simpul di bawah.
+        Sisi-sisi menghubungkan setiap simpul pada baris atas ke setiap simpul pada baris bawah.
+      </description>
+    </image>
+
+    <image label="img-graph-c5">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (90+360/5:1);
+          \coordinate (B) at (90+2*360/5:1);
+          \coordinate (C) at (90+3*360/5:1);
+          \coordinate (D) at (90+4*360/5:1);
+          \coordinate (E) at (90:1);
+          \draw (A) -- (B) -- (C) -- (D) -- (E) -- (A);
+          \foreach \x in {(A), (B), (C), (D), (E)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan lima simpul yang tersusun membentuk segilima.
+        Setiap simpul dihubungkan oleh sisi ke dua simpul tetangganya di sepanjang segilima.
+      </description>
+    </image>
+
+    <image label="img-graph-k-2-3-alt">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (0,1);
+          \coordinate (C) at (0,0);
+          \coordinate (D) at (0,-1);
+          \coordinate (E) at (1,0);
+          \draw (A) -- (B) -- (E) -- (C) -- (A) -- (D) -- (E);
+          \foreach \x in {(A), (B), (C), (D), (E)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan lima simpul yang tersusun membentuk belah ketupat dengan satu simpul di tengah.
+        Simpul atas terhubung ke dua simpul terluar di bawahnya, yang masing-masing terhubung ke simpul bawah.
+        Simpul tengah terhubung ke dua simpul di sebelah kiri dan kanannya.
+      </description>
+    </image>
+
+    <image label="img-graph-c5-star">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (90+360/5:1);
+          \coordinate (B) at (90+2*360/5:1);
+          \coordinate (C) at (90+3*360/5:1);
+          \coordinate (D) at (90+4*360/5:1);
+          \coordinate (E) at (90:1);
+          \draw (A) -- (C) -- (E) -- (B) -- (D) -- (A);
+          \foreach \x in {(A), (B), (C), (D), (E)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan lima simpul yang tersusun membentuk segilima, dengan sisi-sisi yang menghubungkan setiap simpul ke dua simpul yang paling jauh darinya (membentuk bintang bersudut lima).
+      </description>
+    </image>
+
+    <image label="img-graph-s4">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (0,1);
+          \coordinate (C) at (0,0);
+          \coordinate (D) at (0,-1);
+          \coordinate (E) at (1,0);
+          \draw (A) -- (C) -- (B) (D) -- (C) -- (E);
+          \foreach \x in {(A), (B), (C), (D), (E)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Lima simpul tersusun membentuk belah ketupat dengan satu simpul di tengah.
+        Simpul tengah dihubungkan oleh sisi ke setiap simpul lainnya.
+      </description>
+    </image>
+  </sidebyside>
+
+  <p>
+    Graf-graf di atas tidak berlabel.
+    Biasanya kita memandang graf sebagai objek yang memiliki himpunan simpul tertentu.
+    Manakah (jika ada) di antara graf-graf di bawah ini yang sama?
+  </p>
+
+  <sidebyside width="18%" margins="auto" valign="bottom">
+    <image label="img-graph-labeled1">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (-1, 1);
+          \coordinate (C) at (0,0);
+          \coordinate (D) at (0,1);
+          \coordinate (E) at (1,0);
+          \coordinate (F) at (1,1);
+          \draw (A) node[below] {\(a\)} -- (B) node[above] {\(b\)} -- (C) node[below] {\(c\)} -- (D)
+          node[above] {\(d\)} -- (E) node[below] {\(e\)} -- (F) node[above] {\(f\)} -- (C) (A) --
+          (D);
+          \foreach \x in {(A), (B), (C), (D), (E), (F)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan enam simpul yang tersusun dalam dua baris, masing-masing berisi tiga simpul.
+        Simpul-simpul pada baris atas berlabel b, d, f dari kiri ke kanan.
+        Simpul-simpul pada baris bawah berlabel a, c, e dari kiri ke kanan.
+        Tiga sisi menghubungkan setiap simpul pada baris atas ke simpul di bawahnya.
+        Empat sisi lainnya menyilang dari suatu simpul atas ke simpul bawah yang tepat berada di sebelah kiri atau kanannya (membentuk dua huruf X).
+      </description>
+    </image>
+
+    <image label="img-graph-labeled2">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (-1, 1);
+          \coordinate (C) at (0,1);
+          \coordinate (D) at (0,0);
+          \coordinate (E) at (1,0);
+          \coordinate (F) at (1,1);
+          \draw (A) node[below] {\(a\)} -- (B) node[above] {\(b\)} -- (C) node[above] {\(c\)} -- (D)
+          node[below] {\(d\)} -- (E) node[below] {\(e\)} -- (F) node[above] {\(f\)} -- (C) (A) --
+          (D);
+          \foreach \x in {(A), (B), (C), (D), (E), (F)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan enam simpul yang tersusun dalam dua baris, masing-masing berisi tiga simpul.
+        Simpul-simpul pada baris atas berlabel b, c, f dari kiri ke kanan.
+        Simpul-simpul pada baris bawah berlabel a, d, e dari kiri ke kanan.
+        Tiga sisi menghubungkan setiap simpul pada baris atas ke simpul di bawahnya.
+        Empat sisi lainnya menghubungkan simpul-simpul di sepanjang baris atas dan baris bawah.
+        Secara keseluruhan, bentuknya tampak seperti dua persegi yang berdampingan.
+      </description>
+    </image>
+
+    <image label="img-graph-labeled3">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (-1, 1);
+          \coordinate (C) at (0,0);
+          \coordinate (D) at (0,1);
+          \coordinate (E) at (1,0);
+          \coordinate (F) at (1,1);
+          \draw (A) node[below] {\(a\)} -- (B) node[above] {\(c\)} -- (C) node[below] {\(e\)} -- (D)
+          node[above] {\(b\)} -- (E) node[below] {\(d\)} -- (F) node[above] {\(f\)} -- (C) (A) --
+          (D);
+          \foreach \x in {(A), (B), (C), (D), (E), (F)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan enam simpul yang tersusun dalam dua baris, masing-masing berisi tiga simpul.
+        Simpul-simpul pada baris atas berlabel c, b, f dari kiri ke kanan.
+        Simpul-simpul pada baris bawah berlabel a, e, d dari kiri ke kanan.
+        Tiga sisi menghubungkan setiap simpul pada baris atas ke simpul di bawahnya.
+        Empat sisi lainnya menyilang dari suatu simpul atas ke simpul bawah yang tepat berada di sebelah kiri atau kanannya (membentuk dua huruf X).
+      </description>
+    </image>
+
+    <image label="img-graph-labeled4">
+      <latex-image>
+          \begin{tikzpicture}
+          \coordinate (A) at (-1,0);
+          \coordinate (B) at (-1, 1);
+          \coordinate (C) at (0,1);
+          \coordinate (D) at (0,0);
+          \coordinate (E) at (1,0);
+          \coordinate (F) at (1,1);
+          \draw (A) node[below] {\(v_6\)} -- (B) node[above] {\(v_1\)} -- (C) node[above] {\(v_2\)}
+          -- (D) node[below] {\(v_5\)} -- (E) node[below] {\(v_4\)} -- (F) node[above] {\(v_3\)} --
+          (C) (A) -- (D);
+          \foreach \x in {(A), (B), (C), (D), (E), (F)}{
+          \fill \x \v;
+          }
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Graf dengan enam simpul yang tersusun dalam dua baris, masing-masing berisi tiga simpul.
+        Simpul-simpul pada baris atas berlabel v1, v2, v3 dari kiri ke kanan.
+        Simpul-simpul pada baris bawah berlabel v6, v5, v4 dari kiri ke kanan.
+        Tiga sisi menghubungkan setiap simpul pada baris atas ke simpul di bawahnya.
+        Empat sisi lainnya menghubungkan simpul-simpul di sepanjang baris atas dan baris bawah.
+        Secara keseluruhan, bentuknya tampak seperti dua persegi yang berdampingan.
+      </description>
+    </image>
+  </sidebyside>
+
+  <p>
+    Sebenarnya, semua graf di atas hanyalah <em>gambar</em> graf.
+    Graf sesungguhnya merupakan objek matematika abstrak yang terdiri atas dua himpunan <m>V</m> dan <m>E</m>, dengan <m>E</m> sebagai himpunan yang elemen-elemennya merupakan himpunan bagian beranggota 2 dari <m>V</m>.
+    Apakah graf-graf di bawah ini sama atau berbeda? <dl width="narrow">
+    <li>
+      <title>Graf 1:</title>
+
+      <p>
+        <m>V = \{a, b, c, d, e\}</m>,
+      </p>
+
+      <p>
+        <m>E = \{\{a,b\}, \{a, c\}, \{a,d\}, \{a,e\}, \{b,c\}, \{d,e\}\}</m> .
+      </p>
+    </li>
+
+    <li>
+      <title>Graf 2:</title>
+
+      <p>
+        <m>V = \{v_1, v_2, v_3, v_4, v_5\}</m>,
+      </p>
+
+      <p>
+        <m>E = \{\{v_1, v_3\}, \{v_1, v_5\}, \{v_2, v_4\}, \{v_2, v_5\}, \{v_3, v_5\}, \{v_4, v_5\}\}</m>.
+      </p>
+    </li>
+    </dl>
+  </p>
+</exercise>
+</exercises>

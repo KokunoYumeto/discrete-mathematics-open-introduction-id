@@ -1,0 +1,77 @@
+
+      #######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:02-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting',' multiplicative principle')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized; Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context('Numeric');
+
+do {$a = random(2,6);} until ($a !=5) and ($a !=3); #make sure problem is different from textbook problem
+do {$b = random(2,6);} until ($b != $a);
+do {$c = random(14,20);} until ($c !=17);
+$ans = Compute(" $a*$b*$c");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Lemari pakaian Anda berisi [$a] kemeja, [$b] celana panjang, dan [$c] dasi kupu-kupu. Ada berapa setelan pakaian berbeda yang dapat Anda buat?
+
+Anda dapat membuat [_____]{$ans} setelan pakaian.
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Terdapat [` [$a] \cdot [$b] \cdot [$c] = [$ans] `] setelan pakaian. Gunakan prinsip perkalian.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

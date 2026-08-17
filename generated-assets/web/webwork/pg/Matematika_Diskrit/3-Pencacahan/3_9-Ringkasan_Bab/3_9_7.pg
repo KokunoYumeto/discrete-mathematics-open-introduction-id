@@ -1,0 +1,96 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(7)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(8,15);} until ($n !=8);
+do {$j = random(4,12);} until ($j < $n-1);
+$A = Set(1..$n);
+$ans1 = Compute("2^$n");
+$ans2 = Compute("C($n,$j)");
+
+
+#part d of problem removed
+#a.   Explain why your answers to parts (b) and (c) are the same. Why are these questions equivalent?   
+#There is a bijection between subsets and bit strings: a 1 means that element in is the subset, a 0 means that element is not in the subset. To get a subset of an 8 element set we have a 8-bit string. To make sure the subset contains exactly 5 elements, there must be 5 1's, so the weight must be 5.   
+####################
+# Body
+####################
+BEGIN_PGML
+Ingatlah bahwa string bit sepanjang [`[$n]`] adalah string digit biner yang panjangnya [$n].
+a.  Berapa banyak string bit sepanjang [`[$n]`] seluruhnya?
+
+    [_____]{$ans1}
+
+
+b.  Berapa banyak string bit sepanjang [`[$n]`] yang berbobot [$j]?
+
+    [_____]{$ans2}
+
+
+c.  Berapa banyak himpunan bagian dari [$A] yang memuat tepat [$j] anggota?
+
+    [_____]{$ans2}
+
+
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`2^[$n]`] string.
+
+
+b.  [`{[$n] \choose [$j]}`] string.
+
+
+c.  [`{[$n] \choose [$j]}`] himpunan bagian.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

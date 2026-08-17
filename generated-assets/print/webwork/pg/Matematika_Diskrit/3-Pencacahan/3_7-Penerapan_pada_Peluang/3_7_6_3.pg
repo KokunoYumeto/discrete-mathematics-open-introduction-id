@@ -1,0 +1,129 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.6.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$a = random(8,19);
+$b = random(3,$a-1);
+do {
+  $c = random(3,$a-1);
+} until ($c != $b);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan Anda melempar sebuah koin yang adil sebanyak [$a] kali.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak anggota ruang sampelnya?
+
+[_]{Compute(2**$a)}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak anggota kejadian memperoleh tepat [$b] sisi kepala?
+
+[_]{Compute(C($a,$b))}{20}
+
+Berapa banyak anggota kejadian memperoleh tepat [$c] sisi kepala?
+
+[_]{Compute(C($a,$c))}{20}
+
+Berapa banyak anggota kejadian memperoleh tepat [$b] sisi kepala ATAU tepat [$c] sisi kepala?
+
+[_]{Compute(C($a,$b)+C($a,$c))}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa jumlah peluang memperoleh tepat [$b] sisi kepala dan peluang memperoleh tepat [$c] sisi kepala?
+
+[_]{'C($a,$b)/2**$a'}{15} \+ [_]{'C($a,$c)/2**$a'}{15} = [_]{Compute(C($a,$b)/2**$a + C($a,$c)/2**$a)}{15}
+
+Berapa peluang memperoleh tepat [$b] sisi kepala ATAU tepat [$c] sisi kepala? Hitunglah dengan membagi banyaknya anggota kejadian dengan banyaknya anggota ruang sampel.
+
+[_]{Compute(C($a,$b)+C($a,$c))}{15} [`\div`] [_]{Compute(2**$a)}{15} [` = `] [_]{Compute((C($a,$b)+C($a,$c))/2**$a)}{15}.
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

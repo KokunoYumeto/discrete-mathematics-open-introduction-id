@@ -1,0 +1,79 @@
+#DESCRIPTION
+##  Discrete Mathematics: Graph Theory
+##ENDDESCRIPTION
+
+
+## DBsubject(Graph theory)
+## DBchapter(Terminology)
+## Date(11/12/2016)
+## Institution(NUI Galway)
+## Author(Niall Madden)
+## Language(id-ID)
+## Level(3)
+## MO(1)
+## KEYWORDS('graph theory')
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "PGcourse.pl"
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 1;
+TEXT(beginproblem());
+
+Context("Numeric");
+
+## Part 1 (given k and v, find e)
+$v1 = random(5,10);
+$k1 = random(3,$v1-1);
+if (  1 == ($v1)*($k1)%2 )
+{
+  $k1=$k1-1;
+}
+$e1 = ($k1*$v1)/2;
+
+
+## Part 2 (given e and v, find k)
+$v2 = random(4,9);
+$k2 = random(3,$v2-1);
+if (  1 == ($v2)*($k2)%2 )
+{
+  $k2=$k2-1;
+}
+$e2 = ($k2*$v2)/2;
+
+## Part 3 (given e and k, find v)
+$v3 = random(4,12);
+$k3 = random(3,$v3-1);
+if (  1 == ($v3)*($k3)%2 )
+{
+  $k3=$k3-1;
+}
+$e3 = ($k3*$v3)/2;
+#####################################################################
+
+Context()->texStrings;
+
+BEGIN_PGML
+Graf [`G_1`] memiliki [$v1] simpul yang semuanya berderajat [$k1]. Berapa banyak sisi yang dimiliki [`G_1`]?
+Jawaban:  [____________]{Compute("$e1")}
+
+
+Graf [`G_2`] memiliki [$v2] simpul yang semuanya berderajat [`k`]. Selain itu, [`G_2`] memiliki [$e2] sisi. Berapakah [`k`]?
+Jawaban:  [____________]{Compute("$k2")}
+
+
+
+Graf [`G_3`] memiliki [`v`] simpul yang semuanya berderajat [$k3]. Selain itu, [`G_3`] memiliki [$e3] sisi. Berapakah [`v`]?
+Jawaban:  [____________]{Compute("$v3")}
+
+END_PGML
+
+ENDDOCUMENT();        # This should be the last executable line in the problem.

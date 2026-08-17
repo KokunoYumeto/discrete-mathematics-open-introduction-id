@@ -1,0 +1,147 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.8.1.2)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Mari kita kembali mempertimbangkan 10 kue kering yang ingin kita bagikan kepada Albie, Bertie, dan Charlie. Kali ini, kita akan memberlakukan beberapa batas atas.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie _memang_ menerima lebih dari 3 kue kering (jadi sedikitnya 4)?
+
+[_]{Compute(C(8,2))}{5}
+
+[@KeyboardInstructions('(Anda dapat menggunakan C(n,k) untuk [`\binom{n}{k}`])')@]**
+
+Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie _tidak_ menerima lebih dari 3 kue kering?
+
+[_]{Compute(C(12,2) - C(8,2))}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering jika Bertie _memang_ menerima lebih dari 3 kue kering?
+
+[_]{Compute(C(8,2))}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering jika Albie dan Bertie sama-sama _menerima_ lebih dari 3 kue kering?
+
+[_]{Compute(C(4,2))}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan menggunakan prinsip inklusi–eksklusi untuk dua himpunan, dengan berapa banyak cara kita dapat membagikan kue kering jika _sedikitnya salah satu_ dari Albie atau Bertie menerima lebih dari 3 kue kering? Jadi, Albie menerima lebih dari 3 kue kering, Bertie menerima lebih dari 3 kue kering, atau keduanya menerima lebih dari 3 kue kering.
+
+[_]{Compute(C(8,2) + C(8,2) - C(4,2))}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering jika _baik Albie maupun Bertie tidak_ menerima lebih dari 3 kue kering?
+
+[_]{Compute(C(12,2) - (C(8,2) + C(8,2) - C(4,2)))}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,95 @@
+## DBsubject(Algebra)
+## DBchapter(Finite sequences and series)
+## DBsection(Arithmetic)
+## Level(4)
+## KEYWORDS('discrete', 'sequences', 'arithmetics', 'summation', 'sum')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(2.2)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context()->variables->are(n => "Real");
+do {$start = random(2,10); } until ($start != 8); #choose a zeroth term
+$rate = random(4,12); #choose the rate of change
+
+$a1 = $start + $rate;
+$a2 = $start + 2*$rate;
+$a3 = $start + 3*$rate;
+$end = $start+$rate*99;
+$sum = $end + $start;
+$double = 100*$sum;
+
+
+$ans1 = $a3 + $rate;
+$ans2 = Formula("$start+$rate n");
+$ans3 = $double/2;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan barisan [`(a_n)_{n \ge 0}`] yang diawali [`[$start], [$a1], [$a2], [$a3], \ldots\text{.}`]
+
+a.  Berapakah suku berikutnya dari barisan tersebut?
+
+    [_____]{$ans1}
+
+
+b.  Tentukan rumus bagi suku ke-[`n`] dari barisan tersebut.
+
+    [`a_n = `] [__________]{$ans2}
+
+
+c.  Hitung jumlah 100 suku pertama barisan tersebut: [`\sum_{k=0}^{99}a_k\text{.}`]
+
+    [_____]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`[$ans1]\text{,}`] yaitu [`[$a3]+[$rate]\text{.}`]
+
+
+b.  Barisan tersebut adalah barisan aritmetika dengan [`a_0 = [$start]`] dan beda tetap [$rate], sehingga [`a_n = [$start] + [$rate]n\text{.}`]
+c.  [`[$ans3]\text{.}`] Kita ingin menghitung [`[$start] + [$a1] + [$a2] + \cdots + [$end]\text{.}`] Balik urutannya lalu jumlahkan untuk memperoleh 100 pasangan yang masing-masing berjumlah [$sum], sehingga totalnya [$double]. Nilai ini dua kali jumlah yang dicari.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

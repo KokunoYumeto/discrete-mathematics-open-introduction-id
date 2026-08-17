@@ -1,0 +1,86 @@
+
+      
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(3)
+## KEYWORDS('proposition','statement','converse','implication')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(11)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "original" => "Implikasi semula", 
+    "converse" => "Konvers",
+    "neither" => "Bukan keduanya",] );
+# @things = ('a cow', 'magic beans');
+# $i = random(0,1);
+# $thing1 = $things[$i];
+# $thing2 = $things[$i-1];
+
+$tf -> qa(
+    "Anda memenangi lotre, atau Anda tidak kaya.", "converse",
+    "Anda tidak memenangi lotre, atau Anda kaya.", "original",
+    "Anda akan memenangi lotre dan menjadi kaya.", "neither",
+    "Anda akan menjadi kaya jika memenangi lotre.", "original",
+    "Anda akan memenangi lotre jika Anda kaya.", "converse",
+    "Memenangi lotre merupakan syarat perlu untuk menjadi kaya.", "converse", 
+    "Memenangi lotre merupakan syarat cukup untuk menjadi kaya.", "original",
+    "Anda akan menjadi kaya hanya jika memenangi lotre.", "converse",
+    "Jika Anda tidak memenangi lotre, Anda tidak akan menjadi kaya.", "converse",
+    "Jika Anda kaya, Anda pasti telah memenangi lotre.", "converse",
+    "Jika Anda tidak kaya, maka Anda tidak memenangi lotre.", "original",
+    "Anda akan memenangi lotre jika dan hanya jika Anda kaya.", "neither",
+);
+
+$tf -> choose(5);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Manakah di antara pernyataan berikut yang ekuivalen dengan implikasi
+"$BITALIC jika Anda memenangi lotre, maka Anda akan menjadi kaya, $EITALIC"
+dan manakah yang ekuivalen dengan konvers implikasi tersebut?
+
+
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

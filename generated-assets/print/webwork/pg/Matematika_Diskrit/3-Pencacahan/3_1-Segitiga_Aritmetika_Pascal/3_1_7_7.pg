@@ -1,0 +1,94 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(5)
+## KEYWORDS('counting','combinations', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(12)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(8,15);} until ($n !=11);
+do {$a = random(4,9);} until ($a < $n-1);
+$b = $n-1;
+$c = $a-1;
+
+$ans1 = Compute("C([$n],[$a])");
+$ans2 = Compute("C([$b],[$a])");
+$ans3 = Compute("C([$b],[$c])");
+
+ 
+ 
+
+####################
+# Body
+####################
+BEGIN_PGML
+Misalkan Anda memesan calzone dari _D.P.[$NBSP]*Dough_. Anda menginginkan [$a] isian berbeda, yang dipilih dari daftar [$n] isian vegetarian mereka. 
+a.  Ada berapa pilihan calzone yang dapat Anda buat?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa pilihan calzone yang dapat Anda buat jika Anda tidak mau menggunakan paprika hijau sebagai salah satu isiannya?
+
+    [_____]{$ans2}
+
+
+c.  Ada berapa pilihan calzone yang dapat Anda buat jika Anda _mewajibkan_ paprika hijau sebagai salah satu isiannya?
+
+    [_____]{$ans3}
+
+
+Bagaimana hubungan ketiga pertanyaan di atas? Dapatkah Anda melihat mengapa hubungan tersebut masuk akal?
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$n] \choose [$a]} = [$ans1]`] pilihan, karena Anda harus memilih himpunan bagian [$a]-elemen dari himpunan [$n] isian.
+b.  [`{[$b] \choose [$a]} = [$ans2]`] pilihan, karena Anda harus memilih [$a] dari [$b] isian selain paprika hijau.
+c.  [`{[$b] \choose [$c]} = [$ans3]`] pilihan, karena Anda harus memilih [$c] dari [$b] isian selain paprika hijau yang tersisa untuk digunakan bersama paprika hijau.
+
+Perhatikan bahwa [`[$ans1]  = [$ans2] + [$ans3]`] pilihan. Hal ini masuk akal karena setiap calzone dengan [$a] isian memuat paprika hijau atau tidak memuat paprika hijau.  
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

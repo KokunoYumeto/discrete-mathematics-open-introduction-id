@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<backmatter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="backmatter">
+  <title>Bagian Akhir</title>
+
+  <!-- <xi:include href="peer-instruction.ptx" /> -->
+
+  <solutions divisional="hint">
+    <title>Petunjuk Terpilih</title>
+  </solutions>
+
+  <solutions divisional="solution">
+    <title>Penyelesaian Terpilih</title>
+  </solutions>
+
+  <appendix>
+    <title>Daftar Simbol</title>
+    <notation-list />
+  </appendix>
+
+  <index>
+    <title>Indeks</title>
+    <index-list />
+  </index>
+
+  <colophon>
+    <p> Buku ini disusun dengan <pretext />. </p>
+  </colophon>
+</backmatter>

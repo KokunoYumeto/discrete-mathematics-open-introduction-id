@@ -1,0 +1,147 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.6.1.2)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$ans1 = Compute("C(10,3)");
+$ans2 = Compute("C(7,3)");
+$ans3 = Compute("C(10,3)*C(7,3)*C(4,2)*C(2,1)*C(1,1)");
+$ans4 = Compute("C(10,1)*C(9,3)*C(6,2)*C(4,1)*C(3,3)");
+$ans5 = Compute("10!/(3!3!2!)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Perhatikan pertanyaan pencacahan "Ada berapa cara untuk menyusun ulang huruf-huruf dalam kata _STATISTICS_?" Perhatikan bahwa ini bukan sekadar permutasi karena terdapat huruf yang berulang.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memilih tiga dari sepuluh posisi dalam anagram agar ditempati oleh huruf _S_?
+
+[_]{$ans1}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa cara untuk memilih tiga dari tujuh posisi yang tersisa dalam anagram agar ditempati oleh huruf _T_?
+
+[_]{$ans2}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Lanjutkan pendekatan ini hingga Anda menemukan suatu ekspresi bagi banyaknya cara menyusun ulang huruf-huruf dalam _STATISTICS_ sebagai hasil kali koefisien-koefisien binomial. Tuliskan hasil kali tersebut.
+
+[_]{$ans3}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Sekarang jawab kembali pertanyaan pencacahan tersebut, kali ini dengan terlebih dahulu menanyakan banyaknya cara memilih posisi bagi huruf _A_. Lanjutkan dengan cara apa pun yang Anda sukai hingga Anda menemukan ekspresi lain bagi banyaknya cara menyusun ulang huruf-huruf dalam _STATISTICS_ sebagai hasil kali koefisien-koefisien binomial. Tuliskan hasil kali tersebut.
+
+[_]{$ans4}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Cobalah pendekatan lain lagi. Apa yang salah dengan mengatakan bahwa jawabannya adalah [`10!\text{?}`] Nilai ini terlalu besar, tetapi kita dapat memperbaikinya dengan membagi untuk memperhitungkan hasil-hasil yang ekuivalen. Dengan apa Anda harus membaginya?
+
+Tuliskan jawaban Anda sebagai hasil bagi faktorial. Apakah Anda memperoleh jawaban yang sama seperti sebelumnya?
+
+[_]{$ans5}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

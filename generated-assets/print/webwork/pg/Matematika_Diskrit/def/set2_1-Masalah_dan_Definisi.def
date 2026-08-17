@@ -1,0 +1,31 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/2_1-Masalah_dan_Definisi.pg
+screenHeaderFile  = Matematika_Diskrit/header/2_1-Masalah_dan_Definisi.pg
+description       = Masalah dan Definisi
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_1_1.pg
+problem_id = 1
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_1_2.pg
+problem_id = 2
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_1_3.pg
+problem_id = 3
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_1_4.pg
+problem_id = 4
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_1_5.pg
+problem_id = 5
+problem_end
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_1-Masalah_dan_Definisi/2_1_3_2.pg
+problem_id = 2
+problem_end

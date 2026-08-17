@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice-sec-strong-induction">
+
+<title>Soal Latihan</title>
+
+<exercise label="mc-strong-induction-step">
+  <statement>
+    <p>
+      Misalkan Anda sedang mencoba membuktikan dengan induksi kuat bahwa suatu pernyataan <m>P(n)</m> benar untuk semua <m>n \ge 0</m>. Apa yang akan Anda coba buktikan pada <em>langkah induksi</em> dalam pembuktian tersebut? (Pilih semua yang berlaku.)
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>
+          Bahwa dengan mengasumsikan <m>P(j)</m> benar untuk semua <m>j \le k</m>, untuk suatu <m>k \ge 0</m> sembarang, kita dapat membuktikan bahwa <m>P(k+1)</m> benar.
+        </p>
+      </statement>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>
+          Bahwa <m>(P(0) \wedge P(1) \wedge \cdots \wedge P(k))</m> mengimplikasikan <m>P(k+1)</m> untuk semua <m>k \ge 0</m>.
+        </p>
+      </statement>
+    </choice>
+    <choice>
+      <statement>
+        <p>
+          Bahwa dengan mengasumsikan <m>P(k+1)</m> benar untuk suatu <m>k \ge 0</m> sembarang, kita dapat membuktikan bahwa <m>P(j)</m> benar untuk semua <m>j \le k</m>.
+        </p>
+      </statement>
+    </choice>
+    <choice correct="no">
+      <statement>
+        <p>
+          Bahwa <m>P(k+1)</m> mengimplikasikan <m>P(j)</m> untuk semua <m>j \le k</m>.
+        </p>
+      </statement>
+    </choice>
+    <choice correct="no">
+      <statement>
+        <p>
+          Bahwa <m>P(k-2)</m> mengimplikasikan <m>P(k+1)</m> untuk setidaknya satu <m>k \ge 0</m>.
+        </p>
+      </statement>
+    </choice>
+  </choices>
+</exercise>
+
+<exercise label="parsons-strong-induction-chocolate">
+  <statement>
+    <p>
+      Versi yang lebih sederhana dari masalah batang cokelat adalah sebagai berikut: Misalkan Anda memiliki batang cokelat yang panjangnya <m>n</m> petak. Anda dapat membagi batang cokelat menjadi dua bagian dengan satu pematahan lurus melintang pada batang. Di mana pun setiap pematahan dilakukan, Anda akan menguraikan batang cokelat itu menjadi <m>n</m> bagian setelah melakukan <m>n-1</m> kali pematahan.
+    </p>
+    <p>
+      Susun beberapa pernyataan berikut dalam urutan yang tepat untuk membentuk pembuktian klaim ini dengan induksi kuat.
+    </p>
+  </statement>
+  <blocks>
+    <block order="5">
+      <p>
+        Misalkan <m>P(n)</m> adalah pernyataan bahwa batang cokelat yang panjangnya <m>n</m> petak dapat diuraikan menjadi <m>n</m> bagian dengan melakukan <m>n-1</m> kali pematahan.
+      </p>
+    </block>
+    <block order="3">
+      <p>
+        <m>P(1)</m> benar karena batang cokelat yang panjangnya 1 petak sudah berupa satu bagian.
+      </p>
+    </block>
+    <block order="1">
+      <p>
+        Asumsikan bahwa <m>P(j)</m> benar untuk semua <m>j \le k</m>, untuk suatu <m>k \ge 1</m> sembarang.
+      </p>
+    </block>
+    <block order="4">
+      <p>
+        Perhatikan batang cokelat yang panjangnya <m>k+1</m> petak.
+      </p>
+      </block>
+      <block order="6">
+        <p>
+          Di mana pun Anda mematahkan batang ini, hasilnya adalah dua batang yang lebih kecil, misalnya masing-masing dengan panjang <m>a</m> dan <m>b</m>.
+        </p>
+      </block>
+      <block order="8">
+        <p>
+          Karena <m>a</m> dan <m>b</m> tidak lebih besar daripada <m>k</m>, berdasarkan hipotesis induksi kedua batang yang lebih kecil ini dapat diuraikan menjadi petak-petak tunggal dengan masing-masing <m>a-1</m> dan <m>b-1</m> kali pematahan.
+        </p>
+      </block>
+      <block order="7">
+        <p>
+          Jadi, jumlah seluruh pematahan adalah <m>a-1 + b-1 + 1 = a+b -1</m>, yaitu <m>k+1-1 = k</m>.
+        </p>
+      </block>
+      <block order="2">
+        <p>
+          Oleh karena itu, berdasarkan prinsip induksi kuat, <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+        </p>
+      </block>
+  </blocks>
+</exercise>
+
+</exercises>

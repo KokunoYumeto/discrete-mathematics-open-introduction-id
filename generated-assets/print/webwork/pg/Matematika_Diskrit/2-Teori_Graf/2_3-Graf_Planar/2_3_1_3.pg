@@ -1,0 +1,81 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->are(v => "Real", e => "Real", f => "Real");
+$expr = Formula("v-e+f")->cmp(
+  checker=>sub {
+    my ($correct, $student, $self) = @_;
+    return ($student == $correct || $student == -1*$correct);
+  }
+);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Apakah Anda melihat suatu pola? Apa yang terjadi pada bilangan-bilangan tersebut jika Anda menambahkan sisi di antara dua simpul yang tidak bertetangga? Apa yang terjadi jika Anda menambahkan simpul baru dan menghubungkannya ke simpul yang sudah ada?
+
+Buatlah konjektur berupa ekspresi yang melibatkan jumlah simpul [`v\text{,}`] jumlah sisi [`e\text{,}`] dan jumlah muka [`f`] yang tetap konstan untuk semua graf planar terhubung. Berapakah konstanta tersebut?
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Anda mungkin mengajukan konjektur berupa ekspresi seperti [`\frac{v+e}{f}\text{.}`] Namun, ekspresi ini tidak tepat karena terdapat graf planar yang menghasilkan [`\frac{5+5}{2} = 5`] dan graf planar lain yang menghasilkan [`\frac{6+7}{3} \ne 5\text{.}`]
+
+Jenis ekspresi apa yang tetap konstan jika [`v`] dan [`e`] sama-sama bertambah 1? Dan juga tetap konstan jika [`e`] dan [`f`] sama-sama bertambah 1?
+
+END_PGML_HINT
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

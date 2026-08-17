@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  Silakan kutip edisi Bahasa Indonesia ini menggunakan metadata berikut.
+title: "Matematika Diskret: Sebuah Pengantar Terbuka — Edisi Keempat, Bahasa Indonesia"
+authors:
+  - family-names: Levin
+    given-names: Oscar
+version: 2026.08.17
+date-released: "2026-08-17"
+doi: 10.5281/zenodo.21973438
+url: "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id"
+repository-code: "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id"
+license: CC-BY-NC-SA-4.0
+abstract: >-
+  Edisi lengkap Bahasa Indonesia yang dipelihara secara independen dari
+  edisi keempat Discrete Mathematics: An Open Introduction karya Oscar Levin.
+  Edisi ini bukan terbitan resmi dan tidak menyiratkan dukungan penulis atau
+  University of Northern Colorado.
+keywords:
+  - Bahasa Indonesia
+  - id-ID
+  - discrete mathematics
+  - matematika diskret
+  - open textbook
+  - interactive textbook
+  - accessible mathematics
+  - PreTeXt
+  - WeBWorK
+  - AI translation
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21973438
+    description: DOI versi 2026.08.17
+  - type: url
+    value: "https://github.com/oscarlevin/discrete-book/tree/82336dc87d77c3f18d2cdbc8ec1e74eb3ba38799"
+    description: Sumber bahasa Inggris yang dibekukan
+preferred-citation:
+  type: book
+  title: "Matematika Diskret: Sebuah Pengantar Terbuka — Edisi Keempat, Bahasa Indonesia"
+  authors:
+    - family-names: Levin
+      given-names: Oscar
+  year: 2026
+  version: 2026.08.17
+  doi: 10.5281/zenodo.21973438
+

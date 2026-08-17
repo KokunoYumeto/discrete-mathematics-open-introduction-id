@@ -1,0 +1,74 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Inclusion/exclusion)
+## Level(4)
+## KEYWORDS('counting','permutations','functions','injective','inclusion exclusion')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.6)
+## Problem1(13)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(4,8);} until ($n !=5);
+$A = Set(1..$n);
+
+$sum = 0;
+for ($j = 1; $j <=$n; $j++)
+{
+$sum = Compute(" $sum + (-1)^($j+1)*C($n,$j)*($n-$j)! ");
+}
+$ans = Compute("$n! - $sum"); 
+
+####################
+# Body
+####################
+BEGIN_PGML
+Misalkan [`A = [$A]\text{.}`] Berapa banyak fungsi injektif [`f:A \to A`] yang memenuhi [`f(x) \ne x`] untuk setiap [`x \in A\text{?}`]
+
+[__]{$ans}{width => 15} 
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Ada [$ans] fungsi. Pertanyaan ini sebenarnya meminta banyaknya permutasi tanpa titik tetap pada [$n] anggota.
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

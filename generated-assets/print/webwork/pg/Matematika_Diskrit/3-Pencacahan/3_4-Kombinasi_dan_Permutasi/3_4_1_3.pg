@@ -1,0 +1,139 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Berapa banyak tumpukan tiga keping berbeda yang tidak mengulang warna apa pun?
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Pertama, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah dan keping hijau di tengah?
+
+[_]{3}{5}
+
+Lalu, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah dan keping kuning di tengah?
+
+[_]{3}{5}
+
+Bahkan, untuk sembarang tumpukan dengan keping biru di bawah dan suatu warna lain di tengah, terdapat [_]{3}{5} tumpukan yang mungkin.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika kita mensyaratkan keping biru berada di bawah, berapa banyak pilihan warna untuk keping tengah?
+
+[_]{4}{5}
+
+Dengan menggabungkan hasil ini dengan jawaban pertanyaan sebelumnya, berapa banyak tumpukan tiga keping tanpa warna berulang yang memiliki keping biru di bawah?
+
+[_]{12}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Tentu saja, kita tidak harus memulai dengan keping biru di bawah.	Berapa banyak pilihan warna untuk keping paling bawah?
+
+[_]{5}{5}
+
+Jadi, berapa banyak tumpukan tiga keping tanpa warna berulang yang ada?
+
+[_]{60}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak tumpukan empat keping tanpa warna berulang yang ada?
+
+[_]{120}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

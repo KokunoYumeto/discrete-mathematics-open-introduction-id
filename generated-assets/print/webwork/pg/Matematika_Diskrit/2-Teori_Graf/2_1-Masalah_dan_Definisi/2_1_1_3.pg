@@ -1,0 +1,127 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "parserCheckboxList.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$cb1234 = CheckboxList([
+
+      "\(G_1\)",
+      "\(G_2\)",
+      "\(G_3\)",
+      "\(G_4\)", 
+
+  "Tidak satu pun di atas"
+  ],
+  [0, 1, 2, 3]
+);
+$cb123 = CheckboxList(
+  [
+      "\(G_1\)",
+      "\(G_2\)",
+      "\(G_3\)",
+      "\(G_4\)",
+  "Tidak satu pun di atas"
+  ],
+  [0, 1, 2]
+);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Kita sering memperhatikan lintasan di antara simpul-simpul dalam graf. Suatu graf disebut terhubung jika terdapat lintasan di antara setiap pasangan simpul. Kadang-kadang terdapat lintasan yang berawal di suatu simpul dan akhirnya kembali ke simpul itu sendiri; lintasan demikian disebut siklus.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Graf mana saja yang terhubung?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Graf mana saja yang memuat siklus?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Graf yang terhubung dan tidak memuat siklus disebut pohon. Untuk setiap graf, berapa banyak sisi yang harus dihapus agar graf tersebut menjadi pohon? (Jika graf itu sudah merupakan pohon, jawabannya adalah 0.)
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

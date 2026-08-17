@@ -1,0 +1,90 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting', 'inclusion exclusion','sets','divisibility')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(10)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$n = random(800,1500,25);
+#choose random divisors which are relatively prime
+do {$a = random(2,9);} until ($a != 5) and ($a != 3) and ($a != 7);
+do {$b = random(2,9);} until (gcd($b, $a) ==1); 
+do {$c = random(2,9);} until (gcd($c,$a) ==1) and (gcd($b,$c) ==1);  
+#calculate the number of values of n that are multiples of each of a, b, and c
+$na = int(($n-1)/$a);
+$nb =int(($n-1)/$b);
+$nc = int(($n-1)/$c);
+$ab = $a*$b;
+#calculate the number of values of n that are multiples of ab, ac, and bc
+$nab = int(($n-1)/($a*$b));
+$nac = int(($n-1)/($a*$c));
+$nbc = int(($n-1)/($b*$c));
+$nabc = int(($n-1)/($a*$b*$c));
+$ans = Compute("$na + $nb+ $nc - ($nab + $nac + $nbc) + $nabc");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak bilangan bulat positif yang kurang dari [$n] dan merupakan kelipatan dari [$a], [$b], atau [$c]? Gunakan prinsip inklusi–eksklusi.
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Untuk menentukan banyak bilangan yang benar-benar kurang dari [$n] dan merupakan kelipatan [$a], kita dapat membagi [`[$n]-1`] dengan [$a] lalu membulatkan hasilnya ke bawah. Ada [$na] bilangan semacam itu. Demikian pula, terdapat [$nb] kelipatan [$b] dan [$nc] kelipatan [$c] yang kurang dari [$n].
+
+Kita juga perlu memperhitungkan irisannya. Bilangan yang merupakan kelipatan [$a] dan [$b] harus merupakan kelipatan [$ab]; terdapat [$nab] bilangan semacam itu. Terdapat [$nac] bilangan yang merupakan kelipatan [$a] dan [$c], serta [$nbc] bilangan yang merupakan kelipatan [$b] dan [$c]. Terakhir, terdapat [$nabc] bilangan yang merupakan kelipatan ketiganya.
+
+Dengan menggunakan prinsip inklusi–eksklusi (PIE), diperoleh
+
+>> [``
+              [$na] +[$nb]+ [$nc] - ([$nab] + [$nac] + [$nbc]) + [$nabc] = [$ans]
+                ``] <<
+
+bilangan yang kurang dari [$n] dan merupakan kelipatan [$a], [$b], atau [$c].
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

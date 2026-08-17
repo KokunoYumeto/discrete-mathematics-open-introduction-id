@@ -1,0 +1,84 @@
+
+      #DESCRIPTION
+##  Discrete Mathematics: Graph Theory
+##ENDDESCRIPTION
+
+
+## DBsubject(Graph Theory)
+## DBchapter(Trees)
+## Date(1/10/2020)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.2)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('combinatorics', 'graph theory', 'trees')
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "PGchoicemacros.pl",
+  "PGcourse.pl"
+);
+
+#####################################################################
+
+
+TEXT(beginproblem());
+
+# Create and use pop up lists 
+$tf = new_select_list();
+$tf->rf_print_q(~~&pop_up_list_print_q);
+
+# Specify choices presented to students
+$tf->ra_pop_up_list( 
+[ No_answer => "?", "T"=>"Benar", "F"=>"Salah"] );
+
+$r1 = random(5,20,1);
+$r2 = random(5,20,1);
+$r3 = random(5,20,1);
+
+# Questions and answers
+$tf -> qa ( 
+"Setiap graf bipartit merupakan pohon.", "F",
+"Setiap pohon merupakan graf bipartit.", "T",
+"Setiap pohon merupakan hutan.", "T",
+"Setiap hutan merupakan pohon.", "F",
+"Setiap hutan terhubung merupakan pohon.", "T",
+"Setiap pohon dengan $r1 simpul memiliki banyak sisi yang sama.", "T",
+"Setiap graf memuat pohon merentang sebagai subgraf.", "F",
+"Setiap graf terhubung memuat pohon merentang sebagai subgraf.", "T",
+"Terdapat pohon dengan $r2 simpul dan $r2 sisi.", "F",
+"Terdapat hutan yang memiliki lebih banyak sisi daripada simpul.", "F",
+"Terdapat graf terhubung yang memiliki tepat satu pohon merentang.", "T",
+"Jika graf terhubung dengan $r3 simpul memiliki $r3 sisi, maka graf tersebut memuat suatu siklus.", "T",
+"Jika graf terhubung memuat suatu siklus, maka banyak sisinya sekurang-kurangnya sama dengan banyak simpulnya.", "T",
+"Jika suatu graf memiliki dua simpul lebih banyak daripada sisinya, maka graf tersebut tidak terhubung.", "T",
+"Jika suatu graf memiliki tepat satu simpul lebih banyak daripada sisinya, maka graf tersebut merupakan pohon.", "F",
+);
+
+# How many questions to use
+$tf->choose(5);
+
+
+BEGIN_TEXT
+Apakah pernyataan-pernyataan berikut benar atau salah?
+$BR
+\{ $tf-> print_q \}
+END_TEXT
+
+install_problem_grader(~~&std_problem_grader);
+$showPartialCorrectAnswers = 0;
+
+ANS(str_cmp($tf->ra_correct_ans));
+
+ENDDOCUMENT();
+
+    

@@ -1,0 +1,62 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.1.5)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan setiap simpul suatu graf kita warnai sedemikian rupa sehingga simpul-simpul yang bertetangga selalu memiliki warna berbeda. Banyaknya warna paling sedikit yang diperlukan disebut bilangan kromatik graf tersebut. Tentukan bilangan kromatik untuk setiap graf.
+
+Catatan: Jika graf-graf tersebut merepresentasikan hubungan pertemanan antarorang, bilangan kromatik akan memberi tahu kita banyaknya kelompok minimum yang diperlukan apabila kita ingin membagi semua orang ke dalam kelompok-kelompok yang anggotanya belum saling berteman.
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

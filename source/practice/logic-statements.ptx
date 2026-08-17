@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_intro-statements">
+  <title>Soal Latihan</title>
+
+  <exercise label="ww-statements-classify">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_1.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-statements-classify-type">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_2.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-statements-favnum">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_4.pg" />
+    </webwork>
+  </exercise>
+
+
+  <exercise label="rs-statements-quant-translate">
+    <statement>
+      <p>
+        Misalkan <m>P(x,y)</m> adalah predikat <q>orang <m>x</m> dapat diperdaya pada waktu <m>y</m>.</q>
+      </p>
+      <p>
+        Pasangkan setiap pernyataan dengan representasi simboliknya.
+      </p>
+    </statement>
+    <matches>
+      <match order="4">
+        <premise>Beberapa orang dapat diperdaya setiap saat.</premise>
+        <response><m>\exists x \forall y P(x,y)</m></response>
+      </match>
+      <match order="3">
+        <premise>Setiap orang dapat diperdaya pada suatu waktu.</premise>
+        <response><m>\forall x \exists y P(x,y)</m></response>
+      </match>
+      <match order="1">
+        <premise>Pada setiap waktu, terdapat orang yang dapat diperdaya.</premise>
+        <response><m>\forall y \exists x P(x,y)</m></response>
+      </match>
+      <match order="2">
+        <premise>Pada suatu waktu, semua orang dapat diperdaya.</premise>
+        <response><m>\exists y \forall x P(x,y)</m></response>
+      </match>
+    </matches>
+  </exercise>
+
+  <exercise label="rs-statements-quant-neg">
+    <statement>
+      <p>
+        Teman Anda percaya bahwa Anda tidak dapat memperdaya semua orang pada waktu yang sama. Apa cara lain untuk menyatakan hal ini, dan bagaimana Anda menuliskannya dalam simbol (dengan menggunakan <m>P(x,y)</m> untuk menyatakan bahwa Anda dapat memperdaya <m>x</m> pada waktu <m>y</m>)?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Terdapat seseorang yang tidak pernah diperdaya. <m>\exists x \forall y\neg P(x,y)</m>
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Tidak seorang pun pernah diperdaya. <m>\forall x \forall y \neg P(x,y)</m>
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Terdapat seseorang yang pada suatu waktu tidak diperdaya. <m>\exists x \exists y \neg P(x,y)</m>
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Setiap orang pada suatu waktu tidak diperdaya. <m>\forall x \exists y \neg P(x,y)</m>
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="rs-statements-quant-interpretation">
+    <statement>
+      <p>
+        Terlepas dari keyakinan Anda tentang berapa banyak orang yang dapat diperdaya pada berbagai waktu, apa yang dapat Anda simpulkan jika kita menafsirkan ulang <m>P(x,y)</m> sebagai <m>x \lt y</m> dan hanya melakukan kuantifikasi atas bilangan asli (sehingga <m>\forall x</m> berarti <q>untuk setiap bilangan asli</q> dan <m>\exists x</m> berarti <q>terdapat bilangan asli</q>)? Pilih semua pilihan yang berlaku.
+      </p>
+    </statement>
+    <choices>
+      <choice correct="yes">
+        <statement>
+          <p>
+            <m>\forall x \exists y P(x,y)</m> bernilai benar.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="no">
+        <statement>
+          <p>
+            <m>\exists x \forall y P(x,y)</m> bernilai benar.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Berhati-hatilah, <m>P(x,y)</m> berarti <m>x</m> kurang dari <m>y</m>, bukan <m>x</m> kurang dari <em>atau sama dengan</em> <m>y</m>.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="no">
+        <statement>
+          <p>
+            <m>\forall y \exists x P(x,y)</m> bernilai benar.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="no">
+        <statement>
+          <p>
+            <m>\exists y \forall x P(x,y)</m> bernilai benar.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            Apa pun arti <m>P(x,y)</m>, kita dapat menyimpulkan bahwa <m>\forall x \exists y P(x,y)</m> dan <m>\exists y \forall x P(x,y)</m> TIDAK <em>ekuivalen secara logis</em>.
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+  <!-- awal pasangan daring/cetak -->
+  <exercise label="ww-statements-quant1" component="interactive">
+    <webwork><xi:include parse="text" href="wwpg/statements-quant1.pg" /></webwork>
+
+    <!-- <webwork
+      source="Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_12.pg" /> -->
+  </exercise>
+  <exercise component="static">
+    <introduction>
+      <p>
+        Misalkan <m>P(x)</m> adalah predikat <q><m>17x + 1</m> genap.</q>
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Apakah <m>P(15)</m> benar atau salah?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <m>P(15)</m> benar karena <m>17 \cdot 15 + 1 = 256</m> genap.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah ada sesuatu yang dapat Anda simpulkan tentang <m>\exists x P(x)</m> dari nilai kebenaran <m>P(15)</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Karena <m>P(15)</m> benar, kita mengetahui bahwa <m>\exists x P(x)</m> benar. Terdapat sedikitnya satu <m>x</m> yang membuat <m>P(x)</m> benar.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah ada sesuatu yang dapat Anda simpulkan tentang <m>\forall x P(x)</m> dari nilai kebenaran <m>P(15)</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Hanya karena satu nilai <m>x</m> membuat <m>P(x)</m> benar, tidak berarti bahwa semua nilai <m>x</m> membuat <m>P(x)</m> benar. Namun, hal itu mungkin saja terjadi. Jadi, kita tidak dapat menyimpulkan apakah <m>\forall x P(x)</m> benar atau salah.
+        </p>
+      </solution>
+    </task>
+  </exercise>
+  <!-- akhir pasangan daring/cetak -->
+
+  <!-- awal pasangan daring/cetak -->
+  <exercise label="ww-statements-quant2" component="interactive">
+    <webwork><xi:include parse="text" href="wwpg/statements-quant2.pg" /></webwork>
+    <!-- <webwork
+      source="Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_13.pg" /> -->
+  </exercise>
+
+  
+  <exercise component="static">
+    <introduction>
+      <p>
+        Misalkan <m>P(x)</m> adalah predikat <q><m>18x + 1</m> genap.</q>
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Apakah <m>P(15)</m> benar atau salah?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <m>P(15)</m> salah karena <m>18 \cdot 15 + 1 = 271 </m> ganjil.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah ada sesuatu yang dapat Anda simpulkan tentang <m>\exists x P(x)</m> dari nilai kebenaran <m>P(15)</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Karena <m>P(15)</m> salah, kita tidak mengetahui apakah <m>\exists x P(x)</m> benar. Mungkin terdapat nilai <m>x</m> lain yang membuat <m>P(x)</m> benar.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah ada sesuatu yang dapat Anda simpulkan tentang <m>\forall x P(x)</m> dari nilai kebenaran <m>P(15)</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita mengetahui bahwa terdapat suatu nilai <m>x</m> yang membuat <m>P(x)</m> salah, sehingga kita mengetahui bahwa <m>\forall x P(x)</m> salah.
+        </p>
+      </solution>
+    </task>
+  </exercise>
+  <!-- akhir pasangan daring/cetak -->
+
+
+  <exercise label="rs-statements-quant-free-variables">
+    <statement>
+      <p>
+        Perhatikan kalimat <m>\exists x P(x,y) \imp \forall x P(x,y)</m>. Apa yang dapat kita katakan tentang kalimat ini? Pilih semua pilihan yang berlaku.
+      </p>
+    </statement>
+    <choices multiple-correct="yes" randomize="yes">
+    <choice>
+      <statement>
+        <p>
+          Kalimat tersebut merupakan pernyataan karena mengandung kuantor.
+        </p>
+      </statement>
+    </choice>
+    <choice>
+      <statement>
+        <p>
+          Kalimat tersebut bukan pernyataan karena <m>x</m> dan <m>z</m> merupakan variabel bebas.
+        </p>
+      </statement>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>
+          Kalimat tersebut bukan pernyataan karena <m>y</m> merupakan variabel bebas.
+        </p>
+      </statement>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>
+          Generalisasi universal dari kalimat tersebut merupakan pernyataan.
+        </p>
+      </statement>
+    </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="ww-statements-binary-pred">
+    <idx>
+      <h>predikat biner</h>
+    </idx>
+    <idx>
+      <h>predikat</h>
+      <h>biner</h>
+    </idx>
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_2-Mathematical_Statements/0_2_15.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

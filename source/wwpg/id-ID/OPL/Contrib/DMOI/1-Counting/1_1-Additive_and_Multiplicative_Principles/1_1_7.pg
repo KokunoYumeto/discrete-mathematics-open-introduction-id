@@ -1,0 +1,82 @@
+#######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:03-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting', 'inclusion exclusion','sets')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(7)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("Numeric");
+#assign random values for set sizes so problem is different from textbook
+do {
+  do {$W = random(25,30); } until ($W !=28); 
+  $B = random(15,24); 
+  do {$G = random(20,30); } until ($G !=$W);
+  do {$WiB = random(10,20);} until ($WiB != 16) and ($WiB != 14);
+  do {$WiG = random(10,20);} until ($WiG != $WiB) ;
+  do {$BiG = random(10,20);} until ($BiG != $WiB) and ($BiG != $WiG) ;
+  $WBG = random(2,9);
+  $ans = Compute("$W + $B + $G - ($WiB + $WiG+$BiG) + $WBG ");
+} until ($WiB + $WiG - $WBG < $W) and ($WiG + $BiG - $WBG < $G) and ($WiB + $BiG - $WBG < $B);
+
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Sekelompok mahasiswa ditanya tentang kebiasaan mereka menonton televisi. Di antara mahasiswa yang disurvei, [$W] mahasiswa menonton _The Walking Dead_, [$B] menonton _The Blacklist_, dan [$G] menonton _Game of Thrones_. Selain itu, [$WiB] menonton _The Walking Dead_ dan _The Blacklist_, [$WiG] menonton _The Walking Dead_ dan _Game of Thrones_, serta [$BiG] menonton _The Blacklist_ dan _Game of Thrones_. Ada [$WBG] mahasiswa yang menonton ketiga acara tersebut. Berapa banyak mahasiswa yang disurvei menonton sedikitnya satu dari ketiga acara itu?
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+[$ans] mahasiswa. Gunakan diagram Venn atau prinsip inklusi–eksklusi (PIE): [` [$W] + [$B] + [$G] - ([$WiB] + [$WiG]+[$BiG]) + [$WBG]= [$ans]\text{.}`]
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

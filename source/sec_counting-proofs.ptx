@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_comb-proofs">
+  <title>Pembuktian Kombinatorial</title>
+
+  <idx> <h>pembuktian kombinatorial</h> </idx>
+  <idx> <h>pembuktian</h> <h>kombinatorial</h> </idx>
+  <objectives>
+    <introduction>
+      <p>
+        Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+      </p>
+    </introduction>
+
+    <ol>
+      <li>
+        <p>
+          Menuliskan masalah pencacahan yang memiliki jawaban tertentu.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Menuliskan dua solusi berbeda untuk suatu masalah pencacahan.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Membuktikan identitas binomial dengan pembuktian kombinatorial.
+        </p>
+      </li>
+    </ol>
+  </objectives>
+
+
+  <subsection>
+    <title>Pratinjau Bagian</title>
+
+    <investigation>
+      <statement>
+        <p>
+          Perhatikan sembarang sel di bagian dalam <xref ref="fig-pascal-large" text="custom">Segitiga Pascal</xref> beserta enam bilangan yang mengelilinginya.
+          Sebagai contoh, Anda dapat memperhatikan sel berikut:
+        </p>
+
+        <image width="25%">
+          <shortdescription>
+            sebuah sel dalam Segitiga Pascal yang dikelilingi enam sel lain.
+          </shortdescription>
+          <latex-image label="img-pascal-hexagaon">
+          \begin{tikzpicture}
+            \def\r{.5}
+            \hexbox{1}{0}{4}
+            \hexbox{1}{1}{6}
+            \hexbox{2}{0}{5}
+            \hexbox{2}{1}{10}
+            \hexbox{2}{2}{10}
+            \hexbox{3}{1}{15}
+            \hexbox{3}{2}{20}
+          \end{tikzpicture}
+          </latex-image>
+        </image>
+
+        <p>
+          Keenam bilangan yang mengelilingi sel pilihan kita akan dibagi menjadi dua kelompok yang masing-masing terdiri atas tiga bilangan, dengan keanggotaan berselang-seling di antara kedua kelompok.
+          Jadi, dalam contoh ini kita memiliki satu kelompok berisi 4, 10, dan 15, serta kelompok kedua berisi 5, 6, dan 20.
+          Namun, perhatikan:
+          <me>
+            4\cdot 10 \cdot 15 = 600 = 5\cdot 6 \cdot 20
+          </me>.
+          Apakah ini berlaku untuk sel tengah mana pun yang Anda pilih? Mengapa?
+        </p>
+      </statement>
+    </investigation>
+
+    <p>
+      Salah satu hal paling menarik dalam kombinatorika adalah bahwa pertanyaan pencacahan yang sama sering kali dapat dijawab dengan cara yang sangat berbeda.
+      Ketika mengenali hal ini dalam suatu masalah, kita sering dapat menggeneralisasi pertanyaannya untuk memperoleh dua ekspresi berbeda yang harus merepresentasikan kuantitas yang sama.
+      Masalah pencacahan itu sendiri menjadi pembuktian bahwa kedua ekspresi tersebut sama.
+      Gaya pembuktian ini disebut <term>pembuktian kombinatorial</term>.
+    </p>
+
+    <xi:include href="activities/combinatorial-proofs.ptx" />
+  </subsection>
+
+
+  <subsection xml:id="subsec_patternsPascal">
+    <title>Pola dalam Segitiga Pascal</title>
+
+    <idx> <h>Segitiga Pascal</h> <h>pola dalam</h> </idx>
+    <p>
+      Perhatikan kembali Segitiga Pascal.
+      Lupakan sejenak dari mana segitiga itu berasal.
+      Pandang saja sebagai objek matematis.
+      Apa yang Anda amati?
+    </p>
+
+    <sidebyside width="50%">
+      <image xml:id="pascal-small">
+        <latex-image>
+          \begin{tikzpicture} 
+          \def\r{.5} 
+          % Pascal's triangle 
+          %put row of 1's down left side: 
+          \foreach \row in {0,...,7} { \hexbox{\row}{0}{ 1} } 
+          %fill in the rest of the triangle: 
+          \foreach \row in {1,...,7} { \pgfmathsetmacro{\entry}{1}; \foreach \col in {1,...,\row} { 
+            % iterative formula : val = precval * (row-col+1)/col 
+            % (+ 0.5 to bypass rounding errors) 
+          \pgfmathtruncatemacro{\entry}{\entry*((\row-\col+1)/\col)+0.5}; \global\let\entry=\entry \ifnum \entry&lt;100 \hexbox{\row}{\col}{\entry} \else \ifnum \entry&lt;1000 \hexbox{\row}{\col}{\footnotesize \entry} \else \ifnum \entry&lt;10000 \hexbox{\row}{\col}{\footnotesize \entry} \else \hexbox{\row}{\col}{\scriptsize \entry} \fi \fi \fi 
+        } } 
+        \end{tikzpicture} 
+        </latex-image>
+
+        <description>
+          Tujuh baris pertama Segitiga Pascal.
+          Susunan segitiga yang terdiri atas segi enam, dengan setiap baris memuat satu segi enam lebih banyak daripada baris di atasnya.
+          Setiap segi enam memuat sebuah bilangan bulat: angka 1 berada pada batas segitiga, dan setiap bilangan bulat di bagian dalam segitiga merupakan jumlah dua bilangan bulat di atasnya.
+          Baris terakhir memuat bilangan 1, 7, 21, 35, 35, 21, 7, dan 1.
+        </description>
+      </image>
+    </sidebyside>
+
+    <p>
+      Banyak pola tersembunyi dalam segitiga tersebut, bahkan cukup untuk memenuhi sebuah buku berukuran wajar.
+      Berikut beberapa pola yang paling jelas:
+      <ol>
+        <li>
+          <p>
+            Semua entri pada batas segitiga bernilai 1.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Setiap entri yang tidak berada pada batas merupakan jumlah dua entri di atasnya.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Segitiga tersebut simetris.
+            Pada setiap baris, entri-entri di sisi kiri dicerminkan di sisi kanan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jumlah semua entri pada suatu baris merupakan perpangkatan 2.
+            (Anda perlu memeriksanya!)
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Kita ingin menyatakan pengamatan-pengamatan ini dengan lebih tepat, lalu membuktikan bahwa semuanya benar.
+      Setiap entri dalam Segitiga Pascal sebenarnya merupakan koefisien binomial.
+      Angka 1 di puncak segitiga adalah <m>\binom{0}{0}</m>.
+      Baris berikutnya (yang akan kita sebut baris 1, meskipun bukan baris paling atas) terdiri atas <m>\binom{1}{0}</m> dan <m>\binom{1}{1}</m>.
+      Baris 4 (baris 1, 4, 6, 4, 1) terdiri atas koefisien-koefisien binomial
+      <me>
+        \binom{4}{0} ~~ \binom{4}{1} ~~ \binom{4}{2} ~~ \binom{4}{3} ~~ \binom{4}{4}
+      </me>.
+    </p>
+
+    <p>
+      Berdasarkan deskripsi elemen-elemen Segitiga Pascal ini, kita dapat menuliskan kembali pengamatan di atas sebagai berikut:
+      <idx> <h>identitas binomial</h> <h>contoh</h> </idx>
+      <ol>
+        <li>
+          <m>\binom{n}{0} = 1</m> dan <m>\binom{n}{n} = 1</m>.
+        </li>
+
+        <li>
+          <m>\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</m>.
+        </li>
+
+        <li>
+          <m>\binom{n}{k} = \binom{n}{n-k}</m>.
+        </li>
+
+        <li>
+          <m>\binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \cdots + \binom{n}{n} = 2^n</m>.
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Masing-masing merupakan contoh <term>identitas binomial</term>
+      <idx> <h>identitas binomial</h> </idx>
+      : identitas (yaitu persamaan) yang melibatkan koefisien binomial.
+    </p>
+
+    <p>
+      Tujuan kita adalah membuktikan identitas-identitas ini.
+      Kita ingin membuktikan bahwa identitas tersebut berlaku untuk semua nilai <m>n</m> dan <m>k</m>.
+      Pembuktian ini dapat dilakukan dengan berbagai cara.
+      Salah satu pilihan adalah memberikan pembuktian aljabar dengan menggunakan rumus <m>\binom{n}{k}</m>:
+      <me>
+        \binom{n}{k} = \frac{n!}{(n-k)!\,k!}
+      </me>.
+    </p>
+
+    <p>
+      Berikut cara melakukannya untuk identitas kedua di atas.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berikan pembuktian aljabar untuk identitas binomial
+          <me>
+            \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}
+          </me>.
+        </p>
+      </statement>
+
+      <solution>
+        <proof>
+          <p>
+            Berdasarkan definisi <m>\binom{n}{k}</m>, kita memiliki
+            <me>
+              \binom{n-1}{k-1} = \frac{(n-1)!}{(n-1-(k-1))!(k-1)!} = \frac{(n-1)!}{(n-k)!(k-1)!}
+            </me>
+            dan
+            <me>
+              \binom{n-1}{k} = \frac{(n-1)!}{(n-1-k)!k!}
+            </me>.
+          </p>
+
+          <p>
+            Jadi, dengan memulai dari ruas kanan persamaan:
+            <md>
+              <mrow>\binom{n-1}{k-1} + \binom{n-1}{k} \amp = \frac{(n-1)!}{(n-k)!(k-1)!}+ \frac{(n-1)!}{(n-1-k)!\,k!}</mrow>
+              <mrow>\amp = \frac{(n-1)!k}{(n-k)!\,k!} + \frac{(n-1)!(n-k)}{(n-k)!\,k!}</mrow>
+              <mrow>\amp = \frac{(n-1)!(k+n-k)}{(n-k)!\,k!}</mrow>
+              <mrow>\amp = \frac{n!}{(n-k)!\, k!}</mrow>
+              <mrow>\amp = \binom{n}{k}</mrow>
+            </md>.
+          </p>
+
+          <p>
+            Baris kedua (ketika penyebut bersama ditemukan) berlaku karena <m>k(k-1)! = k!</m> dan <m>(n-k)(n-k-1)! = (n-k)!</m>.
+          </p>
+        </proof>
+      </solution>
+    </example>
+
+    <p>
+      Pembuktian ini tentu sah, tetapi sama sekali tidak berguna untuk menjelaskan alasannya.
+      Meskipun Anda memahami pembuktian tersebut dengan sempurna, pembuktian itu tidak menjelaskan <em>mengapa</em> identitasnya benar.
+      Pendekatan yang lebih baik adalah menjelaskan apa <m>\binom{n}{k}</m> <em>artinya</em>, lalu menjelaskan mengapa hal itu juga merupakan makna <m>\binom{n-1}{k-1} + \binom{n-1}{k}</m>.
+      Mari kita lihat penerapannya pada empat identitas yang kita amati di atas.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Jelaskan mengapa <m>\binom{n}{0} = 1</m> dan <m>\binom{n}{n} = 1</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Apa yang dinyatakan oleh koefisien-koefisien binomial ini? <m>\binom{n}{0}</m> memberikan banyaknya cara memilih 0 objek dari koleksi <m>n</m> objek.
+          Hanya ada satu cara untuk melakukannya, yaitu tidak memilih objek apa pun.
+          Jadi, <m>\binom{n}{0} = 1</m>.
+          Demikian pula, <m>\binom{n}{n}</m> memberikan banyaknya cara memilih <m>n</m> objek dari koleksi <m>n</m> objek.
+          Hanya ada satu cara untuk melakukannya: pilih semua <m>n</m> objek.
+          Jadi, <m>\binom{n}{n} = 1</m>.
+        </p>
+
+        <p>
+          Sebagai alternatif, kita mengetahui bahwa <m>\binom{n}{0}</m> adalah banyaknya string <m>n</m>-bit berbobot 0.
+          Hanya ada satu string seperti itu, yaitu string yang seluruhnya terdiri atas angka 0.
+          Jadi, <m>\binom{n}{0} = 1</m>.
+          Demikian pula, <m>\binom{n}{n}</m> adalah banyaknya string <m>n</m>-bit berbobot <m>n</m>.
+          Hanya ada satu string dengan sifat ini, yaitu string yang seluruhnya terdiri atas angka 1.
+        </p>
+
+        <p>
+          Cara lain: <m>\binom{n}{0}</m> memberikan banyaknya subhimpunan berisi 0 elemen dari himpunan berukuran <m>n</m>.
+          Hanya ada satu subhimpunan seperti itu, yaitu himpunan kosong.
+          <m>\binom{n}{n}</m> memberikan banyaknya subhimpunan yang memuat <m>n</m> elemen.
+          Satu-satunya subhimpunan seperti itu adalah himpunan semula (yang berisi semua elemen).
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Jelaskan mengapa <m>\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Cara termudah untuk melihatnya adalah dengan memperhatikan string bit.
+          <m>\binom{n}{k}</m> adalah banyaknya string bit berpanjang <m>n</m> yang memuat <m>k</m> angka 1.
+          Di antara semua string tersebut, sebagian diawali dengan 1 dan sisanya diawali dengan 0.
+          Pertama, perhatikan semua string bit yang diawali dengan 1.
+          Setelah angka 1 tersebut, masih harus ada <m> n-1</m> bit (agar panjang totalnya <m>n</m>), dan tepat <m>k-1</m> di antaranya harus berupa angka 1 (karena kita sudah memiliki satu dan memerlukan total <m>k</m>).
+          Ada berapa string seperti itu? Terdapat tepat <m>\binom{n-1}{k-1}</m> string bit seperti itu. Jadi, di antara semua string bit berpanjang <m>n</m> yang memuat <m>k</m> angka 1, sebanyak <m>\binom{n-1}{k-1}</m> diawali dengan 1.
+          Demikian pula, terdapat <m>\binom{n-1}{k}</m> string yang diawali dengan 0 (kita masih memerlukan <m>n-1</m> bit dan sekarang <m>k</m> di antaranya harus berupa angka 1).
+          Karena terdapat <m>\binom{n-1}{k}</m> string bit yang terdiri atas <m>n-1</m> bit dengan <m>k</m> angka 1, itulah banyaknya string bit berpanjang <m>n</m> dengan <m>k</m> angka 1 yang diawali dengan 0.
+          Oleh karena itu, <m>\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</m>.
+        </p>
+
+        <p>
+          Cara lain: perhatikan pertanyaan berikut. Ada berapa cara untuk memilih <m>k</m> taburan pizza dari menu yang menyediakan <m>n</m> pilihan? Salah satu cara menjawabnya langsung menghasilkan <m>\binom{n}{k}</m>.
+          Cara lain untuk menjawab pertanyaan yang sama adalah terlebih dahulu memutuskan apakah Anda menginginkan ikan teri.
+          Jika menginginkan ikan teri, Anda masih perlu memilih <m>k-1</m> taburan, kini hanya dari <m>n-1</m> pilihan.
+          Hal ini dapat dilakukan dalam <m>\binom{n-1}{k-1}</m> cara.
+          Jika tidak menginginkan ikan teri, Anda masih perlu memilih <m>k</m> taburan dari <m>n-1</m> pilihan (ikan teri tidak lagi menjadi pilihan).
+          Hal ini dapat dilakukan dalam <m>\binom{n-1}{k}</m> cara.
+          Karena pilihan dengan ikan teri saling lepas dari pilihan tanpa ikan teri, jumlah seluruh pilihan adalah <m>\binom{n-1}{k-1}+\binom{n-1}{k}</m>.
+          Namun, tunggu sebentar.
+          Kita telah menjawab pertanyaan yang sama dengan dua cara berbeda, sehingga kedua jawabannya harus sama.
+          Jadi, <m>\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</m>.
+        </p>
+
+        <p>
+          Anda juga dapat menjelaskan (membuktikan) identitas ini dengan mencacah subhimpunan atau bahkan lintasan kisi.
+        </p>
+      </solution>
+    </example>
+
+    <example xml:id="example-symmetry-formula">
+      <statement>
+        <p>
+          Buktikan identitas binomial <m>\binom{n}{k} = \binom{n}{n-k}</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Mengapa ini benar? <m>\binom{n}{k}</m> menghitung banyaknya cara memilih <m>k</m> benda dari <m> n</m> pilihan.
+          Di pihak lain, <m>\binom{n}{n-k}</m> menghitung banyaknya cara memilih <m> n-k</m> benda dari <m>n</m> pilihan.
+          Apakah keduanya benar-benar sama? Bagaimana jika, alih-alih memilih <m>n-k</m> benda untuk disertakan, Anda memilihnya untuk dikecualikan?
+          Ada berapa cara untuk memilih <m> n-k</m> benda yang akan dikecualikan dari <m>n</m> pilihan? Jelas jawabannya juga <m>\binom{n}{n-k}</m> (setelah benda-bendanya dipilih, tidak penting apakah Anda menyertakan atau mengecualikannya).
+          Jika Anda mengecualikan <m>n-k</m> benda, Anda menyertakan <m>k</m> benda lainnya.
+          Jadi, himpunan hasilnya sama.
+        </p>
+
+        <p>
+          Mari kita gunakan contoh pencacahan pizza seperti di atas.
+          Ada berapa cara untuk memilih <m>k</m> taburan dari daftar <m>n</m> pilihan? Di satu pihak, jawabannya langsung <m>\binom{n}{k}</m>.
+          Sebagai alternatif, Anda dapat membuat daftar semua taburan yang tidak Anda inginkan.
+          Agar memperoleh pizza dengan tepat <m>k</m> taburan, Anda perlu memilih <m>n-k</m> taburan yang tidak akan diletakkan di atas pizza.
+          Terdapat <m>\binom{n}{n-k}</m> pilihan untuk taburan yang tidak Anda inginkan.
+          Kedua cara tersebut menghasilkan pizza dengan <m>k</m> taburan, bahkan mencakup semua cara memperoleh pizza dengan <m>k</m> taburan.
+          Jadi, kedua jawaban ini harus sama: <m>\binom{n}{k} = \binom{n}{n-k}</m>.
+        </p>
+
+        <p>
+          Anda juga dapat membuktikan (menjelaskan) identitas ini dengan menggunakan string bit, subhimpunan, atau lintasan kisi.
+          Argumen string bit cukup menarik: <m>\binom{n}{k}</m> menghitung banyaknya string bit berpanjang <m>n</m> dengan <m>k</m> angka 1.
+          Ini juga merupakan banyaknya string bit berpanjang <m>n</m> dengan <m>k</m> angka 0 (cukup ganti setiap angka 1 dengan 0 dan setiap angka 0 dengan 1).
+          Namun, jika string berpanjang <m>n</m> memiliki <m>k</m> angka 0, string itu harus memiliki <m> n-k</m> angka 1.
+          Terdapat tepat <m>\binom{n}{n-k}</m> string berpanjang <m>n</m> dengan <m>n-k</m> angka 1.
+        </p>
+      </solution>
+    </example>
+
+    <example xml:id="ex-comb-proof-rowsum">
+      <statement>
+        <p>
+          Buktikan identitas binomial <m>\binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \cdots + \binom{n}{n} = 2^n</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Mari kita kembali melakukan <q>pembuktian pizza</q>.
+          Kita perlu menemukan pertanyaan tentang taburan pizza yang jawabannya <m>2^n</m>.
+          Bagaimana dengan pertanyaan ini: jika sebuah kedai pizza menawarkan <m>n</m> taburan, ada berapa pizza yang dapat Anda buat dengan menggunakan sembarang banyak taburan, mulai dari tanpa taburan hingga semua taburan, dan menggunakan setiap taburan paling banyak sekali?
+        </p>
+
+        <p>
+          Di satu pihak, jawabannya adalah <m>2^n</m>.
+          Untuk setiap taburan, Anda dapat mengatakan <q>ya</q> atau <q>tidak</q>, sehingga Anda memiliki dua pilihan untuk setiap taburan.
+        </p>
+
+        <p>
+          Di pihak lain, bagi semua pizza yang mungkin menjadi kelompok-kelompok saling lepas: pizza tanpa taburan, pizza dengan satu taburan, pizza dengan dua taburan, dan seterusnya.
+          Jika kita tidak menginginkan taburan, hanya ada satu pizza seperti itu (pizza kosong, boleh dikatakan demikian), tetapi bilangan itu lebih baik dipandang sebagai <m>\binom{n}{0}</m> karena kita memilih 0 dari <m>n</m> taburan.
+          Ada berapa pizza yang memiliki 1 taburan? Kita perlu memilih 1 dari <m>n</m> taburan, sehingga banyaknya adalah <m>\binom{n}{1}</m>.
+          Kita memperoleh:
+        </p>
+
+        <p>
+          <ul>
+            <li>
+              Pizza dengan 0 taburan: <m>\binom{n}{0}</m>
+            </li>
+
+            <li>
+              Pizza dengan 1 taburan: <m>\binom{n}{1}</m>
+            </li>
+
+            <li>
+              Pizza dengan 2 taburan: <m>\binom{n}{2}</m>
+            </li>
+
+            <li>
+              <m>\vdots</m>
+            </li>
+
+            <li>
+              Pizza dengan <m>n</m> taburan: <m>\binom{n}{n}</m>.
+            </li>
+          </ul>
+        </p>
+
+        <p>
+          Jumlah seluruh pizza yang mungkin adalah penjumlahan bilangan-bilangan ini, yang tepat sama dengan ruas kiri identitas yang sedang kita buktikan.
+        </p>
+
+        <p>
+          Sekali lagi, kita dapat membuktikan identitas ini dengan menggunakan subhimpunan, string bit, atau lintasan kisi (meskipun argumen lintasan kisi sedikit rumit).
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Semoga uraian ini memberi gambaran tentang cara menyusun pembuktian yang menjelaskan identitas binomial.
+      Perlu ditekankan bahwa pembuktian yang lebih tradisional juga dapat indah.<fn> Hampir setiap identitas binomial dapat dibuktikan dengan induksi matematika menggunakan definisi rekursif <m>\binom{n}{k}</m>.
+      Kita akan membahas induksi dalam <xref ref="sec_seq-induction" />.
+      </fn> Sebagai contoh, perhatikan pembuktian ringkas berikut untuk identitas terakhir.
+    </p>
+
+    <p>
+      Jabarkan binomial <m>(x+y)^n</m>:
+      <me>
+        (x + y)^n = \binom{n}{0}x^n + \binom{n}{1}x^{n-1}y + \binom{n}{2}x^{n-2}y^2 + \cdots + \binom{n}{n-1}x\cdot y^{n-1} + \binom{n}{n}y^n
+      </me>.
+    </p>
+
+    <p>
+      Ambil <m>x = 1</m> dan <m>y = 1</m>.
+      Kita memperoleh:
+      <me>
+        (1 + 1)^n = \binom{n}{0}1^n + \binom{n}{1}1^{n-1}1 + \binom{n}{2}1^{n-2}1^2 + \cdots + \binom{n}{n-1}1\cdot 1^{n-1} + \binom{n}{n}1^n
+      </me>.
+    </p>
+
+    <p>
+      Tentu saja, ini menyederhana menjadi:
+      <me>
+        (2)^n = \binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \cdots + \binom{n}{n-1} + \binom{n}{n}
+      </me>.
+    </p>
+
+    <p>
+      Hal menarik untuk dicoba: ambil <m>x = 1</m> dan <m>y = 2</m>.
+      Menarik, bukan?
+    </p>
+  </subsection>
+
+
+  <subsection xml:id="subsec_moreProofs">
+    <title>Pembuktian Lainnya</title>
+
+    <p>
+      <idx> <h>pembuktian kombinatorial</h> </idx>
+      <idx> <h>pembuktian</h> <h>kombinatorial</h> </idx>
+      Pembuktian yang bersifat menjelaskan dalam contoh-contoh di atas biasanya disebut <term>pembuktian kombinatorial</term>.
+      Secara umum, untuk memberikan pembuktian kombinatorial bagi identitas binomial, misalnya <m>A = B</m>, lakukan langkah-langkah berikut:
+    </p>
+
+    <p>
+      <ol>
+        <li>
+          <p>
+            Temukan masalah pencacahan yang dapat Anda jawab dengan dua cara.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jelaskan mengapa salah satu jawaban untuk masalah pencacahan tersebut adalah <m>A</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jelaskan mengapa jawaban lain untuk masalah pencacahan tersebut adalah <m>B</m>.
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Karena <m>A</m> dan <m>B</m> sama-sama merupakan jawaban untuk pertanyaan yang sama, haruslah <m>A = B</m>.
+    </p>
+
+    <p>
+      Bagian yang rumit adalah menemukan pertanyaannya.
+      Hal ini tidak selalu jelas, tetapi akan semakin mudah seiring bertambahnya masalah pencacahan yang Anda selesaikan.
+      Anda akan mulai mengenali jenis jawaban sebagai jawaban bagi jenis pertanyaan tertentu.
+      Yang lebih sering terjadi adalah Anda sedang menyelesaikan suatu masalah pencacahan dan kebetulan memikirkan dua cara berbeda untuk menemukan jawabannya.
+      Kini Anda memiliki identitas binomial, dan pembuktiannya sudah tersedia.
+      Pembuktian tersebut <em>adalah</em> masalah yang baru saja Anda selesaikan beserta kedua solusinya.
+    </p>
+
+    <p>
+      Sebagai contoh, perhatikan pertanyaan pencacahan berikut:
+    </p>
+
+    <blockquote>
+      <p>
+        Ada berapa kata 10 huruf yang menggunakan tepat empat A, tiga B, dua C, dan satu D?
+      </p>
+    </blockquote>
+
+    <p>
+      Mari kita mencoba menyelesaikan masalah ini.
+      Kita memiliki 10 posisi untuk ditempati huruf.
+      Empat di antaranya harus ditempati A.
+      Kita dapat memilih empat posisi A dalam <m>\binom{10}{4}</m> cara.
+      Sekarang, di mana kita dapat menempatkan B? Hanya tersisa 6 posisi, dan kita perlu memilih <m>3</m> di antaranya.
+      Hal ini dapat dilakukan dalam <m>\binom{6}{3}</m> cara.
+      Kedua C harus ditempatkan pada dua dari 3 posisi yang tersisa, sehingga kita memiliki <m>\binom{3}{2}</m> cara untuk melakukannya.
+      Dengan demikian, hanya tersisa satu posisi untuk D, tetapi pilihan tunggal itu dapat kita tuliskan sebagai <m>\binom{1}{1}</m>.
+      Jadi, jawabannya adalah:
+      <me>
+        \binom{10}{4}\binom{6}{3}\binom{3}{2}\binom{1}{1}
+      </me>.
+    </p>
+
+    <p>
+      Namun, mengapa berhenti sampai di situ? Kita juga dapat menemukan jawabannya dengan cara lain.
+      Pertama, mari kita tentukan tempat untuk satu D: kita memiliki 10 posisi dan perlu memilih 1 di antaranya, sehingga hal ini dapat dilakukan dalam <m>\binom{10}{1}</m> cara.
+      Berikutnya, pilih salah satu dari <m>\binom{9}{2}</m> cara menempatkan kedua C.
+      Kini tersisa <m>7</m> posisi, dan tiga di antaranya harus diisi dengan B.
+      Terdapat <m>\binom{7}{3}</m> cara untuk melakukannya.
+      Terakhir, A dapat ditempatkan dalam <m>\binom{4}{4}</m> cara (yaitu hanya satu cara).
+      Jadi, jawaban lain untuk pertanyaan tersebut adalah
+      <me>
+        \binom{10}{1}\binom{9}{2}\binom{7}{3}\binom{4}{4}
+      </me>.
+    </p>
+
+    <p>
+      Menarik.
+      Hal ini memberi kita identitas binomial:
+      <me>
+        \binom{10}{4}\binom{6}{3}\binom{3}{2}\binom{1}{1} = \binom{10}{1}\binom{9}{2}\binom{7}{3}\binom{4}{4}
+      </me>.
+    </p>
+
+    <p>
+      Berikut beberapa identitas binomial lain beserta pembuktian kombinatorialnya.
+    </p>
+
+    <example xml:id="ex-comb-proof-3elemsets">
+      <statement>
+        <p>
+          Buktikan identitas
+          <me>
+            1 n + 2(n-1) + 3 (n-2) + \cdots + (n-1) 2 + n 1 = \binom{n+2}{3}
+          </me>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Untuk memberikan pembuktian kombinatorial, kita perlu memikirkan pertanyaan yang dapat dijawab dengan dua cara: satu cara harus menghasilkan ruas kiri identitas, sedangkan cara lainnya harus menghasilkan ruas kanannya.
+          Petunjuk untuk menentukan pertanyaan berasal dari ruas kanan: <m>\binom{n+2}{3}</m> menghitung banyaknya cara memilih 3 benda dari kelompok <m>n+2</m> benda.
+          Mari namai benda-benda itu <m>1, 2, 3, \ldots, n+2</m>.
+          Dengan kata lain, kita ingin menemukan subhimpunan 3-elemen dari bilangan-bilangan tersebut (karena urutan tidak penting, subhimpunan merupakan objek yang tepat untuk dipertimbangkan).
+          Kita perlu sedikit cerdik untuk menjelaskan mengapa ruas kiri juga memberikan banyaknya subhimpunan ini.
+          Berikut pembuktiannya.
+        </p>
+
+
+        <proof>
+          <p>
+            Perhatikan pertanyaan <q>Ada berapa subhimpunan 3-elemen dari himpunan <m>\{1,2,3,\ldots, n+2\}</m>?</q> Kita menjawabnya dengan dua cara:
+          </p>
+
+          <p>
+            Jawaban 1: Kita harus memilih 3 elemen dari koleksi <m>n+2</m> elemen.
+            Hal ini dapat dilakukan dalam <m>\binom{n+2}{3}</m> cara.
+          </p>
+
+          <p>
+            Jawaban 2: Bagi masalah ini menjadi kasus-kasus berdasarkan bilangan tengah dalam subhimpunan.
+            Misalkan setiap subhimpunan ditulis sebagai <m>\{a,b,c\}</m> dalam urutan menaik.
+            Kita menghitung banyaknya subhimpunan untuk setiap nilai <m>b</m> yang berbeda.
+            Nilai terkecil yang mungkin bagi <m>b</m> adalah <m>2</m>, sedangkan yang terbesar adalah <m>n+1</m>.
+          </p>
+
+          <p>
+            Ketika <m>b = 2</m>, terdapat <m>1 \cdot n</m> subhimpunan: 1 pilihan untuk <m>a</m> dan <m>n</m> pilihan (3 hingga <m>n+2</m>) untuk <m>c</m>.
+          </p>
+
+          <p>
+            Ketika <m>b = 3</m>, terdapat <m>2 \cdot (n-1)</m> subhimpunan: 2 pilihan untuk <m>a</m> dan <m>n-1</m> pilihan untuk <m>c</m>.
+          </p>
+
+          <p>
+            Ketika <m>b = 4</m>, terdapat <m>3 \cdot (n-2)</m> subhimpunan: 3 pilihan untuk <m>a</m> dan <m>n-2</m> pilihan untuk <m>c</m>.
+          </p>
+
+          <p>
+            Demikian seterusnya.
+            Ketika <m>b = n+1</m>, terdapat <m>n</m> pilihan untuk <m>a</m> dan hanya 1 pilihan untuk <m>c</m>, sehingga terdapat <m>n \cdot 1</m> subhimpunan.
+          </p>
+
+          <p>
+            Oleh karena itu, jumlah seluruh subhimpunan adalah
+            <me>
+              1 n + 2 (n-1) + 3 (n-2) + \cdots + (n-1)2 + n 1
+            </me>.
+          </p>
+
+          <p>
+            Karena Jawaban 1 dan Jawaban 2 menjawab pertanyaan yang sama, keduanya harus sama.
+            Oleh karena itu,
+            <me>
+              1 n + 2 (n-1) + 3 (n-2) + \cdots + (n-1) 2 + n 1 = \binom{n+2}{3}
+            </me>.
+          </p>
+        </proof>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan identitas binomial
+          <me>
+            \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2 = \binom{2n}{n}
+          </me>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Kita akan memberikan dua pembuktian berbeda untuk fakta ini.
+          Pembuktian pertama sangat mirip dengan contoh sebelumnya (mencacah subhimpunan).
+          Pembuktian kedua sedikit lebih ringkas dan menggunakan lintasan kisi.
+        </p>
+
+
+        <proof>
+          <p>
+            Perhatikan pertanyaan berikut: <q>Ada berapa pizza yang dapat Anda buat dengan menggunakan <m>n</m> taburan jika tersedia <m> 2n</m> taburan untuk dipilih?</q>
+          </p>
+
+          <p>
+            Jawaban 1: Terdapat <m>2n</m> taburan, dan Anda harus memilih <m>n</m> di antaranya.
+            Hal ini dapat dilakukan dalam <m>\binom{2n}{n}</m> cara.
+          </p>
+
+          <p>
+            Jawaban 2: Bagi taburan menjadi dua kelompok yang masing-masing berisi <m>n</m> taburan (misalnya <m>n</m> daging dan <m> n</m> sayuran).
+            Setiap pilihan <m>n</m> taburan harus mencakup sejumlah taburan dari kelompok pertama dan sejumlah taburan dari kelompok kedua.
+            Perhatikan setiap kemungkinan banyaknya taburan daging secara terpisah:
+          </p>
+
+          <p>
+            0 daging: <m>\binom{n}{0}\binom{n}{n}</m>, karena Anda perlu memilih 0 dari <m>n</m> daging dan <m>n</m> dari <m>n</m> sayuran.
+          </p>
+
+          <p>
+            1 daging: <m>\binom{n}{1}\binom{n}{n-1}</m>, karena Anda memerlukan 1 dari <m>n</m> daging sehingga perlu memilih <m>n-1</m> dari <m>n</m> sayuran.
+          </p>
+
+          <p>
+            2 daging: <m>\binom{n}{2}\binom{n}{n-2}</m>.
+            Pilih 2 daging dan <m>n-2</m> taburan sisanya dari <m>n</m> sayuran.
+          </p>
+
+          <p>
+            Demikian seterusnya.
+            Kasus terakhir adalah <m>n</m> daging, yang dapat dipilih dalam <m>\binom{n}{n}\binom{n}{0}</m> cara.
+          </p>
+
+          <p>
+            Jadi, jumlah seluruh pizza yang mungkin adalah
+            <me>
+              \binom{n}{0}\binom{n}{n} + \binom{n}{1}\binom{n}{n-1} + \binom{n}{2}\binom{n}{n-2} + \cdots + \binom{n}{n}\binom{n}{0}
+            </me>.
+          </p>
+
+          <p>
+            Bentuk ini belum tepat sama dengan ruas kiri <ellipsis />.
+            Perhatikan bahwa <m>\binom{n}{n} = \binom{n}{0}</m> dan <m>\binom{n}{n-1} = \binom{n}{1}</m>, dan seterusnya, berdasarkan identitas dalam <xref ref="example-symmetry-formula" />.
+            Jadi, kita memang memperoleh
+            <me>
+              \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2
+            </me>.
+          </p>
+
+          <p>
+            Karena kedua jawaban ini menjawab pertanyaan yang sama, keduanya harus sama, sehingga
+            <me>
+              \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2 = \binom{2n}{n}
+            </me>.
+          </p>
+        </proof>
+
+        <p>
+          Untuk pembuktian alternatif, kita menggunakan lintasan kisi.
+          Hal ini wajar dipertimbangkan karena ruas kanan identitas mengingatkan kita pada banyaknya lintasan dari <m>(0,0)</m> ke <m>(n,n)</m>.
+        </p>
+
+
+        <proof>
+          <p>
+            Perhatikan pertanyaan: ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(n,n)</m>?
+          </p>
+
+          <p>
+            Jawaban 1: Kita harus menempuh <m>2n</m> langkah, dan <m>n</m> di antaranya harus mengarah ke atas.
+            Jadi, terdapat <m>\binom{2n}{n}</m> lintasan.
+          </p>
+
+          <p>
+            Jawaban 2: Perhatikan bahwa setiap lintasan dari <m>(0,0)</m> ke <m>(n,n)</m> harus memotong garis <m>x + y = n</m>.
+            Artinya, setiap lintasan harus melalui tepat satu di antara titik-titik berikut: <m>(0,n)</m>, <m>(1,n-1)</m>, <m> (2,n-2)</m>, <ellipsis />, <m>(n, 0)</m>.
+            Sebagai contoh, berikut yang terjadi pada kasus <m>n = 4</m>:
+          </p>
+
+          <sidebyside width="40%">
+            <image xml:id="lattice-paths-comb-proof">
+              <latex-image> \begin{tikzpicture}[scale=0.8] \draw[very thin, color=gray!50] (-.5,-.5) grid (4.5, 4.5); \draw (0,0) circle (1.5pt) node[below left] { (0,0)} (4,4) circle (1.5pt) node[above right] { (4,4)}; \draw[thick] (-.5, 4.5) -- (4.5, -.5) node[right]{ \(x + y = 4\)}; \draw (0,4) circle (1.5pt) node[above right]{ (0,4)} (1,3) circle (1.5pt) node[above right]{ (1,3)} (2,2) circle (1.5pt) node[above right]{ (2,2)} (3,1) circle (1.5pt) node[above right]{ (3,1)} (4,0) circle (1.5pt) node[above right]{ (4,0)}; \end{tikzpicture} </latex-image>
+              <description>
+                Kisi abu-abu muda dengan titik (0,0) dan (4,4) yang masing-masing ditandai di sudut kiri bawah dan kanan atas.
+                Garis x + y = 4 ditampilkan memanjang dari sudut kiri atas ke sudut kanan bawah.
+                Garis tersebut memotong titik-titik berlabel (0,4), (1,3), (2,2), (3,1), dan (4,0).
+              </description>
+            </image>
+          </sidebyside>
+
+          <p>
+            Ada berapa lintasan yang melalui <m>(0,n)</m>? Untuk mencapai titik tersebut, Anda harus menempuh <m>n</m> satuan, dan <m>0</m> di antaranya mengarah ke kanan, sehingga terdapat <m>\binom{n}{0}</m> cara untuk mencapai <m> (0,n)</m>.
+            Perjalanan dari <m>(0,n)</m> ke <m>(n,n)</m> memerlukan <m>n</m> langkah, dan <m>0</m> di antaranya mengarah ke atas.
+            Jadi, terdapat <m>\binom{n}{0}</m> cara untuk bergerak dari <m>(0,n)</m> ke <m>(n,n)</m>.
+            Oleh karena itu, terdapat <m>\binom{n}{0}\binom{n}{0}</m> lintasan dari <m>(0,0)</m> ke <m>(n,n)</m> yang melalui titik <m>(0,n)</m>.
+          </p>
+
+          <p>
+            Bagaimana dengan lintasan yang melalui <m>(1,n-1)</m>?
+            Terdapat <m>\binom{n}{1}</m> lintasan untuk mencapai titik tersebut (<m>n</m> langkah, 1 ke kanan) dan <m>\binom{n}{1}</m> lintasan untuk menyelesaikan perjalanan ke <m>(n,n)</m> (<m>n</m> langkah, <m>1</m> ke atas).
+            Jadi, terdapat <m>\binom{n}{1}\binom{n}{1}</m> lintasan dari <m>(0,0)</m> ke <m>(n,n)</m> yang melalui <m>(1,n-1)</m>.
+          </p>
+
+          <p>
+            Secara umum, untuk mencapai <m>(n,n)</m> melalui titik <m>(k,n-k)</m>, kita memiliki <m>\binom{n}{k}</m> lintasan menuju titik tengah tersebut, lalu <m>\binom{n}{k}</m> lintasan dari titik tengah ke <m>(n,n)</m>.
+            Jadi, terdapat <m>\binom{n}{k}\binom{n}{k}</m> lintasan dari <m>(0,0)</m> ke <m>(n,n)</m> yang melalui <m>(k, n-k)</m>.
+          </p>
+
+          <p>
+            Dengan demikian, jumlah seluruh lintasan dari <m>(0,0)</m> ke <m>(n,n)</m> yang melalui tepat satu dari titik-titik tengah ini adalah
+            <me>
+              \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2
+            </me>.
+          </p>
+
+          <p>
+            Karena kedua jawaban ini menjawab pertanyaan yang sama, keduanya harus sama, sehingga
+            <me>
+              \binom{n}{0}^2 + \binom{n}{1}^2 + \binom{n}{2}^2 + \cdots + \binom{n}{n}^2 = \binom{2n}{n}
+            </me>.
+          </p>
+        </proof>
+      </solution>
+    </example>
+  </subsection>
+
+  <reading-questions xml:id="rqs-counting-proofs">
+    <exercise label="rq-counting-proofs-format">
+      <statement>
+        <p>
+          Manakah di antara pilihan berikut yang mendeskripsikan strategi umum pembuktian kombinatorial?
+        </p>
+      </statement>
+
+
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Ajukan pertanyaan pencacahan yang dapat dijawab dengan dua cara (dan jawablah pertanyaan itu).
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Benar.
+              Setiap cara menjawab pertanyaan harus menghasilkan salah satu ruas identitas.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Ajukan dua pertanyaan pencacahan yang keduanya dapat dijawab dengan cara yang sama (dan jawablah kedua pertanyaan itu).
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Belum tepat.
+              Anda menggunakan pembuktian kombinatorial untuk membuktikan identitas yang memiliki dua <q>ruas</q> berbeda.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Sederhanakan ekspresi aljabar pada setiap ruas identitas kombinatorial.
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Meskipun beberapa identitas dapat dibuktikan secara aljabar, cara ini bukan yang digunakan dalam pembuktian kombinatorial.
+            </p>
+          </feedback>
+        </choice>
+
+        <choice>
+          <statement>
+            <p>
+              Anggap identitas gagal berlaku untuk suatu nilai terkecil, lalu peroleh kontradiksi dengan memperhatikan nilai yang lebih kecil.
+            </p>
+          </statement>
+
+          <feedback>
+            <p>
+              Ini merupakan argumen bergaya contoh penyangkal minimal, yang mungkin juga menjadi pembuktian yang sah, tetapi bukan yang kita maksud dengan pembuktian kombinatorial.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rq-counting-proofs-question">
+      <statement>
+        <p>
+          Tuliskan pertanyaan pencacahan yang dapat Anda gunakan untuk membuktikan identitas:
+          <me>
+            \binom{x+y}{x} = \binom{x+y}{y}
+          </me>.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+
+    <exercise label="rq-counting-proofs-q">
+      <statement>
+        <p>
+          Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/counting-proofs.ptx" />
+  <xi:include href="exercises/counting-proofs.ptx" />
+</section>

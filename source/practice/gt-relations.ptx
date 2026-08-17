@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_gt-relations">
+<title>Soal Latihan</title>
+
+
+<exercise label="ww-gt-relations-reflexive" component="interactive">
+  <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-reflexive.pg" /></webwork> -->
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setFoundations/MAT320_0502.pg" />
+  </webwork>
+</exercise>
+<exercise component="static">
+  <statement>
+    <p>
+      Manakah di antara relasi berikut pada bilangan bulat yang bersifat refleksif?
+      <ol>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x+y</m> ganjil.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x+y</m> positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>xy \ge 0</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>xy</m> positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>y-x</m> merupakan kelipatan 10.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+  <solution>
+    <p>
+      <ol>
+        <li>
+          <p>
+            Tidak refleksif karena, sebagai contoh, <m>0+0=0</m> tidak ganjil.
+          </p>
+        </li>
+        <li>
+          <p>
+            Tidak refleksif karena, sebagai contoh, <m>(-1) + (-1)</m> tidak positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            Refleksif. Hasil kali sembarang bilangan dengan dirinya sendiri tidak negatif.
+          </p>
+        </li>
+        <li>
+          <p>
+            Tidak refleksif. <m>0\cdot 0</m> tidak positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            Refleksif karena <m>n-n = 0</m> merupakan kelipatan 10.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </solution>
+</exercise>
+
+
+
+<exercise label="ww-gt-relations-symmetric" component="interactive">
+  <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-symmetric.pg" /></webwork> -->
+  <webwork>
+    <xi:include parse="text"
+      href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setFoundations/MAT320_0503.pg" />
+  </webwork>
+</exercise>
+<exercise component="static">
+  <statement>
+    <p>
+      Manakah di antara relasi berikut pada bilangan bulat yang bersifat simetris?
+      <ol>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x+y</m> ganjil.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x+y</m> positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>xy \ge 0</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>xy</m> positif.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>y-x</m> merupakan kelipatan 10.
+          </p>
+        </li>
+      </ol>
+    </p>
+  </statement>
+  <solution>
+    <p>
+      Semua relasi yang diberikan bersifat simetris.
+    </p>
+  </solution>
+</exercise>
+
+  <exercise label="ww-gt-relations-transitive" component="interactive">
+    <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-transitive.pg" /></webwork> -->
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setFoundations/MAT320_0501.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement>
+      <p>
+        Manakah di antara relasi berikut pada bilangan bulat yang bersifat transitif?
+        <ol>
+          <li>
+            <p>
+              <m>x \sim y</m> jika dan hanya jika <m>x+y</m> ganjil.
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>x \sim y</m> jika dan hanya jika <m>x+y</m> positif.
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>x \sim y</m> jika dan hanya jika <m>xy \ge 0</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>x \sim y</m> jika dan hanya jika <m>xy</m> positif.
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>x \sim y</m> jika dan hanya jika <m>y-x</m> merupakan kelipatan 10.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Tidak transitif. Sebagai contoh, <m>1 \sim 2</m> dan <m>2 \sim 3</m>, tetapi <m>1 \not\sim 3</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Tidak transitif. Sebagai contoh, <m>-1 \sim 3</m> dan <m>3 \sim -2</m>, tetapi <m>-1 \not\sim -2</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+             Tidak transitif. Sebagai contoh, <m>-1 \sim 0</m> dan <m>0 \sim 1</m>, tetapi <m>-1 \not\sim 1</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Transitif. Jika <m>x\sim y</m>, maka <m>x</m> dan <m>y</m> memiliki tanda yang sama. Selanjutnya, jika <m>y \sim z</m>, maka <m>z</m> memiliki tanda yang sama dengan <m>y</m>, sehingga <m>z</m> juga memiliki tanda yang sama dengan <m>x</m>. Jadi, <m>x \sim z</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Transitif. Hal ini berlaku karena <m>z - y + y - x = z - x</m>. Jadi, jika <m>z-y</m> dan <m>y-x</m> keduanya merupakan kelipatan 10, maka <m>z-x</m> juga merupakan kelipatan 10.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-gt-relations-pairs" component="interactive">
+    <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-pairs.pg" /></webwork> -->
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/ASU-topics/setDiscrete/katie20.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement><p>Definisikan relasi <m>R_1,\ldots,R_6</m> pada <m>{ 1,2,3,4 }</m> sebagai berikut.
+      <ol>
+        <li>
+          <p>
+            <m>R_1=\{ (2,2),(2,3),(2,4),(3,2),(3,3),(3,4) \},</m>
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>R_2 = \{ (1,1),(1,2),(2,1),(2,2),(3,3),(4,4)\}</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>R_3 = \{ (2,4),(4,2)
+            \}</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>R_4 = \{ (1,2),(2,3),(3,4)\}</m>,
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>R_5 = \{ (1,1),(2,2),(3,3),(4,4)\},</m>
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>R_6=\{ (1,3),(1,4),(2,3),(2,4),(3,1),(3,4) \},</m>
+          </p>
+        </li>
+      </ol>
+      Untuk setiap relasi tersebut, tentukan apakah relasi itu bersifat refleksif, irefleksif, simetris, antisimetris, dan/atau transitif.
+      </p>
+      </statement>
+  </exercise>
+
+  <exercise label="ww-gt-relations-tree" component="interactive">
+    <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-tree.pg" /></webwork> -->
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/ASU-topics/setDiscrete/katie21.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement><p>Untuk setiap relasi berikut pada himpunan semua orang, tentukan apakah relasi itu bersifat refleksif, irefleksif, simetris, antisimetris, dan/atau transitif.
+      <ol>
+        <li>
+          <p>
+            <m>a \sim b</m> jika dan hanya jika <m>a</m> lebih tua daripada <m>b</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>a \sim b</m> jika dan hanya jika <m>a</m> dan <m>b</m> memiliki kakek atau nenek yang sama.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>a \sim b</m> jika dan hanya jika <m>a</m> memiliki nama depan yang sama dengan <m>b</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>a \sim b</m> jika dan hanya jika <m>a</m> dan <m>b</m> lahir pada hari yang sama.
+          </p>
+        </li>
+      </ol>
+    </p>
+      </statement>
+  </exercise>
+
+  <exercise label="ww-gt-relations-algebraic" component="interactive">
+    <!-- <webwork><xi:include parse="text" href="wwpg/gt-relations-algebraic.pg" /></webwork> -->
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/ASU-topics/setDiscrete/katie22.pg" />
+    </webwork>
+  </exercise>
+  <exercise component="static">
+    <statement><p>Untuk setiap relasi berikut pada himpunan semua bilangan bulat, tentukan apakah relasi itu bersifat refleksif, irefleksif, simetris, antisimetris, dan/atau transitif.
+      <ol>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x+y = 0</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x - y</m> merupakan bilangan bulat.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>x=2y</m>.
+          </p>
+        </li>
+        <li>
+          <p>
+            <m>x \sim y</m> jika dan hanya jika <m>xy \gt 1</m>.
+          </p>
+        </li>
+      </ol>
+   </p>
+      </statement>
+  </exercise>
+  
+</exercises>

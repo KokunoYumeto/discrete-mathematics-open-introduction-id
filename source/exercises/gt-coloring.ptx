@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-coloring">
+  <title>Latihan Tambahan</title>
+  
+  
+
+  <exercise>
+    <statement>
+      <p>
+        Berapakah jumlah warna paling sedikit yang diperlukan untuk mewarnai simpul-simpul <m>K_{4,5}</m> secara tepat?
+        Dengan kata lain, tentukan bilangan kromatik graf tersebut.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        2, karena graf tersebut bipartit.
+        Gunakan satu warna untuk himpunan simpul bagian atas
+        dan satu warna lain untuk himpunan simpul bagian bawah.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gambarlah sebuah graf dengan bilangan kromatik 6 (yaitu graf yang memerlukan 6 warna untuk mewarnai simpul-simpulnya secara tepat).
+        Dapatkah graf Anda berupa graf planar?
+        Jelaskan.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Sebagai contoh, <m>K_6</m>.
+        Jika bilangan kromatiknya 6, graf tersebut tidak planar;
+        teorema empat warna menyatakan bahwa semua graf planar dapat diwarnai dengan 4 warna atau kurang.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan bilangan kromatik setiap graf berikut.
+      </p>
+
+      <sidebyside width="20%" margins="auto" valign="bottom">
+
+        <image>
+	        <latex-image label="k23-coloring">
+            \begin{tikzpicture}
+              \draw  (-1,1) \v -- (0,2) \v -- (1,1) \v -- (0,0) \v -- (-1,1) -- (0,1) \v -- (1,1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf dengan lima simpul yang tersusun membentuk belah ketupat dan satu simpul berada di tengah. Simpul teratas terhubung ke dua simpul luar di bawahnya, yang masing-masing terhubung ke simpul terbawah. Simpul tengah terhubung ke simpul di sebelah kiri dan kanannya.
+          </description>
+        </image>
+
+        <image>
+	        <latex-image label="c7-coloring">
+            \begin{tikzpicture}
+	            \draw  (360/7:1) \v -- (2*360/7:1) \v -- (3*360/7:1) \v -- (4*360/7:1) \v -- (5*360/7:1) \v -- (6*360/7:1) \v -- (0:1) \v -- cycle;
+	          \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf C7: tujuh simpul tersusun melingkar, dengan sisi-sisi yang menghubungkan simpul-simpul bertetangga sehingga membentuk poligon bersisi tujuh.
+          </description>
+        </image>
+
+        <image>
+          <latex-image label="w5-coloring">
+            \begin{tikzpicture}
+              \draw (0,0) \v;
+              \foreach \x in {0,...,4}
+              \draw  (0,0) -- (\x*360/5:1) \v -- (\x*360/5+72:1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Lima simpul membentuk segilima dengan simpul keenam di tengah. Sisi-sisi membentuk keliling segilima, dan simpul tengah bertetangga dengan setiap simpul luar.
+          </description>
+        </image>
+      </sidebyside>
+
+      <sidebyside widths="18% 18%" margins="auto" valign="top">
+
+        <image>
+          <latex-image label="k5-coloring">
+            \begin{tikzpicture}
+              \foreach \x in {0,...,4}
+              \draw  (\x*72+18:1) \v -- (\x*72+90:1) -- (\x*72-54:1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf K5: lima simpul yang tersusun membentuk segilima, dengan setiap simpul bertetangga dengan semua simpul lainnya.
+          </description>
+        </image>
+
+        <image>
+          <latex-image label="petersen_graph_coloring">
+            \begin{tikzpicture}[scale=.5]
+              \draw  (18:2) -- (90:2) -- (162:2)  -- (234:2) -- (306:2) -- cycle;
+              \draw  (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+              \foreach \x in {18, 90, 162, 234, 306}
+              \draw  (\x:1) \v -- (\x:2) \v;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf Petersen: sepuluh simpul tersusun dalam dua lingkaran yang masing-masing terdiri atas lima simpul. Setiap simpul luar bertetangga dengan dua simpul luar terdekat sehingga membentuk segilima, serta dengan simpul dalam terdekat. Setiap simpul dalam bertetangga dengan dua simpul dalam yang tidak berada tepat di sebelahnya sehingga membentuk bintang bersudut lima.
+          </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <solution>
+      <p>
+        Bilangan kromatiknya, berturut-turut dari kiri ke kanan, adalah 2, 3, 4, 5, dan 3.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <introduction>
+      <p>
+        Sekelompok 10 teman memutuskan pergi ke sebuah pondok di hutan (tempat yang tentunya mustahil menjadi lokasi terjadinya masalah).
+        Sayangnya, beberapa di antara mereka pernah berpacaran satu sama lain dan hubungan mereka masih agak canggung.
+        Untuk mencapai pondok tersebut, mereka perlu membagi diri ke dalam sejumlah mobil, dan dua orang yang pernah berpacaran tidak boleh berada di mobil yang sama.
+      </p>
+    </introduction>
+
+
+    <task>
+      <statement>
+        <p>
+          Berapakah jumlah mobil paling sedikit yang diperlukan jika semua hubungan tersebut hanya bersifat heteroseksual? Representasikan sebuah contoh situasi semacam itu dengan graf.
+          Jenis graf apakah yang Anda peroleh?
+        </p>
+      </statement>
+    </task>
+
+
+    <task>
+      <statement>
+        <p>
+          Karena beberapa teman tersebut pernah berpacaran, terdapat pula konflik di antara teman-teman dengan gender yang sama, seperti tercantum di bawah ini.
+          Sekarang, berapakah jumlah mobil bebas konflik paling sedikit yang dapat mereka gunakan untuk pergi ke pondok?
+        </p>
+
+        <sidebyside width="90%">
+          <tabular>
+            <row bottom="minor">
+              <cell right="minor">Teman</cell>
+              <cell>A</cell>
+              <cell>B</cell>
+              <cell>C</cell>
+              <cell>D</cell>
+              <cell>E</cell>
+              <cell>F</cell>
+              <cell>G</cell>
+              <cell>H</cell>
+              <cell>I</cell>
+              <cell>J</cell>
+            </row>
+
+            <row>
+              <cell right="minor">Konflik</cell>
+              <cell>CFJ</cell>
+              <cell>J</cell>
+              <cell>AEF</cell>
+              <cell>H</cell>
+              <cell>CFG</cell>
+              <cell>ACEGI</cell>
+              <cell>EFI</cell>
+              <cell>D</cell>
+              <cell>AFG</cell>
+              <cell>B</cell>
+            </row>
+          </tabular>
+        </sidebyside>
+      </statement>
+    </task>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berapakah jumlah warna paling sedikit yang dapat digunakan untuk mewarnai simpul-simpul kubus sehingga tidak ada dua simpul bertetangga yang diberi warna sama?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kubus dapat direpresentasikan sebagai graf planar dan diwarnai dengan dua warna sebagai berikut:
+      </p>
+
+
+        <image width="20%">
+	        <latex-image label="img_hypercube">
+            \begin{tikzpicture}
+              \foreach \ang in {45, 135, 225, 315} {
+              \draw (\ang:.4) \v -- (\ang:1) \v -- (\ang+90:1) (\ang:.4) -- (\ang+90:.4);
+              }
+              \draw (45:.4) node[right]{\footnotesize R} (135:.4) node[left]{\footnotesize B} (225:.4) node[left]{\footnotesize R} (315:.4) node[right]{\footnotesize B} (45:1) node[right]{\footnotesize B} (135:1) node[left]{\footnotesize R} (225:1) node[left]{\footnotesize B} (315:1) node[right]{\footnotesize R};
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Delapan simpul membentuk persegi dalam dan persegi luar, dengan sisi-sisi yang membentuk setiap persegi serta sisi yang menghubungkan setiap simpul dalam ke simpul luar terdekat. Dimulai dari kiri atas dan bergerak searah jarum jam, simpul-simpul luar berlabel R, B, R, B. Dengan urutan yang sama, simpul-simpul dalam berlabel B, R, B, R. Label R menyatakan merah dan B menyatakan biru.
+          </description>
+        </image>
+
+
+      <p>
+        Karena simpul-simpulnya tidak mungkin diwarnai hanya dengan satu warna,
+        kita menyimpulkan bahwa kubus memiliki bilangan kromatik 2
+        (grafnya bipartit).
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <introduction>
+      <p>
+        Buktikan bahwa bilangan kromatik setiap pohon adalah dua.
+        Ingat bahwa pohon adalah graf terhubung yang tidak memiliki siklus.
+      </p>
+    </introduction>
+
+    <task>
+      <statement>
+        <p>
+          Perhatikan pohon berikut. Jika Anda mewarnai simpul paling kiri dengan warna merah, warna apakah yang harus diberikan kepada tetangganya? Warna apakah yang harus diberikan kepada tetangga-tetangga dari simpul tersebut? Jelaskan suatu prosedur untuk mewarnai pohon berikut dengan dua warna.
+        </p>
+
+        <image width="35%">
+          <latex-image label="img_big-tree">
+                    \begin{tikzpicture}[scale=.7]
+                      \draw (-1,1) \v -- (-1.5,1.5) \v (-1,1) -- (-.9,2)\v (-1,1) -- (-.2,.5) \v (-1,1) -- (-.5,.2)\v;
+                      \draw (-1,1) -- (1,1) \v -- (.5,1.3) \v (1,1) -- (1,2)\v (1,1) -- (1.5,1.3) \v (1,1) -- (1.5,1)\v;
+                      \draw (1,1) -- (0,0) \v -- (-.2,-1) \v (0,0) -- (.2,-1) \v (0,0) -- (2,0) \v -- (2,1) \v -- (2.5,1.5) \v (2,1) -- (2.4,1.1) \v;
+                      \draw (2,0) -- (2,-1) \v -- (2.4,-.5) \v (2,-1) -- (2.4, -1.4) \v (2,-1) -- (2,-1.7) \v (2,-1) -- (1.6,-1.4) \v (2,-1) -- (1.6,-.6) \v;
+                      \draw (2,0) -- (3,1) \v -- (3,1.5) \v -- (3.5,2)\v (3,1) -- (3,.5) \v -- (3.5, 0) \v;
+                    \end{tikzpicture}
+          </latex-image>
+
+          <shortdescription>
+            Sebuah pohon dengan 28 simpul.
+          </shortdescription>
+        </image>
+      </statement>
+    </task>
+    <!-- Consider removing the next task for the next edition; this makes more sense for proving that a bipartite graph has chromatic number 2. -->
+    <task>
+      <statement>
+        <p>
+          Jika Anda menggunakan prosedur yang sama untuk mewarnai suatu siklus, apakah Anda selalu dapat mewarnainya dengan dua warna?
+        </p>
+      </statement>
+    </task>
+
+    <task>
+      <statement>
+        <p>
+          Buktikan bahwa prosedur Anda dari bagian (a) selalu berhasil untuk setiap pohon.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Apakah pada akhirnya Anda akan mewarnai setiap simpul dengan mengikuti prosedur tersebut? Mungkinkah ada simpul yang tidak dapat Anda warnai sesuai prosedur itu?
+        </p>
+      </hint>
+    </task>
+
+    <task>
+      <statement>
+        <p>
+          Sekarang, berikan bukti lain dengan menggunakan induksi bahwa setiap pohon memiliki bilangan kromatik 2.
+        </p>
+      </statement>
+    </task>
+  </exercise>
+
+  <exercise>
+    <idx><h>graf</h><h>pewarnaan simpul versus sisi</h></idx>
+    <idx><h>pewarnaan</h><h>simpul versus sisi</h></idx>
+    <introduction>
+      <p>
+        Kedua masalah berikut dapat diselesaikan dengan menggunakan pewarnaan graf.
+        Untuk setiap masalah, representasikan situasinya dengan graf, nyatakan apakah Anda perlu mewarnai simpul atau sisi beserta alasannya, lalu gunakan pewarnaan tersebut untuk menyelesaikan masalah.
+      </p>
+    </introduction>
+
+
+    <task>
+      <statement>
+        <p>
+          Liga Quidditch Anda memiliki 5 tim.
+          Minggu depan akan diadakan turnamen yang mempertemukan setiap tim dengan setiap tim lainnya tepat satu kali.
+          Setiap tim hanya dapat memainkan paling banyak satu pertandingan per hari, tetapi tersedia cukup waktu dalam sehari untuk mengadakan beberapa pertandingan.
+          Berapa harikah waktu paling singkat yang diperlukan untuk menyelenggarakan turnamen tersebut?
+        </p>
+      </statement>
+
+      <hint>
+        <p>
+          Representasikan tim sebagai simpul dan pertandingan sebagai sisi.
+          Manakah yang lebih tepat untuk diwarnai?
+        </p>
+      </hint>
+    </task>
+
+
+    <task>
+      <statement>
+        <p>
+          Sepuluh anggota Klub Matematika akan berkendara ke sebuah konferensi matematika di negara bagian tetangga.
+          Namun, beberapa siswa tersebut pernah berpacaran dan hubungan mereka masih agak canggung.
+          Setiap siswa mencantumkan siswa lain yang tidak bersedia berbagi mobil dengannya; konflik-konflik tersebut dicatat dalam tabel berikut.
+          Berapakah jumlah mobil paling sedikit yang diperlukan klub untuk melakukan perjalanan itu? Abaikan keterbatasan jumlah tempat duduk; cukup hindari konflik yang ada.
+        </p>
+
+        <sidebyside width="80%">
+          <tabular halign="center">
+            <row bottom="medium">
+              <cell halign="left" right="medium">Siswa:</cell>
+              <cell>A</cell>
+              <cell>B</cell>
+              <cell>C</cell>
+              <cell>D</cell>
+              <cell>E</cell>
+              <cell>F</cell>
+              <cell>G</cell>
+              <cell>H</cell>
+              <cell>I</cell>
+              <cell>J</cell>
+            </row>
+
+            <row>
+              <cell halign="left" right="medium">Konflik:</cell>
+              <cell>BEJ</cell>
+              <cell>ADG</cell>
+              <cell>HJ</cell>
+              <cell>BF</cell>
+              <cell>AI</cell>
+              <cell>DJ</cell>
+              <cell>B</cell>
+              <cell>CI</cell>
+              <cell>EHJ</cell>
+              <cell>ACFI</cell>
+            </row>
+          </tabular>
+        </sidebyside>
+      </statement>
+    </task>
+  </exercise>
+
+  <exercise>
+    <idx><h>teorema enam warna</h></idx>
+    <statement>
+      <p>
+        Buktikan teorema enam warna: setiap graf planar memiliki bilangan kromatik paling banyak 6.
+        Jangan mengasumsikan teorema empat warna
+        (yang pembuktiannya JAUH lebih sulit),
+        tetapi Anda boleh mengasumsikan fakta bahwa setiap graf planar memuat sebuah simpul berderajat paling banyak 5.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>graf</h><h>sempurna</h></idx>
+    <idx><h>graf sempurna</h></idx>
+    <statement>
+      <p>
+        Tidak semua graf merupakan graf sempurna.
+        Berikan contoh graf dengan bilangan kromatik 4 yang tidak memuat salinan <m>K_4</m>.
+        Dengan kata lain, tidak boleh terdapat 4 simpul yang seluruh pasangannya saling bertetangga.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Graf roda berikut memiliki sifat tersebut.
+        Bagian luar roda membentuk siklus ganjil sehingga memerlukan 3 warna;
+        pusat roda harus memiliki warna yang berbeda dari semua simpul luar.
+      </p>
+
+
+        <image width="20%">
+          <latex-image label="img_wheel5">
+            \begin{tikzpicture}
+              \foreach \ang in {18, 90, ..., 306}{
+              \draw (0,0) -- (\ang:1) \v -- (\ang+72:1);
+              }
+              \draw (0,0) \v;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Lima simpul membentuk segilima dengan simpul keenam di tengah. Sisi-sisi membentuk keliling segilima, dan simpul tengah bertetangga dengan setiap simpul luar.
+          </description>
+        </image>
+
+    </solution>
+  </exercise>
+  
+  
+  <exercise>
+    <statement>
+      <p>
+        Tentukan bilangan kromatik graf berikut dan buktikan bahwa jawaban Anda benar.
+      </p>
+      
+      <image width="30%" xml:id="img-grotzsch2">
+        <latex-image label="img-grotzsch2">
+          \begin{tikzpicture}[scale=0.8]
+            \foreach \x in {0,...,4}{
+          \draw (0,0) \v -- (90+\x*72:1) \v -- (162+\x*72:2) \v -- (90+\x*72:2) -- (162+\x*72:1);
+          }
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Sebuah graf dengan 11 simpul. Terdapat satu simpul di pusat, lima simpul yang berjarak sama pada lingkaran di sekelilingnya, dan lima simpul lain yang berjarak sama pada lingkaran luar. Sisi-sisi pada lingkaran luar membentuk sebuah segilima. Setiap simpul luar juga bertetangga dengan dua simpul dalam, yaitu dua simpul yang mengapit simpul dalam terdekat. Terakhir, setiap simpul dalam juga bertetangga dengan simpul pusat.
+        </description>
+      </image>
+    </statement>
+    <hint>
+      <p>
+        Bilangan kromatiknya adalah 4. Sekarang, buktikanlah!
+      </p>
+      
+      <p>
+        Perhatikan bahwa di sini Anda tidak dapat menggunakan teorema empat warna, teorema Brooks, ataupun bilangan klik. Faktanya, graf ini, yang disebut <em>graf Grötzsch</em>, merupakan graf terkecil dengan bilangan kromatik 4 yang tidak memuat segitiga.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa setiap graf terhubung <m>G</m> yang memuat setidaknya satu simpul dengan derajat kurang dari <m>\Delta(G)</m>
+        (derajat maksimum di antara semua simpul dalam <m>G</m>)
+        memiliki bilangan kromatik paling banyak <m>\Delta(G)</m>.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Anda memiliki satu set huruf alfabet magnetis
+        (masing-masing satu dari 26 huruf dalam alfabet)
+        yang perlu dimasukkan ke dalam kotak-kotak.
+        Untuk alasan yang jelas,
+        Anda tidak ingin menempatkan dua huruf berurutan dalam kotak yang sama.
+        Berapakah jumlah kotak paling sedikit yang diperlukan (dengan asumsi setiap kotak mampu menampung huruf sebanyak yang diperlukan)?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Jika kita menggambar graf dengan setiap huruf merepresentasikan sebuah simpul
+        dan setiap sisi menghubungkan dua huruf yang berurutan dalam alfabet,
+        kita memperoleh graf yang memiliki dua simpul berderajat 1 (A dan Z), sedangkan 24 simpul lainnya semuanya berderajat 2
+        (sebagai contoh,
+        <m>D</m> bertetangga dengan <m>C</m> dan <m>E</m>).
+        Menurut teorema Brooks,
+        graf ini memiliki bilangan kromatik paling banyak 2 karena itulah derajat maksimum graf tersebut, dan graf itu bukan graf lengkap maupun siklus ganjil.
+        Jadi, hanya diperlukan dua kotak.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda mewarnai setiap sisi suatu graf dengan warna merah atau biru (tanpa mensyaratkan bahwa sisi-sisi bertetangga harus diberi warna berbeda). Sifat apakah yang harus dimiliki graf tersebut agar dijamin terdapat suatu simpul yang bersisian dengan tiga sisi berwarna sama? Buktikan jawaban Anda.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda dapat mewarnai <m>K_5</m> sedemikian rupa sehingga setiap simpul bersisian dengan tepat dua sisi biru dan dua sisi merah. Namun, terdapat sebuah graf dengan hanya 5 sisi yang pasti menghasilkan suatu simpul yang bersisian dengan tiga sisi berwarna sama, apa pun pewarnaan sisi-sisinya. Graf apakah itu, dan bagaimana Anda dapat menggeneralisasikannya?
+      </p>
+    </hint>
+    <solution>
+      <p>
+        
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa jika Anda mewarnai setiap sisi <m>K_6</m> dengan warna merah atau biru,
+        pasti terdapat sebuah segitiga monokromatik
+        (yaitu segitiga yang seluruh sisinya merah atau seluruh sisinya biru).
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Latihan sebelumnya berguna sebagai titik awal.
+      </p>
+    </hint>
+  </exercise>
+
+
+</exercises>

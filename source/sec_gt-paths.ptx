@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_gt-paths">
+  <title>Jejak dan Sirkuit Euler</title>
+  <idx><h>jejak</h><h>Euler</h></idx>
+  <idx><h>lintasan</h><h>Hamilton</h></idx>
+  <idx><h>sirkuit</h><h>Euler</h></idx>
+  <idx><h>siklus</h><h>Hamilton</h></idx>
+  <idx><h>jejak Euler</h></idx>
+  <idx><h>sirkuit Euler</h></idx>
+  <idx><h>lintasan Hamilton</h></idx>
+  <idx><h>siklus Hamilton</h></idx>
+  <idx><h>lintasan</h><h>Euler</h><see>jejak Euler</see></idx>
+  <idx><h>jalan</h><h>Euler</h><see>jejak Euler</see></idx>
+  <idx><h>tur, Euler</h><see>sirkuit Euler</see></idx>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Mengidentifikasi apakah suatu graf atau multigraf memiliki jejak atau sirkuit Euler.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menjelaskan mengapa syarat perlu bagi suatu graf untuk memiliki jejak Euler memang diperlukan.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Membedakan jejak Euler dan lintasan Hamilton, serta menentukan mana yang lebih tepat digunakan untuk suatu masalah.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    
+    <investigation>
+      <statement>
+        <p>
+          Seekor laba-laba berdiri pada salah satu sisi muka sebuah oktahedron (polihedron dengan delapan sisi muka berbentuk segitiga). Laba-laba itu ingin merayapi bangun tersebut dari satu sisi muka ke sisi muka lainnya sehingga melintasi setiap rusuk tepat satu kali. Mungkinkah hal ini dilakukan? Jika ya, bagaimana caranya?
+        </p>
+
+            <image width="30%">
+              <shortdescription>Sebuah oktahedron</shortdescription>
+              <latex-image>
+                \begin{tikzpicture}[line join=bevel,z=-3]
+                \coordinate (A1) at (0,0,-1);
+                \coordinate (A2) at (-1,0,0);
+                \coordinate (A3) at (0,0,1);
+                \coordinate (A4) at (1,0,0);
+                \coordinate (B1) at (0,1,0);
+                \coordinate (C1) at (0,-1,0);
+                
+                \draw (A1) -- (A2) -- (B1) -- cycle;
+                \draw (A4) -- (A1) -- (B1) -- cycle;
+                \draw (A1) -- (A2) -- (C1) -- cycle;
+                \draw (A4) -- (A1) -- (C1) -- cycle;
+                \draw [fill opacity=0.7,fill=blue!5!pink] (A2) -- (A3) -- (B1) -- cycle;
+                \draw [fill opacity=0.7,fill=pink!80!blue] (A3) -- (A4) -- (B1) -- cycle;
+                \draw [fill opacity=0.7,fill=blue!25!black] (A2) -- (A3) -- (C1) -- cycle;
+                \draw [fill opacity=0.7,fill=purple!75!black] (A3) -- (A4) -- (C1) -- cycle;
+                \end{tikzpicture}
+              </latex-image>
+            </image>
+      </statement>
+    </investigation>
+    <p>
+      <idx><h>jalan</h></idx>
+      <idx><h>jejak Euler</h></idx>
+      <idx><h>jejak</h><h>Euler</h></idx>
+      <idx><h>sirkuit Euler</h></idx>
+      <idx><h>sirkuit</h>Euler</idx>
+      Jika kita mulai dari suatu simpul dan menelusuri sisi-sisi untuk mencapai simpul lain,
+      kita membentuk suatu <em>jalan</em> pada graf.
+      Lebih tepatnya, <term>jalan</term>
+      dalam graf adalah barisan simpul sedemikian sehingga setiap simpul dalam barisan bertetangga dengan simpul sebelum dan sesudahnya dalam barisan tersebut.
+      Jika jalan itu melintasi setiap sisi tepat satu kali,
+      jalan tersebut disebut <term>jejak Euler</term>
+      (atau <term>jalan Euler</term> atau <term>lintasan Euler</term>).
+      Jika, selain itu, simpul awal dan akhirnya sama
+      (jadi Anda menelusuri setiap sisi tepat satu kali dan berakhir di tempat Anda memulai),
+      jalan tersebut disebut <term>sirkuit Euler</term>
+      (atau <term>tur Euler</term>).
+      Tentu saja, jika suatu graf tidak terhubung,
+      tidak mungkin ditemukan jejak atau sirkuit semacam itu.
+      Sepanjang sisa bagian ini,
+      anggap semua graf yang dibahas terhubung.
+    </p>
+
+    <p>
+      <idx><h>Königsberg, Tujuh Jembatan</h></idx>
+      <idx><h>Tujuh Jembatan Königsberg</h></idx>
+      Masalah jembatan Königsberg sebenarnya merupakan pertanyaan tentang keberadaan jejak Euler.
+      Akan ada rute yang melintasi setiap jembatan tepat satu kali jika dan hanya jika multigraf di bawah memiliki jejak Euler:
+    </p>
+
+
+    <image width="22%">
+      <latex-image>
+        \begin{tikzpicture}[scale=1, yscale=.5]
+          \draw (-1,-2) \v to [out=120, in=240] (-1,0) \v to [out=120, in=240] (-1,2) \v to [out=300, in=60] (-1,0) to [out=300, in=60] (-1,-2);
+          \draw (1,0) \v -- (-1,2) (-1,0) -- (1,0) -- (-1,-2);
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Tiga simpul tersusun vertikal di sebelah kiri sebuah simpul tunggal di kanan. Sisi-sisi menghubungkan simpul di kanan dengan setiap simpul di kiri. Di antara simpul-simpul di kiri, dua sisi lengkung menghubungkan simpul bawah dengan simpul tengah, dan dua sisi lengkung lainnya menghubungkan simpul tengah dengan simpul atas.
+      </description>
+    </image>
+
+
+    <p>
+      Graf ini cukup kecil sehingga kita dapat memeriksa setiap jalan yang mungkin tanpa menggunakan ulang sisi,
+      dan dengan demikian meyakinkan diri bahwa tidak ada jejak Euler
+      (apalagi sirkuit Euler).
+      Pada graf kecil yang memiliki jejak Euler,
+      biasanya tidak sulit untuk menemukannya.
+      Tujuan kita adalah menemukan cara cepat untuk memeriksa apakah suatu graf memiliki jejak atau sirkuit Euler,
+      bahkan jika graf tersebut cukup besar.
+    </p>
+
+
+    <worksheet xml:id="PA-gt-paths">
+      <title>Aktivitas Pratinjau</title>
+      <introduction>
+        <p>
+          Graf mana saja di bawah ini yang memiliki jejak Euler?
+          Graf mana saja yang memiliki sirkuit Euler?
+        </p>
+
+        <sbsgroup widths="30% 30% 30%" valign="bottom">
+          <sidebyside>
+            <image>
+              <shortdescription>Sebuah pohon dengan 7 simpul dan 6 sisi. Simpul bawah berderajat 2 dan terhubung ke dua simpul tengah yang masing-masing berderajat 3 serta masing-masing terhubung ke dua daun.</shortdescription>
+              <latex-image>
+                \begin{tikzpicture}
+                  \draw (0,0) \v -- (-1,1) \v -- (-1.5,2) \v (-1,1) -- (-.5,2) \v (0,0) -- (1,1) \v -- (.5,2) \v (1,1) -- (1.5,2) \v;
+                \end{tikzpicture}
+              </latex-image>
+            </image>
+
+
+            <image>
+              <shortdescription>Sebuah graf yang terdiri atas 6 simpul dan 10 sisi</shortdescription>
+              <latex-image>
+                \usetikzlibrary{calc}                  
+                \begin{tikzpicture}
+
+                \coordinate (A) at (-30:2);
+                \coordinate (B) at (90:2);
+                \coordinate (C) at (210:2);
+                \coordinate (a) at ($(B)!.5!(C) $);
+                \coordinate (b) at ($ (A)!.5!(C) $);
+                \coordinate (c) at ($ (A)!.5!(B) $);
+                
+                \draw (A) \v -- (B) \v -- (C) \v -- (A);
+                \draw (b) \v -- (B);
+                \draw (a) \v -- (b) \v -- (c) \v -- (a);
+                \end{tikzpicture}
+              </latex-image>
+            </image>
+
+            <image>
+              <shortdescription>Sebuah graf dengan 7 simpul dan 9 sisi</shortdescription>
+              <latex-image>
+                \begin{tikzpicture}
+                \draw (0,0) \v -- (60:2) \v -- (120:2) \v -- (0,0) -- (0:2) \v -- (-60:2) \v -- (0,0) -- (180:2) \v -- (240:2) \v -- (0,0);
+            \end{tikzpicture}
+              </latex-image>
+            </image>
+          </sidebyside>
+
+        
+
+          <sidebyside>
+            <p>
+              <me>G_1</me>
+            </p>
+
+            <p>
+              <me>G_2</me>
+            </p>
+
+            <p>
+              <me>G_3</me>
+            </p>
+          </sidebyside>
+        </sbsgroup>
+
+        <sbsgroup widths="20% 40% 30%" margins="auto" valign="bottom">
+
+  
+        <sidebyside >
+
+          <image>
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw (-1,0) \v -- (1,0)\v -- (1,2) \v -- (-1, 2) \v -- (-1,0) -- (1,2) (-1,2) -- (1,0) (0,1) \v;
+                \draw (-1,2) -- (0,3) \v -- (1,2);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan enam simpul. Empat simpul membentuk persegi, satu simpul lain berada di tengah persegi, dan simpul terakhir berada di tengah, di atas persegi. Sisi-sisi membentuk batas persegi dan menghubungkan setiap sudut dengan simpul pusat. Kedua simpul atas pada persegi bertetangga dengan simpul di atas persegi.
+            </description>
+          </image>
+
+
+          <image>
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw (-1,0) \v -- (1,0)\v -- (1,2) \v -- (-1, 2) \v -- (-1,0) -- (1,2) (-1,2) -- (1,0) (0,1) \v;
+                \draw (-1,0) -- (-2,1) \v -- (-1,2) (1,2) -- (2,1) \v -- (1,0);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan tujuh simpul. Empat simpul membentuk sudut-sudut persegi; tiga simpul lainnya berada pada baris tengah, yaitu satu di kiri, satu di pusat, dan satu di kanan persegi. Sisi-sisi membentuk batas persegi. Setiap simpul pada persegi bertetangga dengan dua simpul pada baris tengah yang paling dekat dengannya.
+            </description>
+          </image>
+
+          <image>
+            <description>Sebuah graf dengan 8 simpul dan 12 sisi yang merepresentasikan kubus.</description>
+            <latex-image label="planar-cube">
+              \begin{tikzpicture}
+                \draw (0,0) \v -- (1,0) \v -- (1,1) \v -- (0,1) \v -- (0,0);
+                \draw (-.5,-.5) \v -- (-.5,1.5) \v -- (1.5,1.5) \v -- (1.5,-.5) \v -- (-.5,-.5);
+                \draw (0,0) -- (-.5,-.5) (1,0) -- (1.5,-.5) (1,1) -- (1.5,1.5) (0,1) -- (-.5,1.5);
+              \end{tikzpicture}
+            </latex-image>
+            </image>
+        </sidebyside>
+        
+        <sidebyside>
+          <p>
+            <me>G_4</me>
+          </p>
+
+          <p>
+            <me>G_5</me>
+          </p>
+
+          <p>
+            <me>G_6</me>
+          </p>
+        </sidebyside>
+      </sbsgroup>
+
+      </introduction>
+      <exercise workspace=".25in" label="pa-gt-paths-1" component="interactive">
+
+        <webwork>
+          <pg-code>
+            $eCirc = PopUp(["?", "jejak Euler", "sirkuit Euler sekaligus jejak Euler", "Tidak keduanya"],2);
+            $eTrail = PopUp(["?", "jejak Euler", "sirkuit Euler sekaligus jejak Euler", "Tidak keduanya"],1);
+            $Neither = PopUp(["?", "jejak Euler", "sirkuit Euler sekaligus jejak Euler", "Tidak keduanya"],3);
+          </pg-code>
+
+          <statement>
+            <p>
+              <m>G_1</m> memiliki <var name="$Neither" form="popup"/>. <m>G_2</m> memiliki <var name="$eTrail" form="popup"/>. <m>G_3</m> memiliki <var name="$eCirc" form="popup"/>
+            </p>
+            <p>
+              <m>G_4</m> memiliki <var name="$eTrail" form="popup"/>. <m>G_5</m> memiliki <var name="$eCirc" form="popup"/>. <m>G_6</m> memiliki <var name="$Neither" form="popup"/>
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-paths-2">
+        <webwork>
+
+        <statement>
+          <p>
+              Tuliskan barisan derajat graf-graf di atas.
+          </p>
+          <p component="interactive">
+            <m>G_1</m>: <var name="List(3,3,2,1,1,1,1)" width="15"/>
+          </p>
+          <p component="interactive">
+            <m>G_2</m>: <var name="List(5,4,4,3,2,2)" width="15"/>
+          </p>
+          <p component="interactive">
+            <m>G_3</m>: <var name="List(6,2,2,2,2,2,2)" width="15"/>
+          </p>
+          <p component="interactive">
+            <m>G_4</m>: <var name="List(4,4,4,3,3,2)" width="15"/>
+          </p>
+          <p component="interactive">
+            <m>G_5</m>: <var name="List(4,4,4,4,4,2,2)" width="15"/>
+          </p>
+          <p component="interactive">
+            <m>G_6</m>: <var name="List(3,3,3,3,3,3,3,3)" width="15"/>
+          </p>
+          <p>
+            Apa kemungkinan hubungan antara barisan derajat dan keberadaan jejak atau sirkuit Euler?
+          </p>
+        </statement>
+        </webwork>
+      </exercise>
+
+      <exercise label="pa-gt-paths-3">
+        <webwork>
+          <pg-code>
+            $oddChoices = CheckboxList([
+            "Simpul tersebut dapat muncul pada awal dan akhir jejak Euler.",
+            "Simpul tersebut dapat muncul pada awal atau akhir jejak Euler, tetapi tidak keduanya.", 
+            "Simpul tersebut hanya dapat muncul di tengah jejak Euler.",
+            "Simpul tersebut sama sekali tidak dapat muncul dalam jejak Euler.", 
+            "Harus ada simpul berderajat ganjil lain yang juga muncul pada awal atau akhir jejak Euler."
+            ],
+            [1,4]);
+          </pg-code>
+        
+          <introduction>
+            <p>
+              Salah satu cara menuliskan jejak atau sirkuit Euler adalah mencantumkan <em>sisi-sisinya</em> secara berurutan. Setiap sisi berupa pasangan simpul, dan untuk menunjukkan arah kita melintasi sisi tersebut, kita dapat menuliskannya sebagai pasangan terurut alih-alih sebagai himpunan. Sebagai contoh, perhatikan graf berikut:
+            </p>
+            <image width="30%">
+              <shortdescription>Lintasan dengan 4 simpul berlabel a, b, c, d yang terhubung dalam urutan tersebut oleh tiga sisi.</shortdescription>
+              <latex-image>
+                \begin{tikzpicture}
+                  \draw (0,0) \vb{\(a\)} -- (1,1) \vb{\(b\)} -- (2,0) \vb{\(c\)} -- (3,1) \vb{\(d\)};
+                \end{tikzpicture}
+              </latex-image>
+            </image>
+            <p>
+              Terdapat dua jejak Euler yang dapat kita tuliskan:
+              <me>
+                (a,b), (b,c), (c,d) \qquad \text{atau} \qquad (d,c), (c,b), (b,a)
+              </me>.
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                Tuliskan sebuah jejak Euler untuk graf di bawah ini.
+              </p>
+              <image width="40%">
+                <shortdescription>Sebuah graf dengan 6 simpul berlabel a hingga f. Simpul a dan f berderajat satu dan masing-masing digambar di ujung kiri dan kanan. Simpul-simpul lainnya membentuk belah ketupat. Sisi-sisinya adalah (a,b), (b,c), (b,e), (b,d), (c,e), (d,e), dan (e,f).</shortdescription>
+                <latex-image>
+                  \begin{tikzpicture}
+
+                    \draw (0,0) \vb{\(a\)} -- (1,0) \vb{\(b\)} -- (2,1) \vb{\(c\)} -- (3,0) \vb{\(e\)} -- (2,-1) \vb{\(d\)} -- (1,0) -- (3,0) -- (4,0)\vb{\(f\)};
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+              <p>
+                Untuk setiap simpul, tuliskan derajatnya dan berapa kali simpul tersebut muncul dalam daftar sisi Anda.
+              </p>
+              <tabular component="interactive">
+                <row header="yes">
+                  <cell>simpul </cell><cell>derajat</cell><cell>banyak kemunculan</cell>
+                </row>
+                <row>
+                  <cell><m>a</m></cell><cell><var name="1" width="5"/></cell><cell><var name="1" width="5"/></cell>
+                </row>
+                <row>
+                  <cell><m>b</m></cell><cell><var name="4" width="5"/></cell><cell><var name="4" width="5"/></cell>
+                </row>
+                <row>
+                  <cell><m>c</m></cell><cell><var name="2" width="5"/></cell><cell><var name="2" width="5"/></cell>
+                </row>
+                <row>
+                  <cell><m>d</m></cell><cell><var name="2" width="5"/></cell><cell><var name="2" width="5"/></cell>
+                </row>
+                <row>
+                  <cell><m>e</m></cell><cell><var name="4" width="5"/></cell><cell><var name="4" width="5"/></cell>
+                </row>
+                <row>
+                  <cell><m>f</m></cell><cell><var name="1" width="5"/></cell><cell><var name="1" width="5"/></cell>
+                </row>
+              </tabular>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Misalkan Anda memiliki graf dengan barisan derajat <m>(4,2,2,2,2)</m> yang mempunyai jejak Euler. Berapa kali nama simpul berderajat 4 akan muncul dalam daftar sisi Anda?
+              </p>
+              <p>
+                <var name="4" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Misalkan Anda memiliki graf dengan jejak Euler yang ditulis sebagai daftar sisi. Apa yang dapat Anda simpulkan tentang simpul yang muncul tepat 3 kali dalam daftar tersebut? Pilih semua pernyataan yang mungkin benar.
+              </p>
+              <p component="interactive">
+                <var name="$oddChoices" form="checkboxes"/>
+              </p>
+            </statement>
+          </task>
+        </webwork>
+
+      </exercise>
+    </worksheet>
+  </subsection>
+
+    <subsection>
+      <title>Syarat untuk Jejak Euler</title>
+      
+    <p>
+      Salah satu cara untuk memastikan bahwa suatu graf <em>tidak</em>
+      memiliki sirkuit Euler adalah dengan menyertakan
+      <q>duri,</q> yaitu simpul berderajat 1.
+    </p>
+
+
+      <image width="23%">
+        <latex-image>
+          \begin{tikzpicture}
+            \draw (-1,0) \v -- (0,1) \v -- (1,0) \v -- cycle;
+            \draw (0,1) -- (1,1) \v node[below right]{\(a\)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Tiga simpul membentuk segitiga (dengan sisi-sisi yang menghubungkannya), ditambah simpul keempat berlabel a yang bertetangga dengan salah satu dari tiga simpul tersebut.
+        </description>
+      </image>
+
+
+    <p>
+      Simpul <m>a</m> berderajat 1, dan jika Anda mencoba membuat sirkuit Euler, Anda akan terhenti di simpul tersebut. Simpul itu merupakan jalan buntu, kecuali jika Anda memulai dari sana. Namun, dalam hal itu tidak ada cara untuk kembali, sehingga sirkuit Euler tidak mungkin ditemukan. Meskipun demikian, terdapat jejak Euler. Jejak itu dimulai pada simpul <m>a</m>, kemudian mengitari segitiga. Anda akan berakhir pada simpul berderajat 3.
+    </p>
+
+    <p>
+      Masalah serupa muncul setiap kali terdapat simpul dengan derajat ganjil. Jika Anda memulai pada simpul semacam itu, Anda tidak akan dapat berakhir di sana (setelah melintasi setiap sisi tepat satu kali). Setelah menggunakan satu sisi untuk meninggalkan simpul awal, akan tersisa sisi dalam jumlah genap yang memancar dari simpul tersebut. Separuh sisi ini dapat digunakan untuk kembali ke simpul itu, dan separuh lainnya untuk meninggalkannya. Jadi, Anda kembali, lalu pergi; kembali, lalu pergi. Satu-satunya cara menghabiskan semua sisi adalah menggunakan sisi terakhir untuk meninggalkan simpul tersebut. Di sisi lain, jika terdapat simpul berderajat ganjil yang bukan merupakan titik awal jejak, pada akhirnya Anda akan terhenti di simpul itu. Jejak tersebut akan menggunakan pasangan sisi yang bersisian dengan simpul untuk tiba dan pergi lagi. Pada akhirnya, semua sisi kecuali satu akan terpakai, sehingga hanya tersisa satu sisi untuk tiba dan tidak ada sisi untuk pergi lagi.
+    </p>
+
+    <p>
+      Semua ini menunjukkan bahwa jika suatu graf memiliki jejak Euler dan dua simpul berderajat ganjil, jejak Euler tersebut harus bermula pada salah satu simpul berderajat ganjil dan berakhir pada simpul lainnya. Dalam keadaan demikian, setiap simpul lain <em>harus</em> berderajat genap karena kita memerlukan jumlah sisi yang sama untuk tiba di simpul-simpul itu dan untuk meninggalkannya. Bagaimana suatu graf dapat memiliki sirkuit Euler? Graf tersebut tidak boleh memiliki simpul berderajat ganjil karena jejak Euler harus bermula atau berakhir di simpul itu, tetapi tidak keduanya. Jadi, agar suatu graf memiliki sirkuit Euler, semua simpulnya harus berderajat genap.
+    </p>
+
+    <p>
+      Kebalikannya juga benar: jika semua simpul suatu graf berderajat genap, graf tersebut memiliki sirkuit Euler; dan jika tepat dua simpul berderajat ganjil, graf tersebut memiliki jejak Euler. Membuktikan hal ini agak rumit, tetapi gagasan dasarnya adalah bahwa Anda tidak akan pernah terhenti karena pada setiap simpul terdapat sisi <q>keluar</q> untuk setiap sisi <q>masuk</q>. Jika Anda mencoba membuat jejak Euler dan melewatkan beberapa sisi, Anda selalu dapat <q>menyisipkan</q> suatu sirkuit yang menggunakan sisi-sisi yang sebelumnya terlewat.
+    </p>
+
+    <assemblage>
+      <title>Jejak dan Sirkuit Euler</title>
+      <idx><h>jejak Euler</h></idx>
+      <idx><h>jejak</h><h>Euler</h></idx>
+      <idx><h>sirkuit Euler</h></idx>
+      <idx><h>sirkuit</h>Euler</idx>
+      <p>
+        <ul>
+          <li>
+            <p>
+              Suatu graf memiliki sirkuit Euler jika dan hanya jika derajat setiap simpulnya genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Suatu graf memiliki jejak Euler jika dan hanya jika terdapat paling banyak dua simpul berderajat ganjil.
+            </p>
+          </li>
+        </ul>
+      </p>
+    </assemblage>
+
+    <p>
+      Karena keempat simpul pada graf jembatan Königsberg berderajat ganjil, tidak ada jejak Euler pada graf tersebut. Jadi, warga kota tidak mungkin melintasi setiap jembatan tepat satu kali.
+    </p>
+  </subsection>
+
+  <subsection xml:id="gt-ham-paths">
+    <title>Lintasan Hamilton</title>
+    <p>
+      <idx><h>lintasan Hamilton</h></idx>
+      <idx><h>lintasan</h><h>Hamilton</h></idx>
+      <idx><h>siklus Hamilton</h></idx>
+      <idx><h>siklus</h><h>Hamilton</h></idx>
+      Misalkan Anda ingin berkeliling Königsberg sedemikian rupa sehingga mengunjungi setiap daratan (kedua pulau dan kedua tepi sungai) tepat satu kali. Hal ini dapat dilakukan. Dalam istilah teori graf, kita menanyakan apakah terdapat lintasan yang mengunjungi setiap simpul tepat satu kali. Lintasan semacam itu disebut <term>lintasan Hamilton</term> (atau <term>lintasan Hamiltonian</term>). Kita juga dapat mempertimbangkan <term>siklus Hamilton</term>, yaitu lintasan Hamilton yang berawal dan berakhir pada simpul yang sama.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan apakah graf-graf di bawah ini memiliki lintasan Hamilton.
+        </p>
+
+        <sidebyside widths="20% 20%" margins="auto">
+          <image>
+            <latex-image label="img-petersen-for-hp">
+              \begin{tikzpicture}[scale=.5]
+                \draw  (18:2) -- (90:2) -- (162:2)  -- (234:2) -- (306:2) -- cycle;
+                \draw  (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+                \foreach \x in {18, 90, 162, 234, 306}
+                \draw  (\x:1) \v -- (\x:2) \v;
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Graf Petersen: sepuluh simpul tersusun dalam dua cincin yang masing-masing terdiri atas lima simpul. Setiap simpul luar bertetangga dengan dua simpul luar terdekat, sehingga membentuk segilima, dan dengan simpul dalam terdekat. Setiap simpul dalam bertetangga dengan dua simpul dalam yang bukan tetangganya pada cincin, sehingga membentuk bintang bersudut lima.
+            </description>
+          </image>
+
+          <image>
+            <latex-image>
+              \begin{tikzpicture}{scale=.5}
+                \draw  (18:1) -- (90:1) -- (162:1)  -- (234:1) -- (306:1) -- cycle;
+                \draw  (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+                \foreach \x in {18, 90, 162, 234, 306}
+                \draw  (\x:1) \v -- (\x:2) \v;
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf dengan sepuluh simpul. Lima simpul membentuk salinan K5, yaitu graf lengkap yang setiap simpulnya bertetangga dengan empat simpul lainnya. Masing-masing dari lima simpul yang tersisa hanya bertetangga dengan satu dari lima simpul dalam salinan K5 tersebut.
+            </description>
+          </image>
+        </sidebyside>
+      </statement>
+      <solution>
+        <p>
+          Graf di kiri memiliki lintasan Hamilton
+          (bahkan ada banyak lintasan berbeda),
+          seperti ditunjukkan berikut:
+        </p>
+
+
+          <image width="20%" label="gt-ham-path-petersen">
+            <latex-image>
+              \begin{tikzpicture}[scale=.5]
+                \draw[very thick] (90:2) -- (90:1) (90:1) -- (234:1) (234:1)  -- (234:2) -- (162:2) -- (162:1) -- (18:1) -- (18:2) -- (306:2) -- (306:1);
+                \draw  (18:2) -- (90:2) -- (162:2)  -- (234:2) -- (306:2) -- cycle;
+                \draw  (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+                \draw[very thick, -&gt;] (162:2) -- (162:1.5);
+                \foreach \x in {18, 90, 162, 234, 306}
+                \draw  (\x:1) \v -- (\x:2) \v;
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+             Graf Petersen dengan lintasan yang disorot dan mengunjungi setiap simpul tepat satu kali. Lintasan bermula pada simpul luar teratas, menuju simpul dalam teratas, lalu ke simpul dalam kiri bawah, simpul luar kiri bawah, simpul luar kiri atas, simpul dalam kiri atas, simpul dalam kanan atas, simpul luar kanan atas, simpul luar kanan bawah, dan akhirnya simpul dalam kanan bawah.
+            </description>
+          </image>
+
+        <p>
+          Graf di kanan tidak memiliki lintasan Hamilton.
+          Anda harus mengunjungi setiap simpul
+          <q>luar</q>,
+          tetapi begitu mengunjungi salah satunya, Anda akan terhenti.
+          Perhatikan bahwa graf ini juga tidak memiliki jejak Euler,
+          meskipun terdapat graf yang memiliki jejak Euler tetapi tidak memiliki lintasan Hamilton.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      <idx><h>NP-lengkap</h></idx>
+      Menemukan lintasan Hamilton tampaknya lebih mudah karena graf sering kali memiliki lebih banyak sisi daripada simpul,
+      sehingga lebih sedikit syarat yang harus dipenuhi.
+      Namun, tidak seorang pun mengetahui apakah hal ini benar.
+      Belum diketahui adanya uji sederhana untuk menentukan apakah suatu graf memiliki lintasan Hamilton.
+      Untuk graf kecil, hal ini bukan masalah,
+      tetapi seiring bertambahnya ukuran graf,
+      pemeriksaan keberadaan lintasan Hamilton menjadi semakin sulit.
+      Bahkan, sejauh yang kita ketahui, pertanyaan ini merupakan contoh masalah yang secara umum terlalu sulit diselesaikan oleh komputer karena
+      merupakan contoh masalah NP-lengkap.
+    </p>
+  </subsection>
+
+  <reading-questions xml:id="rqs-gt-paths">
+    <exercise label="rq-gt-paths-vs-circuits">
+      <statement>
+        <p>
+          Adakah graf yang memiliki sirkuit Euler tetapi tidak memiliki jejak Euler? Jelaskan jawaban Anda.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-paths-trees">
+      <statement>
+        <p>
+          Dapatkah suatu pohon memiliki tur Euler? Dapatkah suatu pohon memiliki sirkuit Euler? Jelaskan jawaban Anda.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-paths-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu lebih lanjut.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+  <xi:include href="practice/gt-paths.ptx"/>
+  <xi:include href="exercises/gt-paths.ptx"/>
+</section>

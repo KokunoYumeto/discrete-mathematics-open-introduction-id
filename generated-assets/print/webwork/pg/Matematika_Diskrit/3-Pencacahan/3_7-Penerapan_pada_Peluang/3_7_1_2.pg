@@ -1,0 +1,136 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.1.2)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Kita akan mendefinisikan peluang suatu kejadian sebagai banyaknya cara kejadian itu dapat terjadi dibagi dengan banyaknya seluruh hasil yang mungkin terjadi.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Misalkan Anda melempar dua dadu (satu merah dan satu hijau). Berapa banyak seluruh hasil yang mungkin?
+
+[_]{Compute(6*6)}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Di antara hasil-hasil tersebut, berapa banyak yang menunjukkan angka _berbeda_ pada kedua dadu?
+
+[_]{Compute(6*5)}{5}
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Berapa banyak barisan dua bilangan berbeda yang dapat Anda buat dengan menggunakan bilangan 1 sampai 6?
+
+END_PGML_HINT
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan menggabungkan kedua bilangan yang Anda temukan di atas, berapa peluang bahwa kedua dadu menunjukkan angka yang berbeda?
+
+[_]{Compute(30/36)}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa peluang memperoleh tiga angka yang berbeda ketika melempar tiga dadu? (Anggaplah ketiga dadu memiliki warna yang berbeda.)
+
+[_]{Compute((6*5*4)/(6**3))}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

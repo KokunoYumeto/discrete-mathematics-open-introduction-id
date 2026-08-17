@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_counting-repeats">
+<title>Latihan Tambahan</title>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A</m>, <m>B</m>, dan <m>C</m> adalah himpunan.
+
+        <ol>
+          <li>
+            Tentukan <m>\card{(A \cup C)\setminus B}</m> jika diketahui
+            <m>\card{A} = 50</m>, <m>\card{B} = 45</m>,
+            <m>\card{C} = 40</m>, <m>\card{A\cap B} = 20</m>,
+            <m>\card{A \cap C} = 15</m>,
+            <m>\card{B \cap C} = 23</m>, dan <m>\card{A \cap B \cap C} = 12</m>.
+          </li>
+
+          <li>
+            Nyatakan suatu himpunan menggunakan <m>A</m>, <m>B</m>,
+            dan <m>C</m> yang berkardinalitas 26.
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Untuk bagian (a), Anda dapat menggunakan rumus PIE, tetapi untuk bagian (b), menggambar diagram Venn mungkin lebih membantu.
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Ada berapa banyak bilangan tiga digit (100 hingga 999) yang
+        <em>jumlah digit-digitnya</em> genap? (Sebagai contoh,
+        <m>343</m> memiliki jumlah digit yang genap:
+        <m>3+4+3 = 10</m>, yang merupakan bilangan genap.) Tentukan jawabannya dan jelaskan mengapa jawaban itu benar dengan sedikitnya dua cara yang
+        <em>berbeda</em>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda dapat mempertimbangkan beberapa kasus.  Sebagai contoh, sembarang bilangan berbentuk GANJIL-GANJIL-GENAP akan memiliki jumlah digit yang genap.  Sebagai alternatif, ada berapa banyak bilangan tiga digit dengan jumlah digit genap jika dua digit pertamanya adalah 54?  Bagaimana jika dua digit pertamanya adalah 19?  
+      </p>
+    </hint>
+  </exercise>
+
+
+</exercises>

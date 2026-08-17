@@ -1,0 +1,83 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations','functions','increasing')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(10)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$a = random(3,7); } until ($a !=5);
+do {$b = random(4, 12); } until ($b > $a);
+$A = Set(1..$a);
+$B=Set(0..$b);
+$b1 = $b + 1; #total number of elements in codomain
+$ans1 = Compute("C([$b1],[$a])");
+$bs= $a + $b1 -1; #total bars and stars
+
+$ans2 = Compute("C($bs,$a)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan fungsi-fungsi [`f:[$A] \to [$B]\text{.}`] 
+a.  Berapa banyak fungsi yang menaik secara ketat? Jelaskan. (Suatu fungsi menaik secara ketat jika [`\renewcommand{\v}{\vtx{above}{}}a <  b\text{,}`] maka [`\renewcommand{\v}{\vtx{above}{}}f(a) <  f(b)\text{.}`])
+
+    [_____]{$ans1}
+
+
+b.  Berapa banyak fungsi yang takmenurun? Jelaskan. (Suatu fungsi takmenurun jika [`\renewcommand{\v}{\vtx{above}{}}a <  b\text{,}`] maka [`f(a) \le f(b)\text{.}`])
+
+    [_____]{$ans2}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$b1]\choose [$a]}= [$ans1]\text{.}`] Perhatikan bahwa fungsi yang menaik secara ketat pasti injektif. Jadi, semua [$a] keluaran harus berbeda. Pertama-tama, pilih [$a] keluaran yang akan kita gunakan: terdapat [`{[$b1] \choose [$a]}`] cara untuk melakukannya. Sekarang, ada berapa cara untuk menetapkan keluaran-keluaran itu kepada masukan [`1`] sampai [$a]? Hanya satu cara, karena hanya ada satu cara untuk menyusun bilangan dalam urutan menaik.
+
+
+b.  [`{[$bs] \choose [$a]}\text{.}`] Ini sebenarnya merupakan masalah batang dan batu. Batu-batunya adalah [$a] masukan, dan batang-batangnya adalah [$b] celah di antara [$b1] keluaran yang mungkin. Pandanglah demikian: Kita akan menetapkan [`f(1)\text{,}`] lalu [`f(2)\text{,}`] lalu [`f(3)\text{,}`] dan seterusnya dalam urutan itu. Mulailah dengan kemungkinan keluaran 0. Kita dapat menggunakannya sebagai keluaran [`f(1)\text{,}`] atau beralih ke 1 sebagai keluaran yang mungkin. Misalkan kita menetapkan [`f(1) = 1\text{.}`] Sekarang kita berada pada 1 (tidak dapat kembali ke 0). Apakah [`f(2) = 1\text{?}`] Jika ya, letakkan satu batu lagi. Jika tidak, letakkan satu batang dan beralih ke 2. Anda mungkin beralih ke 3, lalu menetapkan [`f(2) = 3`] dan [`f(3) = 3`] (dua batu lagi) sebelum beralih ke 4 sebagai keluaran yang mungkin. Demikian seterusnya.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

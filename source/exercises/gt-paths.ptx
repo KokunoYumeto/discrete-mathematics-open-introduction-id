@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-paths">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <statement>
+      <p>
+        Anda dan teman-teman ingin berkeliling wilayah barat daya Amerika Serikat dengan mobil.
+        Anda akan mengunjungi sembilan negara bagian yang ditunjukkan di bawah,
+        dengan aturan yang agak aneh berikut:
+        Anda harus melintasi setiap perbatasan di antara negara bagian yang bertetangga tepat satu kali
+        (jadi, misalnya,
+        Anda harus melintasi perbatasan Colorado–Utah tepat satu kali).
+        Dapatkah perjalanan ini dilakukan?
+        Jika dapat, apakah tempat Anda memulai perjalanan darat tersebut berpengaruh?
+        Fakta apa dalam teori graf yang menyelesaikan masalah ini?
+      </p>
+
+
+        <image xml:id="southwest-states" width="40%">
+            <latex-image>
+              \begin{tikzpicture}[scale=.25]
+                \USA[every state={draw=white, line width = .7pt, fill=black!10}, CA={fill=gray}, NV={fill=gray},NM={fill=gray},AZ={fill=gray},UT={fill=gray},CO={fill=gray},TX={fill=gray},KS={fill=gray},OK={fill=gray}];
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+             Peta Amerika Serikat dengan negara-negara bagian di wilayah barat daya disorot.
+            </description>
+        </image>
+
+
+    </statement>
+    <solution>
+      <p>
+        Pertanyaan ini berkaitan dengan pencarian jejak Euler.
+        Gambarlah sebuah graf dengan satu simpul untuk setiap negara bagian,
+        lalu hubungkan dua simpul jika negara bagian yang diwakilinya memiliki perbatasan bersama.
+        Tepat dua simpul akan berderajat ganjil,
+        yaitu simpul untuk Nevada dan Utah.
+        Jadi, perjalanan darat tersebut harus dimulai di salah satu dari kedua negara bagian itu dan berakhir di negara bagian yang lain.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Manakah di antara graf berikut yang memuat jejak Euler?
+        Manakah yang memuat sirkuit Euler?
+
+        <ol cols="6">
+          <li><m>K_4</m></li>
+
+          <li><m>K_5</m></li>
+
+          <li><m>K_{5,7}</m></li>
+
+          <li><m>K_{2,7}</m></li>
+
+          <li><m>C_7</m></li>
+
+          <li><m>P_7</m></li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>K_4</m> tidak memiliki jejak maupun sirkuit Euler.</li>
+
+          <li>
+            <m>K_5</m> memiliki sirkuit Euler
+            (dan dengan demikian juga memiliki jejak Euler).
+          </li>
+
+          <li>
+            <m>K_{5,7}</m> tidak memiliki jejak maupun sirkuit Euler.
+          </li>
+
+          <li>
+            <m>K_{2,7}</m> memiliki jejak Euler, tetapi tidak memiliki sirkuit Euler.
+          </li>
+
+          <li>
+            <m>C_7</m> memiliki sirkuit Euler (graf tersebut memang graf sirkuit!).
+          </li>
+
+          <li><m>P_7</m> memiliki jejak Euler, tetapi tidak memiliki sirkuit Euler.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Edward A. Mouse baru saja menyelesaikan rumah barunya.
+        Denah rumah tersebut ditunjukkan di bawah ini.
+      </p>
+
+        <image label="mouse-house" width="48%">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.8]
+            \draw[very thick] (-3,0) rectangle (3,3);
+            \draw[very thick] (-3,1.8) --(-2.7,1.8) (-2.3,1.8) -- (-1.5, 1.8) (-1.5, 1.6) -- (-1,1.6) (-.6, 1.6) -- (.3,1.6) (.7,1.6) -- (1, 1.6) (1, .8) -- (1.5, .8) (1.9,.8) -- (3,.8);
+            \draw[very thick] (-1.5,0) -- (-1.5, .8) (-1.5, 1.2) -- (-1.5,2.1) (-1.5,2.5) -- (-1.5,3);
+            \draw[very thick] (0,0) -- (0,.6) (0,1) -- (0,1.6);
+            \draw[very thick] (1,0) -- (1,.2) (1,.6) -- (1,1) (1,1.4) -- (1,2.1) (1,2.5) -- (1,3);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah persegi panjang yang terbagi menjadi tujuh persegi panjang lebih kecil, dengan tiga ruang di bagian atas dan empat di bagian bawah. Ruang kiri-atas memiliki bukaan menuju ruang tengah-atas dan kiri-bawah. Ruang tengah-atas juga memiliki bukaan menuju kedua ruang tengah-bawah dan ruang kanan-atas. Ruang kanan-atas memiliki bukaan menuju ruang kanan-bawah dan tengah-kanan-bawah. Setiap ruang bawah memiliki bukaan menuju ruang bawah yang bersebelahan dengannya.
+          </description>
+        </image>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Edward ingin mengajak seekor teman tikus betina berkeliling rumah barunya.
+              Mungkinkah mereka melewati setiap pintu tepat satu kali?
+              Jika mungkin, di ruangan mana mereka harus memulai dan mengakhiri tur?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mungkinkah mereka berkeliling rumah dengan mengunjungi setiap ruangan tepat satu kali (tanpa harus melewati setiap pintu)?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Setelah beberapa tahun dalam hitungan usia tikus, Edward memutuskan untuk merenovasi rumahnya.
+              Ia ingin menambahkan beberapa pintu baru di antara ruangan-ruangan yang ada.
+              Tentu saja, ia tidak dapat menambahkan pintu pada bagian luar rumah.
+              Mungkinkah setiap ruangan memiliki banyak pintu yang ganjil?
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk nilai <m>n</m> manakah graf <m>K_n</m> memuat sirkuit Euler?
+        Jelaskan.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk nilai <m>m</m> dan <m>n</m> manakah graf <m>K_{m,n}</m> memuat jejak Euler?
+        Kapan graf tersebut memuat sirkuit Euler?
+        Jelaskan.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk nilai <m>n</m> manakah <m>K_n</m> memuat lintasan Hamilton?
+        Kapan graf tersebut memuat siklus Hamilton?
+        Jelaskan.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk nilai <m>m</m> dan <m>n</m> manakah graf <m>K_{m,n}</m> memuat lintasan Hamilton?
+        Kapan graf tersebut memuat siklus Hamilton?
+        Jelaskan.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Soal ini lebih sulit daripada tiga soal sebelumnya. Pikirkan pada <q>bagian</q> graf yang mana lintasan Hamilton harus berada pada setiap langkah berselang-seling.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Seorang pembangun jembatan datang ke Königsberg dan ingin menambahkan jembatan agar perjalanan yang melintasi setiap jembatan tepat satu kali <em>dapat</em>
+        dilakukan.
+        Berapa banyak jembatan yang harus dibangun?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Jika kita membangun satu jembatan, kita dapat memperoleh jejak Euler.
+        Untuk memperoleh sirkuit Euler, dua jembatan harus dibangun.
+      </p>
+
+
+        <image xml:id="added-bridges" width="20%">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=1, yscale=.5]
+              \draw (-1,-2) \v to [out=120, in=240] (-1,0) \v to [out=120, in=240] (-1,2) \v to [out=300, in=60] (-1,0) to [out=300, in=60] (-1,-2);
+              \draw (1,0) \v -- (-1,2) (-1,0) -- (1,0) -- (-1,-2);
+              \draw[dashed] (-1,-2) -- (-1,0);
+              \draw[dashed] (1,0) to [out=120, in=0] (-1,2);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Tiga titik tersusun dalam kolom vertikal di sebelah kiri satu titik lain yang berada di kanan. Garis-garis menghubungkan titik kanan dengan setiap titik kiri. Di antara titik-titik kiri, dua garis lengkung menghubungkan titik bawah dengan titik tengah, dan dua garis lengkung lain menghubungkan titik tengah dengan titik atas. Sebuah sisi putus-putus tambahan menghubungkan titik kanan dengan titik atas, dan sisi putus-putus lainnya menghubungkan titik bawah dengan titik tengah pada kolom vertikal.
+          </description>
+        </image>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Di bawah ini terdapat graf yang merepresentasikan hubungan pertemanan di antara sekelompok mahasiswa
+        (setiap simpul adalah seorang mahasiswa dan setiap sisi adalah suatu hubungan pertemanan).
+        Mungkinkah para mahasiswa duduk mengelilingi meja bundar sedemikian sehingga setiap mahasiswa duduk di antara dua temannya?
+        Apa kaitan pertanyaan ini dengan jejak?
+      </p>
+
+
+        <image width="30%" xml:id="graph-10-friends">
+
+          <latex-image>
+            \begin{tikzpicture}
+              \foreach \x in {1,...,9}{
+              \coordinate (v\x) at (90-\x*360/9:1.5);
+              \draw (v\x) \v;
+              }
+              \draw (v1) -- (v6) -- (v3) -- (v8) -- (v4) -- (v7) -- (v2) -- (v5) -- (v9) -- (v1);
+              \draw (v1) -- (v3) -- (v5) (v4) -- (v5) (v4) -- (v7) -- (v6) -- (v9) (v3) -- (v7) (v9) -- (v3);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf rumit yang memuat 9 simpul tersusun melingkar. Jika simpul di bagian atas lingkaran dinamai 1 dan simpul-simpul berikutnya diberi nomor searah jarum jam, maka simpul 1 bertetangga dengan 2, 4, 6, dan 7. Simpul 2 juga bertetangga dengan 4 dan 7. Simpul 3 bertetangga dengan 6 dan 8. Simpul 4 bertetangga dengan 6, 7, 8, dan 9. Simpul 5 bertetangga dengan 6, 8, dan 9. Simpul 7 juga bertetangga dengan 8.
+          </description>
+        </image>
+
+    </statement>
+    <hint>
+      <p>
+        Jika nama para mahasiswa dibaca menurut urutan tempat duduk, setiap nama harus dibaca tepat satu kali, dan nama terakhir harus merupakan mahasiswa yang berteman dengan mahasiswa pertama. Siklus jenis apakah ini?
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <idx><h>domino</h></idx>
+    <idx><h>teka-teki</h><h>jejak domino</h></idx>
+    <statement>
+      <p>
+        Di atas meja terdapat 8 kartu domino seperti ditunjukkan di bawah ini.
+        Jika semua kartu tersebut disusun dalam satu baris,
+        sedemikian sehingga setiap dua sisi yang bersentuhan memiliki banyak titik yang sama,
+        berapakah jumlah titik pada kedua ujung barisan?
+      </p>
+
+      <sidebyside width="10%">
+
+        <image xml:id="d24">
+          <latex-image>
+            \begin{tikzpicture}
+              \dominoborder
+              \draw (0,0) \fourdots (0,1) \twodots;;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Kartu domino dengan dua titik dan empat titik.
+          </description>
+        </image>
+
+        <image xml:id="d62">
+
+          <latex-image>
+            \begin{tikzpicture}
+              \dominoborder
+              \draw (0,0) \twodots (0,1) \sixdots;
+            \end{tikzpicture}
+          </latex-image>
+          
+          <description>
+            Kartu domino dengan enam titik dan dua titik.
+          </description>
+        </image>
+
+        <image xml:id="d13">
+
+         <latex-image>
+           \begin{tikzpicture}
+            \dominoborder
+             \draw (0,0) \threedots (0,1) \onedot;
+           \end{tikzpicture}
+         </latex-image>
+         
+          <description>
+            Kartu domino dengan satu titik dan tiga titik.
+          </description>
+        </image>
+
+        <image xml:id="d46">
+
+        <latex-image>
+          \begin{tikzpicture}
+           \dominoborder
+            \draw (0,0) \sixdots (0,1) \fourdots;
+          \end{tikzpicture}
+        </latex-image>
+          <description>
+            Kartu domino dengan empat titik dan enam titik.
+          </description>
+        </image>
+
+        <image xml:id="d53">
+
+       <latex-image>
+         \begin{tikzpicture}
+          \dominoborder
+           \draw (0,0) \threedots (0,1) \fivedots;
+         \end{tikzpicture}
+       </latex-image>
+          <description>
+            Kartu domino dengan lima titik dan tiga titik.
+          </description>
+        </image>
+
+        <image xml:id="d43">
+
+      <latex-image>
+        \begin{tikzpicture}
+         \dominoborder
+          \draw (0,0) \threedots (0,1) \fourdots;
+        \end{tikzpicture}
+      </latex-image>
+          <description>
+            Kartu domino dengan empat titik dan tiga titik.
+          </description>
+        </image>
+
+        <image xml:id="d65">
+
+          <latex-image>
+            \begin{tikzpicture}
+              \dominoborder
+              \draw (0,0) \fivedots (0,1) \sixdots;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Kartu domino dengan enam titik dan lima titik.
+          </description>
+        </image>
+
+        <image xml:id="d36">
+
+          <latex-image>
+            \begin{tikzpicture}
+            \dominoborder
+              \draw (0,0) \sixdots (0,1) \threedots;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Kartu domino dengan tiga titik dan enam titik.
+          </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <hint>
+      <p>
+        Gambarlah graf dengan 6 simpul dan 8 sisi. Jenis jalan apakah yang sesuai?
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dapatkah kita menentukan keberadaan lintasan Hamilton pada suatu graf berdasarkan derajat simpul-simpulnya?
+        <ol>
+          <li>
+            <p>
+              Misalkan suatu graf memiliki lintasan Hamilton.
+              Paling banyak berapa simpul berderajat satu yang dapat dimiliki graf tersebut?
+              Jelaskan mengapa jawaban Anda benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan graf yang tidak memiliki lintasan Hamilton meskipun tidak satu pun simpulnya berderajat satu.
+              Jelaskan mengapa contoh Anda memenuhi persyaratan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>lintasan Hamilton</h><h>pada graf bipartit</h></idx>
+    <idx><h>siklus Hamilton</h><h>pada graf bipartit</h></idx>
+    <statement>
+      <p>
+        Perhatikan graf berikut.
+      </p>
+
+
+          <image width="28%" xml:id="gt-ham-bipart">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.7]
+              \foreach \x in {0, 45, ..., 315}
+                \draw  (\x:2) \v -- (\x+45:2);
+              \draw (0,0) \v -- (45:2) (0,0) -- (135:2) (0,0) -- (225:2) (0,0) -- (315:2);
+              \draw (-1,0) \v -- (90:2) (-1,0) -- (180:2) (-1,0) -- (270:2);
+              \draw (1,0) \v -- (90:2) (1,0) -- (0:2) (1,0) -- (270:2);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf dengan 11 simpul. Delapan simpul tersusun melingkar dan dihubungkan oleh delapan sisi yang membentuk keliling segi delapan. Tiga simpul lainnya tersusun dalam baris mendatar di pusat segi delapan. Sisi-sisi menghubungkan simpul atas dan bawah segi delapan dengan simpul dalam di kiri dan kanan. Simpul luar di kiri bertetangga dengan simpul dalam di kiri, sedangkan simpul luar di kanan bertetangga dengan simpul dalam di kanan. Keempat simpul lain pada segi delapan bertetangga dengan simpul pusat.
+          </description>
+        </image>
+
+
+      <p>
+        <ol>
+          <li>
+            Temukan sebuah lintasan Hamilton.
+            Dapatkah lintasan tersebut diperluas menjadi siklus Hamilton?
+          </li>
+
+          <li>
+            Apakah graf tersebut bipartit?
+            Jika ya, berapa banyak simpul yang terdapat dalam setiap <q>bagian</q>?
+          </li>
+
+          <li>
+            Gunakan jawaban Anda pada butir (b) untuk membuktikan bahwa graf tersebut tidak memiliki siklus Hamilton.
+          </li>
+
+          <li>
+            Misalkan Anda memiliki graf bipartit <m>G</m> dengan salah satu bagian memiliki sedikitnya dua simpul lebih banyak daripada bagian lainnya.
+            Buktikan bahwa <m>G</m> tidak memiliki lintasan Hamilton.
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+
+</exercises>

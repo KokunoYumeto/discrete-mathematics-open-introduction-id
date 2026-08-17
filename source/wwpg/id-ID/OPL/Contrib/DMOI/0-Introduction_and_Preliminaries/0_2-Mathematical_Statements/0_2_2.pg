@@ -1,0 +1,95 @@
+
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(2)
+## KEYWORDS('statement','proposition','connective')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+#   "MathObjects.pl",
+#   "PGML.pl",
+#   "AnswerFormatHelp.pl",
+#   "PGcourse.pl",
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+# Create and use pop up lists
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?",
+    "atomic" => "pernyataan atomik",
+    "conj" => "pernyataan molekuler: konjungsi",
+    "disj" => "pernyataan molekuler: disjungsi",
+    "cond" => "pernyataan molekuler: implikasi",
+    "bicond" => "pernyataan molekuler: bikondisional",
+    "neg" => "pernyataan molekuler: negasi",
+    "none" => "bukan pernyataan"] );
+
+
+# Questions and answers
+$tf -> qa(
+    "Jumlah kuadrat dari 10 bilangan bulat positif pertama.", "none",
+    "Beberapa mahasiswa tiba lebih awal.", "atomic",
+    "Tim Broncos akan memenangi Super Bowl, atau saya akan mengakui bahwa ramalan saya keliru.", "disj",
+    "Kita boleh menyantap sarapan saat makan malam, tetapi hanya jika hujan turun.", "cond",
+    "Setiap bilangan asli yang lebih besar dari 1 merupakan bilangan prima atau komposit.", "atomic",
+    "Jika suatu bangun merupakan persegi, maka bangun tersebut merupakan persegi panjang.", "cond",
+    "Suatu bangun bukan persegi, atau bangun tersebut merupakan persegi panjang.", "disj",
+    "17 merupakan bilangan ganjil dan prima.", "conj",
+    "Setiap bilangan genap habis dibagi 2.", "atomic",
+    "Kemeja ini tidak berwarna hitam.", "neg",
+    "Masuklah ke kamar Anda!", "none",
+    "Apakah 1 merupakan bilangan prima?", "none",
+    "Setiap bilangan genap habis dibagi 2, dan setiap bilangan ganjil satu lebih besar daripada suatu bilangan genap.", "conj",
+    "Dua segitiga sebangun jika dan hanya jika panjang sisi-sisinya merupakan bilangan bulat.", "bicond",
+    "Jika suatu himpunan memuat tiga unsur, maka jumlah unsur-unsur tersebut sekurang-kurangnya 6.", "cond",
+    "Tidak benar bahwa hot dog merupakan roti lapis.", "neg",
+    "Habiskan makanan Anda.", "none",
+    "Anda tidak dapat memasuki gedung jika tidak membawa kartu akses.", "cond",
+    "Pintu gedung itu terkunci.", "atomic",
+    "Apakah ruang ini terbuka atau tertutup?", "none",
+);
+
+# randomily select some number of items
+$tf -> choose(5);
+############################################################
+# Body
+############################################################
+
+BEGIN_TEXT
+Klasifikasikan setiap kalimat di bawah ini sebagai pernyataan atomik, pernyataan molekuler, atau bukan pernyataan. Jika kalimat tersebut merupakan pernyataan molekuler, tentukan jenisnya (konjungsi, disjungsi, implikasi, bikondisional, atau negasi).
+$BR
+\{ $tf -> print_q \}
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,112 @@
+
+      ## DBsubject(Set theory and logic)
+## DBchapter(Functions)
+## DBsection(Definition of function)
+## Level(3)
+## KEYWORDS('function', 'two-line notation','domain','codomain','range')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.4)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+  "parserOneOf.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context('Numeric');
+
+@dom = (1..5);
+@r = ();
+for ($i = 0; $i <= 4; $i++){
+  do {
+    $temp = random(0,4);
+  } until ($dom[$temp] != 0);
+    $r[$i] = $temp+1;
+    $dom[$temp] = 0;
+}
+
+$missing = $r[0];
+$id1 = $r[1];
+$id2 = $r[2];
+$q1 = $r[3];
+$a1 = $r[4];
+
+@outputs = (1..5);
+
+$outputs[$q1-1] = $a1;
+$outputs[$missing-1] = $q1;
+$outputs[$a1-1] = $id1;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan fungsi [`f:\{1,2,3,4,5\} \to \{1,2,3,4,5\}`] yang diberikan oleh
+
+>> [``f = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ [$outputs[0]] & [$outputs[1]] & [$outputs[2]] & [$outputs[3]] & [$outputs[4]] \end{pmatrix}.``]<<
+
+
+
+a.  Tentukan [`f([$q1])`]. [_____]{$a1}
+
+
+b.  Tentukan suatu [`n`] dalam domain sehingga [`f(n) = [$q1]\text{.}`] [_____]{$missing}
+
+
+c.  Tentukan suatu anggota [`n`] dari domain sehingga [`f(n) = n\text{.}`] [_____]{OneOf($id1,$id2)}
+
+
+d.  Tentukan suatu anggota kodomain yang tidak berada dalam daerah hasil. [_____]{$missing}
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`f([$q1]) = [$a1]\text{,}`] karena [$a1] adalah bilangan yang terletak di bawah [$q1] dalam notasi dua baris.
+
+
+b.  Salah satu [`n`] yang memenuhi adalah [`n= [$missing]\text{,}`] karena [`f([$missing]) = [$q1]\text{.}`] Perhatikan bahwa [$missing] terletak di atas [$q1] dalam notasi tersebut.
+
+
+c.  [`n = [$id1]`] memenuhi sifat tersebut. Kita menyebut [$id1] sebagai titik tetap dari [`f\text{.}`] Tidak semua fungsi memiliki titik semacam itu.
+
+
+d.  Anggota tersebut adalah [$missing] (bahkan, inilah satu-satunya anggota kodomain yang tidak berada dalam daerah hasil). Dengan kata lain, [$missing] bukan citra dari anggota mana pun di bawah [`f\text{;}`] tidak ada anggota yang dipetakan ke [$missing].
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

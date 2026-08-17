@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:35:20+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(8)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Anda melempar 3 dadu bersisi 6 yang adil. Berapa peluang bahwa ketiga dadu menunjukkan angka yang berbeda?
+
+[_]{'(6*5*4)/(6^3)'}{5}
+
+Berapa peluang bahwa ketiga dadu menunjukkan angka yang sama?
+
+[_]{'6/(6^3)'}{5}
+
+Apakah mungkin angka pada ketiga dadu tidak semuanya sama dan juga tidak semuanya berbeda? Berapa peluang terjadinya hal tersebut?
+
+[_]{'1-((6*5*4)/(6^3)+6/(6^3))'}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

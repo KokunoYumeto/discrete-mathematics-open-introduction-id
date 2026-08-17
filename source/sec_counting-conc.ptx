@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_count-conc">
+  <title>Ringkasan Bab</title>
+  <introduction>
+    <investigation>
+      <p>
+        Misalkan Anda memiliki sekotak besar biskuit berbentuk hewan yang memuat banyak biskuit untuk masing-masing dari 10 jenis hewan berbeda.
+        Untuk pertanyaan pencacahan berikut,
+        perhatikan dengan saksama persamaan dan perbedaannya, lalu berikan jawaban.
+        Setiap jawaban merupakan salah satu dari bentuk berikut:
+        <me>
+          P(10,6),\quad {10 \choose 6},\quad 10^6,\quad {15 \choose 9}.
+        </me>
+        
+      </p>
+    
+
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Berapa banyak parade hewan berisi 6 biskuit yang dapat Anda susun dalam barisan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapa banyak parade berisi 6 biskuit yang dapat Anda susun sehingga jenis hewannya muncul menurut urutan abjad?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan berapa banyak cara Anda dapat menyusun 6 jenis hewan berbeda menurut urutan abjad?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan berapa banyak cara Anda dapat menyusun 6 jenis hewan berbeda jika urutannya boleh sembarang?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan berapa banyak cara Anda dapat memberikan satu biskuit berbentuk hewan kepada masing-masing dari 6 anak?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan berapa banyak cara Anda dapat memberikan satu biskuit berbentuk hewan kepada masing-masing dari 6 anak sehingga tidak ada dua anak yang menerima jenis hewan yang sama?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan berapa banyak cara Anda dapat membagikan 6 biskuit berbentuk jerapah kepada 10 anak?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tulislah sebuah pertanyaan tentang pembagian biskuit berbentuk hewan kepada anak-anak yang jawabannya <m>{10\choose 6}</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </investigation>
+    <p>
+      Dengan begitu banyak teknik pencacahan berbeda yang telah kita kuasai dalam bab ini,
+      mungkin sulit menentukan teknik mana yang harus diterapkan dalam suatu keadaan.
+      Memang, kita sangat mudah tertukar dan menggunakan metode pencacahan yang keliru bagi suatu masalah.
+      Kemampuan Anda akan meningkat melalui latihan.
+      Ketika berlatih, Anda mulai mengenali sejumlah pola yang membantu membedakan berbagai jenis masalah pencacahan.
+      Berikut beberapa saran yang mungkin berguna ketika menentukan cara menangani suatu masalah pencacahan dan memeriksa apakah penyelesaian Anda benar.
+    </p>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            Ingatlah bahwa Anda sedang mencacah banyaknya objek dalam suatu
+            <em>daftar hasil</em>.
+            Tuliskan sebagian dari daftar tersebut.
+            Tuliskan sebuah anggota di tengah daftar <ndash/> bagaimana Anda menentukan bahwa anggota tersebut benar-benar termasuk dalam daftar?
+            Apakah jawaban yang Anda usulkan dapat menghasilkan anggota tersebut lebih dari sekali?
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jika pembentukan sebuah anggota dalam daftar melibatkan pemilihan sesuatu
+            (misalnya,
+            memilih huruf atau memilih posisi untuk menempatkan huruf),
+            bolehkah objek yang Anda pilih berulang?
+            Ingat, permutasi dan kombinasi memilih objek dari suatu himpunan
+            <em>tanpa</em> pengulangan.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Apakah urutan penting?
+            Berhati-hatilah dan pastikan Anda memahami makna jawaban Anda.
+            Biasanya kita mengatakan bahwa urutan penting jika pemilihan objek yang sama dalam urutan berbeda menghasilkan hasil yang berbeda.
+            Kombinasi dan metode <q>batang dan batu</q>
+            digunakan ketika urutan <em>tidak</em> penting.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <idx><h>kombinasi</h><h>dibandingkan dengan permutasi</h></idx>
+            <idx><h>permutasi</h><h>dibandingkan dengan kombinasi</h></idx>
+            <idx><h>batang dan batu</h><h>dibandingkan dengan kombinasi</h></idx>
+            Terdapat empat kemungkinan terkait urutan dan pengulangan.
+            Jika urutan penting dan pengulangan diperbolehkan,
+            jawabannya berbentuk <m>n^k</m>.
+            Jika urutan penting dan pengulangan tidak diperbolehkan, kita memperoleh <m>P(n,k)</m>.
+            Jika urutan tidak penting dan pengulangan diperbolehkan, gunakan metode batang dan batu.
+            Jika urutan tidak penting dan pengulangan tidak diperbolehkan, gunakan <m>{n\choose k}</m>.
+            Namun, berhati-hatilah: pedoman ini hanya berlaku ketika Anda memilih objek,
+            dan Anda harus memastikan dengan tepat apa yang dipilih sebelum menentukan kasus yang sesuai.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Pikirkan cara merepresentasikan masalah pencacahan Anda menggunakan himpunan atau fungsi.
+            Kita mengetahui cara mencacah berbagai jenis himpunan dan berbagai tipe fungsi.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Seperti yang kita lihat dalam pembuktian kombinatorial,
+            suatu masalah pencacahan sering kali dapat diselesaikan dengan lebih dari satu cara.
+            Lakukan hal itu dan bandingkan jawaban numeriknya.
+            Jika jawabannya tidak sama, ada sesuatu yang keliru.
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      Meskipun kita telah membahas banyak teknik pencacahan,
+      kita sebenarnya baru menyentuh permukaan bidang luas
+      <em>kombinatorika enumeratif</em>.
+      Bahkan ketika Anda membaca ini, ada matematikawan yang melakukan penelitian orisinal dalam bidang tersebut.
+      Pencacahan dapat menjadi sangat sulit.
+    </p>
+
+    <p>
+      Dalam bab berikutnya,
+      kita akan mendekati pertanyaan pencacahan dari arah yang sangat berbeda
+      dan, dengan demikian,
+      menjawab tak berhingga banyak pertanyaan pencacahan sekaligus.
+      Kita akan membentuk <em>barisan</em>
+      jawaban bagi pertanyaan-pertanyaan yang saling berkaitan.
+    </p>
+  </introduction>
+
+  <xi:include href="exercises/counting-conc.ptx"/>
+</section>

@@ -1,0 +1,277 @@
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Truth tables')
+## Level(2)
+## KEYWORDS('proposition','truth table','connectives')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(3.1)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "contextTF.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "niceTables.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Randomized (11 versions)');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+Context('TF');
+$showPartialCorrectAnswers = 0;
+
+$q = random(0,10);
+
+if ($q == 0){
+    $a = "\neg P";
+    $b = "Q \wedge R";
+    $statement = "$a \rightarrow ($b)";
+    @ans = qw(
+        F T T 
+        F F T 
+        F F T 
+        F F T 
+        T T T 
+        T F F 
+        T F F 
+        T F F
+    );
+} elsif ($q == 1){
+    $a = "\neg R";
+    $b = "P \wedge \neg R";
+    $statement = "Q \rightarrow (P \wedge \neg R)";
+    @ans = qw(
+        F F F 
+        T T T 
+        F F T 
+        T T T 
+        F F F 
+        T F F 
+        F F T 
+        T F T
+    );
+} elsif ($q == 2){
+    $a = "\neg P";
+    $b = "Q \vee R";
+    $statement = "\neg P \rightarrow (Q \vee R)";
+    @ans = qw(
+        F T T 
+        F T T 
+        F T T 
+        F F T 
+        T T T 
+        T T T 
+        T T T 
+        T F F
+    );
+} elsif ($q == 3){
+    $a = "\neg P";
+    $b = "\neg P \vee R";
+    $statement = "Q \rightarrow (\neg P \vee R)";
+    @ans = qw(
+        F T T 
+        F F F 
+        F T T 
+        F F T 
+        T T T 
+        T T T 
+        T T T 
+        T T T
+    );
+} elsif ($q == 4){
+    $a = "\neg Q";
+    $b = "P \vee R";
+    $statement = "\neg Q \rightarrow (P \vee R)";
+    @ans = qw(
+        F T T 
+        F T T 
+        T T T 
+        T T T 
+        F T T 
+        F F T 
+        T T T 
+        T F F
+    );
+} elsif ($q == 5){
+    $a = "\neg P";
+    $b = "Q \rightarrow R";
+    $statement = "\neg P \vee (Q \rightarrow R)";
+    @ans = qw(
+        F T T 
+        F F F 
+        F T T 
+        F T T 
+        T T T 
+        T F T 
+        T T T 
+        T T T
+    );
+} elsif ($q == 6){
+    $a = "\neg P";
+    $b = "Q \rightarrow R";
+    $statement = "\neg P \wedge (Q \rightarrow R)";
+    @ans = qw(
+        F T F 
+        F F F 
+        F T F 
+        F T F 
+        T T T 
+        T F F 
+        T T T 
+        T T T
+    );
+} elsif ($q == 7){
+    $a = "\neg Q";
+    $b = "\neg Q \rightarrow R";
+    $statement = "P \vee (\neg Q \rightarrow R)";
+    @ans = qw(
+        F T T 
+        F T T 
+        T T T 
+        T F T 
+        F T T 
+        F T T 
+        T T T 
+        T F F
+    );
+} elsif ($q == 8){
+    $a = "\neg Q";
+    $b = "\neg Q \rightarrow R";
+    $statement = "P \wedge (\neg Q \rightarrow R)";
+    @ans = qw(
+        F T T 
+        F T T 
+        T T T 
+        T F F 
+        F T F 
+        F T F 
+        T T F 
+        T F F
+    );
+} elsif ($q == 9){
+    $a = "\neg Q";
+    $b = "R \rightarrow \neg Q";
+    $statement = "P \vee (R \rightarrow \neg Q)";
+    @ans = qw(
+        F F T
+        F T T 
+        T T T 
+        T T T 
+        F F F
+        F T T 
+        T T T 
+        T T T
+    );
+} elsif ($q == 10){
+    $a = "\neg Q";
+    $b = "R \rightarrow \neg Q";
+    $statement = "P \wedge (R \rightarrow \neg Q)";
+    @ans = qw(
+        F F F 
+        F T T 
+        T T T 
+        T T T 
+        F F F 
+        F T F 
+        T T F 
+        T T F
+    );
+}
+
+@ans_id = map { $_ eq 'T' ? 'B' : 'S' } @ans;
+
+
+
+############################################################
+# Body
+############################################################
+
+BEGIN_TEXT
+Buatlah tabel kebenaran untuk pernyataan
+\($statement\)
+
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\(R\)', '\($a\)', '\($b\)', '\($statement\)'],
+
+    ['B', 'B', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['B', 'B', 'S', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['B', 'S', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['B', 'S', 'S', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'B', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'B', 'S', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'S', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'S', 'S', ans_rule(1), ans_rule(1), ans_rule(1)],
+  ],
+  align => 'c|c|c||c|c|c'
+);
+
+\}
+$ECENTER
+
+
+END_TEXT
+
+foreach my $i (@ans) {
+  ANS(Compute($i)->cmp());
+}
+
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+
+Tabel kebenaran lengkapnya adalah sebagai berikut.
+
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\(R\)', '\($a\)', '\($b\)', '\($statement\)'],
+
+    ['B', 'B', 'B', $ans_id[0], $ans_id[1], $ans_id[2]],
+    ['B', 'B', 'S', $ans_id[3], $ans_id[4], $ans_id[5]],
+    ['B', 'S', 'B', $ans_id[6], $ans_id[7], $ans_id[8]],
+    ['B', 'S', 'S', $ans_id[9], $ans_id[10], $ans_id[11]],
+    ['S', 'B', 'B', $ans_id[12], $ans_id[13], $ans_id[14]],
+    ['S', 'B', 'S', $ans_id[15], $ans_id[16], $ans_id[17]],
+    ['S', 'S', 'B', $ans_id[18], $ans_id[19], $ans_id[20]],
+    ['S', 'S', 'S', $ans_id[21], $ans_id[22], $ans_id[23]],
+  ],
+  align => 'c|c|c||c|c|c'
+);\}
+$ECENTER
+
+
+END_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

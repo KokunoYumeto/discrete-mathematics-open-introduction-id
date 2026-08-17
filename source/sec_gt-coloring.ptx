@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_coloring">
+  <title>Pewarnaan</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Menentukan bilangan kromatik suatu graf.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menentukan indeks kromatik suatu graf.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menentukan apakah penggunaan bilangan kromatik atau indeks kromatik lebih tepat untuk menyelesaikan masalah tertentu.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    <investigation>
+      <p>
+        Para pembuat peta di negeri fiktif Euleria telah menggambar batas berbagai kadipaten di negeri tersebut.
+        Agar petanya menarik, mereka ingin mewarnai setiap wilayah.
+        Wilayah yang bertetangga harus diberi warna berbeda,
+        tetapi dua wilayah yang berjauhan boleh diberi warna yang sama.
+        Berapa jumlah warna minimum yang dapat digunakan para pembuat peta untuk menyelesaikan tugas ini?
+      </p>
+
+      <image width="75%" label="img-gt-map">
+
+        <latex-image>
+          \begin{tikzpicture}
+            \draw[thick]
+            plot [smooth] coordinates {(0.1,1) (0,0) (2,0) (4,0.1) (5,0) (6,0) (7,0) (7,1) (7.1,3.5)}
+            plot [smooth] coordinates {(1,1) (0.1,1) (0,5)}
+            plot [smooth] coordinates {(2,5) (1,5) (1,4) (1,1) (1,.5) (3,.5) (3,1.25)}
+            plot [smooth] coordinates {(5,0) (5,1) (6,1) (6,0)}
+            plot [smooth] coordinates {(6,1) (6,3) (6,3.5) (5.5,3.5)}
+            plot [smooth] coordinates {(5,1) (4,1) (4,1.25) (4,1.5) (4,3) (2,3) (2,1) (3,1.25) (4,1.25)}
+            plot [smooth] coordinates {(4,1.5) (5,1.5) (5,3) (5,4) (4,4) (3,3.85) (2,4) (1.5,4) (1.5,3) (2,3)}
+            plot [smooth] coordinates {(5,3) (5.5,3) (5.5,3.5) (5.5, 4.2) (5.5,5) (4,5) (4,4)}
+            plot [smooth] coordinates {(6,3) (7.1, 3.5) (7,5) (5.5,4.2)}
+            plot [smooth] coordinates {(7,5) (5,6.5) (4,7) (1,7) (0,5) (1,4)}
+            plot [smooth] coordinates {(2,4) (2,5) (1.8,5.5) (2,6) (3,6.5) (4,5)}
+            plot [smooth] coordinates {(1,7) (3,6.5)};
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar abstrak sebuah "peta" yang wilayah-wilayahnya dipisahkan oleh batas yang sedikit melengkung. Peta tersebut memuat lingkaran luar yang terdiri atas tujuh wilayah (semuanya berukuran berbeda), lingkaran dalam yang terdiri atas lima wilayah lagi, dan satu wilayah tengah terakhir yang bentuknya tidak beraturan.
+        </description>
+      </image>
+
+    </investigation>
+    <p>
+      Barangkali masalah teori graf yang paling terkenal adalah cara mewarnai peta.
+    </p>
+
+    <blockquote>
+      <p>
+        Untuk sembarang peta negara, negara bagian, kabupaten,
+        dan sebagainya, berapa banyak warna yang diperlukan untuk mewarnai setiap wilayah pada peta agar wilayah yang bertetangga diberi warna berbeda?
+      </p>
+    </blockquote>
+
+    <p>
+      Para pembuat peta sebenarnya biasanya menggunakan sekitar tujuh warna.
+      Salah satu alasannya,
+      mereka mengharuskan wilayah perairan diberi warna tertentu,
+      dan dengan banyak warna, pewarnaan yang diperbolehkan lebih mudah ditemukan.
+      Kita ingin mengetahui apakah ada palet yang lebih kecil dan dapat digunakan untuk sembarang peta.
+    </p>
+
+    <p>
+      Apa kaitannya dengan teori graf?
+      Jika kita menempatkan sebuah simpul di tengah setiap wilayah
+      (misalnya di ibu kota setiap negara bagian)
+      lalu menghubungkan dua simpul apabila negara bagiannya berbagi batas,
+      kita memperoleh sebuah graf.
+      Mewarnai wilayah pada peta bersesuaian dengan mewarnai simpul-simpul graf.
+      Karena wilayah yang bertetangga tidak boleh diberi warna yang sama,
+      simpul-simpul yang bertetangga pada graf kita tidak boleh diberi warna yang sama.
+    </p>
+
+    <p>
+      <idx><h>pewarnaan simpul</h></idx>
+      <idx><h>pewarnaan</h><h>simpul</h></idx>
+      <idx><h>graf</h><h>pewarnaan simpul</h></idx>
+      <idx><h>bilangan kromatik</h></idx>
+      <idx><h>graf</h><h>bilangan kromatik</h></idx>
+      Secara umum, untuk sembarang graf <m>G</m>,
+      pemberian warna pada simpul-simpulnya disebut
+      (tidak mengherankan)
+      <term>pewarnaan simpul</term>.
+      Jika dalam pewarnaan simpul tersebut simpul-simpul yang bertetangga diberi warna berbeda,
+      pewarnaan itu disebut <term>tepat</term>.
+      Setiap graf memiliki pewarnaan simpul yang tepat.
+      Sebagai contoh,
+      Anda dapat memberi setiap simpul warna yang berbeda.
+      Namun, sering kali kita dapat menggunakan lebih sedikit warna.
+      Jumlah warna minimum yang diperlukan untuk memperoleh pewarnaan simpul yang tepat disebut
+      <term>bilangan kromatik</term>
+      graf tersebut, yang ditulis <m>\chi(G)</m>.
+
+      <notation>
+        <usage><m>\chi(G)</m></usage>
+        <description>bilangan kromatik <m>G</m></description>
+      </notation>
+
+    </p>
+
+ 
+    
+    <p>
+      Tujuan kita dalam bagian ini adalah melihat bagaimana pewarnaan graf dapat digunakan untuk menyelesaikan berbagai masalah dan memahami beberapa sifat dasar pewarnaan graf.
+    </p>
+
+    <xi:include href="./activities/coloring-vertices.ptx" />
+  </subsection>
+
+  <subsection>
+    <title>Pewarnaan Simpul</title>
+    <investigation>
+      <p>
+        Departemen matematika berencana menawarkan 10 mata kuliah pada semester depan.
+        Beberapa mata kuliah tidak dapat diselenggarakan pada waktu yang sama
+        (mungkin karena diajarkan oleh dosen yang sama,
+        atau diwajibkan bagi mahasiswa tingkat akhir).
+      </p>
+
+
+        <tabular>
+          <col right="minor" halign="center"/>
+          <col/>
+          <row bottom="minor">
+            <cell>Mata kuliah:</cell>
+            <cell>Berbenturan dengan:</cell>
+          </row>
+          <row>
+            <cell>A</cell>
+            <cell>D I</cell>
+          </row>
+          <row>
+            <cell>B</cell>
+            <cell>D I J</cell>
+          </row>
+          <row>
+            <cell>C</cell>
+            <cell>E F I</cell>
+          </row>
+          <row>
+            <cell>D</cell>
+            <cell>A B F</cell>
+          </row>
+          <row>
+            <cell>E</cell>
+            <cell>C H I</cell>
+          </row>
+          <row>
+            <cell>F</cell>
+            <cell>C D I</cell>
+          </row>
+          <row>
+            <cell>G</cell>
+            <cell>J</cell>
+          </row>
+          <row>
+            <cell>H</cell>
+            <cell>E I J</cell>
+          </row>
+          <row>
+            <cell>I</cell>
+            <cell>A B C E F H</cell>
+          </row>
+          <row>
+            <cell>J</cell>
+            <cell>B G H</cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        Berapa banyak slot waktu berbeda yang diperlukan untuk menyelenggarakan mata kuliah tersebut (dan mata kuliah mana yang sebaiknya diselenggarakan pada waktu yang sama)?
+        Lebih penting lagi,
+        bagaimana kita dapat menggunakan pewarnaan graf untuk menjawab pertanyaan ini?
+      </p>
+    </investigation>
+
+    <p>
+      Cara terbaik untuk memahami bilangan kromatik secara intuitif adalah mencoba mewarnai beberapa graf.
+    </p>
+    <example>
+      <statement>
+        <p>
+          Tentukan bilangan kromatik graf-graf di bawah ini.
+        </p>
+
+        <sidebyside widths="20% 20% 30%" margins="auto" valign="middle">
+
+          <image label="img-k6">
+            <latex-image>
+              \begin{tikzpicture}
+                \foreach \x in {0,...,6}
+                \draw  (\x*60:1) \v -- (\x*60+60:1) -- (\x*60+180:1) -- cycle;
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Salinan K6: enam simpul tersusun membentuk segienam, dengan setiap simpul bertetangga dengan setiap simpul lainnya.
+            </description>
+          </image>
+
+          <image label="img-gt-triangles">
+	          <latex-image>
+              \begin{tikzpicture}[yscale=.8]
+                \draw  (-1,0) \v -- (0,0) \v -- (1,0) \v -- (.5,1) \v -- (0,0) -- (-.5,1) \v -- (0,2) \v -- (.5,1) -- (-.5,1) -- (-1,0);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Enam simpul tersusun membentuk segitiga (dengan tiga simpul pada setiap sisinya). Enam sisi membentuk keliling segitiga, dan tiga sisi menghubungkan simpul tengah pada setiap sisinya (membentuk segitiga terbalik).
+            </description>
+          </image>
+
+          <image label="img-k-2-3">
+            <latex-image>
+              \begin{tikzpicture}[yscale=.8, xscale=1.5]
+                \draw  (-1, 0) \v -- (-.5,2) \v -- (0,0) \v -- (.5, 2) \v -- (1,0) \v -- (-.5,2) (.5,2) -- (-1,0);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Salinan K2,3, dengan dua simpul pada baris atas yang masing-masing bertetangga dengan ketiga simpul pada baris bawah.
+            </description>
+          </image>
+
+        </sidebyside>
+      </statement>
+      <solution>
+        <p>
+          Graf di sebelah kiri adalah <m>K_6</m>.
+          Satu-satunya cara untuk mewarnai graf tersebut secara tepat adalah memberi setiap simpul warna yang berbeda
+          (karena setiap simpul bertetangga dengan setiap simpul lainnya).
+          Jadi, bilangan kromatiknya adalah 6.
+        </p>
+
+        <p>
+          Graf di tengah dapat diwarnai secara tepat hanya dengan 3 warna (merah, biru,
+          dan hijau).
+          Sebagai contoh:
+        </p>
+
+        <image label="img-gt-colored-triangles" width="25%">
+          <latex-image>
+            \begin{tikzpicture}[yscale=.8]
+              \draw  (-1,0) \vb{R} -- (0,0) \vb{B} -- (1,0) \vb{G} -- (.5,1) \vr{R} -- (0,0) -- (-.5,1) \vl{G} -- (0,2) \va{B} -- (.5,1) -- (-.5,1) -- (-1,0);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Enam simpul tersusun membentuk segitiga (dengan tiga simpul pada setiap sisinya). Enam sisi membentuk keliling segitiga, dan tiga sisi menghubungkan simpul tengah pada setiap sisinya (membentuk segitiga terbalik). Label R, B, dan G masing-masing menyatakan merah, biru, dan hijau. Simpul-simpul pada baris bawah berlabel R, B, G (dari kiri ke kanan), simpul-simpul pada baris tengah berlabel G, R, dan simpul paling atas berlabel B.
+          </description>
+        </image>
+
+
+        <p>
+          Graf tersebut tidak mungkin diwarnai hanya dengan dua warna
+          karena terdapat tiga simpul yang saling bertetangga (yaitu, sebuah segitiga).
+          Jadi, bilangan kromatiknya adalah 3.
+        </p>
+
+        <p>
+          Graf di sebelah kanan adalah <m>K_{2,3}</m>.
+          Seperti semua graf bipartit,
+          graf ini memiliki bilangan kromatik 2:
+          warnai simpul-simpul pada baris atas dengan merah dan simpul-simpul pada baris bawah dengan biru.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Tampaknya tidak ada batas bagi besarnya bilangan kromatik.
+      Tidak mengherankan bahwa <m>K_n</m> memiliki bilangan kromatik <m>n</m>.
+      Lalu, bagaimana mungkin pertanyaan awal tentang pewarnaan peta memiliki jawaban?
+      Jika bilangan kromatik suatu graf dapat menjadi sebesar apa pun,
+      tampaknya tidak akan ada batas atas bagi jumlah warna yang diperlukan untuk sembarang peta.
+      Namun, batas tersebut ada.
+    </p>
+
+    <p>
+      Pengamatan kuncinya adalah bahwa meskipun untuk setiap bilangan <m>n</m>
+      terdapat graf dengan bilangan kromatik <m>n</m>,
+      hanya graf tertentu yang dapat muncul sebagai representasi peta.
+      Jika Anda mengubah suatu peta menjadi graf,
+      sisi-sisi di antara simpul bersesuaian dengan batas antarnegara.
+      Jadi, simpul-simpul tersebut harus dapat dihubungkan sedemikian rupa sehingga sisi-sisinya tidak berpotongan.
+      Dengan kata lain,
+      semua graf yang merepresentasikan peta bersifat <em>planar</em>!
+    </p>
+
+    <p>
+      Jadi, pertanyaannya adalah:
+      berapakah bilangan kromatik terbesar dari sembarang graf planar?
+      Jawabannya diberikan oleh teorema teori graf yang paling terkenal:
+    </p>
+
+    <theorem xml:id="thm-four-color">
+      <idx><h>teorema empat warna</h></idx>
+      <idx><h>graf</h><h>bilangan kromatik</h></idx>
+      <idx><h>graf planar</h><h>bilangan kromatik</h></idx>
+      <title>Teorema Empat Warna</title>
+      <statement>
+        <p>
+          Jika <m>G</m> adalah graf planar,
+          bilangan kromatik <m>G</m> paling besar 4.
+          Jadi, sembarang peta dapat diwarnai secara tepat dengan 4 warna atau kurang.
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      Kita tidak akan membuktikan teorema ini.
+      Sungguh.
+      Meskipun teorema tersebut mudah dinyatakan dan dipahami,
+      pembuktiannya tidak mudah.
+      Bahkan, saat ini belum diketahui adanya bukti yang <q>mudah</q>
+      untuk teorema tersebut.
+      Bukti terbaik saat ini masih memerlukan komputer berdaya tinggi untuk memeriksa
+      <em>himpunan tak terhindarkan</em>
+      yang terdiri atas 633 <em>konfigurasi yang dapat direduksi</em>.
+      Gagasannya adalah bahwa setiap graf harus memuat salah satu konfigurasi yang dapat direduksi tersebut
+      (fakta ini juga perlu diperiksa oleh komputer)
+      dan bahwa konfigurasi yang dapat direduksi memang
+      dapat diwarnai dengan 4 warna atau kurang.
+    </p>
+
+
+    <p>
+      Kartografi tentu bukan satu-satunya penerapan pewarnaan graf.
+      Ada banyak situasi ketika Anda ingin mempartisi objek-objek yang ditinjau agar objek yang saling berkaitan tidak berada dalam himpunan yang sama.
+      Sebagai contoh, Anda mungkin ingin menyimpan bahan kimia dengan aman.
+      Untuk menghindari ledakan,
+      pasangan bahan kimia tertentu tidak boleh disimpan dalam ruangan yang sama.
+      Dengan mewarnai suatu graf
+      (dengan simpul yang merepresentasikan bahan kimia dan sisi yang merepresentasikan potensi interaksi berbahaya),
+      Anda dapat menentukan jumlah minimum ruangan yang diperlukan untuk menyimpan bahan kimia tersebut.
+    </p>
+
+    <p>
+      Berikut adalah contoh lainnya:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Stasiun radio memancarkan sinyal pada frekuensi tertentu.
+          Namun, jumlah frekuensi yang dapat dipilih terbatas,
+          sehingga banyak stasiun di seluruh negeri menggunakan frekuensi yang sama.
+          Hal ini dapat dilakukan karena stasiun-stasiun tersebut cukup berjauhan sehingga sinyalnya tidak saling mengganggu;
+          tidak ada satu radio pun yang dapat menangkap sinyal-sinyal tersebut secara bersamaan.
+        </p>
+
+        <p>
+          Misalkan 10 stasiun radio baru akan didirikan di suatu wilayah yang saat ini belum memiliki
+          stasiun radio.
+          Pasangan stasiun radio yang cukup berdekatan sehingga menimbulkan gangguan dicatat dalam tabel di bawah ini.
+          Berapa jumlah minimum frekuensi yang dapat digunakan stasiun-stasiun tersebut?
+        </p>
+<!-- Do to spacing concerns, instead of the mbx table, we use a latex table and import it as an image.  In sidebyside, the image gets scaled, even in latex. -->
+
+<sidebyside width="100%">
+  
+	<tabular>
+		<col right="minor" /><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/><col right="minor" halign="center"/>
+		<col right="minor" halign="center"/><col halign="center"/>
+	
+    <row bottom="minor"> 
+      <cell></cell><cell>KQEA</cell><cell>KQEB</cell><cell>KQEC</cell><cell>KQED</cell><cell>KQEE</cell> <cell>KQEF</cell> <cell>KQEG</cell><cell> KQEH</cell> <cell>KQEI</cell><cell>KQEJ</cell>
+    </row>
+	
+    <row bottom="minor">
+      <cell>KQEA</cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell>
+    </row>
+	
+    <row bottom="minor">
+      <cell>KQEB</cell><cell></cell><cell></cell><cell>x</cell><cell>x</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell></cell><cell></cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEC</cell><cell>x</cell><cell>x</cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQED</cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell>x</cell><cell></cell><cell>x</cell><cell></cell><cell></cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEE</cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell></cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEF</cell><cell>x</cell><cell></cell><cell>x</cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEG</cell><cell>x</cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell></cell><cell>x</cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEH </cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell></cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEI</cell><cell></cell><cell></cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell></cell><cell>x</cell>
+    </row>
+	  <row bottom="minor">
+      <cell>KQEJ</cell><cell>x</cell><cell></cell><cell>x</cell><cell></cell><cell></cell><cell>x</cell><cell>x</cell> <cell></cell><cell>x</cell><cell></cell>
+    </row>
+	</tabular>
+</sidebyside>
+
+
+      </statement>
+      <solution>
+        <p>
+          Representasikan masalah tersebut sebagai graf dengan stasiun sebagai simpul dan sisi yang menghubungkan dua stasiun apabila keduanya cukup berdekatan sehingga menimbulkan gangguan.
+          Kita mencari bilangan kromatik graf tersebut.
+          Simpul-simpul yang diberi warna sama merepresentasikan stasiun yang dapat menggunakan frekuensi yang sama.
+        </p>
+
+        <p>
+          Graf ini memiliki bilangan kromatik 5.
+          Pewarnaan tepat dengan 5 warna ditunjukkan di sebelah kanan.
+          Perhatikan bahwa graf tersebut memuat salinan graf lengkap <m>K_5</m>, sehingga tidak mungkin digunakan kurang dari 5 warna.
+        </p>
+
+        <sidebyside widths="35% 30%" margins="auto" valign="bottom">
+
+          <image label="img-radio-graph">
+            <latex-image>
+              \begin{tikzpicture}[scale=.9]
+                \coordinate (A) at (90:2);
+                \coordinate (B) at (90-36:2);
+                \coordinate (C) at (90-2*36:2);
+                \coordinate (D) at (90-3*36:2);
+                \coordinate (E) at (90-4*36:2);
+                \coordinate (F) at (90-5*36:2);
+                \coordinate (G) at (90-6*36:2);
+                \coordinate (H) at (90-7*36:2);
+                \coordinate (I) at (90-8*36:2);
+                \coordinate (J) at (90-9*36:2);
+
+                \draw (A) -- (F) -- (D) -- (H) -- (I) (G) -- (J) -- (C) -- (F) (C) -- (G) -- (A) -- (J);
+
+                \draw (A) \va{\tiny KQEA} -- (C) \vr{\tiny KQEC} -- (B) \va{\tiny KQEB} -- (D) \vr{\tiny KQED} -- (E) \vb{\tiny KQEE} -- (I) \vl{\tiny KQEI} -- (J) \va{\tiny KQEJ} -- (F) \vb{\tiny KQEF} -- (G) \vl{\tiny KQEG} (H) \vl{\tiny KQEH};
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Gambar graf yang merepresentasikan stasiun radio, dengan sisi di antara dua simpul apabila kedua stasiun tersebut saling mengganggu. Simpul-simpul tersusun melingkar dengan KQEA di bagian atas, kemudian KQEB searah jarum jam, dan seterusnya hingga KQEJ.
+            </description>
+          </image>
+
+          <image label="img-radio-graph-colored">
+            <latex-image>
+              \begin{tikzpicture}[scale=.9]
+                \coordinate (A) at (90:2);
+                \coordinate (B) at (90-36:2);
+                \coordinate (C) at (90-2*36:2);
+                \coordinate (D) at (90-3*36:2);
+                \coordinate (E) at (90-4*36:2);
+                \coordinate (F) at (90-5*36:2);
+                \coordinate (G) at (90-6*36:2);
+                \coordinate (H) at (90-7*36:2);
+                \coordinate (I) at (90-8*36:2);
+                \coordinate (J) at (90-9*36:2);
+
+                \draw (A) -- (F) -- (D) -- (H) -- (I) (G) -- (J) -- (C) -- (F) (C) -- (G) -- (A) -- (J);
+                \draw[line width=1.25pt] (A) -- (C) -- (F) -- (G) -- (J) -- (A) -- (F) -- (J) -- (C) -- (G) -- (A);
+
+                \draw (A) \va{ R} -- (C) \vr{ B} -- (B) \va{ G} -- (D) \vr{ B} -- (E) \vb{ G} -- (I) \vl{ B} -- (J) \va{ P} -- (F) \vb{ G} -- (G) \vl{ Y} (H) \vl{ R};
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Gambar graf yang merepresentasikan stasiun radio, dengan sisi di antara dua simpul apabila kedua stasiun tersebut saling mengganggu. Di sini, setiap simpul diberi label huruf yang merepresentasikan warna: R untuk merah, G untuk hijau, B untuk biru, Y untuk kuning, dan P untuk ungu. Dari simpul paling atas, kemudian bergerak searah jarum jam: R, G, B, B, G, G, Y, R, B, P. Salinan graf K5 digambar tebal di antara sisi-sisi graf semula.
+            </description>
+          </image>
+
+        </sidebyside>
+      </solution>
+    </example>
+
+    <p>
+      Dalam contoh di atas,
+      bilangan kromatiknya adalah 5, tetapi hal ini bukan contoh penyangkal bagi <xref ref="thm-four-color">Teorema Empat Warna</xref>
+      karena graf yang merepresentasikan stasiun radio tidak planar.
+      Akan menyenangkan jika ada cara cepat untuk menentukan bilangan kromatik suatu graf
+      (yang mungkin nonplanar).
+      Ternyata belum diketahui apakah terdapat algoritma efisien untuk menghitung bilangan kromatik.
+    </p>
+
+    <p>
+      Meskipun kita mungkin tidak dapat menentukan bilangan kromatik suatu graf secara tepat dengan mudah,
+      kita sering kali dapat memberikan rentang yang wajar bagi bilangan kromatik tersebut.
+      Dengan kata lain,
+      kita dapat memberikan batas atas dan batas bawah bagi bilangan kromatik.
+    </p>
+
+    <p>
+      Hal ini tidak terlalu sulit:
+      untuk setiap graf <m>G</m>,
+      bilangan kromatik <m>G</m> sedikitnya 1 dan paling banyak sama dengan jumlah simpul <m>G</m>.
+    </p>
+
+    <p>
+      Apa?
+      Anda menginginkan batas yang <em>lebih baik</em> bagi bilangan kromatik?
+      Kalau begitu, Anda beruntung.
+    </p>
+
+    <p>
+      <idx><h>klik</h></idx>
+      <idx><h>graf</h><h>klik</h></idx>
+      Sebuah <term>klik</term>
+      dalam graf adalah himpunan simpul yang setiap pasang simpulnya bertetangga.
+      Dengan kata lain,
+      klik berukuran <m>n</m> tidak lain adalah salinan graf lengkap <m>K_n</m>.
+      Kita mendefinisikan <term>bilangan klik</term>
+      suatu graf sebagai nilai <m>n</m> terbesar sedemikian sehingga graf tersebut memuat klik berukuran <m>n</m>.
+      Setiap klik berukuran <m>n</m> tidak dapat diwarnai dengan kurang dari <m>n</m> warna,
+      sehingga kita memperoleh batas bawah yang baik:
+    </p>
+
+    <theorem>
+      <statement>
+        <p>
+          Bilangan kromatik graf <m>G</m> sedikitnya sama dengan bilangan klik <m>G</m>.
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      <idx><h>graf sempurna</h></idx>
+      <idx><h>graf</h><h>sempurna</h></idx>
+      <idx><h>graf kordal</h></idx>
+      <idx><h>graf</h><h>kordal</h></idx>
+      Ada kalanya bilangan kromatik <m>G</m>
+      <em>sama</em> dengan bilangan kliknya.
+      Graf-graf ini memiliki nama khusus;
+      graf tersebut disebut <term>sempurna</term>.
+      Jika Anda mengetahui bahwa suatu graf sempurna,
+      menentukan bilangan kromatiknya cukup dilakukan dengan mencari klik terbesar.<fn>
+      Terdapat kelas-kelas graf khusus yang dapat dibuktikan sempurna.
+      Salah satunya adalah kelas graf <term>kordal</term>,
+      yang memiliki sifat bahwa setiap siklus dalam graf memuat
+      <term>tali busur</term><mdash/>sisi di antara dua simpul pada siklus yang tidak bertetangga di sepanjang siklus tersebut.
+      </fn> Namun, tidak semua graf sempurna.
+    </p>
+
+    <p>
+      <idx><h>derajat maksimum</h></idx>
+      <idx><h>graf</h><h>derajat maksimum</h></idx>
+      <idx><h>derajat</h><h>maksimum</h></idx>
+      Untuk batas atas, kita dapat memperbaiki batas
+      <q>jumlah simpul</q>
+      dengan memperhatikan derajat simpul.
+      Misalkan <m>\Delta(G)</m>
+
+      <notation>
+        <usage><m>\Delta(G)</m></usage>
+        <description>derajat maksimum dalam <m>G</m></description>
+      </notation>
+
+      menyatakan derajat terbesar dari semua simpul dalam graf <m>G</m>.
+      Dugaan yang wajar untuk batas atas bilangan kromatik adalah <m>\chi(G) \le \Delta(G) + 1</m>.
+      Mengapa dugaan ini wajar?
+      Mulai dari sembarang simpul,
+      simpul tersebut beserta semua tetangganya selalu dapat diberi <m>\Delta(G) + 1</m> warna,
+      karena himpunan ini memuat paling banyak
+      <m>\Delta(G) + 1</m> simpul.
+      Sekarang, perluas pewarnaannya!
+      Pada setiap tahap, jika Anda meninjau simpul yang telah diwarnai,
+      sebagian tetangganya mungkin telah diwarnai dan sebagian lainnya belum.
+      Namun, dalam keadaan apa pun,
+      simpul tersebut dan semua tetangganya dapat diberi warna berbeda,
+      karena terdapat paling banyak <m>\Delta(G)</m> tetangga,
+      ditambah satu simpul yang sedang ditinjau.
+    </p>
+
+    <p>
+      Bahkan, terdapat contoh graf yang memenuhi <m>\chi(G) = \Delta(G) + 1</m>.
+      Untuk sembarang <m>n</m>,
+      graf lengkap <m>K_n</m> memiliki bilangan kromatik <m>n</m>,
+      tetapi <m>\Delta(K_n) = n-1</m>
+      (karena setiap simpul bertetangga dengan setiap simpul <em>lainnya</em>).
+      Selain itu,
+      setiap siklus <em>ganjil</em> memiliki bilangan kromatik 3, sedangkan derajat setiap simpul dalam siklus adalah 2.
+      Ternyata hanya dua jenis contoh inilah yang menghasilkan kesamaan,
+      suatu hasil yang dikenal sebagai Teorema Brooks.
+    </p>
+
+    <theorem>
+      <title>Teorema Brooks</title>
+      <idx><h>teorema Brooks</h></idx>
+      <statement>
+        <p>
+          Setiap graf <m>G</m> memenuhi <m>\chi(G) \le \Delta(G)</m>,
+          kecuali jika <m>G</m> merupakan graf lengkap atau siklus ganjil;
+          dalam hal tersebut, <m>\chi(G) = \Delta(G) + 1</m>.
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      Bukti teorema ini <em>cukup</em>
+      rumit sehingga tidak akan kita sajikan di sini
+      (meskipun Anda diminta membuktikan suatu kasus khusus dalam latihan).
+      Pembaca yang menyukai tantangan dianjurkan mencari buku teori graf untuk memperoleh petunjuk tentang cara membuktikan teorema tersebut.
+    </p>
+  </subsection>
+
+  <subsection>
+    <idx><h>pewarnaan</h><h>sisi</h></idx>
+    <title>Pewarnaan Sisi</title>
+    <p>
+      <idx><h>indeks kromatik</h></idx>
+      <idx><h>graf</h><h>indeks kromatik</h></idx>
+      Bilangan kromatik suatu graf berkaitan dengan pewarnaan simpul,
+      tetapi kita juga dapat menanyakan pewarnaan sisi.
+      Seperti pada pewarnaan simpul,
+      kita dapat mensyaratkan bahwa sisi-sisi yang bertetangga harus diberi warna berbeda.
+      Di sini, dua sisi dianggap bertetangga apabila keduanya berinsiden dengan simpul yang sama.
+      Jumlah warna minimum yang diperlukan untuk mewarnai sisi-sisi graf <m>G</m> secara tepat disebut
+      <term>indeks kromatik</term>
+      <m>G</m>, yang ditulis <m>\chi'(G)</m>.
+
+      <notation>
+        <usage><m>\chi'(G)</m></usage>
+        <description>indeks kromatik <m>G</m></description>
+      </notation>
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Enam orang teman memutuskan untuk menghabiskan sore dengan bermain catur.
+          Setiap orang akan bermain satu kali melawan setiap orang lainnya.
+          Mereka memiliki cukup banyak perangkat catur, tetapi tidak seorang pun ingin memainkan lebih dari satu pertandingan pada saat yang sama.
+          Setiap pertandingan berlangsung selama satu jam
+          (berkat jam catur mereka yang praktis).
+          Berapa jam turnamen tersebut akan berlangsung?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Representasikan setiap pemain dengan sebuah simpul dan tempatkan sebuah sisi di antara dua pemain apabila mereka saling bertanding.
+          Dalam kasus ini, kita memperoleh graf <m>K_6</m>:
+        </p>
+
+        <image label="img-chess-graph" width="20%">
+          <latex-image>
+            \begin{tikzpicture}
+              \foreach \x in {0,...,5}{
+
+                \foreach \y in {1,...,5}{
+                \draw (\x*60:1) -- (\x*60+\y*60:1);
+                }
+              \draw (\x*60:1) \v;
+              }
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+           Graf K6: enam simpul (tersusun melingkar), yang masing-masing bertetangga dengan lima simpul lainnya.
+          </description>
+        </image>
+
+
+        <p>
+          Kita harus mewarnai sisi-sisinya; setiap warna merepresentasikan jam yang berbeda.
+          Karena sisi-sisi berbeda yang berinsiden dengan simpul yang sama akan diberi warna berbeda,
+          tidak ada pemain yang memainkan dua pertandingan (sisi) berbeda pada saat yang sama.
+          Jadi, kita perlu mengetahui indeks kromatik <m>K_6</m>.
+        </p>
+
+        <p>
+          Perhatikan bahwa pasti berlaku <m>\chi'(K_6) \ge 5</m>
+          karena terdapat simpul berderajat 5.
+          Ternyata 5 warna sudah cukup
+          (cobalah temukan pewarnaan semacam itu).
+          Oleh karena itu, keenam teman tersebut akan bermain selama 5 jam.
+        </p>
+      </solution>
+    </example>
+    <p>
+      Menariknya, jika salah satu teman dalam contoh di atas pergi,
+      kelima pecatur yang tersisa tetap memerlukan 5 jam:
+      indeks kromatik <m>K_5</m> juga 5.
+    </p>
+
+    <p>
+      Secara umum, apa yang dapat kita katakan tentang indeks kromatik?
+      Tentu saja <m>\chi'(G) \ge \Delta(G)</m>.
+      Namun, seberapa jauh lebih besar nilainya?
+      Ternyata hanya sedikit lebih besar.
+    </p>
+
+    <theorem>
+      <title>Teorema Vizing</title>
+      <idx><h>teorema Vizing</h></idx>
+      <statement>
+        <p>
+          Untuk sembarang graf <m>G</m>, indeks kromatik <m>\chi'(G)</m> bernilai
+          <m>\Delta(G)</m> atau <m>\Delta(G) + 1</m>.
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      Sekilas, teorema ini membuat indeks kromatik tampak kurang menarik.
+      Namun, menentukan suatu graf termasuk dalam kasus yang mana tidak selalu mudah.
+      Graf yang memenuhi <m>\chi'(G) = \Delta(G)</m> disebut <em>kelas 1</em>,
+      sedangkan graf lainnya disebut <em>kelas 2</em>.
+      Graf bipartit selalu memenuhi <m>\chi'(G) = \Delta(G)</m>,
+      sehingga termasuk kelas 1
+      (hal ini dibuktikan oleh König pada tahun 1916,
+      beberapa dasawarsa sebelum Vizing membuktikan teoremanya pada tahun 1964).
+      Pada tahun 1965, Vizing membuktikan bahwa semua graf planar dengan
+      <m>\Delta(G) \ge 8</m> termasuk kelas 1, tetapi hal ini tidak berlaku bagi semua graf planar dengan <m>2 \le \Delta(G) \le 5</m>.
+      Vizing mengajukan konjektur bahwa semua graf planar dengan
+      <m>\Delta(G) = 6</m> atau <m>\Delta(G) = 7</m> termasuk kelas 1;
+      kasus <m>\Delta(G) = 7</m> dibuktikan pada tahun 2001 oleh Sanders dan Zhao;
+      kasus <m>\Delta(G) = 6</m> masih terbuka.
+    </p>
+
+
+
+    <paragraphs>
+      <title>Teori Ramsey</title>
+      <idx><h>teori Ramsey</h></idx>
+      
+      
+      <p>
+        Ada cara menarik lain untuk meninjau pewarnaan sisi,
+        yang sangat berbeda dari pembahasan kita sejauh ini.
+        Bagaimana jika setiap sisi graf kita warnai merah atau biru?
+        Dapatkah kita melakukannya tanpa, misalnya, membentuk segitiga <em>monokromatik</em>
+            <idx><h>monokromatik</h></idx>
+        (yaitu, segitiga yang seluruh sisinya merah atau seluruh sisinya biru)?
+        Untuk graf tertentu, jawabannya tentu saja ya.
+        Cobalah melakukannya untuk <m>K_4</m>.
+        Bagaimana dengan <m>K_5</m>? <m>K_6</m>?
+        Sampai sejauh mana kita dapat melakukannya?
+      </p>
+  
+      <p>
+        Masalah di atas tidak terlalu sulit dan merupakan latihan yang menyenangkan.
+        Kita dapat memperluas pertanyaan tersebut dengan berbagai cara.
+        Bagaimana jika kita memiliki tiga warna?
+        Bagaimana jika kita berusaha menghindari graf lain?
+        Mengejutkan bahwa masih sangat sedikit yang diketahui tentang pertanyaan-pertanyaan ini.
+        Sebagai contoh,
+        kita mengetahui bahwa diperlukan hingga <m>K_{17}</m> untuk memaksa terbentuknya segitiga monokromatik dengan tiga warna,
+        tetapi belum diketahui seberapa besar graf yang diperlukan jika digunakan lebih banyak warna.
+        Demikian pula, kita mengetahui bahwa dengan dua warna, <m>K_{18}</m> adalah graf terkecil yang memaksa terbentuknya salinan monokromatik <m>K_4</m>,
+        tetapi untuk memaksa terbentuknya <m>K_{5}</m> monokromatik, hasil terbaik yang kita miliki masih berupa rentang,
+        yaitu dari <m>K_{43}</m> hingga <m>K_{49}</m>.
+        Jika Anda tertarik pada pertanyaan semacam ini,
+        bidang teori graf ini disebut teori Ramsey.
+        Silakan pelajari lebih lanjut.
+      </p>
+    </paragraphs>
+  </subsection>
+
+  <reading-questions xml:id="rqs-gt-coloring">
+    <exercise label="rq-gt-coloring-degree">
+      <statement>
+        <p>
+          Benar atau salah: jika suatu graf memuat simpul berderajat 5, bilangan kromatik graf tersebut sedikitnya 5. Jelaskan.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-coloring-edges">
+      <statement>
+        <p>
+          Dengan kata-kata Anda sendiri, jelaskan perbedaan antara bilangan kromatik dan indeks kromatik.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-coloring-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu lebih jauh.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/gt-coloring.ptx"/>
+  <xi:include href="exercises/gt-coloring.ptx"/>
+</section>

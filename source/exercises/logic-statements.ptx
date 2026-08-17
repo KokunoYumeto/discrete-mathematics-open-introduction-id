@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_intro-statements">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>P</m> dan <m>Q</m> adalah pernyataan berikut: <m>P</m>: Jack lulus matematika. <m>Q</m>: Jill lulus matematika. <ol>
+          <li>
+            <p> Nyatakan <q>Jack dan Jill keduanya lulus matematika</q> dalam simbol. </p>
+          </li>
+
+          <li>
+            <p> Nyatakan <q>Jika Jack lulus matematika, maka Jill tidak lulus</q> dalam simbol. </p>
+          </li>
+
+          <li>
+            <p> Terjemahkan <q>
+                <m>P \vee Q</m>
+              </q> dalam bahasa Indonesia. </p>
+          </li>
+
+          <li>
+            <p> Terjemahkan <q>
+                <m>\neg(P \wedge Q) \imp Q</m>
+              </q> dalam bahasa Indonesia. </p>
+          </li>
+
+          <li>
+            <p> Misalkan Anda mengetahui bahwa jika Jack lulus matematika, maka Jill juga lulus. Apa yang dapat Anda simpulkan jika Anda mengetahui bahwa: <ol>
+                <li>Jill lulus matematika?</li>
+
+                <li>Jill tidak lulus matematika?</li>
+              </ol>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>P \wedge Q</m>.</li>
+
+          <li><m>P \imp \neg Q</m>.</li>
+
+          <li>
+            <p> Jack lulus matematika atau Jill lulus matematika (atau keduanya). </p>
+          </li>
+
+          <li>
+            <p> Jika Jack dan Jill tidak keduanya lulus matematika, maka Jill lulus. </p>
+          </li>
+
+          <li>
+            <p>
+              <ol>
+                <li>Tidak ada kesimpulan tambahan.</li>
+
+                <li>Jack juga tidak lulus matematika.</li>
+              </ol>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <exercise>
+    <statement>
+      <p> Nyatakan dalam simbol. Gunakan <m>E(x)</m> untuk <q><m>x</m> genap</q> dan <m>O(x)</m> untuk <q><m>x</m> ganjil.</q>
+
+        <ol>
+          <li>
+            <p> Tidak ada bilangan yang sekaligus genap dan ganjil. </p>
+          </li>
+
+          <li>
+            <p> Satu lebihnya dari setiap bilangan genap merupakan bilangan ganjil. </p>
+          </li>
+
+          <li>
+            <p> Terdapat bilangan prima yang genap. </p>
+          </li>
+
+          <li>
+            <p> Di antara sembarang dua bilangan terdapat bilangan ketiga. </p>
+          </li>
+
+          <li>
+            <p> Tidak ada bilangan di antara suatu bilangan dan satu lebihnya dari bilangan tersebut. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>\neg \exists x (E(x) \wedge O(x))</m>.</li>
+
+          <li><m>\forall x (E(x) \imp O(x+1))</m>.</li>
+
+          <li>
+            <m>\exists x(P(x) \wedge E(x))</m> (dengan <m>P(x)</m> berarti <q><m>x</m> prima</q>). </li>
+
+          <li>
+            <m>\forall x \forall y \exists z(x \lt z \lt y \vee y \lt z \lt x)</m>. </li>
+
+          <li><m>\forall x \neg \exists y (x \lt y \lt x+1)</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+
+  
+
+
+  <exercise>
+    <statement>
+      <p> Untuk setiap pernyataan berikut, berikan semesta pembicaraan yang membuat pernyataan tersebut benar dan semesta pembicaraan yang membuatnya salah. <ol>
+          <li><m>\forall x \exists y (y^2 = x)</m>.</li>
+
+          <li>
+            <m>\forall x \forall y (x \lt y \imp \exists z (x \lt z \lt y))</m>. </li>
+
+          <li>
+            <m>\exists x \forall y \forall z (y \lt z \imp y \le x \le z)</m>. </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p> Pertama-tama, tentukan makna setiap pernyataan. Untuk butir (c), Anda tidak perlu mengasumsikan bahwa semestanya merupakan himpunan tak hingga. </p>
+    </hint>
+
+  </exercise>
+
+
+  
+</exercises>

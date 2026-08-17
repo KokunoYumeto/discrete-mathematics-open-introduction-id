@@ -1,0 +1,79 @@
+#DESCRIPTION
+##  Combinatorics: Graph Theory
+##ENDDESCRIPTION
+
+
+## DBsubject(Graph Theory)
+## DBchapter(Terminology)
+## Level(4)
+## Date(11/11/2018)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.1)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'subgraph')
+
+
+
+#####################################################################
+DOCUMENT();        # This should be the first executable line in the problem.
+
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGcourse.pl", 
+  "PGML.pl",
+  "PGauxiliaryFunctions.pl", 
+   "parserRadioButtons.pl",
+);
+
+#####################################################################
+
+$showPartialCorrectAnswers = 0;
+
+
+Context("Numeric");
+
+
+#########################
+## edges in K_k
+$K_k = random(4,9);
+
+
+
+Context()->texStrings;
+
+BEGIN_PGML
+
+*1.* 
+Berapakah [`n`] terbesar sehingga [`P_n`] merupakan subgraf dari [`K_{[$K_k]}`]?
+
+[____________]{$K_k-1}
+
+*2.*
+Berapakah [`n`] terbesar sehingga [`C_n`] merupakan subgraf dari [`K_{[$K_k]}`]?
+
+[____________]{$K_k}
+
+*3.*
+Berapakah [`n`] terbesar sehingga [`P_n`] merupakan subgraf _terinduksi_ dari [`K_{[$K_k]}`]?
+
+[____________]{1}
+
+*4.*
+Berapakah [`n`] terbesar sehingga [`C_n`] merupakan subgraf _terinduksi_ dari [`K_{[$K_k]}`]?
+
+[____________]{3}
+
+END_PGML
+
+BEGIN_PGML_HINT
+Ingatlah bahwa [`P_n`] adalah lintasan yang memuat [`n`] sisi dan [`n+1`] simpul.
+END_PGML_HINT
+
+
+ENDDOCUMENT();        # This should be the last executable line in the problem.

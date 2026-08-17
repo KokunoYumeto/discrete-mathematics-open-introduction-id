@@ -1,0 +1,139 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.6.6)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan Anda hanya mengambil delapan kartu permainan, yaitu empat kartu merah dan empat kartu hitam. Anda juga memiliki sebuah koin yang adil dan dapat melemparkannya sebanyak yang Anda inginkan.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bandingkan peluang memperoleh sisi ekor ketika melempar koin sekali dengan peluang mengambil satu kartu merah.
+
+[`P(\text{sisi ekor}) =`][_]{Compute(1/2)}{10}; [`P(\text{kartu merah}) = `] [_]{Compute(1/2)}{10}. Selisih: [_]{'0'}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bandingkan peluang memperoleh dua sisi ekor ketika melempar koin dua kali dengan peluang mengambil dua kartu merah (tanpa pengembalian).
+
+[`P(\text{2 sisi ekor}) =`][_]{Compute(1/4)}{10}; [`P(\text{2 kartu merah}) = `] [_]{Compute((4*3)/(8*7))}{10}. Selisih: [_]{Compute(1/28)}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bandingkan peluang memperoleh tiga sisi ekor ketika melempar koin tiga kali dengan peluang mengambil tiga kartu merah (tanpa pengembalian).
+
+[`P(\text{3 sisi ekor}) =`][_]{Compute(1/8)}{10}; [`P(\text{3 kartu merah}) = `] [_]{Compute((4*3*2)/(8*7*6))}{10}. Selisih: [_]{Compute(3/56)}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bandingkan peluang memperoleh empat sisi ekor ketika melempar koin empat kali dengan peluang mengambil empat kartu merah (tanpa pengembalian).
+
+[`P(\text{4 sisi ekor}) =`][_]{Compute(1/16)}{10}; [`P(\text{4 kartu merah}) = `] [_]{Compute((4*3*2*1)/(8*7*6*5))}{10}. Selisih: [_]{Compute(27/560)}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bandingkan peluang memperoleh lima sisi ekor ketika melempar koin lima kali dengan peluang mengambil lima kartu merah (tanpa pengembalian).
+
+[`P(\text{5 sisi ekor}) =`][_]{Compute(1/32)}{10}; [`P(\text{5 kartu merah}) = `] [_]{Compute(0)}{10}. Selisih: [_]{Compute(1/32)}{10}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_seq-induction">
+  <title>Pembuktian dengan Induksi</title>
+  <idx>
+    <h>pembuktian</h>
+    <h>dengan induksi</h>
+  </idx>
+  <idx>
+    <h>induksi</h>
+  </idx>
+  <idx>
+    <h>induksi matematika</h>
+    <see>induksi</see>
+  </idx>
+  <objectives>
+    <introduction>
+      <p>
+        Setelah menyelesaikan bagian ini, Anda akan mampu melakukan hal-hal berikut.
+      </p>
+    </introduction>
+    <ol>
+      <li>
+        <p>
+          Mengidentifikasi bagian-bagian pembuktian dengan induksi matematika dan hubungan bagian-bagian tersebut dengan pernyataan yang dibuktikan.
+        </p>
+      </li>
+      <li>
+        <p>
+          Membuktikan pernyataan dengan induksi matematika.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Menjelaskan mengapa pembuktian dengan induksi matematika sahih.
+        </p>
+      </li> 
+    </ol>
+  </objectives>
+  
+<subsection xml:id="subsec-induction-preview">
+  <title>Pratinjau Bagian</title>
+  <investigation>
+    <statement>
+      <p>
+        Apa digit satuan (digit paling kanan) dari <m>6^n</m>? Apakah jawabannya bergantung pada <m>n</m>?
+      </p>
+    </statement>
+  </investigation>
+    <p>
+      <idx><h>induksi</h></idx>
+      <idx><h>induksi matematika</h><see>induksi</see></idx>
+      Induksi matematika adalah teknik pembuktian yang ampuh untuk membuktikan kebenaran suatu <em>barisan</em> pernyataan, asalkan barisan pernyataan tersebut memiliki titik awal. Sebagai contoh, jika kita ingin menyatakan sesuatu tentang digit satuan <m>6^n</m>, kita mengajukan klaim itu untuk <m>n=1</m>, lalu <m>n = 2</m>, kemudian <m>n = 3</m>, dan seterusnya.
+    </p>
+    <p>
+      Induksi berkaitan erat dengan definisi rekursif; gagasan utama pembuktian dengan induksi adalah menjelaskan cara beralih dari satu pernyataan dalam barisan ke pernyataan berikutnya.
+    </p>
+
+    <worksheet xml:id="PA-seq-induction">
+      <title>Kegiatan Pratinjau</title>
+      
+      
+      
+    <exercise label="prev-induction-unit-digit-2">
+      <statement>
+        <p>
+          Misalkan digit satuan <m>6^{472}</m> adalah 2. Artinya, misalkan <m>6^{472} = 19,381,6\ldots\ldots 2</m>. Berapakah digit satuan <m>6^{473}</m>?
+          <fillin answer="2" component="interactive"/>
+        </p>
+      </statement>
+      <hint>
+        <p>
+          <m>6^{473} = 6 \cdot 6^{472}</m>.
+        </p>
+      </hint>
+    </exercise>
+    <exercise label="prev-induction-unit-digit-6">
+      <statement>
+        <p>
+          Berapakah digit satuan <m>6^{2}</m>, <m>6^3</m>, dan <m>6^4</m>?
+        </p>
+        <p component="interactive">
+          Digit satuan <m>6^2</m> adalah <fillin answer="6"/>.
+        </p>
+        <p component="interactive">
+          Digit satuan <m>6^3</m> adalah <fillin answer="6"/>.
+        </p>
+        <p component="interactive">
+          Digit satuan <m>6^4</m> adalah <fillin answer="6"/>.
+        </p>
+      </statement>
+    </exercise>
+    <exercise label="prev-induction-mc">
+      <statement>
+        <p>
+          Manakah di antara pernyataan berikut yang benar? Pilih semua yang berlaku.
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Jika digit satuan <m>6^k</m> adalah 6, maka digit satuan <m>6^{k+1}</m> adalah 6.
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Jika digit satuan <m>6^k</m> adalah 2, maka digit satuan <m>6^{k+1}</m> adalah 2.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Digit satuan <m>6^{472}</m> adalah 2.
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Digit satuan <m>6^{472}</m> adalah 6.
+            </p>
+          </statement>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="prev-induction-explain.">
+      <statement>
+        <p>
+          Jelaskan jawaban Anda atas pertanyaan sebelumnya.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+  </worksheet>
+
+  </subsection>
+
+
+  <subsection xml:id="subsec_induction-recursion">
+    <title>Penalaran Rekursif</title>
+    <!-- <investigation>
+      <p>
+        You need to mail a package, but don't yet know how much postage you will need.
+        You have a large supply of 8-cent stamps and 5-cent stamps.
+        Which amounts of postage can you make exactly using these stamps?
+        Which amounts are impossible to make?
+      </p>
+    </investigation> -->
+
+    <p>
+      Kita telah melihat bahwa mendeskripsikan barisan secara rekursif sering kali lebih mudah daripada mendeskripsikannya dengan rumus tertutup. Sekarang kita akan melihat bagaimana penalaran rekursif serupa dapat membantu kita membuktikan pernyataan dengan teknik yang disebut <term>induksi matematika</term>. Gaya pembuktian ini sangat berguna ketika berbagai kasus pernyataan tersebut (misalnya, untuk nilai <m>n</m> yang berbeda) saling berhubungan secara rekursif.
+    </p>
+
+    <p>
+      Sebagai contoh, misalkan kita ingin membuktikan suatu fakta tentang semua suku dalam barisan yang didefinisikan secara rekursif. Perhatikan barisan <m>(a_n)_{n\ge 0}</m> yang didefinisikan oleh <m>a_n = 3a_{n-1} - 2</m> dengan <m>a_0 = 5</m>. Dapatkah kita membuktikan bahwa setiap suku barisan ini ganjil?
+    </p>
+
+    <p>
+      Mari kita mulai dengan menuliskan beberapa suku pertama barisan tersebut:
+      <me>
+        5, 13, 37, 109, \ldots
+      </me>.
+      Sejauh ini, semua bilangan tersebut tampak ganjil. Apakah bilangan berikutnya juga ganjil? Tentu saja, kita dapat langsung menghitungnya dengan relasi rekurensi, yaitu <m>3\cdot 109 - 2</m>. Kita sebenarnya tidak peduli <em>bilangan ganjil mana</em> yang dihasilkan; yang penting bilangan itu memang ganjil. Kita tahu hasilnya ganjil karena hasil kali dua bilangan ganjil adalah ganjil, dan mengurangkan 2 dari bilangan ganjil menghasilkan bilangan ganjil.
+    </p>
+
+    <p>
+      Bagus, jadi <m>a_4</m> ganjil. Apakah <m>a_5</m> juga ganjil? Ya, gunakan argumen yang sama: <m>a_5 = 3  a_4 - 2</m>. Kita baru saja meyakinkan diri bahwa <m>a_4</m> ganjil (tanpa mencari nilai sebenarnya), sehingga <m>3 a_4</m> ganjil, dan bilangan yang 2 lebih kecil darinya juga ganjil.
+    </p>
+
+    <p>
+      Bagaimana dengan <m>a_6</m>? Lakukan hal yang sama. Sebenarnya, mengapa kita menggunakan bilangan tertentu sebagai indeks? Jika argumennya selalu sama, kita semestinya dapat menyatakannya sekali saja dan mengatakan bahwa argumen itu selalu berlaku.
+    </p>
+
+    <p>
+      Misalkan kita telah mengetahui bahwa <m>a_k</m> ganjil (dengan <m>k</m> suatu bilangan asli sembarang). Dari sini kita dapat menyimpulkan bahwa <m>a_{k+1}</m> ganjil, sebab <m>a_{k+1} = 3 a_k - 2</m>; hasil kali <m>3</m> dengan bilangan ganjil <m>a_k</m> adalah ganjil, dan setelah dikurangi 2 hasilnya tetap ganjil. Bagus. Mari kita rangkai semuanya menjadi sebuah pembuktian.
+    </p>
+
+    <proof>
+      <p>
+        Kita mengklaim bahwa untuk setiap <m>n \ge 0</m>, bilangan <m>a_n</m> ganjil, dengan <m>a_n = 3a_{n-1} - 2</m> dan <m>a_0 = 5</m>.
+      </p>
+
+      <p>
+        Ketika <m>n = 0</m>, klaim tersebut benar karena <m>a_0 = 5</m> adalah bilangan ganjil.
+      </p>
+
+      <p>
+        Selanjutnya, kita dapat membuktikan bahwa <m>a_n</m> ganjil untuk setiap <m>n</m> yang lebih besar karena jika <m>a_k</m> ganjil, maka <m>a_{k+1}</m> juga ganjil (sebab <m>a_{k+1} = 3a_{k} - 2</m>, dan tiga kali bilangan ganjil dikurangi 2 selalu ganjil).
+      </p>
+
+      <p>
+        Oleh karena itu, <m>a_n</m> ganjil untuk semua <m>n \ge 0</m>.
+      </p>
+    </proof>
+
+    <p>
+      Sebentar lagi kita akan memberikan struktur yang lebih ketat untuk pembuktian dengan induksi, tetapi gagasan dasarnya persis seperti di atas.
+    </p>
+
+    <!-- <p>
+      Perhaps in investigating the problem above you picked some amounts of postage,
+      and then figured out whether you could make that amount using just 8-cent and 5-cent stamps.
+      Perhaps you did this in order:
+      can you make 1 cent of postage?
+      Can you make 2 cents? 3 cents?
+      And so on.
+      If this is what you did,
+      you were actually answering a <em>sequence</em> of questions.
+      We have methods for dealing with sequences.
+      Let's see if that helps.
+    </p>
+
+    <p>
+      Actually, we will not make a sequence of questions,
+      but rather a sequence of statements.
+      Let <m>P(n)</m>
+
+      <notation>
+        <usage><m>P(n)</m></usage>
+        <description>the <m>n</m>th case we are trying to prove by induction</description>
+      </notation>
+
+      be the statement <q>you can make <m>n</m> cents of postage using just 8-cent and 5-cent stamps.</q>
+      Since for each value of <m>n</m>,
+      <m>P(n)</m> is a statement, it is either true or false.
+      So if we form the sequence of statements
+      <me>
+        P(1), P(2), P(3), P(4), \ldots
+      </me>,
+      the sequence will consist of <m>T</m>'s
+      (for true)
+      and <m>F</m>'s
+      (for false).
+      In our particular case the sequence starts
+      <me>
+        F,F,F,F,T,F,F,T,F,T,F,F,T,\ldots
+      </me>
+      because <m>P(1), P(2), P(3), P(4)</m> are all false
+      (you cannot make 1, 2, 3, or 4 cents of postage)
+      but <m>P(5)</m> is true
+      (use one 5-cent stamp),
+      and so on.
+    </p>
+
+    <p>
+      Let's think a bit about how we could find the value of <m>P(n)</m> for some specific <m>n</m>
+      (the <q>value</q> will be either <m>T</m> or <m>F</m>).
+      How did we find the value of the <m>n</m>th term of a sequence of numbers?
+      How did we find <m>a_n</m>?
+      There were two ways we could do this:
+      either there was a closed formula for <m>a_n</m>,
+      so we could plug in <m>n</m> into the formula and get our output value,
+      or we had a recursive definition for the sequence,
+      so we could use the previous terms of the sequence to compute the <m>n</m>th term.
+      When dealing with sequences of statements,
+      we could use either of these techniques as well.
+      Maybe there is a way to use <m>n</m> itself to determine whether we can make <m>n</m> cents of postage.
+      That would be something like a closed formula.
+      Or instead we could use the previous terms in the sequence
+      (of statements)
+      to determine whether we can make <m>n</m> cents of postage.
+      That is, if we know the value of <m>P(n-1)</m>, can we get from that to
+      the value of <m>P(n)</m>?
+      That would be something like a recursive definition for the sequence.
+      Remember, finding recursive definitions for sequences was often easier than finding closed formulas.
+      The same is true here.
+    </p>
+
+    <p>
+      Suppose I told you that <m>P(43)</m> was true
+      (it is).
+      Can you determine from this fact the value of <m>P(44)</m> (whether it true or false)?
+      Yes you can.
+      Even if we don't know how exactly we made 43 cents out of the 5-cent and 8-cent stamps,
+      we do know that there was some way to do it.  However we accomplished this feat, we can be sure that we used either at least three 5-cent stamps or at least three 8-cent stamps (if not, then we would have at most two of each, which is only 26 cents).
+    </p>
+    
+    <p>
+      What if our total of 43 cents used at least three 5-cent stamps (making 15 cents)?
+      We could replace those three 5-cent stamps with two 8-cent stamps
+      (making 16 cents).
+      The total postage has gone up by 1, so we have a way to make 44 cents,
+      so <m>P(44)</m> is true.
+      On the other hand, if we had at least three 8-cent stamps (making 24 cents), we can replace those three 8-cent stamps with five 5-cent stamps (making 25 cents) then again we have bumped up our total by 1 cent.  So either way, we have a way to make 44 cents, so <m>P(44)</m> is true.
+    </p>
+
+    <p>
+      Notice that we have not said how to make 44 cents,
+      just that we can, on the basis that we can make 43 cents.
+      How do we know we can make 43 cents?
+      Perhaps because we know we can make <m>42</m>
+
+      <notation>
+        <usage><m>42</m></usage>
+        <description>the ultimate answer to life, etc.</description>
+      </notation>
+
+      cents, which we know we can do because we know we can make 41 cents,
+      and so on.
+      It's a recursion!
+      As with a recursive definition of a numerical sequence,
+      we must specify our initial value.
+      In this case, the initial value is
+      <q><m>P(1)</m> is false.</q> That's not good,
+      since our recurrence relation just says that <m>P(k+1)</m> is true <em>if</em>
+      <m>P(k)</m> is also true.
+      We need to start the process with a true <m>P(k)</m>.
+      So instead, we might want to use
+      <q><m>P(28)</m> is true</q>
+      as the initial condition.
+    </p>
+
+    <p>
+      Putting this all together we arrive at the following fact:
+      it is possible to (exactly) make any amount of postage greater than 27 cents using just 5-cent and 8-cent stamps.<fn>
+      This is not claiming that there are no amounts less than 27 cents which can also be made.
+      </fn> In other words, <m>P(k)</m> is true for any <m>k \ge 28</m>.
+      To prove this, we could do the following:
+
+      <ol>
+        <li>
+          <p>
+            Demonstrate that <m>P(28)</m> is true.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Prove that if <m>P(k)</m> is true,
+            then <m>P(k+1)</m> is true
+            (for any <m>k \ge 28</m>).
+          </p>
+        </li>
+      </ol>
+    </p>
+
+    <p>
+      Suppose we have done this.
+      Then we know that the 28th term of the sequence above is a <m>T</m>
+      (using step 1, the initial condition or <term>base case</term>),
+      <idx><h>base case</h></idx>
+      <idx><h>induction</h><h>base case</h></idx>
+      and that every term after the 28th is <m>T</m> also
+      (using step 2, the recursive part or
+      <term>inductive case</term>).
+      <idx><h>inductive case</h></idx>
+      <idx><h>induction</h><h>inductive case</h></idx>
+      Here is what the proof would actually look like.
+    </p>
+
+    <proof>
+      <p>
+        Let <m>P(n)</m> be the statement
+        <q>it is possible to make exactly <m>n</m> cents of postage using 5-cent and 8-cent stamps.</q>
+        We will show <m>P(n)</m> is true for all <m>n \ge 28</m>.
+      </p>
+
+      <p>
+        First, we show that <m>P(28)</m> is true:
+        <m>28 = 4 \cdot 5+ 1\cdot 8</m>,
+        so we can make <m>28</m> cents using four 5-cent stamps and one 8-cent stamp.
+      </p>
+
+      <p>
+        Now suppose <m>P(k)</m> is true for some arbitrary <m>k \ge 28</m>.
+        Then it is possible to make <m>k</m> cents using 5-cent and 8-cent stamps.
+        Note that since <m>k \ge 28</m>,
+        it cannot be that we use fewer than three 5-cent stamps <em>and</em>
+        fewer than three 8-cent stamps:
+        using two of each would give only 26 cents.
+        Now if we have made <m>k</m> cents using at least three 5-cent stamps,
+        replace three 5-cent stamps by two 8-cent stamps.
+        This replaces 15 cents of postage with 16 cents,
+        moving from a total of <m>k</m> cents to <m>k+1</m> cents.
+        Thus <m>P(k+1)</m> is true.
+        On the other hand,
+        if we have made <m>k</m> cents using at least three 8-cent stamps,
+        then we can replace three 8-cent stamps with five 5-cent stamps,
+        moving from 24 cents to 25 cents,
+        giving a total of <m>k+1</m> cents of postage.
+        So in this case as well <m>P(k+1)</m> is true.
+      </p>
+
+      <p>
+        Therefore, by the principle of mathematical induction,
+        <m>P(n)</m> is true for all <m>n \ge 28</m>.
+      </p>
+    </proof> -->
+  </subsection>
+
+  <subsection xml:id="subsec_induction-formproofs">
+    <title>Memformalkan Pembuktian</title>
+    <p>
+      Induksi dapat membuktikan banyak pernyataan yang berlaku untuk semua bilangan asli, bukan hanya pernyataan tentang barisan.
+      Secara khusus,
+      induksi sebaiknya digunakan ketika ada cara untuk beralih dari satu kasus ke kasus berikutnya <ndash/> ketika Anda dapat melihat cara untuk selalu <q>melakukan satu langkah lagi.</q>
+    </p>
+
+    <p>
+      Dengan mengingat cara kita menulis pernyataan dalam simbol logika, kita akan menggunakan induksi untuk membuktikan pernyataan berbentuk
+      <me>
+        \forall n P(n)
+      </me>,
+      dengan semesta pembicaraan (nilai-nilai <m>n</m> yang dikuantifikasi) memiliki suatu unsur terkecil. Misalkan semesta pembicaraan tersebut adalah bilangan asli. Dengan demikian, kita membuktikan <em>barisan</em> pernyataan berikut:
+      <me>
+        P(0), P(1), P(2), P(3), \ldots
+      </me>.
+      <idx><h>kasus dasar</h></idx>
+      <idx><h>langkah induksi</h></idx>
+      Dengan induksi, kita melakukannya dengan membuktikan suatu <term>kasus dasar</term>, yaitu bahwa <m>P(0)</m> benar (atau <m>P(a)</m>, dengan <m>a</m> unsur terkecil semesta pembicaraan kita). Selanjutnya, kita membuktikan <term>langkah induksi</term>, yaitu bahwa <m>P(k) \imp P(k+1)</m> untuk semua <m>k \ge 0</m> (atau <m>k \ge a</m>).
+    </p>
+
+    <p>
+      Bersama-sama, kedua bagian ini cukup untuk membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n</m>. Bagaimana kita mengetahuinya? Dengan kata lain, mengapa gaya pembuktian ini sahih? Mari kita yakinkan diri bahwa <m>P(3)</m> benar. Kita tahu <m>P(0)</m> benar. Karena kita mengetahui <m>P(0) \imp P(1)</m>, kita juga mengetahui bahwa <m>P(1)</m> benar. Karena <m>P(1) \imp P(2)</m>, kita memperoleh bahwa <m>P(2)</m> benar. Terakhir, karena <m>P(2) \imp P(3)</m>, kita mengetahui bahwa <m>P(3)</m> benar. Tidak ada yang istimewa dari 3. Kita dapat melanjutkan sejauh yang kita inginkan, <alert>hingga nilai <m>n</m> berapa pun!</alert>
+    </p>
+
+    <p>
+      Bayangkan sederet domino yang didirikan pada sisinya.
+      Kita ingin menyatakan bahwa satu menit kemudian,
+      semua domino akan roboh.
+      Agar hal ini terjadi, Anda perlu mendorong domino pertama.
+      Itulah kasus dasar.
+      Selain itu, domino-domino tersebut harus cukup berdekatan sehingga ketika satu domino roboh,
+      domino itu menyebabkan domino berikutnya roboh.
+      Itulah langkah induksi.
+      Jika kedua syarat ini terpenuhi <ndash/>
+      Anda merobohkan domino pertama, dan setiap domino menyebabkan domino berikutnya roboh <ndash/>
+      maka semua domino akan roboh.
+    </p>
+
+
+    <p>
+      Induksi sangat ampuh!
+      Bayangkan betapa lebih mudahnya merobohkan domino ketika Anda tidak perlu mendorong setiap domino sendiri.
+      Anda cukup memulai reaksi berantai,
+      lalu mengandalkan kedekatan antar-domino untuk menyelesaikan sisanya.
+    </p>
+
+    <p>
+      Ketika menulis pembuktian dengan induksi, kita akan mengikuti gaya baku. Menulis dengan gaya ini membantu kita menata gagasan dan bahkan dapat membantu kita merumuskan pembuktian.
+    </p>
+
+    <p>
+      Berikut struktur umum pembuktian dengan induksi matematika:
+    </p>
+
+    <assemblage>
+      <title>Struktur Pembuktian dengan Induksi</title>
+      <idx><h>induksi</h><h>struktur pembuktian</h></idx>
+      <idx><h>pembuktian</h><h>dengan induksi</h></idx>
+      <p>
+            <idx><h>induksi</h></idx>
+        Mulailah dengan menyatakan pernyataan yang ingin Anda buktikan: <q>Misalkan <m>P(n)</m> adalah pernyataan<ellipsis/>.</q> Untuk membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 0</m>, Anda harus membuktikan dua fakta:
+
+        <ol>
+          <li>
+            <p>
+        <idx><h>kasus dasar</h></idx>
+        <idx><h>induksi</h><h>kasus dasar</h></idx>
+              Kasus dasar: Buktikan bahwa <m>P(0)</m> benar.
+              Lakukan ini secara langsung.
+              Bagian ini sering kali mudah.
+            </p>
+          </li>
+
+          <li>
+            <p>
+        <idx><h>langkah induksi</h></idx>
+        <idx><h>induksi</h><h>langkah induksi</h></idx>
+              Langkah induksi: Buktikan bahwa
+              <m>P(k) \imp P(k+1)</m> untuk semua <m>k \ge 0</m>.
+              Artinya, buktikan bahwa untuk setiap <m>k \ge 0</m>, jika <m>P(k)</m> benar,
+              maka <m>P(k+1)</m> juga benar.
+              Ini adalah pembuktian pernyataan jika
+              <ellipsis/> maka
+              <ellipsis/>,
+              sehingga Anda boleh mengasumsikan bahwa <m>P(k)</m> benar (<m>P(k)</m> disebut
+              <em>hipotesis induksi</em>).
+                <idx><h>hipotesis induksi</h></idx>
+            Selanjutnya Anda harus menjelaskan mengapa <m>P(k+1)</m> juga benar berdasarkan asumsi tersebut.
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Jika Anda berhasil membuktikan kedua bagian di atas,
+        Anda dapat menyimpulkan,
+        <q>Oleh karena itu, berdasarkan prinsip induksi matematika,
+        pernyataan <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.</q>
+      </p>
+    </assemblage>
+
+    <p>
+      Terkadang pernyataan <m>P(n)</m> hanya benar untuk nilai <m>n \ge 4</m>,
+      misalnya, atau mulai dari nilai lain.
+      Dalam kasus tersebut, gantilah semua 0 di atas dengan 4
+      (atau nilai lain itu).
+    </p>
+
+
+    <p>
+      Sebelum mencoba membuktikan suatu pernyataan dengan induksi matematika, pikirkan terlebih dahulu <em>mengapa</em> pernyataan itu benar menggunakan penalaran induktif.
+      Jelaskan mengapa induksi merupakan metode yang tepat,
+      dan secara garis besar mengapa langkah induksi akan berhasil.
+      Setelah itu, tulislah pembuktian formal dengan cermat
+      menggunakan struktur di atas.
+    </p>
+  </subsection>
+
+  <subsection xml:id="subsec_induction-examples">
+    <title>Contoh</title>
+    <p>
+      Berikut beberapa contoh pembuktian dengan induksi matematika.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa untuk setiap bilangan asli <m>n \ge 1</m>, berlaku <m>1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pertama, mari kita pikirkan persamaan ini secara induktif.
+          Sebenarnya, kita tahu persamaan ini benar karena alasan lain
+          (misalnya dengan membalik urutan lalu menjumlahkannya).
+          Namun, mengapa induksi dapat diterapkan?
+          Ruas kiri menjumlahkan bilangan dari 1 sampai <m>n</m>.
+          Jika kita sudah mengetahui jumlah itu,
+          menambahkan satu suku lagi (<m>n+1</m>) tidaklah sulit.
+          Sebagai contoh, jika <m>n = 100</m>,
+          misalkan kita tahu bahwa jumlah 100 bilangan pertama adalah <m>5050</m>
+          (jadi <m>1 + 2 + 3 + \cdots + 100 = 5050</m>, yang memang benar).
+          Untuk mencari jumlah 101 bilangan pertama,
+          lebih masuk akal jika kita cukup menambahkan 101 pada 5050
+          daripada menghitung ulang seluruh jumlah tersebut.
+          Kita memperoleh <m>1 + 2 + 3 + \cdots + 100 + 101 = 5050 + 101 = 5151</m>.
+          Sebenarnya, menambahkan satu suku lagi akan selalu mudah.
+          Inilah alasan kita sebaiknya menggunakan induksi.
+        </p>
+
+        <p>
+          Sekarang, pembuktian formalnya:
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan <m>1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}</m>.
+            Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk semua bilangan asli <m>n \ge 1</m>.
+          </p>
+
+          <p>
+            Kasus dasar: <m>P(1)</m> adalah pernyataan
+            <m>1 = \frac{1(1+1)}{2}</m>, yang jelas benar.
+          </p>
+
+          <p>
+            Langkah induksi: Misalkan <m>k \ge 1</m> suatu bilangan asli.
+            Asumsikan (untuk induksi) bahwa <m>P(k)</m> benar.
+            Artinya, <m>1 + 2 + 3 + \cdots + k = \frac{k(k+1)}{2}</m>.
+            Kita akan membuktikan bahwa <m>P(k+1)</m> juga benar.
+            Dengan kata lain, kita harus membuktikan <m>1 + 2 + 3 + \cdots + k + (k+1) = \frac{(k+1)(k+2)}{2}</m>.
+            Untuk membuktikan persamaan ini,
+            mulailah dengan menambahkan <m>k+1</m> pada kedua ruas hipotesis induksi:
+            <me>
+              1 + 2 + 3 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1)
+            </me>.
+          </p>
+
+          <p>
+            Dengan menyederhanakan ruas kanan, kita memperoleh:
+            <md>
+              <mrow>\frac{k(k+1)}{2} + k+1 \amp = \frac{k(k+1)}{2} + \frac{2(k+1)}{2}</mrow>
+              <mrow>\amp = \frac{k(k+1) + 2(k+1)}{2}</mrow>
+              <mrow>\amp = \frac{(k+2)(k+1)}{2}</mrow>
+            </md>.
+          </p>
+
+          <p>
+            Jadi, <m>P(k+1)</m> benar,
+            sehingga berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua bilangan asli <m>n \ge 1</m>.
+          </p>
+        </proof>
+
+      </solution>
+    </example>
+
+    <p>
+      Perhatikan bahwa pada bagian pembuktian ketika kita membuktikan <m>P(k+1)</m> dari <m>P(k)</m>,
+      kita menggunakan persamaan dalam <m>P(k)</m>.
+      Persamaan itu adalah hipotesis induksi.
+      <idx><h>hipotesis induksi</h></idx>
+      Cara menggunakan hipotesis induksi biasanya mudah terlihat ketika membuktikan fakta tentang penjumlahan seperti ini.
+      Dalam pembuktian lain, tempat penggunaannya mungkin tidak begitu jelas.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa untuk semua <m>n \in \N</m>,
+          <m>6^n - 1</m> merupakan kelipatan 5.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Sekali lagi, mulailah dengan memahami dinamika masalahnya.
+          Apa akibat dari menaikkan <m>n</m>?
+          Mari kita coba beberapa contoh.
+          Jika <m>n = 1</m>, maka benar bahwa <m>6^1 - 1 = 5</m> merupakan kelipatan 5.
+          Apa yang terjadi ketika <m>n</m> dinaikkan menjadi 2?
+          Kita memperoleh <m>6^2 - 1 = 35</m>, yang juga merupakan kelipatan 5.
+          Berikutnya, <m>n = 3</m>. Namun, alih-alih sekadar mencari <m>6^3 - 1</m>,
+          mari kita tanyakan apa akibat kenaikan <m>n</m> tersebut.
+          Kita tetap akan mengurangkan 1, tetapi terlebih dahulu kita mengalikan dengan satu faktor 6 lagi.
+          Dilihat dengan cara lain,
+          kita mengalikan bilangan yang satu lebih besar daripada suatu kelipatan 5 dengan 6
+          (karena <m>6^2 - 1</m> merupakan kelipatan 5, maka <m>6^2</m> satu lebih besar daripada suatu kelipatan 5).
+          Seperti apakah bilangan yang satu lebih besar daripada kelipatan 5?
+          Digit terakhirnya pasti 1 atau 6.
+          Apa yang terjadi jika bilangan semacam itu dikalikan dengan 6?
+          Hasilnya bergantung pada bilangannya, tetapi bagaimanapun juga,
+          digit terakhir bilangan baru itu pasti 6.
+          Jika kemudian kita mengurangkan 1, digit terakhirnya menjadi 5, sehingga hasilnya merupakan kelipatan 5.
+        </p>
+
+        <p>
+          Intinya, setiap kali kita mengalikan dengan satu faktor 6 lagi,
+          kita tetap memperoleh bilangan berdigit terakhir 6, sehingga mengurangkan 1 menghasilkan kelipatan 5.
+          Sekarang, pembuktian formalnya:
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan,
+            <q><m>6^n - 1</m> merupakan kelipatan 5.</q>
+            Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          </p>
+
+          <p>
+            Kasus dasar: <m>P(0)</m> benar:
+            <m>6^0 -1 = 0</m>, yang merupakan kelipatan 5.
+          </p>
+
+          <p>
+            Langkah induksi: Misalkan <m>k</m> suatu bilangan asli sembarang.
+            Asumsikan, untuk induksi, bahwa <m>P(k)</m> benar.
+            Artinya, <m>6^k - 1</m> merupakan kelipatan <m>5</m>.
+            Dengan demikian, <m>6^k - 1 = 5j</m> untuk suatu bilangan bulat <m>j</m>.
+            Ini berarti <m>6^k = 5j + 1</m>.
+            Kalikan kedua ruas dengan <m>6</m>:
+            <me>
+              6^{k+1} = 6(5j+1) = 30j + 6
+            </me>.
+          </p>
+
+          <p>
+            Namun, kita ingin mengetahui <m>6^{k+1} - 1</m>,
+            jadi kurangkan 1 dari kedua ruas:
+            <me>
+              6^{k+1} - 1 = 30j + 5
+            </me>.
+          </p>
+
+          <p>
+            Tentu saja <m>30j+5 = 5(6j+1)</m>, sehingga bilangan ini merupakan kelipatan 5.
+          </p>
+
+          <p>
+            Oleh karena itu, <m>6^{k+1} - 1</m> merupakan kelipatan 5, atau dengan kata lain,
+            <m>P(k+1)</m> benar.
+            Jadi, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \in \N</m>.
+          </p>
+        </proof>
+
+      </solution>
+    </example>
+
+    <p>
+      Kita perlu sedikit cerdik (yakni menggunakan aljabar) untuk menemukan <m>6^k - 1</m> di dalam
+      <m>6^{k+1} - 1</m> sebelum dapat menerapkan hipotesis induksi.
+      Hal inilah yang dapat membuat pembuktian dengan induksi terasa menantang.
+    </p>
+
+    <p>
+      Dalam dua contoh di atas, kita mulai dari <m>n = 1</m> atau <m>n = 0</m>.
+      Jika perlu, kita dapat mulai dari nilai yang lebih besar.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa <m>n^2 \lt 2^n</m> untuk semua bilangan bulat <m>n \ge 5</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pertama, perhatikan gagasan argumennya.
+          Apa yang terjadi ketika kita menaikkan <m>n</m> sebesar 1?
+          Pada ruas kiri,
+          kita menaikkan bilangan yang dikuadratkan dan beralih ke bilangan kuadrat berikutnya.
+          Pada ruas kanan, kita menaikkan pangkat 2.
+          Artinya, kita menggandakan bilangan tersebut.
+          Jadi pertanyaannya adalah,
+          bagaimana hubungan menggandakan suatu bilangan dengan beralih ke bilangan kuadrat berikutnya?
+          Perhatikan selisih dua bilangan kuadrat berurutan.
+          Kita memiliki <m>(n+1)^2 - n^2</m>.
+          Bentuk ini dapat difaktorkan:
+          <me>
+            (n+1)^2 - n^2 = (n+1-n)(n+1+n) = 2n+1
+          </me>.
+        </p>
+
+        <p>
+          Sementara itu, menggandakan ruas kanan menambah nilainya sebesar <m>2^n</m>,
+          sebab <m>2^{n+1} = 2^n + 2^n</m>.
+          Ketika <m>n</m> cukup besar, <m>2^n &gt; 2n + 1</m>.
+        </p>
+
+        <p>
+          Yang kita nyatakan di sini adalah bahwa setiap kali <m>n</m> bertambah,
+          pertambahan ruas kiri lebih kecil daripada pertambahan ruas kanan.
+          Jadi, jika ruas kiri bermula lebih kecil
+          (seperti ketika <m>n = 5</m>),
+          nilainya tidak akan pernah menyusul.
+          Sekarang, pembuktian formalnya:
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan <m>n^2 \lt 2^n</m>.
+            Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua bilangan bulat <m>n \ge 5</m>.
+          </p>
+
+          <p>
+            Kasus dasar: <m>P(5)</m> adalah pernyataan <m>5^2 \lt 2^5</m>.
+            Karena <m>5^2 = 25</m> dan <m>2^5 = 32</m>,
+            kita melihat bahwa <m>P(5)</m> memang benar.
+          </p>
+
+          <p>
+            Langkah induksi: Misalkan <m>k \ge 5</m> suatu bilangan bulat sembarang.
+            Asumsikan, untuk induksi, bahwa <m>P(k)</m> benar.
+            Artinya, asumsikan <m>k^2 \lt  2^k</m>.
+            Kita akan membuktikan bahwa <m>P(k+1)</m> benar,
+            yakni <m>(k+1)^2 \lt  2^{k+1}</m>.
+            Untuk membuktikan pertidaksamaan semacam ini,
+            mulailah dari ruas kiri dan bergerak menuju ruas kanan:
+            <md>
+              <mrow>(k+1)^2 \amp = k^2 + 2k + 1 \amp</mrow>
+              <mrow>\amp \lt 2^k + 2k + 1 \amp \ldots\text{berdasarkan hipotesis induksi.}</mrow>
+              <mrow>\amp \lt 2^k + 2^k \amp \ldots\text{ karena } 2k + 1 \lt  2^k \text{ untuk }k \ge 5.</mrow>
+              <mrow>\amp = 2^{k+1}. \amp</mrow>
+            </md>
+          </p>
+
+          <p>
+            Dengan mengikuti rangkaian persamaan dan pertidaksamaan tersebut,
+            kita memperoleh <m>(k+1)^2 \lt 2^{k+1}</m>,
+            atau dengan kata lain, <m>P(k+1)</m> benar.
+            Oleh karena itu, berdasarkan prinsip induksi matematika,
+            <m>P(n)</m> benar untuk semua <m>n \ge 5</m>.
+          </p>
+        </proof>
+
+      </solution>
+    </example>
+
+    <p>
+      Contoh sebelumnya mungkin mengingatkan Anda pada
+      <em>prinsip lintasan pacu</em> dari kalkulus,
+      <idx><h>prinsip lintasan pacu</h></idx>
+      yang menyatakan bahwa jika <m>f(a) \lt g(a)</m>,
+      dan <m>f'(x) \lt g'(x)</m> untuk
+      <m>x &gt;
+      a</m>, maka <m>f(x) \lt g(x)</m> untuk <m>x &gt; a</m>.
+      Gagasannya sama: fungsi yang lebih besar bertambah lebih cepat daripada fungsi yang lebih kecil,
+      sehingga fungsi yang lebih besar akan tetap lebih besar.
+      Dalam matematika diskret, kita tidak menggunakan turunan,
+      jadi kita memperhatikan selisih.
+      Oleh sebab itu, induksi merupakan metode yang tepat.
+    </p>
+
+    <paragraphs>
+      <title>Sebuah Peringatan</title>
+      <idx><h>induksi</h><h>penggunaan yang keliru</h></idx>
+      <p>
+        Kekuatan besar membawa tanggung jawab besar.
+        Induksi bukanlah sihir.
+        Kemampuan untuk mengasumsikan bahwa <m>P(k)</m> benar tampak sangat ampuh.
+        Lagi pula, kita sedang berusaha membuktikan bahwa <m>P(n)</m> benar, dan satu-satunya perbedaan terletak pada variabelnya:
+        <m>k</m> dibandingkan dengan <m>n</m>.
+        Apakah kita mengasumsikan bahwa hal yang ingin kita buktikan sudah benar?
+        Tidak demikian.
+        Kita mengasumsikan <m>P(k)</m> benar hanya untuk membuktikan bahwa <m>P(k+1)</m> benar.
+      </p>
+
+      <p>
+        Meskipun demikian, Anda mungkin mulai percaya bahwa apa pun dapat dibuktikan dengan induksi.
+        Perhatikan <q>pembuktian</q> keliru berikut bahwa setiap orang Kanada
+            <idx><h>orang Kanada, himpunan</h></idx>
+        memiliki warna mata yang sama: Misalkan <m>P(n)</m> adalah pernyataan bahwa sembarang <m>n</m> orang Kanada memiliki warna mata yang sama. <m>P(1)</m> benar,
+        karena setiap orang memiliki warna mata yang sama dengan dirinya sendiri.
+        Sekarang asumsikan <m>P(k)</m> benar.
+        Artinya, asumsikan bahwa dalam sembarang kelompok beranggotakan <m>k</m> orang Kanada,
+        setiap orang memiliki warna mata yang sama.
+        Sekarang perhatikan sembarang kelompok beranggotakan <m>k+1</m> orang Kanada.
+        <m>k</m> orang pertama dalam kelompok itu pasti memiliki warna mata yang sama,
+        karena <m>P(k)</m> benar.
+        Selain itu, <m>k</m> orang terakhir juga pasti memiliki warna mata yang sama,
+        karena <m>P(k)</m> benar.
+        Jadi, semua orang dalam kelompok itu pasti memiliki warna mata yang sama.
+        Dengan demikian, <m>P(k+1)</m> benar.
+        Maka, berdasarkan prinsip induksi matematika,
+        <m>P(n)</m> benar untuk semua <m>n</m>.
+      </p>
+
+      <p>
+        Jelas ada sesuatu yang keliru.
+        Masalahnya adalah pembuktian bahwa <m>P(k)</m> mengimplikasikan <m>P(k+1)</m> mengasumsikan <m>k \ge 2</m>.
+        Kita baru menunjukkan bahwa <m>P(1)</m> benar.
+        Padahal, <m>P(2)</m> salah. Cobalah membaca kembali paragraf sebelumnya dengan mengganti setiap <m>k</m> dengan <m>1</m>. Dapatkah Anda menemukan kekeliruan dalam argumen tersebut?
+      </p>
+    </paragraphs>
+
+  </subsection>
+
+
+  <reading-questions xml:id="rqs-seq-induction">
+    <exercise label="rq-seq-induction-mc">
+      <statement>
+        <p>
+          Misalkan Anda ingin membuktikan dengan induksi matematika bahwa <m>1+3+5+\cdots+2n-1 = n^2</m> untuk semua nilai <m>n \ge 1</m>. Manakah di antara pilihan berikut yang dapat menjadi <em>baris pertama</em> pembuktian? Pilih semua yang berlaku.
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Misalkan <m>P(n)</m> adalah pernyataan <q><m>1+3+5+\cdots+2n-1 = n^2</m>.</q>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Benar. Perhatikan khususnya bahwa kita tidak memasukkan <q>untuk semua <m>n \ge 1</m></q> sebagai bagian dari definisi <m>P(n)</m>.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Untuk setiap <m>n \ge 1</m>, misalkan <m>P(n)</m> adalah pernyataan, <q>jumlah <m>n</m> bilangan ganjil pertama adalah <m>n^2</m>.</q>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Ini benar. Perhatikan bahwa mengatakan kita mendefinisikan <m>P(n)</m> untuk setiap <m>n\ge 1</m> berbeda dengan mengatakan bahwa <m>P(n)</m> mencakup <q>...untuk semua <m>n\ge 1</m>.</q>
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Asumsikan <m>1+3+\cdots + 2n-1 = n^2</m> untuk semua <m>n \ge 1</m>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Inilah yang hendak Anda buktikan, sehingga Anda tidak boleh mengasumsikannya. Nanti dalam pembuktian (pada langkah induksi), kita akan mengasumsikan bahwa <m>P(k)</m> benar untuk suatu <m>k</m> sembarang, tetapi itu tidak sama dengan mengasumsikan kebenarannya untuk semua <m>n</m> sekaligus.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Misalkan <m>P(n)</m> adalah pernyataan, <q><m>1+3+\cdots+2n-1 = n^2</m> untuk semua <m>n \ge 1</m>.</q>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Ini tidak masuk akal: apakah bentuk <m>P(3)</m>? Bahwa <m>1 + 3 + 5 = 3^2</m> untuk semua <m>3 \ge 1</m>?
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Karena <m>P(1) = 1 = 1^2</m>, kasus dasarnya benar.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Ada dua masalah di sini: pertama, Anda perlu menyatakan apa itu <m>P(n)</m>. Kedua, <m>P(1)</m> adalah pernyataan, sehingga tidak mungkin sama dengan bilangan 1.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <exercise label="rq-seq-induction-first-line">
+      <statement>
+        <p>
+          Misalkan Anda ingin membuktikan bahwa <m>P(n,3) \ge \binom{n}{3}</m> untuk semua <m>n \ge 4</m>. Tuliskan baris pertama pembuktian dengan induksi.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+    <exercise label="rq-seq-induction-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki? Tuliskan
+          setidaknya satu pertanyaan tentang isi bagian ini yang mungkin membuat Anda atau teman sekelas penasaran setelah membacanya.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+  <xi:include href="practice/seq-induction.ptx"/>
+  <xi:include href="exercises/seq-induction.ptx"/>
+</section>

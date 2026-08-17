@@ -1,0 +1,78 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:35:20+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$v = random(6,15);
+$e = $v*($v-1)/2;
+$f = 2-$v + $e;
+$fbound = Compute("2*$e/3");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Mari kita buktikan bahwa [`K_{[$v]}`] tidak planar:
+
+Pertama, berapa banyak simpul dan sisi yang dimiliki [`K_{[$v]}\text{?}`]
+
+[`v = `] [_]{$v}{5} dan [`e = `] [_]{$e}{5}.
+
+Jika kita mengasumsikan bahwa [`K_{[$v]}`] planar, berapa banyak muka yang _akan_ dimilikinya?
+
+[`f = `] [_]{$f}{5}.
+
+Namun, karena setiap muka dibatasi oleh sedikitnya [_]{'3'}{5} sisi dan setiap sisi membatasi tepat [_]{'2'}{5} muka, kita dapat memperoleh batas atas bagi banyaknya muka. Berdasarkan penalaran ini, berapa banyak muka maksimum yang mungkin?
+
+[`f \le `] [_]{$fbound}{10}.
+
+Ini merupakan kontradiksi, sehingga [`K_{[$v]}`] tidak planar. Terbukti.
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

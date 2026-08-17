@@ -1,0 +1,80 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(5)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques',)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(4)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$d = random(13,33);} until ($d !=14);
+$b = random(4,10);
+$s = $d + $b - 1; 
+$n = $b-1;
+$c = $s - $b;
+$a = $d - $b;
+$ans1 = Compute("C($s,$d)");
+$ans2 = Compute("C($c,$a)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Setelah pelajaran olahraga, Anda ditugasi menyimpan [$d] bola dodgeball identik ke dalam [$b] wadah. 
+a.  Ada berapa cara untuk melakukannya jika tidak ada kendala?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa cara untuk melakukannya jika setiap wadah harus memuat sedikitnya satu bola dodgeball?
+
+    [_____]{$ans2}
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$s] \choose [$d]}`] cara. Setiap hasil dapat direpresentasikan oleh barisan yang terdiri atas [$n] batang dan [$d] batu.
+b.  [`{[$c] \choose [$a]}`] cara. Pertama, masukkan satu bola ke dalam setiap wadah. Setelah itu tersisa [$n] batang dan [$a] batu.   
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

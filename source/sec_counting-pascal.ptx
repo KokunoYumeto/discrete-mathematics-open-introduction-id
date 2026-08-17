@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_counting-pascal">
+	<title>Segitiga Aritmetika Pascal</title>
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menggunakan segitiga Pascal untuk menjawab persoalan pencacahan tentang lintasan kisi, string bit, dan subhimpunan.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menjelaskan cara membentuk segitiga Pascal dan kaitannya dengan persoalan pencacahan.
+				</p>
+			</li> 
+			<li>
+				<p>
+					Menjelaskan mengapa segitiga Pascal berkaitan dengan begitu banyak jenis persoalan pencacahan.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	
+<clearpage/>
+	<subsection>
+		<title>Pratinjau Bagian</title>
+		<investigation>
+		<idx><h>lintasan benteng</h></idx>
+		<idx><h>papan catur</h><h>lintasan benteng</h></idx>
+		<statement>
+			<p>
+				Dalam permainan catur, benteng hanya dapat bergerak dalam garis lurus
+				(bukan secara diagonal).
+				Ada berapa cara benteng di sudut kiri atas dapat mencapai sudut kanan bawah papan jika hanya bergerak ke bawah dan ke kanan?
+			</p>
+
+				<image width="50%" xml:id="chessboard">
+					<shortdescription>
+						Papan catur 8x8 dengan gambar bidak benteng di sudut kiri atas.
+					</shortdescription>
+					<description>
+						<p>
+					Papan catur 8x8 dengan gambar bidak benteng di sudut kiri atas.
+					Petak pada baris ketiga dan kolom ketiga memuat angka 6.
+				</p>
+			</description>
+				<latex-image label="rook-chessboard">
+				\begin{tikzpicture}[scale=.6]
+				\foreach \row in {0, 2, 4,6}{
+					\foreach \col in {0,2,4,6}{
+						\draw[fill=gray!30] (\row,\col) rectangle (\row+1, \col+1) rectangle (\row+2, \col+2);
+					}
+				}
+				\draw[thick] (0,0) rectangle (8,8);
+				\node at (0.5,7.5) {\Large \symrook};
+				\node at (2.5,5.5) {$6$};
+				\node at (7.5,0.5) {\Large ?};
+				\end{tikzpicture}
+			</latex-image>
+		</image>
+
+			<p>
+				Selain itu, apa kaitannya persoalan ini dengan pencacahan banyaknya piza yang dapat Anda pesan jika Anda memilih separuh dari 14 taburan yang tersedia?
+			</p>
+		</statement>
+		
+		
+
+		</investigation>
+
+
+		<worksheet xml:id="PA-counting-pascal">
+			<title>Kegiatan Pratinjau</title>
+			<introduction>
+				<p>
+					Mari kita tentukan banyaknya lintasan yang dapat ditempuh benteng untuk mencapai beberapa petak pada papan catur.
+				</p>
+			</introduction>
+			<exercise label="pa-counting-pascal-1">
+				<webwork>
+					<pg-code>
+						loadMacros("parserAutoStrings.pl");
+						AutoStrings();
+						$paths1 = List(String(DRDR), String(DRRD), String(RDDR), String(RRDD), String(RDRD), String(DDRR));
+
+					</pg-code>
+							
+					<statement>
+						<p>
+							Angka 6 pada petak di baris dan kolom ke-3 menyatakan bahwa terdapat 6 lintasan berbeda menuju petak tersebut, meskipun benteng hanya perlu melewati empat petak untuk sampai ke sana.
+							Salah satu lintasannya adalah DDRR (bawah, bawah, kanan, kanan).
+							Tuliskan keenam lintasan tersebut.
+						</p>
+						<p>
+							<var name="$paths1" width="20" />
+						</p>
+						<instruction>(pisahkan lintasan dengan koma)</instruction>
+	
+					</statement>
+				</webwork>
+			</exercise>
+	
+	
+			<exercise label="pa-counting-pascal-2">
+				<webwork>
+					<pg-code>
+						loadMacros("parserAutoStrings.pl");
+						AutoStrings();
+						$paths2 = List(String("DDDR"), String("DDRD"), String("DRDD"), String("RDDD"));
+
+						</pg-code>
+					<statement>
+					<p>
+						Ada berapa lintasan menuju petak pada baris 4, kolom 2 (secara diagonal di bawah dan di sebelah kiri angka 6)?  
+						Tuliskan semua lintasan sebagai string D/R.
+					</p>
+					<p>
+						<var name="$paths2" width="20" />
+					</p>
+					<p>
+						Berapa banyak lintasan yang diperoleh? Dengan kata lain, angka berapa yang harus ditempatkan pada petak papan catur tersebut?
+					</p>
+					<p>
+						<var name="4" width="5"/>
+					</p>
+				</statement>
+				</webwork>
+			</exercise>
+	
+	
+			<exercise label="pa-counting-pascal-3">
+				<webwork>
+					<pg-code>
+						loadMacros("parserAutoStrings.pl");
+						AutoStrings();
+
+						$paths1 = List(String(DRDRD), String(DRRDD), String(RDDRD), String(RRDDD), String(RDRDD), String(DDRRD));
+						$paths2 = List(String("DDDRR"), String("DDRDR"), String("DRDDR"), String("RDDDR"));
+					</pg-code>
+				
+
+					<statement>
+						<p>
+							Sekarang mari kita tentukan lintasan menuju petak pada baris 4, kolom 3 (tepat di bawah angka 6).
+						</p>
+						<p>
+							Pertama, tuliskan semua lintasan yang berakhir dengan R.
+						</p>
+						<p>
+							<var name="$paths2" width="30"/>
+						</p>
+						<p>
+							Selanjutnya, tuliskan semua lintasan yang berakhir dengan D.
+						</p>
+						<p>
+							<var name="$paths1" width="30"/>
+						</p>
+						<p>
+							Adakah lintasan lain? Secara keseluruhan, ada berapa lintasan menuju petak ini?
+						</p>
+						<p>
+							<var name="10" width="5"/>
+						</p>
+					</statement>
+				</webwork>
+			</exercise>
+
+	
+			<exercise label="pa-counting-pascal-4">
+				<webwork>
+					<pg-code>
+						Context("LimitedNumeric");
+					</pg-code>
+				
+					<statement>
+						<p>
+							Lanjutkan mengisi papan catur, baik dengan mencacah string D/R secara langsung maupun dengan menggunakan pengamatan Anda dari tugas sebelumnya. Angka berapa yang terdapat di sudut kanan bawah papan catur?
+						</p>
+						<p>
+							<var name="3432" width="5"/>
+						</p>
+					</statement>
+				</webwork>
+			
+
+			</exercise>
+			
+		</worksheet>
+<clearpage/>
+		<p>
+			Pada tahun 1653, Blaise Pascal, yang menelaah persoalan-persoalan yang kelak menjadi dasar teori peluang, menghimpun sejumlah fakta tentang susunan bilangan berbentuk segitiga dalam karyanya <pubtitle>Risalah tentang Segitiga Aritmetika</pubtitle>.
+			Susunan bilangan ini telah muncul sejak abad ke-10 di Tiongkok, India, dan Persia.
+			Kajian terhadap segitiga ini di Tiongkok dan Persia digunakan untuk apa yang kini kita sebut aljabar: mencari akar pangkat <m>n</m>, yang pada dasarnya berarti menyelesaikan persamaan polinomial.
+			Dalam naskah-naskah India, bilangan-bilangan pada segitiga tersebut muncul sebagai jawaban atas persoalan pencacahan: dari enam <em>rasa</em>, berapa banyak kombinasi yang dapat dibuat dengan satu, dua, atau tiga rasa, dan seterusnya?
+			Matematikawan Eropa pada abad ke-14 menyajikan segitiga ini sebagai tabel <term>bilangan figuratif</term> (bilangan yang dapat disusun dalam bentuk geometris), yang sebelumnya telah menjadi pokok utama karya Pythagoras dan para pengikutnya.
+		</p>
+
+		<p>
+			<idx><h>segitiga Pascal</h></idx>
+			Lalu, apakah segitiga luar biasa yang menyimpan rahasia begitu banyak persoalan matematika ini? Inilah segitiga Pascal:
+		</p>
+		<figure xml:id="fig-pascal-large">
+			<caption>Segitiga Pascal.</caption>
+		<image xml:id="pascal-large">
+			<latex-image label="pascal-large">
+			\begin{tikzpicture}
+			\def\r{.55}
+			\foreach \row in {0,...,16} {
+			\hexbox{\row}{0}{\large 1}
+			}
+			%fill in the rest of the triangle:
+			\foreach \row in {1,...,16} {
+			\pgfmathsetmacro{\entry}{1};
+			\foreach \col in {1,...,\row} {
+			% iterative formula : val = precval * (row-col+1)/col
+			% (+ 0.5 to bypass rounding errors)
+			\pgfmathtruncatemacro{\entry}{\entry*((\row-\col+1)/\col)+0.5};
+			\global\let\entry=\entry
+			\ifnum \entry&lt;100
+			\hexbox{\row}{\col}{\large \entry}
+			\else \ifnum \entry&lt;1000
+			\hexbox{\row}{\col}{\entry}
+			\else \ifnum \entry&lt;10000
+			\hexbox{\row}{\col}{\footnotesize \entry}
+			\else
+			\hexbox{\row}{\col}{\scriptsize \entry}
+			\fi
+			\fi
+			\fi
+			}
+			}
+			\end{tikzpicture}
+			</latex-image>
+			<shortdescription>Tujuh belas baris pertama segitiga Pascal.</shortdescription>
+			<description>
+			<p>
+				Tujuh belas baris pertama segitiga Pascal.
+				Susunan segitiga dari segi enam; setiap baris memuat satu segi enam lebih banyak daripada baris di atasnya.
+				Setiap segi enam memuat sebuah bilangan bulat: angka 1 berada pada tepi segitiga, sedangkan setiap bilangan bulat di bagian dalam segitiga merupakan jumlah dua bilangan bulat di atasnya.
+			</p>
+			</description>
+		</image>
+</figure>
+
+	<p>
+		Luangkan waktu sejenak untuk mengamati keindahan segitiga ini.
+		Apa yang Anda perhatikan? Apa yang membuat Anda bertanya-tanya? Perhatikan secara khusus baris ke-5 (angka 1 pada baris teratas kita sebut baris 0, sehingga baris 5 adalah 1, 5, 10, 10, 5, 1).
+		Bagaimana hubungan bilangan-bilangan pada baris ini dengan bilangan-bilangan di atasnya? Perhatikan bahwa <m>5 = 1+4</m> dan <m>10 = 4+6</m>.
+		Apakah hal ini juga terjadi di bagian lain segitiga?
+	</p>
+
+	<p>
+		Memang, setiap bilangan pada segitiga merupakan <em>jumlah dua bilangan di atasnya</em>.
+		Kita akan menggunakan sifat ini sebagai <em>definisi</em> segitiga Pascal.
+		Dengan demikian, kita dapat membentuk sebanyak mungkin baris segitiga sesuai kebutuhan.
+		Definisi aditif inilah yang digunakan di Tiongkok dan Persia untuk mencari akar pangkat <m>n</m>; penggunaan ini akan kita singgung secara singkat pada akhir bagian.
+		Namun, kita tertarik pada persoalan pencacahan, sehingga tujuan utama kita sekarang adalah mengamati bagaimana bilangan-bilangan pada segitiga Pascal menjadi jawaban bagi berbagai persoalan pencacahan.
+	</p>
+
+	<p>
+		Berikut beberapa objek diskret yang tampaknya berbeda dan dapat kita cacah:
+		lintasan kisi, string bit, subhimpunan, dan piza.
+		Kita akan memberikan contoh untuk setiap jenis persoalan pencacahan tersebut
+		(sekaligus menjelaskan apa yang dimaksud dengan objek-objek itu).
+		Seperti yang akan kita lihat, bilangan-bilangan pada segitiga Pascal merupakan jawaban bagi semua persoalan ini.
+	</p>
+
+	<p>
+		Sebelum memulai, kita perlu memperkenalkan sedikit notasi. Mari kita beri nama setiap bilangan pada segitiga Pascal berdasarkan posisinya. Anggap setiap bilangan berada pada sebuah baris dan kolom: baris dihitung ke bawah mulai dari 0, sedangkan kolom dihitung dari kiri, juga mulai dari 0. Entri pada baris <m>n</m> dan kolom <m>k</m> dinotasikan dengan <m>\binom{n}{k}</m>. Sebagai contoh, <m>\binom{6}{3} = 20</m> karena itulah nilai pada baris 6, kolom 3. Karena alasan yang akan segera menjadi jelas, <m>\binom{n}{k}</m> dibaca <q><m>n</m> <term>pilih</term> <m>k</m>.</q> Kita dapat menuliskan kembali segitiga tersebut menggunakan nama-nama ini:
+	</p>
+	<image width="70%">
+		<latex-image label="pascal-nCk">
+		\begin{tikzpicture}
+		\foreach \n in {0,...,4}
+		\foreach \k in {0,...,\n}
+		\draw (-\n+2*\k, -\n) node {\(\displaystyle{\n \choose \k}\)};
+		\end{tikzpicture}
+		</latex-image>
+		<description>
+		Susunan segitiga koefisien binomial.
+		Setiap baris yang lebih bawah melebar sama jauh di kedua sisi melampaui baris di atasnya.
+		Baris teratas memuat 0 pilih 0.
+		Baris kedua memuat 1 pilih 0 dan 1 pilih 1 (dari kiri ke kanan).
+		Baris ketiga memuat 2 pilih 0, 2 pilih 1, dan 2 pilih 2.
+		Baris di bawahnya memuat 3 pilih 0, 3 pilih 1, 3 pilih 2, dan 3 pilih 3.
+		Baris terbawah memuat 4 pilih 0 hingga 4 pilih 4.
+		</description>
+	</image>
+	
+</subsection>
+
+<subsection>
+	<title>Lintasan Kisi</title>
+	<p>
+		<idx>kisi bilangan bulat</idx>
+		<idx><h>kisi, bilangan bulat</h><see>kisi bilangan bulat</see></idx>
+		<term>Kisi bilangan bulat</term> adalah himpunan semua titik pada bidang Kartesius yang koordinat <m>x</m> dan <m>y</m>-nya merupakan bilangan bulat.
+		Jika Anda biasa menggambar grafik pada kertas berpetak,
+		kisi adalah himpunan semua titik potong garis-garis petak tersebut.
+	</p>
+
+	<p>
+		<term>Lintasan kisi</term>
+		<idx><h>lintasan kisi</h></idx>
+		adalah salah satu lintasan terpendek yang mungkin untuk menghubungkan dua titik pada kisi
+		dengan hanya bergerak secara horizontal dan vertikal.
+		Sebagai contoh,
+		berikut tiga lintasan kisi yang mungkin dari titik <m>(0,0)</m> ke <m>(3,2)</m>:
+	</p>
+
+	<sidebyside width="30%" margins="auto">
+		<image>
+			<latex-image label="lattice-path-1">
+			\begin{tikzpicture}
+			\draw[very thin, color=gray!50] (-.5,-.5) grid (3.5, 2.5);
+			\foreach \x in {0,...,3}
+			\foreach \y in {0,...,2}
+			\fill (\x,\y) circle (1.5pt);
+			\draw (0,0) node[below left] { (0,0)} (3,2) node[above right] { (3,2)};
+			\draw[very thick] (0,0) -- (2,0) -- (2,2) -- (3,2);
+			\end{tikzpicture}
+			</latex-image>
+			<description>
+			Kisi 12 titik yang tersusun sebagai persegi panjang dengan lebar 4 titik dan tinggi 3 titik.
+			Titik kiri bawah berlabel (0,0).
+			Titik kanan atas berlabel (3,2).
+			Garis tebal membentang dari titik kiri bawah ke titik ketiga pada baris bawah, lalu berbelok ke atas menuju titik teratas pada kolom itu, kemudian berbelok ke kanan menuju titik kanan atas.
+			</description>
+		</image>
+
+		<image>
+			<latex-image label="lattice-path-2">
+			\begin{tikzpicture}
+			\draw[very thin, color=gray!50] (-.5,-.5) grid (3.5, 2.5);
+			\foreach \x in {0,...,3}
+			\foreach \y in {0,...,2}
+			\fill (\x,\y) circle (1.5pt);
+			\draw (0,0) node[below left] { (0,0)} (3,2) node[above right] { (3,2)};
+			\draw[very thick] (0,0) -- (0,2) -- (3,2);
+			\end{tikzpicture}
+			</latex-image>
+			<description>
+			Kisi 12 titik yang tersusun sebagai persegi panjang dengan lebar 4 titik dan tinggi 3 titik.
+			Titik kiri bawah berlabel (0,0).
+			Titik kanan atas berlabel (3,2).
+			Garis tebal membentang dari bawah ke titik kiri atas, lalu menuju titik kanan atas.
+			</description>
+		</image>
+
+		<image>
+			<latex-image label="lattice-path-3">
+			\begin{tikzpicture}
+			\draw[very thin, color=gray!50] (-.5,-.5) grid (3.5, 2.5);
+			\foreach \x in {0,...,3}
+			\foreach \y in {0,...,2}
+			\fill (\x,\y) circle (1.5pt);
+			\draw (0,0) node[below left] { (0,0)} (3,2) node[above right] { (3,2)};
+			\draw[very thick] (0,0) -- (1,0) -- (1,1) -- (3,1) -- (3,2);
+			\end{tikzpicture}
+			</latex-image>
+			<description>
+			Kisi 12 titik yang tersusun sebagai persegi panjang dengan lebar 4 titik dan tinggi 3 titik.
+			Titik kiri bawah berlabel (0,0).
+			Titik kanan atas berlabel (3,2).
+			Garis tebal membentang dari titik kiri bawah ke titik kedua pada baris bawah, lalu berbelok ke atas menuju titik berikutnya di atasnya, kemudian berbelok ke kanan menuju titik tengah di sisi kanan, dan akhirnya berbelok ke atas menuju titik kanan atas.
+			</description>
+		</image>
+	</sidebyside>
+
+	<p>
+		Perhatikan bahwa agar lintasan tersebut merupakan lintasan <em>terpendek</em> yang mungkin, setiap langkah harus menuju ke kanan atau ke atas.
+		Selain itu, dalam kasus ini, apa pun lintasan yang kita ambil, kita harus melangkah tiga kali ke kanan dan dua kali ke atas.
+		Apa pun urutan langkahnya, selalu terdapat lima langkah.
+		Jadi, setiap lintasan memiliki <term>panjang</term> lima.
+		<idx><h>lintasan kisi</h><h>panjang</h></idx>
+	</p>
+	<!-- TODO: add checkpoint asking for the length of each path between two points. -->
+	<p>
+		Persoalan pencacahan yang akan kita ajukan adalah: <em>ada berapa</em> lintasan kisi antara <m>(0,0)</m> dan <m>(3,2)</m>? Dalam kasus ini, menggambar semua lintasan tidak akan memakan waktu lama.
+		Atau, kita dapat menuliskan setiap lintasan sebagai string <q>arah</q>, seperti <m>xxyyx</m>, <m>yyxxx</m>, atau <m>xyxxy</m>, yang berturut-turut bersesuaian dengan tiga lintasan yang digambar di atas. Di sini, sebuah <m>x</m> berarti bergerak satu satuan dalam arah <m>x</m>, dan demikian pula untuk <m>y</m>.
+		Kita akan memperoleh sepuluh lintasan berikut:
+		<md>
+			<mrow>xxxyy \qquad xxyxy \qquad xyxxy \qquad yxxxy</mrow>
+			<mrow>xxyyx \qquad xyxyx \qquad yxxyx \qquad xyyxx \qquad yxyxx \qquad yyxxx</mrow>
+		</md>.
+		Ketika jarak antara titik awal dan titik akhir lebih besar, kita perlu mencari cara yang lebih efisien untuk mencacah lintasan-lintasan tersebut.
+	</p>
+	<!--
+	<p>
+		<idx><h>lattice path</h><h>correspondence with bit string</h></idx> <idx><h>bit string</h><h>correspondence with lattice path</h></idx> Notice that each of these strings must contain 5 symbols.
+		Exactly 3 of them must be R's (since our destination is 3 units to the right).
+		This seems awfully familiar.
+		In fact, what if we used <m>1</m>'s instead of R's and 0's instead of U's? Then we would just have 5-bit strings of weight 3.
+		There are 10 of those, so there are 10 lattice paths from (0,0) to (3,2).
+	</p>-->
+	<p>
+		Mari kita gunakan apa yang telah kita pelajari dari lintasan benteng (yang ternyata memang merupakan lintasan kisi).
+		Perhatikan kisi berikut:
+	</p>
+
+	<sidebyside width="40%">
+		<image xml:id="lattice-ab">
+			<latex-image>
+			\begin{tikzpicture}
+			\draw[very thin, color=gray!50] (-.5,-.5) grid (3.5, 2.5);
+			\foreach \x in {0,...,3}
+			\foreach \y in {0,...,2}
+			\fill (\x,\y) circle (1.5pt);
+			\draw (0,0) node[below left] { (0,0)} (3,2) node[above right] { (3,2)};
+			\draw (3,1) node[above right] { \(B\)} (2,2) node[above right]{ \(A\)};
+			\end{tikzpicture}
+			</latex-image>
+			<description>
+			Kisi 12 titik yang tersusun sebagai persegi panjang dengan lebar 4 titik dan tinggi 3 titik.
+			Titik kiri bawah berlabel (0,0).
+			Titik kanan atas berlabel (3,2).
+			Titik pada baris atas tepat di sebelah kiri (3,2) berlabel A; titik tepat di bawah (3,2) berlabel B.
+			</description>
+		</image>
+	</sidebyside>
+
+	<p>
+		Setiap lintasan kisi dari (0,0) ke (3,2) harus melalui tepat salah satu dari <m>A</m> dan <m>B</m>.
+		Titik <m>A</m> berjarak 4 langkah dari (0,0), dan dua di antaranya berada dalam arah <m>x</m>.
+		Langkah terakhir juga berada dalam arah <m>x</m>, sehingga lintasan dari (0,0) ke (3,2) yang melalui <m>A</m> tepat merupakan enam string di atas yang berakhir dengan <m>x</m>.
+		Untuk lintasan yang melalui titik <m>B</m>, langkah terakhir berada dalam arah <m>y</m>, sehingga lintasan dari (0,0) ke (3,2) yang melalui <m>B</m> tepat merupakan empat string di atas yang berakhir dengan <m>y</m>.
+		Jadi, banyaknya lintasan menuju (3,2) adalah <m>6+4</m>.
+	</p>
+
+	<p>
+		Pengamatan umumnya adalah sebagai berikut. Untuk menentukan banyaknya lintasan yang berawal di <m>(0,0)</m> dan berakhir di <m>(m,n)</m>, kita dapat menjumlahkan banyaknya lintasan menuju titik tepat di sebelah kiri titik akhir, yaitu <m>(m-1,n)</m>, dengan banyaknya lintasan menuju titik tepat di bawah titik akhir, yaitu <m>(m,n-1)</m>.
+		Cara ini persis sama dengan cara membentuk segitiga Pascal! Jika kita memutar kisi dengan tepat sehingga titik <m>(0,0)</m> berada di puncak segitiga dan kedua sumbu terletak di sepanjang sisi-sisi segitiga, kita melihat bahwa bilangan-bilangan pada segitiga Pascal tepat menyatakan banyaknya lintasan menuju setiap titik kisi.
+	</p>
+
+	<image width="50%" xml:id="img-pascal-lattice">
+		<shortdescription>Kisi bilangan bulat yang ditumpangtindihkan pada segitiga Pascal</shortdescription>
+		<latex-image label="pascal-and-lattice">
+			\begin{tikzpicture}
+			% lattice, transformed. x and y coordinates are from hexbox.
+			\begin{scope}[x={(-0.476314cm, -.825cm)},y={(.476314cm, -.825cm)},xshift=.2cm]
+			\draw  (-.5,0) -- (3.5, 0) (0,-.5) -- (0,2.5);
+			\draw[very thin, color=gray] (-.5,1) -- (3.5,1) (-.5,2) -- (3.5,2)  (1,-.5) -- (1,2.5) (2,-.5) -- (2,2.5) (3,-.5) -- (3,2.5);
+			\foreach \x in {0,...,3}
+			\foreach \y in {0,...,2}
+			\fill (\x,\y) circle (1.5pt);
+			\draw (0,0) node[above right] { (0,0)} (3,2) node[below right] { (3,2)};
+			\draw (3,1) node[right] { \(B\)} (2,2) node[right]{ \(A\)};
+			\end{scope}
+			\begin{scope}[opacity=.25]
+			\def\r{.55}
+			\foreach \row in {0,...,5} {
+			\hexbox{\row}{0}{\large 1}
+			}
+			%fill in the rest of the triangle:
+			\foreach \row in {1,...,5} {
+			\pgfmathsetmacro{\entry}{1};
+			\foreach \col in {1,...,\row} {
+			% iterative formula : val = precval * (row-col+1)/col
+			% (+ 0.5 to bypass rounding errors)
+			\pgfmathtruncatemacro{\entry}{\entry*((\row-\col+1)/\col)+0.5};
+			\global\let\entry=\entry
+			\ifnum \entry&lt;100
+			\hexbox{\row}{\col}{\large \entry}
+			\else \ifnum \entry&lt;1000
+			\hexbox{\row}{\col}{\entry}
+			\else \ifnum \entry&lt;10000
+			\hexbox{\row}{\col}{\footnotesize \entry}
+			\else
+			\hexbox{\row}{\col}{\scriptsize \entry}
+			\fi
+			\fi
+			\fi
+			}
+			}
+			\end{scope}
+			\end{tikzpicture}
+		</latex-image>
+		
+	</image>
+
+	<p>
+		Agar pengamatan ini berguna untuk benar-benar menentukan banyaknya lintasan dari titik asal ke suatu titik, perhatikan bahwa <em>panjang</em> lintasan menentukan <em>baris</em> segitiga Pascal, sedangkan banyaknya langkah dalam arah <m>y</m> menentukan seberapa jauh posisi kita ke dalam segitiga, yaitu <em>kolom</em> segitiga Pascal.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(4,7)</m>?
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Panjang lintasan-lintasan ini adalah <m>4+7 = 11</m>. Perhatikan baris ke-11 segitiga Pascal: <me>1, 11, 55, 165, 330, 462, 462, 330, 165, 55, 11, 1</me>. Hitung hingga posisi ke-7 (ingat bahwa angka 1 berada pada posisi 0); kita memperoleh <m>\binom{11}{7} = 330</m> lintasan berbeda.
+			</p>
+		</solution>
+	</example>
+</subsection>
+
+<subsection xml:id="subsec-counting-binom-bitstrings">
+	<title>String Bit</title>
+	<idx>string bit</idx>
+	<p>
+		<idx>string bit</idx>
+		<idx>bit</idx>
+		<idx><h>digit biner</h><see>bit</see></idx>
+		<q>Bit</q> merupakan singkatan dari <q>digit biner</q>,
+		sehingga <term>string bit</term>
+		adalah string yang terdiri atas digit-digit biner.
+		<term>Digit biner</term> tidak lain adalah angka 0 dan 1.
+		Semua objek berikut merupakan string bit:
+		<me>
+			1001 \quad 0 \quad 1111 \quad 1010101010
+		</me>.
+	</p>
+
+	<p>
+		<idx><h>string bit</h><h>panjang</h></idx>
+		<idx><h>string bit</h><h>bobot</h></idx>
+		<idx><h>panjang string bit</h></idx>
+		<idx><h>bobot string bit</h></idx>
+		Banyaknya bit (0 atau 1) dalam string disebut
+		<term>panjang</term> string;
+		string-string di atas berturut-turut memiliki panjang 4, 1, 4, dan 10.
+		Kita juga dapat menanyakan berapa banyak bit yang bernilai 1.
+		Banyaknya angka 1 dalam suatu string bit disebut
+		<term>bobot</term> string;
+		string-string di atas berturut-turut memiliki bobot 2, 0, 4, dan 5.
+	</p>
+
+	<definition>
+		<title>String Bit</title>
+		<idx>string bit</idx>
+		<idx><h>string</h><h>biner</h><see>string bit</see></idx>
+		<idx><h>string bit</h><h>panjang</h></idx>
+		<idx><h>string bit</h><h>bobot</h></idx>
+		<idx><h>panjang string bit</h></idx>
+		<idx><h>bobot string bit</h></idx>
+		<statement><p>
+			<ul>
+				<li>
+					<p>
+						<term>String <m>n</m>-bit</term>
+						adalah string bit yang panjangnya <m>n</m>.
+						Dengan kata lain, string tersebut memuat <m>n</m> simbol,
+						dan setiap simbol merupakan sebuah bit, yaitu 0 atau 1.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						<term>Bobot</term>
+						<idx><h>bobot (string bit)</h></idx>
+						suatu string bit adalah banyaknya angka 1 di dalamnya.
+					</p>
+				</li>
+
+				<!-- <li>
+					<m>\B^n</m>
+					<notation>
+					<usage><m>\B^n</m></usage>
+					<description>the set of length <m>n</m> bit strings</description>
+					</notation>
+					is the <em>set</em> of all <m>n</m>-bit strings.
+				</li> -->
+
+				<li>
+					<m>\B^n_k</m>
+					<notation>
+					<usage><m>\B^n_k</m></usage>
+					<description>himpunan string bit dengan panjang <m>n</m> dan bobot <m>k</m>.</description>
+					</notation>
+					adalah himpunan semua string <m>n</m>-bit berbobot <m>k</m>.
+				</li>
+			</ul>
+		</p>
+	</statement>
+	</definition>
+
+	<p>
+		Sebagai contoh,
+		elemen-elemen himpunan <m>\B^3_2</m> adalah string bit 011, 101, dan 110.
+		Ketiganya merupakan satu-satunya string yang memuat tiga bit dengan tepat dua di antaranya bernilai 1.
+	</p>
+
+	<p>
+		Persoalan pencacahannya adalah: ada berapa string 5-bit yang berbobot 3?
+		Dengan kata lain,
+		kita menanyakan kardinalitas <m>|\B^5_3|</m>.
+	</p>
+
+	<p>
+		Mari kita tuliskan semuanya dan melihat berapa banyak yang diperoleh.  
+		<md>
+			<mrow>11100 \qquad 11010 \qquad 10110 \qquad 01110</mrow>
+			<mrow>11001 \qquad 10101 \qquad 01101 \qquad 10011 \qquad 01011 \qquad 00111</mrow>
+		</md>.
+		Bagus. Ada sepuluh. Sebenarnya, saya harus mengaku: saya tidak mengetik semuanya dari awal. Saya hanya mengubah daftar 10 lintasan kisi dari (0,0) ke (3,2) yang kita peroleh sebelumnya. Setiap <m>x</m> diubah menjadi 1 dan setiap <m>y</m> menjadi 0. Bagaimanapun, setiap lintasan kisi dengan panjang <m>n</m> yang memerlukan <m>k</m> langkah dalam arah <m>x</m> dapat direpresentasikan oleh string yang terdiri atas <m>n</m> simbol dari dua jenis, dengan <m>k</m> simbol di antaranya berjenis sama. Menamai kedua simbol itu <m>x</m> dan <m>y</m>, atau menamainya <m>1</m> dan <m>0</m>, tidak mengubah <em>banyaknya</em> string yang diperoleh. 
+	</p>
+
+	<p> 
+		Karena itu, tidak mengherankan jika hubungan yang sama antara segitiga Pascal dan lintasan kisi juga berlaku untuk string bit. Perhatikan 10 string di atas. Baris pertama memuat semua string bit dalam <m>\B^5_3</m> yang berakhir dengan 0. Sebelum angka 0 terakhir itu terdapat sebuah string dalam <m>\B^4_3</m>, sebab string tersebut harus memiliki panjang 4 dan bobot 3 (angka 0 terakhir menambah panjang, tetapi tidak menambah bobot). Baris kedua memuat semua string bit dalam <m>\B^5_3</m> yang berakhir dengan 1. Sebelum angka 1 terakhir itu terdapat sebuah string dalam <m>\B^4_2</m>, sebab string tersebut harus memiliki panjang 4 dan bobot 2 (angka 1 terakhir menambah panjang sekaligus bobot). Jadi, banyaknya string 5-bit berbobot 3 adalah jumlah banyaknya string 4-bit berbobot 3 dan banyaknya string 4-bit berbobot 2. Dalam simbol: 
+		<me>|\B^5_3| = |\B^4_3| + |\B^4_2|</me>.
+	<idx><h>relasi rekurensi</h><h>untuk banyaknya string bit</h></idx>
+	</p>
+
+	<p>
+		Sekarang kita memiliki dua alasan kuat untuk meyakini bahwa segitiga Pascal memberikan banyaknya string bit dengan bobot tertentu: terdapat korespondensi satu-satu antara lintasan kisi dan string bit, serta relasi rekurensi yang sama berlaku bagi string bit dan bagi pembentukan segitiga Pascal. Jadi, sekarang kita dapat menggunakan segitiga tersebut untuk mencacah string bit.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Ada berapa string 11-bit yang berbobot 5?
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Terdapat <m>\binom{11}{5}</m> string semacam itu. Dari segitiga Pascal, kita melihat bahwa <m>\binom{11}{5} = 462</m>.
+			</p>
+			</solution>
+	</example>
+
+<!-- 
+	<p>
+		<idx><h>bit string</h><h>as code for a subset</h></idx>
+		<idx><h>subset</h><h>encoding as bit string</h></idx>
+		But wait
+		<mdash/>32 and 10 were the answers to the counting questions about subsets.
+		Coincidence?
+		Not at all.
+		Each bit string can be thought of as a
+		<em>code</em> for a subset.
+		To represent the subsets of <m>A = \{1,2,3,4,5\}</m>,
+		we can use 5-bit strings, one bit for each element of <m>A</m>.
+		Each bit in the string is a 0 if its corresponding element of <m>A</m> is not in the subset,
+		and a 1 if the element of <m>A</m> is in the subset.
+		Remember, deciding the subset amounted to a sequence of five yes/no votes for the elements of <m>A</m>.
+		Instead of yes, we put a 1; instead of no, we put a 0.
+	</p> -->
+
+	<!-- <p>
+		For example,
+		the bit string <m>11001</m> represents the subset <m>\{1,2,5\}</m> since the first,
+		second and fifth bits are 1's.
+		The subset <m>\{3,5\}</m> would be coded by the string <m>00101</m>.
+		What we really have here is a bijection from <m>\pow(A)</m> to <m>\B^5</m>.
+	</p>
+
+	<p>
+		Now for a subset to contain exactly three elements,
+		the corresponding bit string must contain exactly three 1's.
+		In other words, the weight must be 3.
+		Thus counting the number of 3-element subsets of <m>A</m> is the same as counting the number 5-bit strings of weight 3.
+	</p> -->
+</subsection>
+
+<subsection>
+	<title>Subhimpunan dan Piza</title>
+	<idx>subhimpunan</idx>
+	<idx><h>subhimpunan</h><h>pencacahan</h></idx>
+	<p>
+		<term>Subhimpunan</term> dari suatu himpunan <m>A</m> adalah himpunan yang seluruh elemennya juga merupakan elemen <m>A</m>. Bayangkan kita memulai dengan himpunan <m>A</m> lalu menghapus beberapa elemennya (atau tidak menghapus satu pun, atau menghapus semuanya): himpunan yang dihasilkan merupakan subhimpunan dari <m>A</m>.
+		(Informasi lebih lanjut tentang himpunan dapat ditemukan dalam <xref ref="sec_intro-structures"/> dan <xref ref="sec_structures-sets"/>.)
+  </p>
+  <p>
+		Misalkan kita memperhatikan himpunan <m>A = \{1,2,3,4,5\}</m>.
+		Ada berapa subhimpunan dari <m>A</m> yang memuat tepat 3 elemen?
+		Mari kita tuliskan semuanya:
+		
+		<md>
+			<mrow>\{1,2,3\} \qquad \{1,2,4\} \qquad \{1,3,4\} \qquad \{2,3,4\}</mrow>
+			<mrow>\{1,2,5\} \qquad \{1,3,5\} \qquad \{2,3,5\} \qquad \{1,4,5\} \qquad \{2,4,5\} \qquad \{3,4,5\}</mrow>
+		</md>.
+	</p>
+		
+	<p>
+		Sekali lagi, kita memperoleh sepuluh objek. Bahkan, kita telah menuliskannya dalam urutan yang sama dengan sepuluh string 5-bit berbobot 3 dan sepuluh lintasan kisi dari (0,0) ke (3,2). Namun, apakah hal ini masuk akal? Dalam hal apa subhimpunan dapat dianggap sama dengan string bit?
+	</p>
+
+	<p>
+		Bayangkan setiap bit dalam suatu string bit merepresentasikan salah satu elemen dalam suatu himpunan. Himpunan <m>A</m> memiliki lima elemen, sehingga kita memerlukan lima bit untuk merepresentasikan subhimpunan dari <m>A</m>. Jika bit pada posisi <m>n</m> bernilai 0, berarti kita <em>tidak</em> memasukkan <m>n</m> ke dalam subhimpunan; sedangkan nilai 1 pada posisi tersebut menunjukkan bahwa <m>n</m> berada dalam subhimpunan. Tiga angka 1 berarti kita mengatakan <q>ya</q> kepada tiga elemen.  
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Subhimpunan mana dari <m>\{1,2,3,4,5,6\}</m> yang bersesuaian dengan string bit berikut?
+				<me>
+					101011 \quad 001000 \quad 111111 \quad 000000
+				</me>
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Di sini kita tidak menetapkan bobot string, sehingga subhimpunan yang diperoleh tidak semuanya berukuran sama. Berikut korespondensinya:
+			</p>
+				<tabular>
+					<col right="minor"/><col/>
+					<row>
+						<cell><m>101011</m></cell> <cell><m>\{1,3,5,6\}</m></cell>
+					</row>
+					<row>
+						<cell><m>001000</m></cell> <cell><m>\{3\}</m></cell>
+					</row>
+					<row>
+						<cell><m>111111</m></cell> <cell><m>\{1,2,3,4,5,6\}</m></cell>
+					</row>
+					<row>
+						<cell><m>000000</m></cell> <cell><m>\emptyset</m></cell>
+					</row>
+				</tabular>
+			<p>
+				Subhimpunan terakhir adalah <term>himpunan kosong</term>, yaitu himpunan yang tidak memuat elemen apa pun (kita juga dapat menuliskannya sebagai <m>\{\}</m>). Himpunan ini merupakan subhimpunan dari <em>setiap</em> himpunan!
+			</p>
+		</solution>
+	</example>
+
+	<remark>
+		<statement>
+			<p>
+				Yang telah kita lakukan di sini adalah memberikan sebuah <em>bijeksi</em> antara himpunan string 5-bit berbobot 3 dan himpunan subhimpunan 3-elemen dari <m>A</m>. <term>Bijeksi</term> adalah fungsi <m>f: X \to Y</m> sedemikian sehingga setiap elemen <m>Y</m> merupakan citra dari tepat satu elemen <m>X</m>. Anda dapat membuktikan bahwa jika terdapat bijeksi antara dua himpunan, maka keduanya memiliki banyak elemen yang sama. Ini merupakan teknik pencacahan umum yang akan kita gunakan pada bagian-bagian berikutnya.
+			</p>
+		</statement>
+	</remark>
+
+	<p>
+		Contoh ini sekali lagi memperlihatkan bahwa segitiga Pascal dapat memberikan jawaban bagi suatu persoalan pencacahan. Banyaknya subhimpunan <m>k</m>-elemen dari himpunan dengan <m>n</m> elemen sama dengan banyaknya string <m>n</m>-bit berbobot <m>k</m>, yaitu bilangan pada baris <m>n</m>, kolom <m>k</m> segitiga: <m>\binom{n}{k}</m>.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Ada berapa subhimpunan dari himpunan <m>\{a,b,c,d,e,f,g\}</m> yang memiliki tepat 4 elemen?
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Himpunan tersebut memuat 7 elemen, sehingga banyaknya subhimpunan 4-elemen sama dengan banyaknya string 7-bit berbobot 4, yaitu <m>\binom{7}{4} = 35</m>.
+			</p>
+		</solution>
+	</example>
+
+	<p>
+		Pada tahap ini, saya yakin kita semua mulai lapar, jadi mari memesan piza. Namun, piza apa yang akan kita pesan? Agar tidak berlebihan, kita cukup memilih tiga dari sepuluh taburan yang tersedia. Ada berapa piza berbeda yang dapat kita pesan? 
+	</p>
+
+	<p>
+		Aha! Inilah alasan kita perlu mencacah subhimpunan! Setiap pilihan piza tidak lain adalah subhimpunan 3-elemen dari himpunan 10 taburan. Sekarang kita tahu cara mencacahnya: terdapat <m>\binom{10}{3} = 120</m> piza berbeda.
+	</p>
+
+	<p>
+		Bagaimana jika kita menginginkan soda Italia saat makan malam? Misalkan kita ingin menambahkan dua sirop dengan rasa berbeda dari 13 rasa yang tersedia. Ada berapa soda berbeda yang mungkin dibuat? Ini tidak lain adalah banyaknya subhimpunan 2-elemen dari himpunan dengan 13 elemen: <m>\binom{13}{2} = 78</m>.
+	</p>
+
+  <p>
+    Inilah alasan <m>\binom{n}{k}</m> dibaca <q><m>n</m> pilih <m>k</m></q>. Bilangan ini menyatakan banyaknya cara memilih <m>k</m> objek dari kumpulan <m>n</m> objek karena memilih <m>k</m> elemen tepat merupakan cara membentuk subhimpunan <m>k</m>-elemen.
+  </p>
+
+	<p>
+		Kita dapat memandang pencacahan lintasan kisi sebagai memilih <m>k</m> dari <m>n</m> objek: dari <m>n</m> langkah pada lintasan, kita memilih <m>k</m> langkah untuk bergerak dalam arah <m>x</m>. String bit juga dapat dipandang dengan cara ini: dari <m>n</m> bit dalam string, kita memilih <m>k</m> bit untuk bernilai 1.  
+	</p>
+
+
+	<p>
+		Sekarang kita dapat menjawab berbagai persoalan pencacahan di dunia nyata, selama persoalan itu pada dasarnya hanya menanyakan banyaknya subhimpunan dari suatu himpunan. Segitiga Pascal memuat semua jawaban tersebut.
+	</p>
+
+	<assemblage xml:id="assemblage-subset-counting">
+		<title>Mencacah Subhimpunan</title>
+		<p>
+			Banyaknya subhimpunan <m>k</m>-elemen dari suatu himpunan dengan <m>n</m> elemen adalah bilangan pada baris <m>n</m>, kolom <m>k</m> segitiga Pascal, yaitu <m>\binom{n}{k}</m>,
+			yang dibaca <q><m>n</m> pilih <m>k</m>.</q> Bilangan ini menyatakan banyaknya cara memilih <m>k</m> objek dari kumpulan <m>n</m> objek.
+		</p>
+	</assemblage>
+
+<!-- 
+	<p>
+		First, a simpler question: How many subsets of <m>A</m> are there total? We call the set of all subsets of a set <m>A</m> the <term>power set</term> of <m>A</m>, written <m>\pow(A)</m>.
+		So we are now asking for
+		for the cardinality of the power set: <m>|\pow(A)|</m>.
+	</p>
+
+	<p>
+		Think about how we would build a subset.
+		We need to decide, for each of the elements of <m>A</m>,
+		whether or not to include the element in our subset.
+		So we need to decide <q>yes</q>
+		or <q>no</q> for the element 1.
+		And for each choice we make,
+		we need to decide <q>yes</q> or
+		<q>no</q> for the element 2.
+		And so on.
+		For each of the 5 elements, we have 2 choices.
+		Therefore the number of subsets is simply <m>2\cdot 2\cdot 2 \cdot 2\cdot 2 = 2^5</m>.
+		(We will make this sort of reasoning more precise in <xref ref="sec_counting-addmult"/>.)
+	</p>
+
+	<p>
+		Of those 32 subsets, how many have 3 elements? This is not obvious. Note that we cannot just use the multiplicative principle. Maybe we want to say we have 2 choices (yes/no) for the first element, 2 choices for the second, 2 choices for the third, and then only 1 choice for the other two. But what if we said <q>no</q> to one of the first three elements? Then we would have two choices for the 4th element. What a mess!
+	</p>
+
+	<p>
+		Another idea: we need to pick three elements to be in our subset. There are 5 elements to choose from. So there are 5 choices for the first element, and for each of those 4 choices for the second, and then 3 for the third (last) element. The multiplicative principle would say then that there are a total of <m>5 \cdot 4 \cdot 3 = 60</m> ways to select the 3-element subset. But this cannot be correct (<m>60 &gt; 32</m> for one thing). One of the outcomes we would get from these choices would be the set <m>\{3,2,5\}</m>, by choosing the element 3 first, then the element 2, then the element 5. Another outcome would be <m>\{5,2,3\}</m> by choosing the element 5 first, then the element 2, then the element 3. But these are the same set! We can correct this by dividing: for each set of three elements, there are 6 outcomes counted among our 60 (since there are 3 choices for which element we list first, 2 for which we list second, and 1 for which we list last). So we expect there to be 10 3-element subsets of <m>A</m>.
+	</p> -->
+
+	<!-- <p>
+		Is this right? Well, we could list out all 10 of them, being very systematic in doing so, to make sure we don't miss any or list any twice. Or we could try to count how many subsets of <m>A</m> <em>don't</em> have 3 elements in them. How many have no elements? Just 1 (the empty set). How many have 5? Again, just 1. These are the cases in which we say <q>no</q> to all elements, or <q>yes</q> to all elements. Okay, what about the subsets which contain a single element? There are 5 of these. We must say <q>yes</q> to exactly one element, and there are 5 to choose from. This is also the number of subsets containing 4 elements. Those are the ones for which we must say <q>no</q> to exactly one element.
+	</p> -->
+
+	<!-- <p>
+		So far we have counted 12 of the 32 subsets. We have not yet counted the subsets with cardinality 2 and with cardinality 3. There are a total of 20 subsets left to split up between these two groups. But the number of each must be the same! If we say <q>yes</q> to exactly two elements, that can be accomplished in exactly the same number of ways as the number of ways we can say <q>no</q> to exactly two elements. So the number of 2-element subsets is equal to the number of 3-element subsets. Together there are 20 of these subsets, so 10 each.
+	</p> -->
+
+	<!-- <sidebyside>
+		<tabular>
+			<row bottom="minor" halign="center">
+			<cell>Number of elements:</cell>
+			<cell>0</cell>
+			<cell>1</cell>
+			<cell>2</cell>
+			<cell>3</cell>
+			<cell>4</cell>
+			<cell>5</cell>
+			</row>
+			<row halign="center">
+			<cell>Number of subsets:</cell>
+			<cell>1</cell>
+			<cell>5</cell>
+			<cell>10</cell>
+			<cell>10</cell>
+			<cell>5</cell>
+			<cell>1</cell>
+			</row>
+		</tabular>
+	</sidebyside> -->
+</subsection>
+
+<subsection>
+	<title>Aljabar?</title>
+	<idx>koefisien binomial</idx>
+	<p>
+		Sebelumnya kita mengatakan bahwa salah satu penggunaan awal segitiga Pascal adalah untuk menyelesaikan persoalan dalam <em>aljabar</em>. Apa kaitan pencacahan subhimpunan (atau string bit atau lintasan kisi) dengan aljabar?
+	</p>
+
+	<p>
+		Misalkan Anda mengembangkan ekspresi binomial <m>(x+1)^6</m> (yaitu mengalikan binomial <m>x+1</m> dengan dirinya sendiri sebanyak enam kali). Pengerjaan secara manual dapat melelahkan, tetapi sistem aljabar komputer seperti SageMath dapat melakukannya dengan mudah.  
+	</p>
+
+	<sage>
+		<input>
+			expand((x+1)^6)
+		</input>
+		<output>
+			x^6 + 6*x^5 + 15*x^4 + 20*x^3 + 15*x^2 + 6*x + 1
+		</output>
+	</sage>
+
+	<p>
+		Apakah koefisien-koefisiennya tampak tidak asing? Perhatikan baris ke-6 segitiga Pascal:
+		<me>
+			1 \quad 6 \quad 15 \quad 20 \quad 15 \quad 6 \quad 1
+		</me>.
+		Mengapa bilangan-bilangan ini menjadi koefisiennya?
+	</p>
+
+	<exercise label="chkpt-counting-pascal-1">
+		<statement>
+			<p>
+				Ubah kode SageMath di atas untuk mengembangkan <m>(x+1)^{10}</m>. Berapakah koefisien <m>x^6</m>?
+			</p>
+			<p component="interactive">
+				<var width="5"/>.
+			</p>
+		</statement>
+		<setup>
+			<var>
+				<condition number="210">
+					<feedback>
+						<p>
+							Benar. Koefisien <m>x^6</m> adalah 210, yang kebetulan juga sama dengan <m>\binom{10}{6}</m>.
+						</p>
+					</feedback>
+				</condition>
+				<condition string=".*">
+					<feedback>
+						<p>
+							Belum tepat; itu bukan koefisien <m>x^6</m>. Cobalah menjalankan sel SageMath di atas setelah mengubah eksponennya menjadi 10.
+						</p>
+					</feedback>
+				</condition>
+			</var>
+		</setup>
+	</exercise>
+
+	<p>
+		Untuk melihat mengapa hal ini bukan sekadar kebetulan, mari kita perhatikan pengembangan <m>(x+y)^3</m> dengan sangat cermat. Sebenarnya kita sedang mengalikan <me>(x+y)(x+y)(x+y)</me>. Artinya, kita harus menerapkan sifat distributif pada binomial-binomial tersebut, seperti berikut. (Kita akan menggunakan bentuk huruf berbeda untuk setiap versi <m>x</m> dan <m>y</m> agar asal setiap faktor dapat dilacak.)
+		
+		<md>
+			<mrow>(x+y)^3 = \amp (x+y)(\x+\y)(\X+\Y)</mrow>
+			<mrow> = \amp [(x+y)(\x+\y)]\X + [(x+y)(\x+\y)]\Y</mrow>
+			<mrow>= \amp [(x+y)\x + (x+y)\y]\X + [(x+y)\x+ (x+y)\y] \Y</mrow>
+			<mrow>= \amp [x\x + y\x + x\y + y\y]\X + [x\x + y\x + x\y + y\y]\Y </mrow>
+			<mrow>= \amp x\x\X + y\x\X + x\y\X + y\y\X + x\x\Y + y\x\Y + x\y\Y + y\y\Y</mrow>
+		</md>.
+		Penerapan sifat distributif secara berulang menghasilkan jumlah suku-suku yang masing-masing merupakan hasil kali tiga variabel. Kita melihat bahwa setiap suku diperoleh dengan <em>memilih</em> <m>x</m> atau <m>y</m> dari setiap binomial. Sebagai contoh, suku <m>x\y\X</m> diperoleh dengan memilih <m>x</m> dari binomial pertama, <m>\y</m> dari binomial kedua, dan <m>\X</m> dari binomial ketiga.  
+	</p>
+
+	<p>
+		Misalkan kita ingin menentukan koefisien suku <m>x^2y</m>. Kita menggabungkan suku-suku sejenis, yaitu semua suku yang diperoleh dengan memilih <m>x</m> dua kali (dan <m>y</m> satu kali). Dari sudut pandang lain, suku <m>x^2y</m> berasal dari semua string yang memuat dua <m>x</m> dan satu <m>y</m>, seperti string bit atau lintasan kisi. Bagaimanapun cara kita memandangnya, hasilnya adalah terdapat <m>\binom{3}{2} = 3</m> suku berbentuk <m>x^2y</m>.  
+	</p>
+
+	<p>
+		Semoga jelas bahwa hasil ini dapat diperumum ke pengembangan <m>(x+y)^n</m> untuk setiap bilangan bulat positif <m>n</m>. Hasil ini dikenal sebagai <em>teorema binomial</em>.
+	</p>
+
+	<theorem xml:id="thm-binomial">
+		<title>Teorema Binomial</title>
+		<idx><h>teorema binomial</h></idx>
+		<statement>
+			<p>
+				Baris ke-<m>n</m> segitiga Pascal memberikan koefisien-koefisien pengembangan <m>(x+y)^n</m>. Artinya, untuk setiap bilangan bulat positif <m>n</m>,
+				<me>
+					(x+y)^n = \binom{n}{0}x^n + \binom{n}{1}x^{n-1}y + \cdots + \binom{n}{n-1}xy^{n-1} + \binom{n}{n}y^n.
+				</me>,
+				sehingga koefisien <m>x^ky^{n-k}</m> adalah <m>\binom{n}{k}</m>.
+			</p>
+		</statement>
+	</theorem>
+
+	<p>
+		<idx><h>koefisien binomial</h></idx>
+		Karena alasan ini, bilangan-bilangan pada segitiga Pascal sering disebut <term>koefisien binomial</term>.
+	</p>
+
+	<example>
+		<statement>
+			<p>
+				Tanpa mengalikan binomial tersebut satu per satu, berikan pengembangan <m>(x+y)^5</m>.
+			</p>
+		</statement>
+		<solution>
+			<p>
+				Kita mengambil baris ke-5 segitiga Pascal: <m>1, 5, 10, 10, 5, 1</m>. Dengan demikian, pengembangannya adalah
+				<me>
+					(x+y)^5 = x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5.
+				</me>
+			</p>
+		</solution>
+	</example>
+
+</subsection>
+
+
+<reading-questions xml:id="rqs-counting-pascal">
+<exercise label="rq-counting-pascal-equiv">
+	<statement>
+		<p>
+			Mengapa banyaknya lintasan kisi dari <m>(0,0)</m> ke <m>(3,5)</m> sama dengan banyaknya string <m>8</m>-bit berbobot 5?
+		</p>
+	</statement>
+	<response/>
+</exercise>
+
+<exercise label="rq-counting-pascal-not">
+	<statement>
+		<p>
+			Manakah di antara persoalan pencacahan berikut yang jawabannya adalah <m>\binom{11}{5}</m>? Pilih semua yang sesuai.
+		</p>
+	</statement>
+	<choices randomize="yes">
+		<choice correct="no">
+			<statement>
+				<p>
+					Ada berapa lintasan kisi dari <m>(0,0)</m> ke <m>(11,5)</m>?
+				</p>
+			</statement>
+			<feedback>
+				<p>
+					Hati-hati, lintasan dari <m>(0,0)</m> ke <m>(11,5)</m> memiliki panjang <m>11+5 = 16</m>, sehingga jawaban persoalan ini adalah <m>\binom{16}{5}</m>.
+				</p>
+			</feedback>
+		</choice>
+		<choice correct="yes">
+			<statement>
+				<p>
+					Ada berapa subhimpunan dari <m>\{1,2,\ldots, 11\}</m> yang memuat tepat 5 elemen?
+				</p>
+			</statement>
+			<feedback>
+				<p>
+					Benar. Kita harus memilih 5 dari 11 elemen.
+				</p>
+			</feedback>
+		</choice>
+		<choice correct="yes">
+			<statement>
+				<p>
+					Ada berapa string 11-bit yang berbobot 5?
+				</p>
+			</statement>
+			<feedback>
+				<p>
+					Tepat. Dari 11 bit dalam string, kita harus memilih 5 bit untuk bernilai 1.
+				</p>
+			</feedback>
+		</choice>
+		<choice correct="yes">
+			<statement>
+				<p>
+					Ada berapa cara memilih 5 rasa es krim untuk membuat sundae raksasa dari 11 rasa yang tersedia?
+				</p>
+			</statement>
+			<feedback>
+				<p>
+					Ya. Ini sama dengan memilih 5 elemen dari himpunan yang memiliki 11 elemen.
+				</p>
+			</feedback>
+		</choice>
+	</choices>
+	</exercise>
+
+<exercise label="rq-counting-pascal-recurrence">
+	<statement>
+		<p>
+			Banyaknya subhimpunan berukuran 3 dari <m>\{1,2,\ldots, 8\}</m> sama dengan banyaknya subhimpunan dari <m>\{1,2,\ldots, 7\}</m> yang berukuran <m>2</m> atau <m>3</m>.
+			Jelaskan mengapa hal ini masuk akal.
+		</p>
+	</statement>
+	<response />
+</exercise>
+
+<exercise label="rq-counting-pascal-q" component="runestone">
+	<statement>
+		<p>
+			Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang
+			isi bagian ini yang ingin Anda ketahui lebih lanjut.
+		</p>
+	</statement>
+	<response />
+</exercise>
+</reading-questions>
+<xi:include href="practice/counting-pascal.ptx"/>
+<xi:include href="exercises/counting-pascal.ptx"/>
+</section>

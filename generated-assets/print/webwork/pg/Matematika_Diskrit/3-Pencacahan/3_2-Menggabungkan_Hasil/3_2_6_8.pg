@@ -1,0 +1,72 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(3)
+## KEYWORDS('counting','combinations', 'strings', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(6)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$t = random(8,13);
+do {$a = random(4,9);} until ($a < $t-1);
+
+for ($i=0; $i <= $t-$a; $i ++)
+{$ans = Compute("$ans + C($t,($a+$i))");
+} 
+$ans = Compute("$ans");
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak string [$t] bit yang memuat sedikitnya [$a] angka 1?
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Hitung secara terpisah banyaknya string untuk setiap jumlah angka 1 yang diperbolehkan, lalu jumlahkan semuanya. Dengan demikian, terdapat [`{[$t] \choose [$a]} + {[$t] \choose [$a+1]} + \cdots {[$t] \choose [$t]} = [$ans]`] string.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

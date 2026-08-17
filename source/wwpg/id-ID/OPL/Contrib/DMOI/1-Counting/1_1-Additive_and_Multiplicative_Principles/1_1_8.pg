@@ -1,0 +1,89 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting', 'inclusion exclusion','sets')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(8)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+#each region of venn diagram:
+$mft = random(2,20);
+$mfnt = random(1,20);
+$mnft = random(1,20);
+$nmft = random(1,20);
+$mnfnt = random(1,20);
+$nmfnt = random(1,20);
+$nmnft = random(1,20);
+$none = random(5,25);
+#total number of students
+$n = $mft + $mfnt + $mnft + $nmft + $mnfnt + $nmfnt + $nmnft + $none;
+#each set/intersection:
+$m = $mft + $mfnt + $mnft + $mnfnt;
+$f = $mft + $mfnt + $nmft + $nmfnt;
+$t = $mft + $mnft + $nmft + $nmnft;
+$mf = $mft + $mfnt;
+$mt = $mft + $mnft;
+$ft = $mft + $nmft;
+
+$ans = Compute("$m + $f + $t -($mf + $ft + $mt) + $mft ");
+$ans2 = $n - $ans;
+####################
+# Body
+####################
+BEGIN_PGML
+Dalam sebuah survei baru-baru ini, [$n] mahasiswa menyatakan apakah mereka menyukai kentang tumbuk, kentang goreng, atau kentang panggang dua kali. Sebanyak [$m] mahasiswa menyukai kentang tumbuk, [$f] menyukai kentang goreng, dan [$t] menyukai kentang panggang dua kali. Selain itu, [$mf] mahasiswa menyukai kentang tumbuk dan kentang goreng, [$ft] menyukai kentang goreng dan kentang panggang dua kali, [$mt] menyukai kentang tumbuk dan kentang panggang dua kali, serta [$mft] menyukai ketiga olahan tersebut. Berapa banyak mahasiswa yang _sama sekali tidak menyukai_ kentang? Jelaskan mengapa jawaban Anda benar.
+
+[_____]{$ans2}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Dengan menggunakan prinsip inklusi–eksklusi, banyak mahasiswa yang menyukai sedikitnya satu olahan kentang yang disebutkan adalah
+
+>> [``
+              [$m] + [$f] + [$t] -([$mf] + [$ft] + [$mt]) +[$mft] = [$ans].
+            ``] <<
+
+
+
+Jadi, ada [`[$n] - [$ans] = [$ans2]`] mahasiswa yang tidak menyukai kentang. Soal ini juga dapat diselesaikan dengan diagram Venn.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

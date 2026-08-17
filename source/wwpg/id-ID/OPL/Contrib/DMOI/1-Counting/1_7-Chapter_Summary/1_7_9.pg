@@ -1,0 +1,75 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(9)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$w = random(7,13); #choose word length
+$v = random(2,4); #choose number of vowels we want
+$s = $w - $v; #remaining spots in the word that are not vowels
+
+$ans1 = Compute("C($w,$v)*5^$v*21^$s");
+$ans2 = Compute("C($w,$v)* P(5,$v) * P(21,$s)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak kata sepanjang [$w] huruf yang memuat tepat [$v] huruf vokal? (Sebagai contoh, kata sepanjang 8 huruf dengan 5 huruf vokal adalah "aaioobtt"; dalam latihan ini, jangan anggap "y" sebagai huruf vokal.)
+
+[________]{$ans1}
+
+Bagaimana jika pengulangan huruf tidak diperbolehkan?
+
+[________]{$ans2}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Jika pengulangan huruf diperbolehkan, kita memilih [$v] dari [$w] posisi yang akan ditempati huruf vokal, kemudian memilih satu dari 5 huruf vokal untuk setiap posisi tersebut, dan akhirnya memilih satu dari 21 huruf lainnya untuk masing-masing dari [$s] posisi yang tersisa. Jadi, terdapat [`{[$w] \choose [$v]}5^[$v] 21^{[$s]}`] kata.
+
+Tanpa pengulangan, kita tetap memilih posisi huruf-huruf vokal, tetapi setiap kali sebuah huruf vokal ditempatkan, pilihan untuk huruf vokal berikutnya berkurang satu. Demikian pula, huruf konsonan tidak boleh berulang. Dengan demikian, terdapat [`{[$w] \choose [$v]}P(5,[$v]) P(21, [$s])`] kata.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

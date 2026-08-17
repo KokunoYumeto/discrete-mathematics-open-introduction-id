@@ -1,0 +1,97 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(6,15);} until ($n !=8);
+$a = $n-3; #remaining stars after each variable gets one
+$b = $a + 2;  #total bars and stars
+
+$c = $n + 2; #total bars and stars if each variable can equal 1
+
+$m = $n + 9; # number of stars allowing variables to be as small as -3, still have 2 bars
+$p = $m + 2;
+
+$ans1 = Compute("C([$b],[$a])");
+$ans2 = Compute("C([$c],[$n])");
+$ans3 = Compute("C([$p],[$m])");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapakah banyaknya solusi bilangan bulat untuk persamaan [`x + y + z = [$n]`] yang memenuhi 
+a.  [`x\text{,}`] [`y\text{,}`] dan [`z`] semuanya positif?
+
+    [_____]{$ans1}
+
+
+b.  [`x\text{,}`] [`y\text{,}`] dan [`z`] semuanya taknegatif?
+
+    [_____]{$ans2}
+
+
+c.  [`x\text{,}`] [`y\text{,}`] dan [`z`] semuanya lebih besar daripada atau sama dengan [`-3\text{.}`]
+
+    [_____]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$b] \choose [$a]}`] solusi. Setelah setiap variabel terlebih dahulu memperoleh 1 batu, tersisa [$a] batu dan 2 batang.
+
+
+b.  [`{[$c] \choose [$n]}`] solusi. Kita memiliki [$n] batu dan 2 batang.
+
+
+c.  [`{[$p] \choose [$p-$m]}`] solusi. Masalah ini ekuivalen dengan menentukan banyaknya solusi untuk [`x' + y' + z' = [$m]`] dengan [`x'\text{,}`] [`y'`], dan [`z'`] taknegatif. (Sesungguhnya kita hanya melakukan substitusi. Ambil [`x = x'- 3\text{,}`] [`y = y' - 3`] dan [`z = z' - 3`]).
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

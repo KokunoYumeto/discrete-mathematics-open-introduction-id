@@ -1,0 +1,87 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(5)
+## KEYWORDS('counting','combinations', 'strings', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+
+####################
+# PG Setup
+####################
+do {$n = random(4,14);} until ($n%2 ==0);
+$half = $n/2;
+$ans1 = Compute("C($n,$half)");
+$total1 = $ans1*$n;
+$ans2 = Compute("$n*2**$n");
+$total2 = 2**$n;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Anda membuka celengan dan menemukan banyak koin Amerika bernilai satu sen dan lima sen. Anda mulai menyusunnya dalam barisan yang masing-masing terdiri atas [$n] koin.
+a.  Anda membuat barisan yang memuat sama banyak koin satu sen dan koin lima sen. Anda ingin menyusun sekaligus semua barisan berbeda yang mungkin. Berapa banyak koin yang diperlukan?
+
+    [_____]{$total1}
+
+
+b.  Berapa banyak koin yang diperlukan untuk menyusun sekaligus semua barisan berbeda yang mungkin dari [$n] koin, tanpa mensyaratkan jumlah kedua jenis koin sama?
+
+    [_____]{$ans2}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Setiap barisan dapat dipandang sebagai string [$n] bit berbobot [$half], karena [$half] dari [$n] koin harus berupa koin satu sen. Jadi, terdapat [`{[$n] \choose [$half]} = [$ans1]`] barisan yang mungkin. Setiap barisan memerlukan [$n] koin, sehingga untuk menyusun semua barisan sekaligus diperlukan [$total1] koin, separuh koin lima sen dan separuh koin satu sen.
+
+
+b.  Sekarang terdapat [`2^{[$n]} = [$total2]`] barisan yang mungkin. Jika barisan dikelompokkan menurut banyaknya koin satu sen—0, 1, 2, dan seterusnya—jumlah ini juga sama dengan [`{[$n] \choose 0} + {[$n]\choose 1} + {[$n] \choose 2} +\dots   + {[$n] \choose [$n]}\text{.}`] Karena setiap barisan memuat [$n] koin, seluruhnya diperlukan [`[$n] \cdot [$total2] = [$ans2]`] koin.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

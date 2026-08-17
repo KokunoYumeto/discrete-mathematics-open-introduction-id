@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_comb-proofs">
+<title>Latihan Tambahan</title>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Berikan pembuktian kombinatorial untuk identitas <m>2+2+2 = 3\cdot 2</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Pertanyaan: Ada berapa kata 2 huruf yang diawali dengan <em>a</em>,
+          <em>b</em>,
+          atau <em>c</em> dan diakhiri dengan
+          <em>y</em> atau <em>z</em>?
+        </p>
+
+        <p>
+          Jawaban 1: Terdapat dua kata yang diawali dengan <em>a</em>,
+          dua yang diawali dengan <em>b</em>,
+          dan dua yang diawali dengan <em>c</em>,
+          sehingga jumlahnya <m>2+2+2</m>.
+        </p>
+
+        <p>
+          Jawaban 2: Terdapat tiga pilihan untuk huruf pertama dan dua pilihan untuk huruf kedua,
+          sehingga jumlahnya <m>3 \cdot 2</m>.
+        </p>
+
+        <p>
+          Karena kedua jawaban tersebut menjawab pertanyaan yang sama,
+          keduanya sama.
+          Jadi, <m>2 + 2 + 2 = 3\cdot 2</m>.
+        </p>
+      </proof>
+    </solution>
+  </exercise>
+  
+    <exercise>
+      <idx><h>dasi kupu-kupu</h></idx>
+      <statement>
+        <p>
+          Misalkan Anda memiliki <m>x</m> fez dan <m>y</m> dasi kupu-kupu. Tentu saja, <m>x</m> dan <m>y</m> keduanya lebih besar dari 1.
+        <ol>
+          <li>
+            <p>
+              Ada berapa kombinasi fez dan dasi kupu-kupu yang dapat Anda buat? Anda hanya dapat mengenakan satu fez dan satu dasi kupu-kupu pada satu waktu. Jelaskan.
+
+            </p>
+          </li>
+          <li>
+            <p>
+              Jelaskan mengapa jawabannya <em>juga</em> <m>{x+y \choose 2} - {x \choose 2} - {y \choose 2}</m>. (Jika ini adalah jawaban yang Anda berikan pada bagian (a), cobalah lagi.)
+
+            </p>
+          </li>
+          <li>
+            <p>
+              Gunakan jawaban Anda pada bagian (a) dan (b) untuk memberikan pembuktian kombinatorial bagi identitas
+              <me>
+                {x+y \choose 2} - {x \choose 2} - {y \choose 2} = xy
+              </me>.
+
+            </p>
+          </li>
+        </ol>
+      </p>
+      </statement>
+    </exercise>
+    
+    <exercise>
+      <statement>
+        <p>
+           Ada berapa segitiga yang dapat Anda gambar dengan menggunakan titik-titik di bawah ini sebagai simpul?
+        </p>
+          <sidebyside width="40%">
+            <image xml:id="img-semicircle-triangles">
+            <latex-image>	
+              \begin{tikzpicture}[scale=.75]
+            		\foreach \x in {-3,...,3}{
+            		\draw[fill] (\x,.5) circle (3pt);
+            		}
+            		\foreach \x in {-2,...,2}{
+            		\draw[fill] (90+\x*30:3.25) circle (3pt);
+            		}
+            	\end{tikzpicture}
+            </latex-image>
+            <description>
+              Dua belas titik tersusun membentuk setengah lingkaran. Tujuh titik terletak pada diameter horizontal lingkaran, sedangkan lima titik sisanya terletak pada keliling lingkaran.
+            </description>
+            </image>
+            
+          </sidebyside>
+        <p>
+          <ol>
+            <li>
+              <p>
+                 Temukan ekspresi untuk jawaban yang berupa jumlah tiga suku yang melibatkan koefisien binomial.
+              </p>
+            </li>
+            <li>
+              <p>
+                 Temukan ekspresi untuk jawaban yang berupa selisih dua koefisien binomial.
+              </p>
+            </li>
+            <li>
+              <p>
+                 Generalisasikan hasil di atas untuk menyatakan dan membuktikan suatu identitas binomial dengan pembuktian kombinatorial. Misalkan Anda memiliki <m>x</m> titik pada sumbu horizontal dan <m>y</m> titik pada setengah lingkaran.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <p>
+           Akan terdapat 185 segitiga. Namun, untuk menemukannya <ellipsis/>
+          <ol>
+            <li>
+              <p>
+                 Berapa banyak simpul segitiga yang dapat berada pada sumbu horizontal?
+              </p>
+            </li>
+            <li>
+              <p>
+                 Apakah <em>sembarang</em> tiga titik dapat menjadi simpul-simpulnya?
+              </p>
+            </li>
+          </ol>
+        </p>
+      </hint>
+    </exercise>
+    
+    
+    
+    <exercise>
+      <statement>
+        <p>
+          Perhatikan semua segitiga yang dapat Anda buat dengan menggunakan titik-titik di bawah ini sebagai simpul.
+          Perhatikan bahwa kita tidak mengizinkan segitiga degenerat
+          (yang ketiga simpulnya berada pada garis yang sama),
+          tetapi kita mengizinkan segitiga yang bukan segitiga siku-siku.
+        </p>
+
+        <sidebyside width="50%">
+
+          <image xml:id="triangle-dots-repeat">
+
+            <latex-image>
+              \begin{tikzpicture}[scale=0.7]
+                \foreach \i in {0,...,6} {
+                  \fill (\i,0) circle (2pt);
+                }
+                \foreach \i in {1,...,4} {
+                  \fill (0,\i) circle (2pt);
+                }
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Lima titik berjarak sama pada garis vertikal dan enam titik tambahan berjarak sama yang memanjang ke kanan pada garis horizontal dari titik terendah (membentuk sudut siku-siku).
+            </description>
+          </image>
+
+        </sidebyside>
+
+        <p>
+          <ol>
+            <li>
+              <p>
+                 Tentukan banyaknya segitiga,
+                 dan jelaskan mengapa jawaban Anda benar.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Tentukan kembali banyaknya segitiga dengan menggunakan metode yang berbeda.
+                 Jelaskan mengapa metode baru Anda berhasil.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Nyatakan identitas binomial yang dibuktikan oleh kedua jawaban Anda di atas
+                 (yaitu, berikan identitas binomial yang dibuktikan oleh kedua jawaban tersebut).
+                 Kemudian generalisasikan dengan menggunakan <m>m</m> dan <m>n</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <p>
+           Jawabannya adalah 120.
+        </p>
+      </hint>
+      
+    </exercise>
+
+
+    <exercise xml:id="exc-bridesmaids">
+      <statement>
+        <p>
+           Seorang perempuan akan menikah.
+           Ia memiliki 15 sahabat, tetapi hanya dapat memilih 6 di antaranya sebagai pengiring pengantin,
+           dan salah seorang di antaranya harus menjadi pengiring pengantin utama.
+           Ada berapa cara untuk melakukannya?
+        </p>
+
+        <ol>
+          <li>
+            <p>
+               Bagaimana jika ia terlebih dahulu memilih 6 pengiring pengantin,
+               lalu memilih salah seorang di antaranya sebagai pengiring pengantin utama?
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Bagaimana jika ia terlebih dahulu memilih pengiring pengantin utama,
+               lalu 5 pengiring pengantin lainnya?
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Jelaskan mengapa <m>6 {15 \choose 6} = 15 {14 \choose 5}</m>.
+            </p>
+          </li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                 Ia memiliki <m>{15 \choose 6}</m> cara untuk memilih 6 pengiring pengantin,
+                 lalu untuk setiap cara tersebut terdapat 6 pilihan untuk pengiring pengantin utama.
+                 Jadi, ia memiliki <m>{15 \choose 6}6</m> pilihan.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Ia memiliki 15 pilihan untuk menentukan pengiring pengantin utama.
+                 Kemudian ia perlu memilih 5 dari 14 sahabat yang tersisa sebagai pengiring pengantin,
+                 yang dapat dilakukan dalam <m>{14 \choose 5}</m> cara.
+                 Jadi, ia memiliki <m>15 {14 \choose 5}</m> pilihan.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Kita telah menjawab pertanyaan
+                 (ada berapa rombongan pengantin yang dapat dipilih mempelai perempuan)
+                 dengan dua cara.
+                 Cara pertama menghasilkan ruas kiri identitas, sedangkan cara kedua menghasilkan ruas kanannya.
+                 Oleh karena itu, identitas tersebut berlaku.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </exercise>
+    
+    <exercise>
+      <statement>
+        <p>
+          Perhatikan identitas berikut:
+          <me>
+            k{n\choose k} = n{n-1 \choose k-1}
+          </me>.
+          <ol>
+            <li>
+              <p>
+                 Apakah identitas ini benar?
+                 Cobalah untuk beberapa nilai <m>n</m> dan <m>k</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Gunakan rumus <m>{n \choose k}</m> untuk memberikan pembuktian aljabar bagi identitas tersebut.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                 Berikan pembuktian kombinatorial bagi identitas tersebut.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <p>
+           Cobalah <xref ref="exc-bridesmaids"/>.
+        </p>
+      </hint>
+    </exercise>
+    
+    <exercise>
+      <statement>
+        <p>
+           Berikan pembuktian kombinatorial bagi identitas <m>{n \choose 2}{n-2 \choose k-2} = {n\choose k}{k \choose 2}</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+           Bagaimana jika Anda menginginkan sepasang pengiring pengantin utama bersama?
+        </p>
+      </hint>
+      <solution>
+
+        <proof c="i">
+          <p>
+             Pertanyaan: Anda memiliki wadah besar berisi bola pingpong,
+             yang masing-masing diberi nomor berbeda.
+             Anda harus memilih <m>k</m> bola,
+             menempatkan dua di antaranya ke dalam stoples dan yang lainnya ke dalam kotak.
+             Ada berapa cara untuk melakukannya?
+          </p>
+
+          <p>
+             Jawaban 1: Pertama, pilih 2 dari <m>n</m> bola untuk ditempatkan dalam stoples.
+             Kemudian pilih <m>k-2</m> dari <m>n-2</m> bola yang tersisa untuk ditempatkan dalam kotak.
+             Tugas pertama dapat dilakukan dalam <m>{n \choose 2}</m> cara berbeda dan
+             tugas kedua dalam <m>{n-2 \choose k-2}</m> cara.
+             Jadi, terdapat <m>{n \choose 2}{n-2 \choose k-2}</m> cara untuk memilih bola-bola tersebut.
+          </p>
+
+          <p>
+             Jawaban 2: Pertama, pilih <m>k</m> bola dari <m>n</m> bola di dalam wadah.
+             Kemudian pilih 2 dari <m>k</m> bola yang telah dipilih untuk ditempatkan dalam stoples,
+             dan tempatkan <m>k-2</m> bola yang tersisa dalam kotak.
+             Tugas pertama dapat dilakukan dalam <m>{n \choose k}</m> cara dan
+             tugas kedua dalam <m>{k \choose 2}</m> cara.
+             Jadi, terdapat <m>{n \choose k}{k \choose 2}</m> cara untuk memilih bola-bola tersebut.
+          </p>
+
+          <p>
+             Karena kedua jawaban mencacah hal yang sama,
+             keduanya harus sama, sehingga identitas tersebut terbukti.
+          </p>
+        </proof>
+
+      </solution>
+    </exercise>
+    
+    <exercise>
+      <statement>
+        <p>
+           Perhatikan identitas binomial
+          <me>\binom{n}{1} + 2 \binom{n}{2} + 3 \binom{n}{3} + \cdots + n\binom{n}{n} = n2^{n-1}</me>.
+          <ol>
+            <li>
+              <p>
+                 Berikan pembuktian kombinatorial bagi identitas ini. Petunjuk: Bagaimana jika sejumlah orang dari kelompok beranggotakan <m>n</m> orang ingin pergi ke ruang teka-teki, dan salah seorang yang pergi harus menjadi kapten tim?
+              </p>
+            </li>
+            <li>
+              <p>
+                 Berikan pembuktian alternatif dengan menjabarkan <m>(1+x)^n</m> dan menurunkan kedua ruas.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <p>
+           Untuk pembuktian kombinatorial: bagaimana jika Anda belum mengetahui berapa banyak pengiring pengantin yang akan dipilih?
+        </p>
+      </hint>
+    </exercise>
+  
+    
+    
+  <exercise>
+    <statement>
+      <p>
+         Berikan pembuktian kombinatorial bagi identitas <m>1 + 2 + 3 + \cdots + n = {n+1 \choose 2}</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+         Hitung jabat tangan.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  
+
+  <exercise>
+    <statement>
+       <idx><h>string bit</h><h>pembuktian kombinatorial yang melibatkan</h></idx>
+      <p>
+         Perhatikan string bit dalam <m>\B^6_2</m>
+         (string bit berpanjang 6 dan berbobot 2).
+      </p>
+
+      <ol>
+        <li>
+          <p>
+             Ada berapa string bit tersebut yang diawali dengan 1?
+          </p>
+        </li>
+
+        <li>
+          <p>
+             Ada berapa string bit tersebut yang diawali dengan 01?
+          </p>
+        </li>
+
+        <li>
+          <p>
+             Ada berapa string bit tersebut yang diawali dengan 001?
+          </p>
+        </li>
+
+        <li>
+          <p>
+             Apakah ada string lain yang belum kita hitung?
+             String mana saja, dan ada berapa?
+          </p>
+        </li>
+
+        <li>
+          <p>
+             Berapa jumlah seluruh string bit dalam <m>\B^6_2</m>?
+          </p>
+        </li>
+
+        <li>
+          <p>
+             Identitas binomial apa yang baru saja Anda buktikan secara kombinatorial?
+          </p>
+        </li>
+      </ol>
+    </statement>
+
+    
+  </exercise>
+
+  <exercise>
+     <idx><h>string terner</h></idx>
+     <idx><h>string</h><h>terner</h></idx>
+    <statement>
+      <p>
+         Mari kita menghitung string digit <term>terner</term>,
+         yaitu string yang setiap digitnya dapat berupa 0, 1, atau 2.
+
+        <ol>
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit?
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit dan <m>n</m> angka 2?
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit dan <m>n-1</m> angka 2? (Petunjuk:
+               Di mana Anda dapat menempatkan digit yang bukan 2,
+               dan nilai apa yang dapat dimilikinya?)
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit dan <m>n-2</m> angka 2? (Petunjuk:
+               Lihat petunjuk sebelumnya.)
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit dan <m>n-k</m> angka 2?
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Ada berapa string digit terner yang memuat tepat <m>n</m> digit dan tidak memuat angka 2? (Petunjuk:
+               String jenis apa ini?)
+            </p>
+          </li>
+
+          <li>
+            <p>
+               Gunakan bagian-bagian di atas untuk memberikan pembuktian kombinatorial bagi identitas
+              <me>
+                {n \choose 0} + 2{n \choose 1} + 2^2{n \choose 2} + 2^3{n \choose 3} + \cdots + 2^n{n \choose n} = 3^n
+              </me>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+            <!-- Remove solution in next edition -->
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+         Ada berapa cara untuk menyusun ulang huruf-huruf dalam kata <q>rearrange</q>?
+         Jawab pertanyaan ini dengan sedikitnya dua cara berbeda untuk membuktikan suatu identitas binomial.
+      </p>
+    </statement>
+      <!-- Remove solution in next edition -->
+    
+  </exercise>
+
+
+  
+
+  <exercise>
+    <statement>
+      <p>
+         Buktikan identitas di bawah ini dengan pembuktian kombinatorial.
+        <me>
+          {2 \choose 2}{n \choose 2} + {3 \choose 2}{n-1 \choose 2} + {4\choose 2}{n-2 \choose 2} + \cdots + {n\choose 2}{2\choose 2} = {n+3 \choose 5}
+        </me>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+         Soal ini mungkin mengingatkan Anda pada <xref ref="ex-comb-proof-3elemsets"/>
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+         Dalam <xref ref="ex-comb-proof-rowsum"/> kita telah membuktikan bahwa jumlah sembarang baris dalam Segitiga Pascal merupakan perpangkatan dua. Secara khusus,
+        <me>
+          {n\choose 0} + {n \choose 1} + {n\choose 2} + \cdots + {n \choose n} = 2^n
+        </me>.
+         Argumen yang diberikan di sana menggunakan pertanyaan pencacahan, <q>Ada berapa pizza yang dapat Anda buat dengan menggunakan sembarang banyak dari <m>n</m> taburan berbeda?</q> Untuk berlatih, berikan pembuktian baru bagi identitas ini dengan menggunakan pertanyaan yang berbeda.
+        <ol>
+          <li>
+            <p>
+               Gunakan pertanyaan tentang pencacahan subhimpunan.
+            </p>
+          </li>
+          <li>
+            <p>
+               Gunakan pertanyaan tentang pencacahan string bit.
+            </p>
+          </li>
+          <li>
+            <p>
+               Gunakan pertanyaan tentang pencacahan lintasan kisi.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+         Untuk lintasan kisi, pikirkan jenis lintasan yang dicacah oleh <m>2^n</m>. Tidak semua lintasan akan berakhir pada titik yang sama, tetapi Anda dapat mendeskripsikan himpunan titik akhirnya sebagai sebuah garis.
+      </p>
+    </hint>
+  </exercise>
+
+<!-- TODO: format this better. -->
+  <exercise>
+    <statement>
+        <p>
+          <ol>
+            <li>
+             <p> Pemenang Piala Stanley ditentukan melalui seri terbaik dari 7 pertandingan antara dua tim. Ada berapa cara tim Anda dapat menang? Mari kita jawab pertanyaan ini dengan dua cara: <ol>
+                  <li>
+                     <p> Berapa dari 7 pertandingan yang harus dimenangi tim Anda? Ada berapa cara hal ini dapat terjadi? </p>
+                  </li>
+  
+                  <li>
+                     <p> Bagaimana jika seri berlangsung hingga seluruh 7 pertandingan? Berarti Anda memenangi pertandingan terakhir. Ada berapa kemungkinan hasil untuk 6 pertandingan pertama? </p>
+                  </li>
+  
+                  <li>
+                     <p> Bagaimana jika seri hanya berlangsung 6 pertandingan? Ada berapa cara hal ini dapat terjadi? Bagaimana jika 5 pertandingan? 4 pertandingan? </p>
+                  </li>
+  
+                  <li>
+                     <p> Apa dua cara berbeda untuk menghitung banyaknya cara tim Anda dapat menang? Tuliskan persamaan yang melibatkan koefisien binomial (yaitu <m>{n \choose k}</m>). Pola apa dalam Segitiga Pascal yang dicontohkan oleh persamaan ini? </p>
+                  </li>
+                </ol>
+              </p>
+            </li>
+  
+            <li>
+               <p> Generalisasikan. Bagaimana jika aturannya berubah dan Anda memainkan seri terbaik dari <m>9</m> pertandingan (memerlukan 5 kemenangan)? Bagaimana jika Anda memainkan seri <m>n</m> pertandingan dengan <m>k</m> kemenangan yang diperlukan untuk menjadi juara? </p>
+            </li>
+          </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+         Misalkan <m>k_1, k_2, \ldots,
+          k_j</m> merupakan daftar bilangan bulat positif yang jumlahnya <m>n</m> (yaitu, <m>\sum_{i=1}^j k_i = n</m>).
+         Gunakan dua graf yang memuat <m>n</m> simpul untuk menjelaskan mengapa <me>
+          \sum_{i = 1}^j \binom{k_i}{2} \le \binom{n}{2}
+        </me>. </p>
+    </statement>
+    <hint>
+      <p>
+         Berapa banyak sisi yang dimiliki <m>K_n</m>? Salah satu dari kedua graf tidak akan terhubung (kecuali <m>j=1</m>
+        ).
+      </p>
+    </hint>
+
+  </exercise>
+
+</exercises>

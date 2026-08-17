@@ -1,0 +1,101 @@
+## DBsubject(Kombinatorika)
+## DBchapter(Pencacahan)
+## DBsection(Kombinasi)
+## Level(5)
+## KEYWORDS('pencacahan','kombinasi','berbagai teknik')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(3)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(10)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Ditulis dalam PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$total = random(24,40);} until ($total%4 ==0);
+$num= $total/4; 
+$ans1 =1;
+for ($i = 0; $i < $num; $i++) 
+{
+$ai = $total-$i*4;
+$ans1 = Compute("$ans1*C($ai,4)");
+}
+#Gives only the numerical value for the answer, rather than combination notation 
+
+#Second part: To change the problem, make sure the number of board members is equal to the number of total foursomes we get ($num)
+
+$ans2=1;
+$rem = $total - $num;
+for ($i = 0; $i < $num; $i++) 
+{
+$bi = $rem-$i*3;
+$ans2 = Compute("$ans2*C($bi,3)");
+}
+$ans3 =Compute("$num!*$ans2");
+
+$total1 = $total -4;
+$total2 = $total1 - 4;
+$rem1 = $rem - 3;
+$rem2 = $rem1-3;
+
+#$ans1 = Compute("C(20,4)*C(16,4)*C(12,4)*C(8,4)*C(4,4)");
+#$ans2 = Compute("5!*C(15,3)*C(12,3)*C(9,3)*C(6,3)*C(3,3)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Dalam sebuah acara retret perusahaan, [$total] orang dari perusahaan Anda pergi bermain golf. 
+a.  Anda perlu membagi mereka menjadi kelompok berempat (kelompok berisi 4 orang): kelompok pertama, kelompok kedua, dan seterusnya. Ada berapa cara untuk melakukannya?
+
+
+    [__________]{$ans1}
+
+
+b.  Setelah bekerja keras, Anda menyadari bahwa sebenarnya setiap kelompok berempat harus memuat satu dari [$num] anggota dewan (yang sudah termasuk di antara [$total] pegolf tersebut). Ada berapa cara untuk melakukannya?
+
+    [__________]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$total] \choose 4}\cdot {[$total1] \choose 4} \cdot {[$total2] \choose 4} \cdot \dots \cdot{4 \choose 4}`] cara. Pilih 4 dari [$total] orang untuk kelompok berempat pertama, lalu 4 dari [$total1] orang yang tersisa untuk kelompok kedua, dan seterusnya (gunakan prinsip perkalian untuk menggabungkannya).
+b.  [`[$num]!{[$rem] \choose 3}\cdot {[$rem1] \choose 3}\cdot {[$rem2] \choose 3} \cdot \dots \cdot {3 \choose 3}`] cara. Pertama tentukan jadwal tee bagi [$num] anggota dewan, lalu pilih 3 dari [$rem] orang yang bukan anggota dewan untuk bermain dengan anggota dewan pertama, kemudian 3 dari [$rem1] orang yang tersisa untuk bermain dengan anggota dewan kedua, dan seterusnya.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

@@ -1,0 +1,95 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(4)
+## KEYWORDS('counting','combinations', 'paths', 'binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(10)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$s = random(1,5); #choose a starting point
+$f = random(10,15); #choose an ending point
+$mx = random($s+1, $f-1);  #choose coord for middle point
+do {$my = random($s+1, $f-1);} until ($my != $mx);
+$steps = $f-$s; #number of steps in each direction between start and end
+$total = 2*$steps; #total number of steps from start to end
+$mr = $mx-$s; #number of right steps from start to middle
+$mu = $my - $s; #number of up steps from start to middle
+$mtot = $mr+$mu; #total steps from start to middle
+$fr = $f-$mx; #number of right steps from middle to end
+$fu = $f - $my; # number of up steps from middle to end
+$ftot = $fr +$fu; #number of up steps from middle to end
+
+$ans1 = Compute("C($total,$steps)");
+$ans2 = Compute("C($mtot,$mr)*C($ftot,$fr)");
+$ans3 = Compute("$ans1 - $ans2");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapa banyak lintasan kisi terpendek yang berawal di [`([$s],[$s])`] dan
+a.  berakhir di [` ([$f],[$f]) `]?
+
+    [_____]{$ans1}
+
+
+b.  berakhir di [` ([$f],[$f]) `] dan melalui [` ([$mx],[$my]) `]?
+
+    [_______]{$ans2}
+
+
+c.  berakhir di [` ([$f],[$f]) `] tanpa melalui [` ([$mx],[$my]) `]?
+
+    [_______]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{ [$total]\choose [$steps]} = [$ans1]`] lintasan. Semua lintasan memiliki panjang [$total], yaitu [$steps] langkah ke atas dan [$steps] langkah ke kanan. Kita cukup memilih [$steps] dari [$total] langkah tersebut yang akan diarahkan ke kanan.
+b.  [`{[$mtot] \choose [$mr]}{[$ftot]\choose [$fr]} = [$ans2]`] lintasan. Pertama bergeraklah menuju [` ([$mx],[$my]) `], lalu lanjutkan ke [` ([$f],[$f]) `].
+c.  [` { [$total]\choose [$steps]} - {[$mtot] \choose [$mr]}{[$ftot]\choose [$fr]} = [$ans3] `] lintasan. Kurangi semua lintasan yang dihitung pada bagian (b).
+
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

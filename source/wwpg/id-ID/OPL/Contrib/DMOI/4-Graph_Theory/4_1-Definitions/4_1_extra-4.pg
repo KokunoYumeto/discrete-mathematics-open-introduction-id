@@ -1,0 +1,63 @@
+## DBsubject(Graph theory)
+## DBchapter(Terminology)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.1)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## Level(3)
+## KEYWORDS('graph', 'degree')
+##ENDDESCRIPTION
+
+
+
+DOCUMENT();
+
+loadMacros(
+  "PGstandard.pl",
+  "PGnauGraphtheory.pl",
+  "PGcourse.pl",
+  "PGML.pl"
+);
+
+
+
+$showPartialCorrectAnswers = 1;
+
+@y = ("Manakah di antara barisan derajat berikut yang mungkin dimiliki suatu graf?");
+@n = ();
+
+#Create a valid degree sequences
+
+  $size = random(7,10,1);
+  $rnd = random(.4,1,.07);
+  $graph = GRgraph_size_random($size,$rnd);
+  @deg = GRdegrees_graph($graph);
+  @deg = PGsort( sub {$_[0] > $_[1]} , @deg );
+  $A1 = join(',', @deg);
+  $degseq = "\(($A1)\)";
+  $degsum = join('+', @deg);
+  $degsumtot = Real($degsum);
+  $ans = Compute("($degsum)/2");
+  
+	    
+BEGIN_PGML
+
+Saya memikirkan sebuah graf yang memiliki barisan derajat [$degseq]. Berapa banyak sisi yang harus dimiliki graf tersebut?
+
+[_______]{$ans}
+
+	    
+END_PGML
+	    
+BEGIN_PGML_SOLUTION
+
+Menurut lema jabat tangan, banyaknya sisi adalah setengah dari jumlah derajat simpul-simpul pada graf tersebut.
+Jumlah derajatnya adalah [`[$degsum] = [$degsumtot]`], sehingga terdapat [`[$ans*1]`] sisi.
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

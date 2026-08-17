@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_gt-conc">
+  <title>Ringkasan Bab</title>
+  <p>
+    Semoga bab ini telah memberi Anda gambaran tentang luasnya ragam topik dalam teori graf sekaligus alasan bidang ini menarik untuk dipelajari.
+    Masih banyak bidang menarik lain yang dapat ditinjau, dan jumlahnya terus bertambah;
+    teori graf merupakan bidang penelitian matematika yang aktif.
+  </p>
+
+  <p>
+    Salah satu alasan teori graf merupakan bidang kajian yang begitu kaya adalah karena bidang ini membahas konsep yang sangat mendasar:
+    setiap pasangan objek dapat saling berhubungan atau tidak berhubungan.
+    Jenis objek dan arti <q>berhubungan</q> bergantung pada konteks,
+    dan hal ini menghasilkan banyak penerapan teori graf dalam sains dan bidang matematika lainnya.
+    Objek tersebut dapat berupa negara,
+    dan dua negara berhubungan apabila keduanya berbagi batas.
+    Objek tersebut dapat berupa daratan yang berhubungan apabila terdapat jembatan di antaranya.
+    Objek tersebut dapat berupa situs web yang berhubungan apabila terdapat tautan dari satu situs ke situs lainnya.
+    Atau, kita dapat bersikap sepenuhnya abstrak:
+    objeknya berupa simpul yang berhubungan apabila terdapat sisi di antaranya.
+  </p>
+
+  <p>
+    Pertanyaan yang kita ajukan tentang graf bergantung pada penerapannya,
+    tetapi sering kali mengarah pada pertanyaan yang lebih mendalam,
+    umum, dan abstrak yang layak dipelajari secara tersendiri.
+    Berikut adalah ringkasan singkat jenis pertanyaan yang telah kita tinjau:
+
+    <ul>
+      <li>
+        <p>
+          Dapatkah graf digambar pada bidang tanpa sisi yang berpotongan?
+          Jika dapat, berapa banyak muka yang dibentuk gambar tersebut pada bidang?
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Dapatkah simpul-simpul graf diwarnai dengan sedikit warna sedemikian sehingga simpul-simpul yang bertetangga memiliki warna berbeda?
+          Berapa banyak warna yang diperlukan?
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Dapatkah setiap sisi graf ditelusuri tepat satu kali tanpa mengangkat pensil?
+          Jenis <q>lintasan</q> lain apa yang mungkin dimiliki suatu graf?
+        </p>
+      </li>
+
+      <li>
+        <p>
+          Dapatkah Anda menemukan subgraf dengan sifat tertentu?
+          Sebagai contoh,
+          kapan suatu graf (bipartit) memuat subgraf yang setiap simpulnya hanya bertetangga dengan satu simpul lain?
+        </p>
+      </li>
+    </ul>
+  </p>
+
+  <p>
+    Tidak mengherankan bahwa pertanyaan-pertanyaan ini sering kali saling berkaitan.
+    Sebagai contoh,
+    bilangan kromatik suatu graf tidak dapat lebih besar dari 4 apabila graf tersebut planar.
+    Ada atau tidaknya jejak Euler pada suatu graf bergantung pada banyaknya simpul yang bertetangga dengan setiap simpul
+    (dan apakah bilangan-bilangan tersebut selalu genap atau tidak).
+    Bahkan keberadaan pencocokan dalam graf bipartit dapat dibuktikan menggunakan lintasan.
+  </p>
+
+  <xi:include href="exercises/gt-conc.ptx"/>
+</section>

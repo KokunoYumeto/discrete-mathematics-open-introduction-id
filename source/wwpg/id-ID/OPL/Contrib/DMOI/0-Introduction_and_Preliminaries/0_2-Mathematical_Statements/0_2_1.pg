@@ -1,0 +1,128 @@
+## DBsubject(Set theory and logic)
+## DBchapter(Propositional logic)
+## DBsection(Operations on propositions)
+## Level(2)
+## KEYWORDS('statement', 'proposition', 'atomic', 'molecular')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+# Create and use pop up lists 
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "atomic" => "pernyataan atomik", 
+    "molecular" => "pernyataan molekuler",
+    "none" => "bukan pernyataan"] );
+
+# Questions and answers
+$seed = random(1,9);
+
+if ( $seed == 1  ) {
+    $tf -> qa(
+        "Habiskan sayuran Anda!", "none",
+        "Sally menghabiskan sayurannya.", "atomic",
+        "Sally menghabiskan sayurannya dan memperoleh sepotong kue.", "molecular",
+    );
+} elsif ( $seed == 2 ){
+    $tf -> qa(
+        "Apakah Anda ingin kentang goreng sebagai pendamping?", "none",
+        "Hidangan itu disajikan bersama kentang goreng.", "atomic",
+        "Jika Anda memesan burger, Anda juga memperoleh kentang goreng.", "molecular",
+    );
+} elsif ( $seed == 3 ){
+    $tf -> qa(
+        "Awas!", "none",
+        "Ada badut menakutkan di belakang Anda.", "atomic",
+        "Ada badut menakutkan di belakang Anda, dan badut itu sedang bermain lempar tangkap.", "molecular",
+    );
+} elsif ( $seed == 4 ){
+    $tf -> qa(
+        "Siapa yang tidak menyukai dasi kupu-kupu?", "none",
+        "Semua orang menyukai dasi kupu-kupu.", "atomic",
+        "Semua orang menyukai dasi kupu-kupu, dan semua orang menyukai pasta berbentuk dasi kupu-kupu.", "molecular",
+    );
+} elsif ( $seed == 5 ){
+    $tf -> qa(
+        "Apakah rapat sudah dimulai?", "none",
+        "Suara Anda terputus-putus.", "atomic",
+        "Jika sambungan kita terputus, Anda dapat mengirim pesan kepada saya.", "molecular",
+    );
+} elsif ( $seed == 6 ){
+    $tf -> qa(
+        "Tutuplah pintu!", "none",
+        "Perpustakaan tutup pukul sembilan.", "atomic",
+        "Anda boleh pulang sekarang, tetapi Anda tidak boleh tetap berada di ruangan ini.", "molecular",
+    );
+} elsif ( $seed == 7 ){
+    $tf -> qa(
+        "Belajarlah berenang.", "none",
+        # Baris alternatif sengaja dinonaktifkan.
+        "Ibu datang untuk menata kembali ruang tamu.", "atomic",
+        "Sebagian orang memperkirakan badai akan datang, dan sebagian yang lain memperkirakan langit akan cerah.", "molecular",
+    );
+} elsif ( $seed == 8 ){
+    $tf -> qa(
+        "Mulailah bermain musik!", "none",
+        "Batu itu berada di tepi danau.", "atomic",
+        "Kami menghadiri sebuah pesta, dan sebuah hiasan jatuh ke kolam.", "molecular",
+    );
+} elsif ( $seed == 9 ){
+    $tf -> qa(
+        "Jangan katakan bahwa Anda tidak dapat melihat papan itu.", "none",
+        "Saya tidak akan menyerahkan buku ini.", "atomic",
+        "Anda memahami aturannya, dan saya pun memahaminya.", "molecular",
+    );
+} else {
+        $tf -> qa(
+        "Berlarilah secepat mungkin.", "none",
+        "Anda tidak dapat menyusul saya.", "atomic",
+        "Saya berlari meninggalkan toko roti, dan pemiliknya juga mengejar saya.", "molecular",
+    );
+};
+
+# randomily select some number of items
+$tf -> choose(3);
+
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Untuk setiap kalimat di bawah ini, tentukan apakah kalimat tersebut merupakan pernyataan atomik, pernyataan molekuler, atau bukan pernyataan.
+
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

@@ -1,0 +1,71 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Combinations)
+## Level(2)
+## KEYWORDS('counting','combinations','binomial coefficients')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(8)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$a = random(13,19);
+do {$b = random(9, 18);} until ($b < $a - 1) and ($b !=12);
+$c = $a-$b;
+
+$ans = Compute("C($a,$b)*3^{$c}");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapakah koefisien [`x^{[$b]}`] dalam [`(x+3)^{[$a]}\text{?}`]
+
+[_______]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Untuk memperoleh [`x^{[$b]}\text{,}`] kita harus memilih [$b] dari [$a] faktor agar masing-masing menyumbangkan [`x\text{,}`] sehingga [$c] faktor lainnya menyumbangkan 3. Terdapat [`{[$a] \choose [$b]}`] cara untuk memilih [$b] faktor tersebut. Jadi, suku yang memuat [`x^{[$b]}`] adalah [`{[$a] \choose [$b]}x^{[$b]}3^{[$c]}\text{.}`] Dengan kata lain, koefisien [`x^{[$b]}`] adalah [`{[$a]\choose [$b]}3^[$c] = [$ans]\text{.}`]
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

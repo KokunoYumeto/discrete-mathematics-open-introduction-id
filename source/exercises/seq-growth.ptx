@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq-growth">
+  <title>Latihan Tambahan</title>
+  
+  <exercise>
+    <statement>
+        <p>
+          Misalkan saat ini mesin permen berisi tepat 650 butir Skittles,
+          dan setiap kali seseorang memasukkan koin 25 sen AS,
+          tepat 7 butir Skittles keluar dari mesin.
+
+          <ol>
+            <li>
+              <p>
+                Berapa butir Skittles yang tersisa di dalam mesin setelah 20 koin dimasukkan?
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Apakah pada suatu saat tidak ada satu pun butir Skittles yang tersisa di dalam mesin?
+                Jelaskan.
+              </p>
+            </li>
+          </ol>
+        </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Apakah terdapat pasangan bilangan bulat <m>(a,b)</m> sedemikian sehingga
+        <m>a,
+        x_1, y_1, b</m> merupakan bagian dari suatu barisan aritmetika dan
+        <m>a,
+        x_2, y_2, b</m> merupakan bagian dari suatu barisan geometri, dengan <m>x_1, x_2, y_1, y_2</m> semuanya bilangan bulat?
+      </p>
+    </statement>
+  <!-- Needs solution -->
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Adakah barisan yang sekaligus aritmetika dan geometri? Jika ada, berapa banyak yang dapat Anda temukan? Jika tidak ada, jelaskan alasannya.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dimulai dari sembarang persegi panjang, kita dapat membuat persegi panjang baru
+        yang lebih besar dengan menempelkan sebuah persegi pada sisi yang lebih panjang.
+        Sebagai contoh, jika kita mulai dengan persegi panjang berukuran <m>2\times 5</m>,
+        kita menempelkan persegi berukuran <m>5\times 5</m>,
+        sehingga terbentuk persegi panjang berukuran <m>5 \times 7</m>:
+      </p>
+
+      <sidebyside width="60%">
+
+        <image>
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.4]
+          		\draw[thick] (0,0) rectangle (2,5);
+          		\draw[thick] (2.2,0) rectangle (7.2,5);
+          		\draw (0,2.5) node[left]{ 5} (1,0) node[above]{ 2} (4.5,0) node[above]{ 5};
+          		\draw (9,2.5) node{ \(\rightsquigarrow\)};
+          		\draw[thick] (11,0) rectangle (18,5);
+          		\draw[dotted] (13,0) -- (13,5);
+          		\draw (11,2.5) node[left]{ 5}  (14.5,0) node[above]{ 7};
+          	\end{tikzpicture}
+          </latex-image>
+          <description>
+            Di sebelah kiri, sebuah persegi berukuran 5 kali 5 berada di sebelah kanan persegi panjang dengan alas 2 dan tinggi 5, dipisahkan oleh celah kecil. Sebuah panah mengarah ke kanan, tempat ditampilkan persegi panjang dengan alas 7 dan tinggi 5, termasuk garis putus-putus yang menunjukkan tempat persegi dan persegi panjang di sebelah kiri disatukan.
+          </description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Persegi panjang berikutnya dibentuk dengan menempelkan
+        persegi berukuran <m>7 \times 7</m> pada bagian atas atau bawah
+        persegi panjang berukuran <m>5\times 7</m>.
+        <!-- Maybe add a third picture? -->
+        <ol>
+          <li>
+            <p>
+              Buatlah barisan persegi panjang menurut aturan ini dengan memulai dari persegi panjang berukuran <m>1\times 2</m>.
+              Kemudian, tuliskan barisan <em>keliling</em> persegi-persegi panjang tersebut
+              (suku pertama barisan adalah 6 karena keliling persegi panjang berukuran
+              <m>1\times 2</m> adalah 6; suku berikutnya adalah 10).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ulangi bagian di atas, kali ini dengan memulai dari persegi panjang berukuran <m>1 \times 3</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tentukan rumus rekursif untuk setiap barisan keliling yang Anda peroleh pada bagian (a) dan (b).
+              Jangan lupa berikan pula syarat awalnya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah barisan-barisan tersebut aritmetika?
+              Geometri?
+              Jika bukan keduanya, apakah barisan-barisan itu <em>hampir</em>
+              merupakan salah satunya (yaitu, apakah selisih atau rasionya
+              <em>nyaris</em> konstan)?
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+  
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa rumus tertutup untuk barisan geometri dengan suku awal <m>a \ne 0</m> dan rasio tetap <m>r</m> adalah <m>a_n = a r^n</m> dengan menggunakan <em>metode teleskopik</em>. 
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Kita dapat menuliskan relasi rekurensi sebagai <m>\frac{a_n}{a_{n-1}} = r</m>. Apa yang terjadi ketika Anda mengalikan semua versi relasi rekurensi ini (untuk nilai <m>n</m> yang berbeda-beda)?
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise xml:id="ex-telescoping-sum">
+    <title>Peneleskopan untuk Menentukan Jumlah</title>
+    <statement>
+      <p>
+        Konteks lain tempat barisan muncul adalah kalkulus, ketika Anda mempelajari barisan dan <term>deret</term> (istilah dalam kalkulus untuk apa yang kita sebut barisan jumlah parsial). Beberapa teknik yang telah kita kembangkan di sini juga dapat diterapkan dalam konteks tersebut. Ini merupakan contoh <term>jumlah teleskopik</term>, serupa dengan metode teleskopik yang kita gunakan.
+      </p>
+
+      <p>
+        Perhatikan barisan <m>(a_n)_{n \ge 1}</m> yang dimulai dengan <me>\frac{1}{1}, \frac{1}{3}, \frac{1}{6}, \frac{1}{10}, \frac{1}{15}, \ldots</me>. Artinya, setiap suku merupakan kebalikan dari bilangan segitiga ke-<m>n</m>. Tentukan jumlah <m>n</m> suku pertama barisan ini:
+        <me>
+          \sum_{k=1}^n \frac{1}{T_k} = \frac{1}{1} + \frac{1}{3} + \frac{1}{6} + \frac{1}{10} + \cdots + \frac{1}{T_n}
+        </me>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Dengan menggunakan fakta bahwa <m>T_n = \frac{n(n+1)}{2}</m>, setiap suku dalam barisan adalah <m>\frac{2}{n(n+1)}</m>. 
+      </p>
+      <p>
+        Apa hasil pengurangan pecahan berikut: <m>\frac{2}{3}- \frac{2}{4}</m>, atau <m>\frac{2}{4}-\frac{2}{5}</m>? Apa yang terjadi secara umum?
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <introduction>
+      <p>
+        Barisan geometri memiliki laju pertumbuhan tetap dalam arti bahwa rasio suku-suku berurutannya selalu sama. Namun, apa yang dapat kita katakan tentang <em>selisih</em> suku-suku berurutan dalam barisan geometri?  
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Perhatikan barisan geometri <m>1, 2, 4, 8, 16, \ldots</m>. Tentukan selisih antara suku-suku berurutan. Dengan kata lain, tentukan barisan selisihnya.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Tentukan rumus tertutup untuk barisan selisih tersebut. Kemudian, gunakan rumus tertutup ini untuk menentukan relasi rekurensi lain bagi barisan semula (selain <m>a_n = 2a_{n-1}</m>).
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Ulangi kedua bagian di atas untuk barisan geometri lain pilihan Anda. Kemudian, jelaskan apa yang Anda temukan secara umum.
+        </p>
+      </statement>
+    </task>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Tidak satu pun barisan berikut merupakan barisan aritmetika ataupun geometri:
+        <me>
+          1, 3, 6, 10, 15, \ldots
+        </me>
+        <me>
+          3, 5, 8, 12, 17, \ldots
+        </me>
+        <me>
+          0, 2, 5, 9, 14, \ldots 
+        </me>
+        Jelaskan kesamaan di antara barisan-barisan ini, lalu gunakan kesamaan tersebut untuk menentukan rumus tertutup bagi masing-masing barisan. Bagaimana hubungan antarrumus tertutupnya? Apa yang dapat Anda katakan secara umum?
+      </p>
+    </statement>
+  </exercise>
+
+
+
+</exercises>

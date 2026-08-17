@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_addtops-genfun">
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan fungsi pembangkit untuk setiap barisan berikut dengan mengaitkannya dengan suatu barisan yang fungsi pembangkitnya telah diketahui.
+
+        <ol>
+          <li><m>4,4,4,4,4,\ldots</m>.</li>
+
+          <li><m>2, 4, 6, 8, 10, \ldots</m>.</li>
+
+          <li><m>0,0,0,2,4,6,8,10,\ldots</m>.</li>
+
+          <li><m>1, 5, 25, 125, \ldots</m>.</li>
+
+          <li><m>1, -3, 9, -27, 81, \ldots</m>.</li>
+
+          <li><m>1, 0, 5, 0, 25, 0, 125, 0, \ldots</m>.</li>
+
+          <li>
+            <m>0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, \ldots</m>.
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol cols="3">
+          <li><m>\dfrac{4}{1-x}</m>.</li>
+  
+          <li><m>\dfrac{2}{(1-x)^2}</m>.</li>
+  
+          <li><m>\dfrac{2x^3}{(1-x)^2}</m>.</li>
+  
+          <li><m>\dfrac{1}{1-5x}</m>.</li>
+  
+          <li><m>\dfrac{1}{1+3x}</m>.</li>
+  
+          <li><m>\dfrac{1}{1-5x^2}</m>.</li>
+  
+          <li><m>\dfrac{x}{(1-x^3)^2}</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan barisan yang dibangkitkan oleh setiap fungsi pembangkit berikut:
+        <ol>
+          <li><m>\dfrac{4x}{1-x}</m>.</li>
+
+          <li><m>\dfrac{1}{1-4x}</m>.</li>
+
+          <li><m>\dfrac{x}{1+x}</m>.</li>
+
+          <li><m>\dfrac{3x}{(1+x)^2}</m>.</li>
+
+          <li>
+            <m>\dfrac{1+x+x^2}{(1-x)^2}</m> (Petunjuk: gunakan perkalian).
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>0, 4, 4, 4, 4, 4, \ldots</m>.</li>
+  
+          <li><m>1, 4, 16, 64, 256, \ldots</m>.</li>
+  
+          <li><m>0, 1, -1, 1, -1, 1, -1, \ldots</m>.</li>
+  
+          <li><m>0, 3, -6, 9, -12, 15, -18, \ldots</m>.</li>
+  
+          <li><m>1, 3, 6, 9, 12, 15, \ldots</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tunjukkan cara memperoleh fungsi pembangkit untuk bilangan segitiga melalui tiga cara berbeda:
+
+      <ol>
+        <li>
+          <p>
+            Ambil turunan dua kali dari fungsi pembangkit untuk <m>1,1,1,1,1, \ldots</m>.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Gunakan pengambilan selisih.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Kalikan dua fungsi pembangkit yang telah diketahui.
+          </p>
+        </li>
+      </ol>
+    </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan pengambilan selisih untuk menemukan fungsi pembangkit bagi <m>4, 5, 7, 10, 14, 19, 25, \ldots</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Nyatakan fungsi pembangkitnya dengan <m>A</m>.
+        Hitung <m>A - xA = 4 + x + 2x^2 + 3x^3 + 4x^4 + \cdots</m>.
+        Dengan demikian, <m>A - xA = 4 + \dfrac{x}{(1-x)^2}</m>.
+        Menyelesaikan persamaan untuk memperoleh <m>A</m> memberikan <m>\d\frac{4}{1-x} + \frac{x}{(1-x)^3}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan fungsi pembangkit untuk barisan dengan relasi rekurensi
+        <m>a_n = 3a_{n-1} - a_{n-2}</m>, yang berlaku mulai dari indeks 2, serta suku awal <m>a_0 = 1</m> dan <m>a_1 = 5</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>\dfrac{1+2x}{1-3x + x^2}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan relasi rekurensi untuk bilangan Fibonacci guna menemukan fungsi pembangkit bagi barisan Fibonacci.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Hitung <m>A - xA - x^2A</m>, lalu selesaikan persamaan untuk memperoleh <m>A</m>.
+        Fungsi pembangkitnya adalah <m>\dfrac{x}{1-x-x^2}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan perkalian untuk menemukan fungsi pembangkit bagi barisan jumlah parsial bilangan Fibonacci,
+        <m>S_0, S_1, S_2, \ldots</m>, dengan
+        <m>S_0 = F_0</m>, <m>S_1 = F_0 + F_1</m>,
+        <m>S_2 = F_0 + F_1 + F_2</m>,
+        <m>S_3 = F_0 + F_1 + F_2 + F_3</m>, dan seterusnya.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>\dfrac{x}{(1-x)(1-x-x^2)}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan fungsi pembangkit untuk barisan dengan rumus tertutup <m>a_n = 2(5^n) + 7(-3)^n</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>\dfrac{2}{1-5x} + \dfrac{7}{1+3x}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan rumus tertutup untuk suku ke-<m>n</m> dari barisan dengan fungsi pembangkit <m>\dfrac{3x}{1-4x} + \dfrac{1}{1-x}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>a_n = \begin{cases}1 &amp; n=0,\\3\cdot 4^{n-1} + 1 &amp; n\ge 1.\end{cases}</m>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan <m>a_7</m> untuk barisan dengan fungsi pembangkit <m>\dfrac{2}{(1-x)^2}\cdot\dfrac{x}{1-x-x^2}</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda perlu <q>mengalikan</q> kedua barisan tersebut.  
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jelaskan bagaimana kita mengetahui bahwa <m>\dfrac{1}{(1-x)^2}</m> merupakan fungsi pembangkit untuk <m>1, 2, 3, 4, \ldots</m>.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dengan bertolak dari fungsi pembangkit untuk <m>1,2,3,4, \ldots</m>,
+        temukan fungsi pembangkit untuk setiap barisan berikut.
+
+      <ol>
+        <li><m>1, 0, 2, 0, 3, 0, 4,\ldots</m>.</li>
+
+        <li><m>1, -2, 3, -4, 5, -6, \ldots</m>.</li>
+
+        <li><m>0, 3, 6, 9, 12, 15, 18, \ldots</m>.</li>
+
+        <li>
+          <m>0, 3, 9, 18, 30, 45, 63,\ldots</m>.
+          (Petunjuk:
+          kaitkan barisan ini dengan barisan sebelumnya.)
+        </li>
+      </ol>
+    </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>\frac{1}{(1-x^2)^2}</m>.</li>
+  
+          <li><m>\frac{1}{(1+x)^2}</m>.</li>
+  
+          <li><m>\frac{3x}{(1-x)^2}</m>.</li>
+  
+          <li>
+            <m>\frac{3x}{(1-x)^3}</m>.
+            (jumlah parsial).
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Anda boleh mengasumsikan bahwa <m>1, 1, 2, 3, 5, 8,\ldots</m> mempunyai fungsi pembangkit <m>\dfrac{1}{1-x-x^2}</m>
+        (karena memang demikian).
+        Gunakan fakta ini untuk menemukan barisan yang dibangkitkan oleh setiap fungsi pembangkit berikut.
+
+      <ol>
+        <li><m>\frac{x^2}{1-x-x^2}</m>.</li>
+
+        <li><m>\frac{1}{1-x^2-x^4}</m>.</li>
+
+        <li><m>\frac{1}{1-3x-9x^2}</m>.</li>
+
+        <li><m>\frac{1}{(1-x-x^2)(1-x)}</m>.</li>
+      </ol>
+    </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>0,0,1,1,2,3,5,8, \ldots</m>.</li>
+  
+          <li><m>1, 0, 1, 0, 2, 0, 3, 0, 5, 0, 8, 0, \ldots</m>.</li>
+  
+          <li><m>1, 3, 18, 81, 405, \ldots</m>.</li>
+  
+          <li><m>1, 2, 4, 7, 12, 20, \ldots</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan fungsi pembangkit untuk barisan <m>1, -2, 4, -8, 16, \ldots</m>.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan fungsi pembangkit untuk barisan <m>1, 1, 1, 2, 3, 4, 5, 6, \ldots</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>\frac{x^3}{(1-x)^2} + \frac{1}{1-x}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A</m> merupakan fungsi pembangkit untuk barisan <m>3, 5, 9, 15, 23, 33, \ldots</m>.
+
+      <ol>
+        <li>
+          <p>
+            Temukan fungsi pembangkit
+            (dalam <m>A</m>)
+            untuk barisan selisih antarsuku, dimulai dengan selisih antara 5 dan 3.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Tuliskan barisan selisih antarsuku dan temukan fungsi pembangkitnya
+            (tanpa mengacu pada <m>A</m>).
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Gunakan jawaban Anda untuk bagian (a) dan (b) guna menemukan fungsi pembangkit bagi barisan semula.
+          </p>
+        </li>
+      </ol>
+    </p>
+    </statement>
+    
+  </exercise>
+
+</exercises>

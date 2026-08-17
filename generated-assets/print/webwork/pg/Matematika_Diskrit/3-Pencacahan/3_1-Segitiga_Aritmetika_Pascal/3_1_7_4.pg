@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.7.4)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+Context()->variables->are(a=>"Real", b=>"Real", c=>"Real", d=>"Real");
+$ans = Formula("C(c-a+d-b,c-a)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Ada berapa lintasan kisi dari [`(a,b)`] ke [`(c,d)\text{?}`] Berikan jawaban Anda sebagai koefisien binomial berbentuk [`\binom{n}{k}\text{,}`] dan nyatakan nilai [`n`] serta [`k\text{.}`]
+
+[_]{$ans}{20}
+
+[@KeyboardInstructions('Dalam soal-soal ini, untuk memasukkan \\(\\binom\{n\}\{k\}\\), ketik C(n,k)')@]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

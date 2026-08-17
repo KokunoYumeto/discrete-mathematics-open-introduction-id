@@ -1,0 +1,134 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.6.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "parserAutoStrings.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+loadMacros("parserAutoStrings.pl");
+AutoStrings();
+$samplespace = List(String(HHH), String(HHT), String(HTH), String(HTT), String(THH), String(THT), String(TTH), String(TTT));
+$moreheads = List(String(HHH), String(HHT), String(HTH), String(THH));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Anda melempar sebuah koin yang adil sebanyak tiga kali dan mencatat apakah koin tersebut menghasilkan sisi kepala (H) atau sisi ekor (T).
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Daftarkan semua anggota ruang sampel. Sebagai contoh, salah satu hasilnya adalah HHT.
+
+[_]{$samplespace}{50}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Misalkan Anda bertaruh dengan seorang teman bahwa Anda akan memperoleh lebih banyak sisi kepala daripada sisi ekor. Daftarkan semua anggota kejadian ini.
+
+[_]{$moreheads}{50}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa peluang memperoleh lebih banyak sisi kepala daripada sisi ekor?
+
+[_]{Compute(4/8)}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa peluang memperoleh tepat dua sisi kepala?
+
+[_]{Compute(3/8)}{5}
+
+Berapa peluang memperoleh tepat tiga sisi kepala?
+
+[_]{Compute(1/8)}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

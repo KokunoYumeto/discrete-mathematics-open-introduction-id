@@ -1,0 +1,11 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/2_2-Pohon.pg
+screenHeaderFile  = Matematika_Diskrit/header/2_2-Pohon.pg
+description       = Pohon
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/2-Teori_Graf/2_2-Pohon/1.pg
+problem_id = 1
+problem_end

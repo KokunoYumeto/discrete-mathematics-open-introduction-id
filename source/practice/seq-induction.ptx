@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice-sec-induction">
+
+<title>Soal Latihan</title>
+
+
+
+
+  <exercise label="ind-mc-induction-step">
+    <statement>
+      <p>
+        Misalkan Anda sedang mencoba membuktikan dengan induksi matematika bahwa pernyataan <m>P(n)</m> benar untuk semua <m>n \ge 0</m>. Apa yang perlu Anda buktikan pada <em>langkah induksi</em>? (Pilih semua yang berlaku.)
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Bahwa dengan mengasumsikan <m>P(k)</m> benar untuk suatu <m>k \ge 0</m> sembarang, kita dapat membuktikan bahwa <m>P(k+1)</m> benar.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            Bahwa <m>P(k)</m> mengimplikasikan <m>P(k+1)</m> untuk semua <m>k \ge 0</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Bahwa dengan mengasumsikan <m>P(k+1)</m> benar untuk suatu <m>k \ge 0</m> sembarang, kita dapat membuktikan bahwa <m>P(k)</m> benar.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="no">
+        <statement>
+          <p>
+            Bahwa <m>P(k+1)</m> mengimplikasikan <m>P(k)</m> untuk semua <m>k \ge 0</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice correct="no">
+        <statement>
+          <p>
+            Bahwa <m>P(k)</m> mengimplikasikan <m>P(k+1)</m> untuk setidaknya satu <m>k \ge 0</m>.
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="ind-mc-steps1">
+    <statement>
+      <p>
+        Misalkan Anda ingin membuktikan pernyataan berikut:
+        <me>
+          2 + 4 + 6 + \cdots + 2n = n(n+1) \text{ untuk semua } n \ge 1
+        </me>.
+        Apa baris pertama pembuktian dengan induksi yang tepat?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan <q><m>2 + 4 + 6 + \cdots + 2n = n(n+1)</m>.</q>
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan <q><m>2 + 4 + 6 + \cdots + 2n = n(n-1)</m> untuk semua <m>n \ge 1</m>.</q>
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Asumsikan <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Misalkan <m>P(n) = 2 + 4 + 6 + \cdots + 2n</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Misalkan <m>P(n) = n(n+1)</m> untuk semua <m>n \ge 1</m>.
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+
+  <exercise label="ind-mc-steps2">
+    <statement>
+      <p>
+        Misalkan Anda sedang membuktikan pernyataan berikut dengan induksi matematika:
+        <me>
+          2 + 4 + 6 + \cdots + 2n = n(n+1) \text{ untuk semua } n \ge 1
+        </me>.
+        Apa yang perlu Anda tunjukkan untuk membuktikan kasus dasar?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Tunjukkan bahwa <m>P(1)</m> benar. Artinya, tunjukkan bahwa <m>2 = 1(1+1)</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Tunjukkan bahwa <m>P(2)</m> benar. Artinya, tunjukkan bahwa <m>2 + 4 = 2(2+1)</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Meskipun penjumlahan dimulai dengan <m>2</m>, kita perlu memperhatikan nilai <m>n</m> terkecil yang dicakup oleh pernyataan <m>P(n)</m>.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Tunjukkan bahwa <m>P(1)</m> dan <m>P(2)</m> keduanya benar.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Tunjukkan bahwa <m>P(1)</m> mengimplikasikan <m>P(2)</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Tidak perlu menunjukkan apa pun karena penjumlahan tersebut sudah memiliki lebih dari <m>n = 1</m> suku.
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="ind-mc-steps3">
+    <statement>
+      <p>
+        Misalkan Anda sedang membuktikan pernyataan berikut dengan induksi matematika:
+        <me>
+          2 + 4 + 6 + \cdots + 2n = n(n+1) \text{ untuk semua } n \ge 1
+        </me>.
+        Apa baris pertama langkah induksi yang tepat?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Asumsikan <m>P(k)</m> benar untuk suatu <m>k \ge 1</m> sembarang; artinya, asumsikan <m>2+4+6+\cdots + 2k = k(k+1)</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Asumsikan <m>P(k)</m> benar untuk semua <m>k \ge 1</m>; artinya, asumsikan <m>2+4+6+\cdots + 2k = k(k+1)</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Ini mengasumsikan bahwa <m>P(k)</m> benar untuk semua <m>k \ge 1</m>, tepat seperti hal yang hendak dibuktikan. Dalam langkah induksi, kita hanya boleh mengasumsikan <m>P(k)</m> untuk suatu <m>k</m> sembarang, lalu membuktikan <m>P(k+1)</m>.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Asumsikan <m>P(k)</m> mengimplikasikan <m>P(k+1)</m> untuk suatu <m>k \ge 1</m> sembarang.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Asumsikan <m>P(k)</m> benar untuk suatu <m>k \ge 1</m> yang besar; misalnya, asumsikan <m>2 + 4 + 6 + \cdots + 432 = 216(217)</m>.
+          </p>
+        </statement>
+      </choice>
+
+    </choices>
+  </exercise>
+  
+  <exercise label="ind-drag-recurrence" >
+    <statement>
+      <p>
+        Susun beberapa pernyataan di bawah ini untuk membentuk pembuktian dengan induksi yang benar bahwa relasi rekurensi <m>a_n = 5a_{n-1} + 4</m> dengan syarat awal <m>a_0 = 0</m> memiliki rumus tertutup <m>a_n = 5^n - 1</m>.
+      </p>
+    </statement>
+    <blocks>
+    <block order="2">
+    <p>
+      Misalkan <m>P(n)</m> adalah pernyataan <q><m>a_n = 5^n - 1</m></q>.
+    </p>
+    </block>
+    <block order="4">
+
+    <p>
+      Perhatikan bahwa <m>a_0 = 5^0 - 1 = 0</m>, sehingga <m>P(0)</m> benar.
+    </p>
+    </block>
+    <block order="5">
+    <p>
+      Sekarang asumsikan bahwa <m>P(k)</m> benar untuk suatu bilangan bulat sembarang <m>k \ge 0</m>.
+    </p>
+    </block>
+    <block order="1">
+    <p>
+      Dengan demikian, <m>a_k = 5^k - 1</m>.
+    </p>
+    </block>
+    <block order="3">
+    <p>
+      Berdasarkan relasi rekurensi, kita memiliki <m>a_{k+1} = 5 a_k + 4 = 5 (5^k -1) + 4</m>.
+    </p>
+    </block>
+    <block>
+      <p>
+        Bentuk ini menyederhana menjadi <m>a_{k+1} = 5^{k+1} - 5 + 4 = 5^{k+1} - 1</m>, sehingga <m>P(k+1)</m> benar.
+      </p>
+    </block>
+    <block>
+      <p>
+        Oleh karena itu, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Sekarang asumsikan bahwa <m>P(k+1)</m> benar untuk suatu bilangan bulat sembarang <m>k \ge 0</m>.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Dengan demikian, <m>a_{k+1} = 5a_k+4</m>, sehingga <m>P(k+1)</m> benar.
+      </p>
+    </block>
+    </blocks>
+  </exercise>
+
+
+  <exercise label="ind-drag-multiple" >
+    <statement>
+      <p>
+        Susun beberapa pernyataan di bawah ini untuk membentuk pembuktian dengan induksi yang benar bahwa untuk semua <m>n \ge 1</m>, bilangan <m>14^n - 1</m> merupakan kelipatan <m>13</m>.
+      </p>
+    </statement>
+    <blocks>
+    <block order="2">
+    <p>
+      Misalkan <m>P(n)</m> adalah pernyataan, <q><m>14^n - 1</m> merupakan kelipatan <m>13</m>.</q>
+    </p>
+    </block>
+    <block order="4">
+    <p>
+      Perhatikan bahwa <m>14^1 - 1 = 13</m>, sehingga bilangan ini jelas merupakan kelipatan <m>13</m>.
+    </p>
+    </block>
+    <block order="5">
+    <p>
+      Sekarang asumsikan bahwa <m>P(k)</m> benar untuk suatu bilangan bulat sembarang <m>k \ge 1</m>.
+    </p>
+    </block>
+    <block>
+      <p>
+        Dengan demikian, <m>14^k - 1 = 13\cdot j</m> untuk suatu bilangan bulat <m>j</m>.
+      </p>
+    </block>
+    <block order="1">
+    <p>
+      Karena <m>14^{k+1} - 1 = 14(14^k - 1) + 14 - 1 = 14(13\cdot j) + 13</m>, kita melihat bahwa <m>14^{k+1} - 1</m> merupakan kelipatan <m>13</m>.
+    </p>
+    </block>
+    <block order="3">
+    <p>
+      Jadi, <m>P(k+1)</m> benar.
+    </p>
+    </block>
+    <block>
+      <p>
+        Oleh karena itu, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Perhatikan bahwa <m>14^2 - 1 = (14-1)(14+1)</m> berdasarkan selisih kuadrat, sehingga bilangan ini merupakan kelipatan 13.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Sekarang asumsikan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Jadi, <m>14^k = \frac{14^{k+1} - 1}{14}</m>, yang juga pasti merupakan kelipatan 13.
+      </p>
+    </block>
+    </blocks>
+  </exercise>
+
+
+  <exercise label="ind-drag-sum" >
+    <statement>
+      <p>
+        Susun beberapa pernyataan di bawah ini untuk membentuk pembuktian dengan induksi yang benar bahwa untuk semua <m>n \ge 1</m>, berlaku <m>1+1+2+3+5+\cdots + F_n = F_{n+2} - 1</m>, dengan <m>F_n</m> bilangan Fibonacci ke-<m>n</m>.
+      </p>
+    </statement>
+    <blocks>
+    <block order="2">
+    <p>
+      Misalkan <m>P(n)</m> adalah pernyataan <q><m>1+1+2+3+5+\cdots + F_n = F_{n+2} - 1</m>.</q>
+    </p>
+    </block>
+    <block order="4">
+
+    <p>
+      Untuk kasus dasar, perhatikan bahwa <m>P(1)</m> dan <m>P(2)</m> benar karena <m>1 = 2-1</m> dan <m>1+1 = 3-1</m>.
+    </p>
+    </block>
+    <block order="5">
+    <p>
+      Sekarang asumsikan bahwa <m>P(k)</m> benar untuk suatu bilangan bulat sembarang <m>k \ge 2</m>.
+    </p>
+    </block>
+    <block order="1">
+    <p>
+      Artinya, asumsikan <m>1+1+2+3 + 5+\cdots+F_k = F_{k+2} - 1</m>.
+    </p>
+    </block>
+    <block order="3">
+    <p>
+      Dengan menambahkan <m>F_{k+1}</m> pada kedua ruas, kita memperoleh <m>1+1+2+3+5+\cdots + F_k + F_{k+1} = F_{k+1} + F_{k+2} - 1</m>.
+    </p>
+    </block>
+    <block>
+      <p>
+        Berdasarkan definisi bilangan Fibonacci, <m>F_{k+1} + F_{k+2} = F_{k+3}</m>, sehingga ruas kanan menyederhana menjadi <m>F_{k+3} - 1</m>.
+      </p>
+    </block>
+    <block order="2">
+      <p>
+        Jadi, <m>P(k+1)</m> benar, dan oleh karena itu berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+      </p>
+    </block>
+    <block correct="no" order="1">
+      <p>
+        Untuk kasus dasar, perhatikan bahwa <m>1+1+2 = 4 = F_{5}-1</m>.
+      </p>
+    </block>
+    <block correct="no">
+      <p>
+        Kemudian, berdasarkan hipotesis induksi, <m>1+1+2+3+\cdots+F_{k+1} = F_{k+2} - 1</m>.
+      </p>
+    </block>
+    <block correct="no" order="7">
+      <p>
+        Mengurangkan <m>F_{k+1}</m> dari kedua ruas menghasilkan <m>P(k)</m>, yang juga telah kita asumsikan benar.
+      </p>
+    </block>
+
+    </blocks>
+  </exercise>
+
+</exercises>

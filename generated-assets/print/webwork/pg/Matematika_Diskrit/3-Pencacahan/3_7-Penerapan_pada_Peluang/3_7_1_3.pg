@@ -1,0 +1,146 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.7.1.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+$ans1 = Compute("365**30");
+$ans2 = Compute("P(365,30)");
+$prob = Compute($ans2/$ans1);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Sekarang kita beralih ke ulang tahun. Dalam setahun terdapat 365 hari.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak barisan 30 tanggal lahir yang mungkin?
+
+[_]{$ans1}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak barisan 30 tanggal lahir yang tidak memuat pengulangan?
+
+[_]{$ans2}{10}
+
+[@KeyboardInstructions('Untuk permutasi pada soal ini, Anda dapat memasukkan P(n,k).')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa peluang bahwa 30 orang memiliki tanggal lahir yang semuanya berbeda?
+
+[_]{$prob}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Di antara 30 orang tersebut, semua tanggal lahir mereka berbeda atau sedikitnya dua orang memiliki tanggal lahir yang sama. Karena salah satu di antara kedua kemungkinan ini pasti terjadi, peluangnya adalah 1. Jadi, berapa peluang bahwa sedikitnya dua dari 30 orang tersebut memiliki tanggal lahir yang sama?
+
+[_]{Compute(1 - $prob)}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak orang paling sedikit yang diperlukan agar peluang sedikitnya dua orang memiliki tanggal lahir yang sama lebih besar dari 90%?
+
+[_]{41}{10}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

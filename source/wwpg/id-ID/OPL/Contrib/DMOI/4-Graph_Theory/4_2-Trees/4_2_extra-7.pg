@@ -1,0 +1,68 @@
+## DBsubject(Graph theory)
+## DBchapter(Trees)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.2)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'trees','forest','exploration')
+
+##############################################################
+#  Initialization
+##############################################################
+
+DOCUMENT();      
+
+loadMacros(
+    "PGstandard.pl",
+    "MathObjects.pl",
+    "PGML.pl",
+);
+
+TEXT(beginproblem());
+
+##############################################################
+#  Problem Setup
+##############################################################
+
+Context("Numeric");
+do {
+$v = random(10,30,1);
+$e = random(12,32,1);
+} until ($v+4 < $e);
+
+$ans = $e-$v+1;
+
+##############################################################
+#  Text
+##############################################################
+
+
+BEGIN_PGML
+Sebuah graf terhubung dengan [$v] simpul memiliki [$e] sisi. Tanpa mengetahui graf khusus yang dimaksud, berapakah jumlah sisi minimum dan maksimum yang dapat
+Anda hapus untuk memperoleh sebuah pohon merentang?
+
+Jumlah sisi minimum yang harus dihapus: [_________]{$ans}
+
+Jumlah sisi maksimum yang harus dihapus: [_________]{$ans}
+
+END_PGML
+
+
+##############################################################
+#  Answers and Solutions
+##############################################################
+
+BEGIN_PGML_SOLUTION
+
+Setiap pohon merentang tetap harus memuat [$v] simpul. Karena merupakan pohon, pohon merentang tersebut memiliki [`[$v]-1 = [$v-1]`] sisi.
+Jadi, kita harus menghapus [$ans] sisi untuk memperoleh pohon merentang.
+
+END_PGML_SOLUTION
+
+ENDDOCUMENT();

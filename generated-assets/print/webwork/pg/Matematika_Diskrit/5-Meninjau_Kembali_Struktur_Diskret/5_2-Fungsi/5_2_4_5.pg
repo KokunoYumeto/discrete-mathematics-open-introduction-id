@@ -1,0 +1,75 @@
+
+      ## DBsubject(Set theory and logic)
+## DBchapter(Functions)
+## DBsection(Injective, surjective, bijective)
+## Level(4)
+## KEYWORDS('function', 'two-line notation','injective','surjective','one to one', 'onto')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.4)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# Body
+####################
+BEGIN_PGML
+Tuliskan semua fungsi [`f: \{1,2,3,4\} \to \{a,b\}`] (dengan notasi dua baris).
+
+Ada berapa banyak fungsi?
+
+[_____]{16}
+
+Berapa banyak yang surjektif?
+
+[_____]{14}
+
+Berapa banyak yang injektif?
+
+[_____]{0}
+
+Berapa banyak yang bijektif?
+
+[_____]{0}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Terdapat 16 fungsi berbeda.
+Tidak satu pun fungsi tersebut injektif. Tepat 14 fungsi bersifat surjektif (ada 2 yang tidak surjektif, yaitu fungsi yang memetakan semua anggota ke [`a`] atau semuanya ke [`b`]). Tidak ada fungsi yang bijektif karena tidak ada fungsi injektif dalam soal ini.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

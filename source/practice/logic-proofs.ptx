@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_logic-proofs">
+  <title>Soal Latihan</title>
+
+
+
+  <exercise label="proofs-xe-7xe" adaptive="yes">
+    <statement>
+      <p>
+        Susunlah beberapa pernyataan di bawah ini untuk membentuk pembuktian yang benar bagi pernyataan berikut: <q>Untuk setiap bilangan bulat <m>n</m>, jika <m>n</m> genap, maka <m>7n</m> genap.</q>
+      </p>
+    </statement>
+    <blocks>
+      <block order="1">
+        <p>
+          Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>n</m> genap.
+        </p>
+      </block>
+      <block order="2">
+        <p>
+          Karena hasil kali sembarang bilangan dengan bilangan genap adalah genap,
+        </p>
+      </block>
+      <block order="3">
+        <p>
+          <m>7n</m> pasti genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>7n</m> genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>7n</m> ganjil.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Karena <m>7</m> ganjil dan hasil kali dua bilangan ganjil adalah ganjil,
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Karena bilangan genap yang dibagi <m>7</m> pasti ganjil,
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          <m>n</m> pasti genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          <m>7n</m> pasti ganjil.
+        </p>
+      </block>
+    </blocks>
+  </exercise>
+  <exercise label="proofs-7xe-xe" adaptive="yes">
+    <statement>
+      <p> Susunlah beberapa pernyataan di bawah ini untuk membentuk pembuktian yang benar bagi
+        pernyataan berikut: 
+        <q>Untuk setiap bilangan bulat <m>n</m>, jika <m>7n</m> genap, maka <m>n</m>
+        genap.</q>
+      </p>
+    </statement>
+    <blocks>
+      <block correct="no">
+        <p> Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>n</m> genap. </p>
+      </block>
+      <block correct="no">
+        <p>
+          Karena <m>7</m> ganjil dan hasil kali bilangan ganjil dengan bilangan genap adalah genap,
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          <m>7n</m> pasti genap. </p>
+      </block>
+      <block correct="no">
+        <p> Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>7n</m> genap. </p>
+      </block>
+      <block order="1">
+        <p> Misalkan <m>n</m> bilangan bulat sembarang, dan asumsikan <m>n</m> ganjil. </p>
+      </block>
+      <block order="2">
+        <p> Karena <m>7</m> ganjil dan hasil kali dua bilangan ganjil adalah ganjil, </p>
+      </block>
+      <block correct="no">
+        <p> Karena bilangan genap yang dibagi <m>7</m> pasti genap, </p>
+      </block>
+      <block correct="no">
+        <p>
+          <m>n</m> pasti genap. </p>
+      </block>
+      <block order="3">
+        <p>
+          <m>7n</m> pasti ganjil. </p>
+      </block>
+    </blocks>
+  </exercise>
+  <exercise label="proofs-odd-contrapositive" adaptive="yes">
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk setiap bilangan bulat <m>a</m> dan <m>b</m>, jika <m>a+b</m> ganjil, maka <m>a</m> atau <m>b</m> ganjil</q>.
+      </p>
+      <p>
+        Berikan pembuktian yang sah bagi pernyataan tersebut dengan menggunakan <em>pembuktian melalui kontraposisi</em>. Susunlah beberapa pernyataan di bawah ini untuk melengkapi pembuktiannya.
+      </p>
+    </statement>
+    <blocks>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan <m>a+b</m> ganjil.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan bahwa jika <m>a+b</m> ganjil, maka <m>a</m> atau <m>b</m> ganjil.
+        </p>
+      </block>
+      <block>
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan keduanya genap.
+        </p>
+      </block>
+      <block>
+        <p>
+          Jumlah dua bilangan bulat genap pasti juga genap.
+        </p>
+      </block>
+      <block>
+        <p>
+          Oleh karena itu, <m>a+b</m> genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat dan asumsikan <m>a+b</m> ganjil, tetapi <m>a</m> dan <m>b</m> keduanya genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Jumlah dua bilangan bulat ganjil pasti genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Namun, ini berarti <m>a+b</m> genap sekaligus ganjil, suatu kontradiksi.
+        </p>
+      </block>
+    </blocks>
+  </exercise>
+  <exercise label="proofs-odd-contradiction" adaptive="yes">
+    <statement>
+      <p>
+        Perhatikan kembali pernyataan berikut: <q>Untuk setiap bilangan bulat <m>a</m> dan <m>b</m>, jika <m>a+b</m> ganjil, maka <m>a</m> atau <m>b</m> ganjil.</q>
+      </p>
+      <p>
+        Kali ini, berikan pembuktian yang sah bagi pernyataan tersebut dengan menggunakan <em>pembuktian melalui kontradiksi</em> dan beberapa pernyataan di bawah ini.
+      </p>
+    </statement>
+    <blocks>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan <m>a+b</m> ganjil.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan bahwa jika <m>a+b</m> ganjil, maka <m>a</m> atau <m>b</m> ganjil.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan keduanya genap.
+        </p>
+      </block>
+      <block>
+        <p>
+          Misalkan <m>a</m> dan <m>b</m> bilangan bulat, dan asumsikan <m>a+b</m> ganjil, tetapi <m>a</m> dan <m>b</m> keduanya genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Oleh karena itu, <m>a+b</m> genap.
+        </p>
+      </block>
+      <block>
+        <p>
+          Jumlah dua bilangan bulat genap pasti juga genap.
+        </p>
+      </block>
+      <block correct="no">
+        <p>
+          Jumlah dua bilangan bulat ganjil pasti genap.
+        </p>
+      </block>
+      <block>
+        <p>
+          Namun, ini berarti <m>a+b</m> genap sekaligus ganjil, suatu kontradiksi.
+        </p>
+      </block>
+    </blocks>
+  </exercise>
+  <exercise label="ww-proofs-firstline">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/3-Symbolic_Logic_and_Proofs/3_2-Proofs/3_2_4.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="matching-proof-firstline">
+    <statement>
+      <p>
+        Tentukan baris pertama pembuktian dengan setiap metode untuk pernyataan berikut: <q>Jika fungsi <m>f:A \to B</m> merupakan bijeksi, maka <m>|A| = |B|</m>.</q>
+      </p>
+    </statement>
+    <matches>
+      <match order="1">
+        <premise>Asumsikan <m>f: A \to B</m> merupakan bijeksi</premise>
+        <response>Pembuktian langsung</response>
+      </match>
+      <match order="3">
+        <premise>Asumsikan <m>|A| \ne |B|</m></premise>
+        <response>Pembuktian melalui kontraposisi</response>
+      </match>
+      <match order="2">
+        <premise>Asumsikan <m>f: A \to B</m> merupakan bijeksi dan <m>|A|\ne|B|</m></premise>
+        <response>Pembuktian melalui kontradiksi</response>
+      </match>
+    </matches>
+  </exercise>
+
+</exercises>

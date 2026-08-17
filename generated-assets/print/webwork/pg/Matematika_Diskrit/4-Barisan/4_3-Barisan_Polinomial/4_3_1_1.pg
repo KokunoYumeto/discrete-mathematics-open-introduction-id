@@ -1,0 +1,198 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "Discrete_Mathematics.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add('n'=>"Real");
+$nthodd = Compute("2*n-1");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+              \begin{tikzpicture}
+  \foreach \x in {0,...,5} {
+    \foreach \y in {0,...,5}{
+    \fill (\x,\y) circle (5pt);
+    }
+  }
+  \begin{scope}[shift={(-.5,-.5)}]
+      \foreach \n in {1,...,5} {
+      \draw[very thick] (\n,0) -- (\n,\n) -- (0,\n);
+      }
+  \end{scope}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Ketika sedang berjalan menyusuri lorong jurusan matematika, perhatian Anda tertuju pada karya seni menarik yang ditampilkan di bawah ini.
+
+>> [@image(insertGraph($image_1), width=>180, alt=>qq"Susunan titik berbentuk persegi dengan garis-garis berbentuk L yang memisahkan kumpulan titik berjumlah ganjil.")@]*  <<
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Ada berapa titik pada gambar tersebut?
+
+Titik-titik itu membentuk persegi berukuran [_]{6}{5} kali [_]{6}{5}, sehingga seluruhnya ada [_]{36}{5} titik.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Kita juga dapat menghitung jumlah seluruh titik dengan menjumlahkan setiap daerah berbentuk "kait", dari yang terkecil hingga yang terbesar:
+
+[_]{1}{3} \+ [_]{3}{3} \+ [_]{5}{3} \+ [_]{7}{3} \+ [_]{9}{3} \+ [_]{11}{4}.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Cara lain untuk menghitung jumlah seluruh titik adalah dengan mengelompokkan suku-suku dalam penjumlahan ini.
+
+[`1+11 = `] [_]{12}{3}; [`3+9 = `] [_]{12}{3}; [`5+7 = `] [_]{12}{3}.
+
+Karena ada tiga pasangan yang dijumlahkan, jumlah keseluruhannya adalah [`3 \cdot `][_]{12}{3} = [_]{36}{5}.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika kita memperumum diagram tersebut sehingga memiliki [`n`] kait, ada berapa titik pada kait terbesar?
+
+[_]{$nthodd}{10}
+
+Ada berapa titik pada kait terbesar kedua?
+
+[_]{Compute($nthodd-2)}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa jumlah titik pada kait terkecil dan kait terbesar?
+
+[_]{Compute('2n')}{5}
+
+Berapa jumlah titik pada kait terkecil kedua dan kait terbesar kedua?
+
+[_]{Compute('2n')}{5}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika kita terus menjumlahkan pasangan kait (yang terkecil berikutnya dengan yang terbesar berikutnya), ada berapa pasangan yang kita peroleh?
+
+[_]{Compute('n/2')}{5}
+
+Dengan mengalikannya, jumlah seluruh titik adalah: [_]{Compute('n/2*2n')}{10}.
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Anggaplah [`n`] genap. Jika tidak demikian, akan ada satu kait "tengah" yang tidak dipasangkan dengan kait lain, tetapi hal ini diimbangi oleh kenyataan bahwa [`n/2`] akan menghitung setengah dari jumlah satu pasangan kait.
+
+END_PGML_HINT
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

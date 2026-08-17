@@ -1,0 +1,11 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/3_8-Pencacahan_Lanjut_dengan_Prinsip_InklusiEksklusi_Exercises.pg
+screenHeaderFile  = Matematika_Diskrit/header/3_8-Pencacahan_Lanjut_dengan_Prinsip_InklusiEksklusi_Exercises.pg
+description       = Pencacahan Lanjut dengan Prinsip Inklusi–Eksklusi
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/3-Pencacahan/3_8-Pencacahan_Lanjut_dengan_Prinsip_InklusiEksklusi/3.pg
+problem_id = 3
+problem_end

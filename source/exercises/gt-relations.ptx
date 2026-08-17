@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-relations">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <introduction>
+      <p>
+        Perhatikan relasi <m>\gt</m> pada himpunan <m>\{1,2,\ldots,8\}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Gambarlah graf berarah dari relasi <m>\gt</m>.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Gambarlah graf berarah untuk relasi invers <m>\gt\inv</m>.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah relasi invers dari <m>\gt</m> sama dengan relasi <m>\le</m>? Jelaskan.
+        </p>
+      </statement>
+    </task>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Benar atau salah: untuk sembarang relasi <m>R</m> pada himpunan <m>A</m>, relasi <m>R\inv</m> bersifat simetris jika dan hanya jika <m>R</m> bersifat simetris. Berikan alasan untuk jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Benar atau salah: untuk sembarang relasi <m>R</m> pada himpunan <m>A</m>, komposisi <m>R</m> dengan inversnya, <m>R\circ R\inv</m>, selalu bersifat refleksif. Berikan alasan untuk jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika mungkin, temukan contoh relasi pada himpunan <m>\{1,2,3,4\}</m> yang bersifat refleksif dan simetris, tetapi tidak transitif. Jika relasi semacam itu ada, gambarlah multigraf berarah dari relasi tersebut dan tuliskan pasangan-pasangan terurut yang mendefinisikannya. Jelaskan jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika mungkin, temukan contoh relasi pada himpunan <m>\{1,2,3,4\}</m> yang bersifat refleksif dan transitif, tetapi tidak simetris. Jika relasi semacam itu ada, gambarlah multigraf berarah dari relasi tersebut dan tuliskan pasangan-pasangan terurut yang mendefinisikannya. Jelaskan jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika mungkin, temukan contoh relasi pada himpunan <m>\{1,2,3,4\}</m> yang bersifat simetris dan transitif, tetapi tidak refleksif. Jika relasi semacam itu ada, gambarlah multigraf berarah dari relasi tersebut dan tuliskan pasangan-pasangan terurut yang mendefinisikannya. Jelaskan jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Apa yang salah dalam argumen berikut, yang menyatakan bahwa setiap relasi yang simetris dan transitif pasti refleksif?
+      </p>
+      <blockquote>
+        <p>
+          Misalkan <m>R</m> adalah relasi pada himpunan <m>A</m> yang bersifat simetris dan transitif. Karena <m>R</m> simetris, jika <m>aRb</m>, maka berlaku <m>bRa</m>. Karena <m>R</m> transitif, jika <m>aRb</m> dan <m>bRa</m>, maka berlaku <m>aRa</m>. Karena hal ini benar untuk semua unsur <m>a</m>, kita memperoleh bahwa <m>aRa</m> benar untuk semua <m>a</m> dalam <m>A</m>, sehingga <m>R</m> refleksif.
+        </p>
+      </blockquote>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>R</m> adalah relasi ekuivalensi pada himpunan <m>A = \{1,2,\ldots,6\}</m>. Seperti apakah kemungkinan bentuk multigraf berarah untuk <m>R</m>? Berikan sedikitnya dua contoh berbeda dari relasi <m>R</m> semacam itu beserta grafnya untuk mengilustrasikan jawaban Anda.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan relasi <m>R</m> pada himpunan <m>A = \{1,2,3,4,5\}</m> yang didefinisikan oleh <m>R = \{(1,2), (2,3), (3,4), (4,5), (5,1), (2,1), (3,1), (4,1), (5,1)\}</m>. Apakah <m>R</m> merupakan relasi ekuivalensi? Berikan alasan untuk jawaban Anda.
+      </p>
+      <p>
+        Terlepas dari jawaban Anda, seperti apakah kelas-kelas relasi <m>[a]</m> untuk <m>a \in A</m>? Dapatkah Anda menentukan apakah <m>R</m> merupakan relasi ekuivalensi berdasarkan informasi ini?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan relasi <q>penyendiri</q> pada suatu himpunan mahasiswa yang menggambarkan pertemanan dan berlaku <em>hanya</em> di antara setiap mahasiswa dan dirinya sendiri (yakni, tidak seorang pun berteman dengan orang lain selain dirinya sendiri). Apakah relasi ini merupakan relasi ekuivalensi? Berikan alasan untuk jawaban Anda. Jika relasi tersebut merupakan relasi ekuivalensi, seperti apakah kelas-kelas ekuivalensinya?
+      </p>
+    </statement>
+  </exercise>
+</exercises>

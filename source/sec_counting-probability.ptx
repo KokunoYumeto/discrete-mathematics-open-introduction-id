@@ -1,0 +1,1011 @@
+<?xml version='1.0' encoding='utf-8'?>
+<section xml:id="sec-counting-probability" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<title>Penerapan pada Peluang</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Menggunakan teknik pencacahan untuk menghitung peluang kejadian.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Memahami aturan-aturan dasar peluang.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menghitung peluang kejadian majemuk, baik yang saling bebas maupun yang saling bergantung.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	
+	<subsection>
+    <title>Pratinjau Bagian</title>
+
+
+
+		<investigation>
+      <statement>
+        <p>
+          Misalkan Anda, seperti bangsawan Prancis abad ke-17 Chevalier de Mere, gemar berjudi berdasarkan hasil pelemparan dadu bersisi 6 yang adil (masing-masing bernomor 1 sampai 6). Bersediakah Anda bertaruh bahwa ia tidak akan memperoleh sedikitnya satu angka 6 dalam empat kali pelemparan satu dadu? Bagaimana jika Anda bertaruh bahwa ia tidak akan memperoleh sedikitnya satu pasangan angka 6 dalam 24 kali pelemparan dua dadu?
+        </p>
+
+        <p>
+          Untuk membuat keputusan ini, kita perlu menentukan
+          <ol>
+            <li>
+              <p>
+                Seberapa besar peluang munculnya sedikitnya satu angka 6 dalam empat kali pelemparan satu dadu?
+              </p>
+            </li>
+            <li>
+              <p>
+                Seberapa besar peluang munculnya sedikitnya satu pasangan angka 6 dalam 24 kali pelemparan dua dadu?
+              </p>
+            </li>
+            <li>
+              <p>
+                Karena rasio <m>4:6</m> sama dengan rasio <m>24:36</m>, apakah peluang kedua kejadian ini seharusnya sama? Itulah yang dipikirkan Chevalier de Mere. Apakah Anda sependapat?
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </investigation>
+
+    <p>
+      Berikut sebuah skrip Python yang dapat membantu Anda memperoleh gambaran tentang pertanyaan-pertanyaan di atas. Anda dapat beralih di antara kedua pertanyaan dengan menjadikan baris yang sesuai sebagai komentar atau mengaktifkannya kembali (baris yang diawali <c>#</c> adalah komentar). Cobalah dan lihat seberapa beruntung Anda!
+    </p>
+
+    <program interactive="activecode" language="python" label="ac-prob-investigate-dice">
+      <input>
+import random
+
+for i in range(4):
+    die = random.randint(1,6)
+    print(f"Anda memperoleh angka {die}")
+
+#for i in range(24):
+#    die1 = random.randint(1,6)
+#    die2 = random.randint(1,6)
+#    print(f"Anda memperoleh angka {die1} dan {die2}")
+      </input>
+      </program>
+
+    <p>
+      Jika Anda memahami sedikit Python, Anda mungkin ingin mengubah skrip tersebut untuk menjalankan percobaan 1000 kali dan melihat berapa banyak di antaranya yang merupakan <q>kemenangan</q>.
+    </p>
+
+    <p>
+      Kita dapat memperoleh pemahaman tentang peluang secara <em>empiris</em> dengan mengamati seberapa sering suatu kejadian terjadi ketika sebuah percobaan diulang berkali-kali. Seperti yang dialami Chevalier de Mere, intuisi kita tentang peluang sering kali tidak sepenuhnya tepat. Dengan menggunakan teknik pencacahan yang telah kita pelajari, kita dapat menjelaskan mengapa intuisi tersebut keliru dan menentukan peluang yang sebenarnya.
+    </p>
+    
+    <p>
+			Sebagian besar pertanyaan pencacahan yang telah kita bahas dalam bab ini juga dapat diajukan sebagai pertanyaan tentang peluang.
+			Sebagai contoh: Berapa banyak kata sandi sepanjang 8 karakter yang dapat dibuat hanya dengan huruf kecil? Berapa peluang bahwa pemilihan 8 huruf kecil secara acak menghasilkan kata sandi Anda?
+		</p>
+
+		<p>
+			Meskipun kajian peluang sangat luas dan kompleks, dasar-dasar peluang diskret pada hakikatnya tidak lebih dari pencacahan.
+			Karena itu, di sini kita akan meninjau secara singkat bagaimana pencacahan dapat membantu kita memahami peluang.
+		</p>
+
+    <worksheet xml:id="PA-counting-probability">
+      <title>Kegiatan Pratinjau</title>
+      <idx><h>teka-teki</h><h>ulang tahun</h></idx>
+      <idx><h>paradoks ulang tahun</h></idx>
+      <introduction>
+        <p>
+          Misalkan Anda berada di kelas yang terdiri atas 30 mahasiswa. Seberapa besar peluang bahwa sedikitnya dua mahasiswa lahir pada tanggal yang sama dalam setahun?
+        </p>
+
+        <p>
+          Anggaplah setiap tanggal memiliki peluang yang sama dan tidak ada seorang pun yang lahir pada 29 Februari. Apakah menurut Anda jawabannya lebih dari 25%? Lebih dari 50%? Lebih dari 70%? Mari kita cari jawabannya.
+        </p>
+      </introduction>
+      <exercise label="pa-counting-probability-1">
+        <webwork>
+          <pg-code>
+            
+          </pg-code>
+        
+          <statement>
+            <p>
+              Pertama, apa yang kita maksud dengan peluang? Jika Anda melempar dadu bersisi enam yang adil, berapa peluang memperoleh angka 6?
+            </p>
+            <p>
+              <var name="Compute(1/6)" width="5"/>
+            </p>
+          <p>
+            Berapa peluang memperoleh bilangan genap?
+          </p>            
+
+          <p>
+            <var name="Compute(1/2)" width="5"/>
+          </p>
+          </statement>
+        </webwork>
+      </exercise>
+      <exercise label="pa-counting-probability-2">
+        <webwork>
+          <pg-code>
+            Context("IntegerFunctions");
+          </pg-code>
+        
+          <introduction>
+            <p>
+              Kita akan mendefinisikan peluang suatu kejadian sebagai banyaknya cara kejadian itu dapat terjadi dibagi dengan banyaknya seluruh hasil yang mungkin terjadi.
+            </p>
+          </introduction>
+          <task>
+            <statement>
+
+              <p>
+                Misalkan Anda melempar dua dadu (satu merah dan satu hijau). Berapa banyak seluruh hasil yang mungkin?
+              </p>
+              <p>
+                <var name="Compute(6*6)" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+            <p>
+              Di antara hasil-hasil tersebut, berapa banyak yang menunjukkan angka <em>berbeda</em> pada kedua dadu?
+            </p>
+            <p>
+              <var name="Compute(6*5)" width="5"/>
+            </p>
+            </statement>
+            <hint>
+              <p>
+                Berapa banyak barisan dua bilangan berbeda yang dapat Anda buat dengan menggunakan bilangan 1 sampai 6?
+              </p>
+            </hint>
+          </task>
+            <task>
+              <statement>
+                <p>
+                  Dengan menggabungkan kedua bilangan yang Anda temukan di atas, berapa peluang bahwa kedua dadu menunjukkan angka yang berbeda?
+                </p>
+                <p>
+                  <var name="Compute(30/36)" width="5"/>
+                </p>
+              </statement>
+            </task>
+            <task>
+              <statement>
+                <p>
+                  Berapa peluang memperoleh tiga angka yang berbeda ketika melempar tiga dadu? (Anggaplah ketiga dadu memiliki warna yang berbeda.)
+                </p>
+                <p>
+                  <var name="Compute((6*5*4)/(6**3))" width="5"/>
+                </p>
+              </statement>
+            </task>
+        </webwork>
+      </exercise>
+
+
+      <exercise label="pa-counting-probability-3">
+        <webwork>
+          <pg-code>
+            Context("IntegerFunctions");
+            $ans1 = Compute("365**30");
+            $ans2 = Compute("P(365,30)");
+            $prob = Compute($ans2/$ans1);
+          </pg-code>
+        
+          <introduction>
+            <p>
+              Sekarang kita beralih ke ulang tahun. Dalam setahun terdapat 365 hari.
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                Berapa banyak barisan 30 tanggal lahir yang mungkin?
+              </p>
+              <p>
+                <var name="$ans1" width="10"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa banyak barisan 30 tanggal lahir yang tidak memuat pengulangan?
+              </p>
+              <p>
+                <var name="$ans2" width="10"/>
+              </p>
+              <instruction>Untuk permutasi pada soal ini, Anda dapat memasukkan P(n,k).</instruction>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa peluang bahwa 30 orang memiliki tanggal lahir yang semuanya berbeda?
+              </p>
+              <p>
+                <var name="$prob" width="10"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Di antara 30 orang tersebut, semua tanggal lahir mereka berbeda atau sedikitnya dua orang memiliki tanggal lahir yang sama. Karena salah satu di antara kedua kemungkinan ini pasti terjadi, peluangnya adalah 1. Jadi, berapa peluang bahwa sedikitnya dua dari 30 orang tersebut memiliki tanggal lahir yang sama?
+              </p>
+              <p>
+                <var name="Compute(1 - $prob)" width="10"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa banyak orang paling sedikit yang diperlukan agar peluang sedikitnya dua orang memiliki tanggal lahir yang sama lebih besar dari 90%?
+              </p>
+              <p>
+                <var name="41" width="10"/>
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+	</subsection>
+
+	<subsection xml:id="subsec-computing-probabilities">
+		<title>Menghitung Peluang</title>
+
+    
+		<p>
+			Pikirkan bagaimana kita menggunakan bahasa peluang dalam kehidupan sehari-hari.
+			Kita mungkin mengatakan bahwa pelemparan sebuah koin memiliki peluang 50% menghasilkan sisi kepala.
+			Atau bahwa ketika melempar dua dadu, jumlah 7 lebih mungkin diperoleh daripada jumlah 2.
+			Kasino tentu mengandalkan kenyataan bahwa pasangan kartu tertentu secara konsisten lebih mungkin muncul daripada pasangan lainnya ketika menetapkan pembayaran dalam Blackjack.
+			Semua ini mengandaikan adanya unsur <em>keacakan</em> dalam suatu kejadian dan, bahkan di tengah keacakan itu, adanya <em>keteraturan</em> tertentu pada apa yang mungkin terjadi.
+			Kita akan menggunakan model kenyataan ini.
+		</p>
+
+		<p>
+      <idx><h>percobaan acak</h></idx>
+      <idx><h>hasil (peluang)</h></idx>
+      <idx><h>ruang sampel</h></idx>
+			Proses yang dapat kita beri nilai peluang disebut <term>percobaan acak</term>.
+			Percobaan semacam itu dapat memiliki berbagai <term>hasil</term> yang mungkin.
+			Kita menyebut <em>himpunan berhingga</em> semua hasil yang mungkin dari suatu percobaan acak sebagai <term>ruang sampel</term> (biasanya himpunan ini kita nyatakan dengan <m>S</m>).
+			Menurut definisi, pelaksanaan suatu percobaan acak selalu menghasilkan tepat satu hasil dari ruang sampel.
+		</p>
+
+		<p>
+      <idx><h>distribusi peluang seragam</h></idx>
+			Di seluruh bagian ini, kita selalu mengasumsikan <term>distribusi peluang seragam</term>, yang berarti bahwa setiap hasil dalam ruang sampel memiliki peluang yang sama.
+			Dengan demikian, peluang setiap hasil tertentu dalam ruang sampel <m>S</m> tepat sama dengan <m>\frac{1}{\card{S}}</m>.
+		</p>
+
+		<note>
+			<p>
+				Distribusi peluang seragam merupakan asumsi yang umum dan masuk akal, tetapi asumsi ini membuat beberapa pertanyaan tidak dapat kita ajukan.
+				Sebagai contoh, lemparan anak panah ke papan sasaran tidak berdistribusi seragam; begitu pula pelemparan dadu berbobot.
+				Berapa peluang sebuah paku payung jatuh dengan ujung runcing menghadap ke atas? Bagaimana kita dapat mulai menjawab pertanyaan seperti ini? Kita harus membuat sejumlah asumsi tentang peluang sebenarnya dari setiap hasil (mungkin berdasarkan percobaan yang diulang berkali-kali).
+			</p>
+
+			<p>
+				Ada berbagai alasan lain untuk mempelajari distribusi peluang yang berbeda-beda, dan hal ini merupakan topik utama dalam mata kuliah teori peluang.
+			</p>
+		</note>
+
+		<example>
+			<statement>
+				<p>
+					Misalkan Anda melempar dua koin yang adil (koin satu sen dan lima sen).
+					Apa ruang sampel dari hasil-hasil yang mungkin? Berapa peluang memperoleh dua sisi kepala?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ruang sampel adalah himpunan semua hasil percobaan yang mungkin, yang dalam kasus ini ialah <m>\{HH, HT, TH, TT\}</m>, dengan H menyatakan sisi kepala dan T menyatakan sisi ekor.
+					Dengan demikian, peluang memperoleh dua sisi kepala adalah <m>\frac{1}{4}</m>.
+					Bahkan, setiap hasil memiliki peluang <m>\frac{1}{4}</m> karena ruang sampelnya memuat 4 hasil.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+      <idx><h>kejadian (peluang)</h></idx>
+			Menentukan peluang suatu <em>hasil</em> memang semudah ini.
+			Hal-hal menjadi lebih menarik ketika kita mencari peluang suatu <term>kejadian</term>, yaitu sebuah himpunan bagian dari ruang sampel.
+			Untuk suatu percobaan acak tertentu, kita dapat menanyakan berbagai kejadian, dan kejadian-kejadian itu tidak harus saling lepas.
+			Suatu kejadian juga dapat berupa himpunan yang hanya memuat satu hasil atau bahkan tidak memuat hasil apa pun.
+		</p>
+
+		<p>
+			Sebagai contoh, misalkan Anda melempar dadu bersisi 6 yang adil.
+			Ruang sampelnya memuat enam hasil, yaitu <m>\{1,2,3,4,5,6\}</m>.
+			Beberapa kejadian yang mungkin kita perhatikan meliputi memperoleh bilangan genap (himpunan bagian <m>\{2,4,6\}</m>), memperoleh bilangan yang kurang dari <m>3</m> (himpunan <m>\{1,2\}</m>), atau memperoleh bilangan yang kurang dari <m>10</m> (himpunan bagian <m>\{1,2,3,4,5,6\}</m>).
+			Kita sekarang mengetahui bahwa tepat ada <m>2^6 = 64</m> kejadian berbeda yang dapat ditanyakan, karena ruang sampel memiliki <m>64</m> himpunan bagian.
+		</p>
+
+		<p>
+			Apa yang disiratkan intuisi kita tentang kejadian-kejadian di atas? Memperoleh bilangan genap seharusnya sama mungkin dengan memperoleh bilangan ganjil, sehingga kita berharap peluang memperoleh bilangan genap adalah <m>\frac{1}{2}</m>.
+			Demikian pula, peluang memperoleh bilangan yang kurang dari <m>3</m> seharusnya <m>\frac{1}{3}</m> karena sepertiga hasil yang mungkin bernilai kurang dari 3.
+			Bagaimana dengan memperoleh bilangan yang kurang dari <m>10</m>? Hal ini <em>pasti</em> terjadi, sehingga peluangnya <m>100\%</m>, yang dalam bentuk pecahan sama dengan <m>1</m>.
+		</p>
+
+		<p>
+			Sesuai dengan intuisi tersebut, kita mendefinisikan peluang suatu kejadian sebagai berikut.
+		</p>
+
+		<definition xml:id="def-probability">
+      <idx><h>peluang</h></idx>
+			<statement>
+				<p>
+					Misalkan suatu percobaan acak memiliki ruang sampel <m>S</m>.
+					<term>Peluang</term> kejadian <m>E</m> adalah banyaknya hasil dalam <m>E</m> dibagi dengan banyaknya hasil dalam <m>S</m>.
+					Kita menuliskannya sebagai <m>P(E) = \frac{\card{E}}{\card{S}}</m>.
+				</p>
+			</statement>
+		</definition>
+
+		<example>
+			<statement>
+				<p>
+					Misalkan Anda melempar dadu bersisi 6 biasa (setiap sisi memuat sebuah bilangan dari 1 sampai 6).
+					Berapa peluang Anda memperoleh bilangan genap?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ruang sampelnya adalah himpunan kemungkinan hasil pelemparan <m>\{1,2,3,4,5,6\}</m>.
+					Kejadian memperoleh bilangan genap, yang kita namai <m>E</m>, adalah himpunan hasil <m>\{2, 4, 6\}</m>.
+					Dengan demikian, peluang terjadinya <m>E</m> adalah
+					<me>
+						P(E) = \frac{3}{6} = \frac{1}{2}
+					</me>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Kita telah mencurahkan banyak usaha untuk mempelajari cara mencacah banyaknya anggota himpunan.
+			Pengetahuan ini dapat kita gunakan untuk menghitung peluang dengan mencacah banyaknya anggota ruang sampel dan kejadian.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Jika Anda mengambil 5 kartu dari setumpuk kartu standar yang berisi 52 kartu, berapa peluang memperoleh empat kartu berperingkat sama?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Pertama, mari kita cacah ruang sampelnya, yang terdiri atas semua tangan berisi 5 kartu.
+					Urutan kartu dalam sebuah tangan tidak penting, sehingga kita cukup mencacah himpunan bagian beranggota 5 dari 52 kartu.
+					Jadi, ruang sampel memuat <m>\binom{52}{5}</m> anggota.
+					(Bilangan ini sedikit kurang dari 2,6 juta, tepatnya <m>2,598,960</m>.)
+				</p>
+
+				<p>
+					Sekarang, berapa banyak di antaranya yang memuat empat kartu berperingkat sama? Kita dapat mencacahnya dengan terlebih dahulu memilih satu dari 13 peringkat yang akan muncul empat kali; pilihan ini dapat dilakukan dengan <m>\binom{13}{1} = 13</m> cara.
+					Bagaimana dengan kartu lain dalam tangan tersebut? Ada 48 kartu lain yang mungkin, sehingga banyaknya tangan dengan empat kartu berperingkat sama adalah <m>13\cdot 48 = 624</m>.
+				</p>
+
+				<p>
+					Jadi, peluang memperoleh empat kartu berperingkat sama adalah
+					<me>
+						P(\text{empat kartu berperingkat sama}) = \frac{13\cdot 48}{\binom{52}{5}} \approx 0.00024.
+					</me>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Ada satu hal penting yang perlu diperhatikan: ketika mencacah banyaknya anggota ruang sampel dan kejadian, kita harus memastikan bahwa kita benar-benar mencacah banyaknya anggota <em>dari</em> ruang sampel yang termasuk dalam kejadian tersebut.
+			Secara khusus, jika kita mencacah <em>himpunan bagian</em> kartu dalam ruang sampel (menggunakan kombinasi, bukan permutasi untuk mencacah barisan kartu), kita juga harus mencacah banyaknya <em>himpunan bagian</em> kartu dalam kejadian.
+		</p>
+
+		<p>
+			Menariknya, kita juga dapat menentukan peluang memperoleh empat kartu berperingkat sama dengan menggunakan permutasi. Banyaknya barisan 5 kartu adalah <m>P(52,5) = 311,875,200</m>.
+			Mencacah barisan yang memuat empat kartu berperingkat sama sedikit lebih rumit.
+			Ada 13 kemungkinan peringkat untuk keempat kartu tersebut dan 48 kemungkinan kartu kelima.
+			Namun, kelima kartu itu dapat disusun dengan <m>5!</m> cara berbeda.
+			Jadi, banyaknya barisan yang memuat empat kartu berperingkat sama adalah <m>13\cdot 48\cdot 5!</m>.
+			Dengan demikian,
+			<me>
+				P(\text{empat kartu berperingkat sama}) = \frac{13\cdot 48\cdot 5!}{P(52,5)} \approx 0.00024
+			</me>.
+			Apakah hasil ini mendekati jawaban sebelumnya? Hasilnya <em>tepat</em> sama (hal ini dapat diverifikasi dengan memperhatikan faktor tambahan <m>5!</m> pada pembilang dan penyebut).
+		</p>
+
+		<p>
+			Meskipun memilih kombinasi atau permutasi akan memberikan peluang yang sama selama pilihan yang sama digunakan untuk ruang sampel dan kejadian, kesetaraan semacam ini tidak selalu berlaku, sebagaimana akan Anda selidiki dalam beberapa latihan tambahan.
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec-probability-rules">
+		<title>Aturan Peluang</title>
+		<p>
+			Berikut beberapa fakta dasar tentang peluang yang langsung mengikuti definisi peluang dan pemahaman kita tentang pencacahan.
+			Meskipun kita masih mengasumsikan bahwa semua hasil dalam ruang sampel memiliki peluang yang sama (distribusi peluang seragam), aturan-aturan ini berlaku untuk semua distribusi peluang.
+		</p>
+
+		<p>
+      <idx><h>komplemen (suatu kejadian)</h></idx>
+			Pertama, kita sering tertarik pada peluang bahwa suatu kejadian <em>tidak</em> terjadi.
+			Kita menyebutnya <term>komplemen</term> kejadian tersebut.
+			Ingatlah bahwa kejadian adalah himpunan bagian dari ruang sampel; tidak berada <q>di dalam</q> kejadian berarti berada dalam komplemen himpunan bagian tersebut.
+			Dengan menggunakan notasi yang sama seperti untuk himpunan, komplemen kejadian <m>E</m> ditulis <m>\bar{E}</m>.
+			Berikut hubungan antara peluang suatu kejadian dan peluang komplemennya.
+		</p>
+
+		<theorem xml:id="thm-prob-complement">
+      <idx><h>komplemen, peluang</h></idx>
+			<statement>
+				<p>
+					Peluang komplemen suatu kejadian <m>E</m> adalah
+					<me>
+						P(\bar{E}) = 1 - P(E)
+					</me>.
+				</p>
+			</statement>
+
+
+			<proof>
+				<p>
+					Ingat bahwa <m>P(E) = \frac{\card{E}}{\card{S}}</m>, yaitu banyaknya hasil dalam kejadian <m>E</m> dibagi dengan banyaknya seluruh hasil.
+					Lalu, berapa banyak hasil yang <em>tidak</em> berada dalam <m>E</m>? Semua hasil lainnya.
+					Dengan demikian,
+					<me>
+						\card{\bar{E}} = \card{S} - \card{E}
+					</me>.
+					Oleh karena itu,
+					<me>
+						P(\bar{E}) = \frac{\card{\bar{E}}}{\card{S}} = \frac{\card{S} - \card{E}}{\card{S}} = \frac{\card{S}}{\card{S}} - \frac{\card{E}}{\card{S}} = 1 - P(E)
+					</me>.
+				</p>
+			</proof>
+		</theorem>
+
+		<p>
+			Mari kita ilustrasikan pembuktian ini dengan sebuah contoh.
+		</p>
+
+		<example xml:id="eg-ten-flips">
+			<statement>
+				<p>
+					Misalkan Anda melempar sebuah koin yang adil sebanyak 10 kali.
+					Berapa peluang memperoleh sedikitnya satu sisi kepala?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ada banyak cara untuk memperoleh sedikitnya satu sisi kepala, tetapi hanya ada satu cara untuk tidak memperoleh sisi kepala sama sekali (yaitu, semua hasilnya sisi ekor).
+					Karena itu, masuk akal untuk menghitung peluang yang diminta sebagai komplemen dari peluang yang lebih mudah dihitung.
+				</p>
+
+				<p>
+					Ruang sampelnya adalah himpunan semua barisan hasil 10 pelemparan.
+					Berapa banyak barisan tersebut? Setiap suku dalam barisan dapat berupa sisi kepala (H) atau sisi ekor (T), sehingga terdapat <m>2^{10} = 1024</m> barisan yang mungkin.
+				</p>
+
+				<p>
+					Kita ingin menentukan peluang memperoleh sedikitnya satu sisi kepala.
+					Anggaplah ini sebagai pertanyaan pencacahan: berapa banyak barisan 10 pelemparan yang memuat sedikitnya satu sisi kepala? Semua <m>1024</m> barisan kecuali satu barisan yang seluruhnya sisi ekor.
+					Jadi, terdapat <m>1023</m> barisan yang memuat sedikitnya satu sisi kepala.
+					Dengan demikian, peluang memperoleh sedikitnya satu sisi kepala adalah <m>\frac{1023}{1024}</m>.
+				</p>
+
+				<p>
+					Tunggu, apakah kita menggunakan <xref ref="thm-prob-complement"/>? Tidak secara eksplisit, tetapi pada dasarnya kita menggunakannya.
+					Dengan teorema tersebut, kita akan mengatakan bahwa peluang memperoleh sedikitnya satu sisi kepala adalah
+					<me>
+						1 - P(\text{semua sisi ekor}) = 1 - \frac{1}{1024} = \frac{1023}{1024}
+					</me>.
+				</p>
+
+        <p>
+          Perhatikan bahwa perhitungan kita mengharuskan pengurangan pecahan:
+          <me>
+            1 - \frac{1}{1024} = \frac{1024}{1024} - \frac{1}{1024} = \frac{1024-1}{1024} = \frac{1023}{1024}
+          </me>.
+          Jadi, baik kita melakukan pengurangan untuk menghitung banyaknya anggota komplemen maupun menggunakan rumus komplemen lalu mengurangkan pecahan, kita memperoleh jawaban yang sama.
+        </p>
+			</solution>
+		</example>
+
+    <p>
+      Peluang komplemen sangat berguna untuk menjawab pertanyaan historis tentang dadu.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berapa peluang memperoleh sedikitnya satu angka 6 dalam empat kali pelemparan dadu bersisi 6 yang adil?
+        </p>
+
+        <p>
+          Apakah peluang ini sama dengan peluang memperoleh sedikitnya satu pasangan angka 6 dalam 24 kali pelemparan dua dadu?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kejadian komplemennya adalah melempar dadu empat kali dan <em>tidak pernah</em> memperoleh angka 6. Dari <m>6^4</m> kemungkinan barisan pelemparan, terdapat <m>5^4</m> yang tidak memuat angka 6. Jadi, peluang memperoleh sedikitnya satu angka 6 dalam empat kali pelemparan adalah
+          <me>
+            P(\text{sedikitnya satu angka 6}) = 1 - P(\text{tanpa angka 6}) = 1 - \frac{5^4}{6^4} \approx 0.5177
+          </me>.
+        </p>
+        <p>
+          Untuk variasi pasangan angka 6 dalam 24 pelemparan, kita juga menggunakan kejadian komplemen: berapa peluang tidak memperoleh pasangan angka 6? Artinya, pada setiap pelemparan kita memperoleh salah satu dari 35 pasangan lainnya.
+          <me>
+            P(\text{sedikitnya satu pasangan 6}) = 1 - P(\text{tanpa pasangan 6}) = 1 - \frac{35^{24}}{36^{24}} \approx 0.4914
+          </me>.
+        </p>
+        <p>
+          Chevalier de Mere memang memperhatikan bahwa ketika memainkan permainan dengan dua dadu, dalam jangka panjang ia cenderung kehilangan uang. Kepada siapa ia meminta bantuan? Tentu saja Blaise Pascal!
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Cara lain memahami peluang komplemen adalah melalui persamaan <me>P(E) + P(\bar{E}) = 1</me>. Peluang 1 berarti bahwa kejadian tersebut pasti, sehingga persamaan ini dapat dipandang sebagai peluang bahwa kejadian <m>E</m> terjadi atau tidak terjadi. Inilah makna yang kita inginkan ketika menjumlahkan peluang.
+    </p>
+
+    <theorem xml:id="thm-prob-sum">
+      <idx><h>prinsip penjumlahan (peluang)</h></idx>
+      <statement>
+        <p>
+          Misalkan <m>A</m> dan <m>B</m> adalah dua kejadian yang <em>saling lepas</em>. Peluang terjadinya <m>A</m> atau <m>B</m> adalah
+          <me>
+            P(A\cup B) = P(A) + P(B)
+          </me>.
+          Jika <m>A</m> dan <m>B</m> tidak saling lepas, peluang terjadinya <m>A</m> atau <m>B</m> adalah
+          <me>
+            P(A\cup B) = P(A) + P(B) - P(A\cap B)
+          </me>.
+        </p>
+      </statement>
+    </theorem>
+    
+    <p>
+      Pembuktian fakta ini menjadi salah satu latihan dalam bagian ini. Namun, cara kerjanya akan tampak jelas melalui sebuah contoh.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan Anda melempar dadu bersisi 6 yang adil. Berapa peluang memperoleh bilangan yang genap atau kurang dari 3?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita tidak memerlukan teorema untuk menjawab pertanyaan ini. Ruang sampelnya adalah <m>\{1,2,3,4,5,6\}</m> dan kejadiannya adalah himpunan bagian <m>E = \{1,2,4,6\}</m>. Jadi, <m>P(E) = \frac{4}{6}</m>.
+        </p>
+
+        <p>
+          Untuk melihat asal bilangan <m>4</m>, misalkan <m>A</m> adalah kejadian memperoleh bilangan genap (jadi <m>A = \{2,4,6\}</m>) dan <m>B</m> adalah kejadian memperoleh bilangan yang kurang dari 3 (jadi <m>B = \{1,2\}</m>). Perhatikan bahwa notasi <m>P(E) = P(A \cup B)</m> masuk akal karena, sebagai himpunan, memang berlaku <m>E = A \cup B</m>.
+        </p>
+
+        <p>
+          Jika kita kembali pada definisi peluang suatu kejadian, diperoleh
+          <me>
+            P(E) = \frac{\card{E}}{\card{S}} = \frac{\card{A \cup B}}{\card{S}}
+          </me>.
+          Kita harus menentukan banyaknya anggota himpunan <m>A \cup B</m>. Namun, kita tahu cara menentukan banyaknya anggota gabungan himpunan yang tidak saling lepas: gunakan prinsip inklusi–eksklusi! Jadi, <m>\card{A \cup B} = 3 + 2 - 1 = 4</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Seperti yang ditunjukkan contoh tersebut, pada dasarnya kita telah menerjemahkan <xref ref="principle-sum" text="custom">prinsip penjumlahan</xref> ke dalam bahasa peluang. Dapatkah kita melakukan hal yang sama untuk <xref ref="principle-product" text="custom">prinsip perkalian</xref>?
+    </p>
+
+    <p>
+      Kita menggunakan prinsip perkalian untuk menentukan banyaknya cara dua kejadian dapat terjadi secara berurutan. Banyak pertanyaan peluang menanyakan peluang kejadian <term>majemuk</term> semacam ini. Mari kita perhatikan sebuah contoh untuk memahami apa yang terjadi.
+    </p>
+
+
+    <example xml:id="eg-prob-die-coin-indep">
+      <statement>
+        <p>
+          Berapa peluang memperoleh bilangan genap ketika melempar dadu bersisi 6 dan memperoleh sisi kepala ketika melempar koin?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pertama, kita akan menentukan peluang langsung dari definisinya. Ruang sampel terdiri atas semua pasangan hasil dadu dan koin, sehingga
+          <md>
+            <mrow>S = \{(1,H), (1,T), (2,H), (2,T), (3,H), (3,T),</mrow>
+            <mrow>\qquad (4,H), (4,T), (5,H), (5,T), (6,H), (6,T)\}.</mrow>
+          </md>
+          Tanpa mendaftarkan semuanya, kita dapat menghitung banyaknya anggota ruang sampel menggunakan prinsip perkalian: <m>\card{S} = 6\cdot 2 = 12</m>. Kejadian yang kita perhatikan adalah himpunan hasil <m>E = \{(2,H), (4,H), (6,H)\}</m>. Himpunan ini jelas beranggota <m>3</m>, yang juga dapat kita peroleh sebagai <m>3 \cdot 1</m>. Jadi, peluang kejadian ini adalah <m>P(E) = \frac{3}{12} = \frac{1}{4}</m>.
+        </p>
+
+        <p>
+          Sekarang perhatikan kedua kejadian secara terpisah. Misalkan <m>A</m> adalah kejadian memperoleh bilangan genap dan <m>B</m> adalah kejadian memperoleh sisi kepala ketika melempar koin. Peluang kejadian pertama adalah <m>P(A) = \frac{3}{6}</m>. Peluang kejadian kedua adalah <m>P(B) = \frac{1}{2}</m>. Tampaknya cara yang tepat untuk menggabungkan kedua peluang ini adalah mengalikannya:
+          <me>
+            P(E) = P(A \cap B) = P(A)P(B) = \frac{3}{6}\frac{1}{2} = \frac{1}{4}
+          </me>.
+          Sangatlah sesuai bahwa perkalian pecahan dilakukan dengan mengalikan pembilang dan penyebut secara terpisah; hal ini sama dengan menerapkan prinsip perkalian pada pembilang dan penyebut pecahan tersebut.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Contoh di atas berhasil karena kedua kejadian tersebut <term>saling bebas</term>. Secara intuitif, ini berarti bahwa hasil kejadian pertama tidak memengaruhi hasil kejadian kedua. Sebenarnya, seperti halnya prinsip perkalian, kita menggunakan prinsip ini untuk <em>mendefinisikan</em> kebebasan.
+    </p>
+
+    <definition xml:id="def-prob-independence">
+      <idx><h>kebebasan</h></idx>
+      <statement>
+        <p>
+          Diberikan dua kejadian <m>A</m> dan <m>B</m>, kita mengatakan bahwa keduanya <term>saling bebas</term> jika peluang kedua kejadian terjadi sama dengan hasil kali peluang masing-masing kejadian:
+          <me>
+            P(A \cap B) = P(A)P(B)
+          </me>.
+        </p>
+      </statement>
+    </definition>
+
+    <p>
+      Perhatikan bahwa dalam definisi tersebut, kejadian bahwa <m>A</m> dan <m>B</m> sama-sama terjadi dinyatakan sebagai irisan <m>A \cap B</m>. Karena kejadian merupakan himpunan, penggunaan irisan masuk akal. Irisan dua himpunan memuat semua anggota yang berada dalam kedua himpunan, tepat seperti yang kita perlukan di sini.
+    </p>
+
+    <p>
+      Hal ini memperjelas perbedaan penting antara definisi tersebut dan prinsip perkalian. Kita menggunakan prinsip perkalian untuk membentuk himpunan hasil baru dengan menggabungkan hasil dari dua himpunan. Penggabungan ini menghasilkan jenis hasil yang baru. Sebagai contoh, prinsip perkalian menggabungkan himpunan
+      <me>
+        \{1,2,3\} \text{ dan } \{H,T\} \text{ menjadi } \{1H, 1T, 2H, 2T, 3H, 3T\}
+      </me>.
+      Himpunan ini <em>bukan</em> irisan dua himpunan (sebenarnya, ini adalah hasil kali Kartesius: <m>A \times B = \{(a,b) \st a \in A; b \in B\}</m>).
+      Definisi kebebasan melibatkan peluang relatif terhadap suatu himpunan hasil yang tetap. Jadi, anggota <m>A</m> dan <m>B</m> dalam definisi kebebasan sudah berupa barisan seperti yang akan kita bentuk dengan prinsip perkalian.
+    </p>
+
+    <p>
+      Jika kita lebih cermat dalam <xref ref="eg-prob-die-coin-indep"/>, ketika kita melempar dadu dan koin, kejadian <m>A</m> berupa perolehan bilangan genap seharusnya dinyatakan sebagai himpunan
+      <me>
+        A = \{(2,H), (2,T), (4,H), (4,T), (6,H), (6,T)\}
+      </me>
+      dan kejadian <m>B</m> berupa perolehan sisi kepala seharusnya dinyatakan sebagai himpunan
+      <me>
+        B = \{(1,H), (2,H), (3,H), (4,H), (5,H), (6,H)\}
+      </me>.
+      Dengan demikian, <m>P(A) = \frac{6}{12}</m> dan <m>P(B) = \frac{6}{12}</m>, sehingga hasil kalinya <m>P(A)P(B) = \frac{6}{12}\frac{6}{12} = \frac{36}{144} = \frac{1}{4}</m>. Jadi, penyelesaian dalam contoh tersebut benar tetapi dapat menyesatkan. Kejadian <m>A</m> dan <m>B</m> memang saling bebas karena
+      <me>
+        A \cap B = \{(2,H), (4,H), (6,H)\}
+      </me>
+      sehingga <m>P(A \cap B) = \frac{3}{12} = \frac{1}{4}</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan Anda melempar dadu bersisi 12 (bernomor 1 sampai 12). Perhatikan kejadian-kejadian berikut:
+          <ul>
+            <li>
+              <p>
+                <m>A</m> adalah kejadian memperoleh bilangan kelipatan 3.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>B</m> adalah kejadian memperoleh bilangan kelipatan 4.
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>C</m> adalah kejadian memperoleh bilangan yang kurang dari 7.
+              </p>
+            </li>
+          </ul>
+          Apakah kejadian <m>A</m> dan <m>B</m> saling bebas? Bagaimana dengan <m>A</m> dan <m>C</m>? Bagaimana dengan <m>B</m> dan <m>C</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Ruang sampelnya adalah himpunan <m>\{1,2,3,4,5,6,7,8,9,10,11,12\}</m>. Kejadian <m>A</m> adalah himpunan <m>\{3,6,9,12\}</m>, <m>B</m> adalah himpunan <m>\{4,8,12\}</m>, dan <m>C</m> adalah himpunan <m>\{1,2,3,4,5,6\}</m>. Jadi, peluang masing-masing kejadian adalah
+          <me>
+            P(A) = \frac{4}{12} = \frac{1}{3}, \quad P(B) = \frac{3}{12}= \frac{1}{4}, \quad P(C) = \frac{6}{12}= \frac{1}{2}
+          </me>.
+          </p>
+
+          <p>
+            Untuk menentukan apakah kejadian <m>A</m> dan <m>B</m> saling bebas, kita mencari <m>P(A \cap B)</m>. Peluang irisan kejadian <m>A</m> dan <m>B</m> (artinya bilangan yang diperoleh merupakan kelipatan 3 sekaligus 4) adalah <m>\frac{1}{12}</m> karena satu-satunya anggota irisan tersebut adalah 12. Kita membandingkannya dengan <m>P(A)P(B) = \frac{1}{3}\frac{1}{4} = \frac{1}{12}</m>. Karena keduanya sama, kedua kejadian tersebut saling bebas.
+          </p>
+
+          <p>
+            Namun, kejadian <m>B</m> dan <m>C</m> <em>tidak</em> saling bebas. Karena <m>B \cap C = \{4\}</m>, kita mempunyai <m>P(B \cap C) = \frac{1}{12}</m>. Akan tetapi, <m>P(B)P(C) = \frac{1}{4}\frac{1}{2} = \frac{1}{8}</m>. Karena keduanya tidak sama, kedua kejadian tersebut tidak saling bebas. Hal ini masuk akal karena di antara bilangan yang kurang dari 7, proporsi kelipatan 4 berbeda dari proporsinya dalam seluruh ruang sampel.
+          </p>
+
+          <p>
+            Terakhir, <m>A</m> dan <m>C</m> saling bebas: <m>P(A \cap C) = \frac{2}{12} = \frac{1}{6}</m> dan <m>P(A)P(C) = \frac{1}{3}\frac{1}{2} = \frac{1}{6}</m>.
+          </p>
+      </solution>
+    </example>
+
+    <p>
+      Ketika dua kejadian tidak saling bebas, muncul sebuah pertanyaan baru yang menarik: berapa peluang suatu kejadian <em>dengan syarat</em> kejadian lain telah terjadi? Hal ini disebut ...
+    </p>
+
+	</subsection>
+
+	<subsection>
+		<title>Peluang Bersyarat</title>
+    <idx><h>peluang bersyarat</h></idx>
+    <p>
+      <idx><h>masalah Monty Hall</h></idx>
+      Masalah peluang terkenal yang dikenal sebagai masalah Monty Hall menyajikan teka-teki berikut. Anda tampil dalam acara kuis <em>Let's Make a Deal</em> dan akan memenangkan apa pun yang berada di balik salah satu dari tiga pintu yang Anda pilih untuk dibuka. Di balik satu pintu terdapat mobil; di balik dua pintu lainnya terdapat kambing. Anda memilih sebuah pintu, tetapi sebelum pintu itu dibuka, pembawa acara (Monty Hall) membuka salah satu pintu lain yang menyembunyikan kambing. Kemudian Anda diberi kesempatan untuk berpindah pintu. Haruskah Anda berpindah? Jika berpindah, berapa peluang memperoleh mobil?
+    </p>
+
+    <aside>
+      <p>
+        Masalah ini mungkin merupakan salah satu masalah matematika pertama yang <q>menjadi viral</q>, meskipun hal itu terjadi setelah masalah tersebut dimuat dalam majalah surat kabar Minggu <pubtitle>Parade</pubtitle>. Setelah penerbitannya, sekitar 10.000 pembaca (termasuk hampir 1.000 pemegang gelar doktor) menulis surat untuk menyatakan bahwa penulisnya, Marilyn vos Savant, keliru. Ia tidak keliru.
+      </p>
+    </aside>
+
+    <p>
+      Anda mungkin tergoda untuk mengatakan bahwa peluang memperoleh mobil jika berpindah pintu adalah <m>\frac{1}{2}</m>. Lagi pula, tersisa dua pintu dan mobil berada di balik salah satunya. Namun, kita harus menanyakan peluang memperoleh mobil <em>dengan syarat</em> Monty telah memperlihatkan kambing di balik pintu lain yang tidak dipilih.
+    </p>
+
+    <definition xml:id="def-conditional-probability">
+      <idx><h>peluang bersyarat</h></idx>
+      <statement>
+        <p>
+          Diberikan dua kejadian <m>A</m> dan <m>B</m>, <term>peluang bersyarat</term> <m>A</m> dengan syarat <m>B</m> adalah
+          <me>
+            P(A|B) = \frac{P(A \cap B)}{P(B)}
+          </me>.
+        </p>
+      </statement>
+    </definition>
+
+		<p>
+			Apakah definisi ini sesuai dengan intuisi kita tentang makna peluang bersyarat? Mari kita pikirkan ruang sampelnya. Kita ingin mengetahui peluang terjadinya <m>A</m> dengan asumsi bahwa <m>B</m> telah terjadi. Dengan kata lain, kita hanya memperhatikan anggota ruang sampel yang termasuk dalam <m>B</m>.
+    </p>
+    <p>
+      Jika <m>B</m> menjadi ruang sampel, satu-satunya hasil dari <m>A</m> yang mungkin terjadi adalah hasil yang berada dalam <m>A</m> <em>dan</em> <m>B</m>. Jadi, mungkin definisi peluang bersyarat seharusnya
+      <me>
+        P(A | B) = \frac{\card{A \cap B}}{\card{B}}
+      </me>.
+    </p>
+      <p>
+      Sayangnya, saya tidak berwenang menetapkan definisi peluang. Namun, ternyata definisi baku sama baiknya. Alasannya,
+      <me>
+        P(A | B) = \frac{P(A \cap B)}{P(B)} = \frac{\frac{\card{A \cap B}}{\card{S}}}{\frac{\card{B}}{\card{S}}} = \frac{\card{A \cap B}}{\card{B}}
+      </me>.
+      Syukurlah. Satu krisis lagi berhasil dihindari.
+		</p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan Anda melempar dua dadu bersisi 6 dengan mata tertutup. Teman Anda berkata, <q>Lihat, sedikitnya salah satu dadu Anda menunjukkan angka 4.</q> Berapa peluang bahwa jumlah kedua dadu itu adalah 7?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pertama, perhatikan bahwa peluang memperoleh jumlah 7 adalah <m>\frac{6}{36} = \frac{1}{6}</m>, sebab dari 36 pasangan bilangan yang mungkin muncul, terdapat enam pasangan yang jumlahnya 7: <m>\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}</m>. Namun, sekarang kita mengetahui bahwa sedikitnya salah satu dadu menunjukkan angka 4. Hal ini membatasi ruang sampel menjadi 11 pasangan yang memuat angka 4 (kita dapat mencacahnya dengan prinsip inklusi–eksklusi sebagai <m>6 + 6 - 1</m>). Di antaranya, hanya dua yang jumlahnya 7: <m>\{(3,4), (4,3)\}</m>. Jadi, peluang memperoleh jumlah 7 dengan syarat salah satu dadu menunjukkan angka 4 adalah <m>\frac{2}{11}</m>.
+        </p>
+
+        <p>
+          Jika kita menggunakan definisi peluang bersyarat, perhitungannya sedikit berbeda tetapi menghasilkan jawaban yang sama. Misalkan <m>A</m> adalah kejadian bahwa jumlahnya 7 dan <m>B</m> adalah kejadian bahwa sedikitnya salah satu dadu menunjukkan angka 4. Maka <m>P(B) = \frac{11}{36}</m> dan <m>P(A \cap B) = \frac{2}{36}</m>. Jadi, <m>P(A|B) = \frac{2}{11}</m>.
+        </p>
+
+        <p>
+          Perhatikan bahwa peluang memperoleh jumlah 7 dengan syarat dadu <em>merah</em> menunjukkan angka 4 (anggaplah kedua dadu berbeda warna) akan berbeda! Peluangnya <m>\frac{1}{6}</m>, sebab sebenarnya kita hanya menanyakan peluang bahwa dadu lainnya menunjukkan angka 3.
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan Anda mengambil dua kartu dari setumpuk kartu standar yang berisi 52 kartu. Berapa peluang bahwa kartu kedua adalah kartu bergambar dengan syarat kartu pertama berwarna merah?
+        </p>
+
+        <p>
+          Berapa peluang bahwa kartu pertama berwarna merah dengan syarat kartu kedua adalah kartu bergambar?
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Ruang sampel kita terdiri atas <m>52\cdot 51</m> barisan dua kartu. Kejadian <m>A</m> terdiri atas pasangan yang kartu pertamanya berwarna merah. Kejadian <m>B</m> terdiri atas pasangan yang kartu keduanya merupakan kartu bergambar.
+        </p>
+
+        <p>
+          Kita mencari <m>P(A | B)</m> dan <m>P(B | A)</m>, sehingga kita perlu menentukan <m>P(A)</m>, <m>P(B)</m>, dan <m>P(A \cap B)</m>. Terdapat <m>26 \cdot 51</m> pasangan dalam <m>A</m> (pilih satu dari 26 kartu merah, lalu salah satu dari 51 kartu yang tersisa), sehingga
+          <me>
+            P(A) = \frac{26\cdot 51}{52\cdot 51} = \frac{26}{52} = \frac{1}{2}
+          </me>.
+          Terdapat <m>12\cdot 51</m> pasangan dalam <m>B</m> (pilih satu dari 12 kartu bergambar, lalu salah satu dari 51 kartu yang tersisa), sehingga
+          <me>
+            P(B) = \frac{12\cdot 51}{52\cdot 51} = \frac{12}{52} = \frac{3}{13}
+          </me>.
+          Menentukan banyaknya anggota irisan sedikit lebih menantang (kita pernah melakukannya dalam subbagian <xref ref="subsec-sum-product" text="title"/>). Terdapat <m>20\cdot 12</m> pasangan yang diawali kartu merah bukan kartu bergambar dan diakhiri kartu bergambar, serta <m>6 \cdot 11</m> pasangan lain yang diawali kartu bergambar merah dan diakhiri kartu bergambar. Jadi,
+          <me>P(A \cap B) = \frac{20\cdot 12 + 6\cdot 11}{52\cdot 51} = \frac{306}{2652} = \frac{3}{26}</me>.
+          
+        </p>
+
+        <p>
+          Jadi, peluang bahwa kartu kedua merupakan kartu bergambar dengan syarat kartu pertama berwarna merah adalah
+          <me>
+            P(B | A) = \frac{P(A \cap B)}{P(A)} = \frac{\frac{3}{26}}{\frac{1}{2}} = \frac{3}{13}
+          </me>.
+          Peluang bahwa kartu pertama berwarna merah dengan syarat kartu kedua merupakan kartu bergambar adalah
+          <me>
+            P(A | B) = \frac{P(A \cap B)}{P(B)} = \frac{\frac{3}{26}}{\frac{3}{13}} = \frac{1}{2}
+          </me>.
+        </p>
+
+        <p>
+          Tunggu sebentar! Apa? Peluang bahwa kartu pertama berwarna merah dengan syarat kartu kedua merupakan kartu bergambar ternyata sama dengan peluang bahwa kartu pertama berwarna merah? Tampaknya <m>P(A | B) = P(A)</m> dan <m>P(B | A) = P(B)</m>. Apa artinya?
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Perhatikan apa yang terjadi ketika kita menghilangkan penyebut dalam definisi peluang bersyarat
+      <me>
+        P(A | B) = \frac{P(A \cap B)}{P(B)}
+      </me>
+      menjadi
+      <me>
+        P(A \cap B) = P(B)P(A | B)
+      </me>.
+      Bentuk ini hampir sama dengan definisi dua kejadian yang saling bebas, kecuali bahwa faktor <m>P(A)</m> kini digantikan oleh <m>P(A | B)</m>. Namun, apa arti <m>P(A | B)</m> jika <m>A</m> dan <m>B</m> saling bebas? Jika kedua kejadian saling bebas, <m>A</m> tidak seharusnya menjadi lebih atau kurang mungkin terjadi setelah <m>B</m> terjadi. Jadi, seharusnya <m>P(A | B) = P(A)</m>. Inilah yang tepatnya kita lihat dalam contoh terakhir.
+    </p>
+
+
+    <!-- <p>
+      To finish this subsection, let's solve the Monty Hall problem.  Suppose you first pick door A and Monty reveals that behind door C is a goat. We want to find the probability that the car is behind door B, given that door C hid a goat.  Let <m>A</m> be the event that the car is behind door A, <m>B</m> the event that the car is behind door B, and <m>C</m> the event that the car is behind door C.  We want to find <m>P(B | \bar{C})</m> (where <m>\bar{C}</m> is the complement of <m>C</m>, i.e., there is a goat behind door C).
+    </p>
+    
+    <p>
+      Assuming that each door is equally likely to hide the car, we have <m>P(\bar{C}) = \frac{2}{3}</m>.  So all we need to find is <m>P(B \cap \bar{C})</m>.  
+      We know that <m>P(A) = P(B) = P(C) = \frac{1}{3}</m>.  We also know that <m>P(A \cap B) = P(A \cap C) = P(B \cap C) = 0</m>.  So we have, <m>P(B | \bar{C}) = \frac{P(B \cap \bar{C})}{P(\bar{C})} = \frac{P(B)}{P(\bar{C})} = \frac{\frac{1}{3}}{\frac{2}{3}} = \frac{1}{2}</m>.  So you should... it doesn't matter?  But that is not the answer you expect (and is in fact wrong).  
+    </p> -->
+	</subsection>
+
+	<!-- <subsection>
+		<title>Expected Value</title>
+		<p>
+			We can use probability to guide our decisions.
+			This relies on the principle of probability that if an experiment is performed many times, then the proportion of times an event occurs will be close to the probability of that event occurring.
+			Here we using <em>probability</em> to mean <term>theoretical probability</term>, which is just what we have defined above.
+			This is in contrast to <term>empirical probability</term> which is exactly the proportion of times an event occurs to the number of times the experiment was performed.
+		</p>
+
+		<p>
+			Suppose we assign value to events, set of outcomes from our sample space.
+			For example, when rolling a die, we might assign $2 to even rolls and $1 to odd rolls.
+			We can then ask, what should we <em>expect</em> to earn each time we roll the die?  This is a little silly, since sometimes we will earn $2, and sometimes only $1.
+			So what do we mean by this?
+		</p>
+
+		<p>
+			If you performed the experiment 100 times, how much money would be a reasonable <em>expectation</em> for your earnings?  Well, half of the time you would earn $2, the other half $1 (since the empirical probability will be close to the theoretical probability; maybe not exactly half, but close to it).
+			So you could expect to earn $150.
+			That comes to, on average, $1.50 per roll.
+			We would say that $1.50 is the <term>expected value</term> of the experiment.
+		</p>
+	</subsection> -->
+
+  <reading-questions xml:id="rqs-counting-probability">
+    <exercise label="rq-counting-probability-union">
+      <statement>
+        <p>
+          Manakah di antara pernyataan berikut yang benar tentang persamaan <m>P(A \cup B) = P(A) + P(B)</m>?
+        </p>
+      </statement>
+      <choices randomize="yes" multiple-correct="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Pernyataan ini benar selama kejadian <m>A</m> dan <m>B</m> saling lepas.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Pernyataan ini benar selama kejadian <m>A</m> dan <m>B</m> saling bebas.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Pernyataan ini selalu benar.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Pernyataan ini tidak pernah benar.
+            </p>
+          </statement>
+        </choice>
+      </choices>
+    </exercise>
+    <exercise label="rq-counting-probability-intersection">
+      <statement>
+        <p>
+          Manakah di antara hubungan berikut yang berlaku untuk sembarang dua kejadian <m>A</m> dan <m>B</m>?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement>
+            <p>
+              <m>P(A\cap B) = P(A)P(B)</m>.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Persamaan ini hanya benar jika <m>A</m> dan <m>B</m> saling bebas.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>P(A \cap B) = P(A)P(B|A)</m>
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              <m>P(A \cap B) = P(B)P(A|B)</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Benar, karena <m>P(A \cap B) = P(B \cap A)</m>.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              <m>P(A \cap B) = P(A)P(A|B)</m>
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              <m>P(A|B)</m> dibaca <q>peluang <m>A</m> dengan syarat <m>B</m>.</q>
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rq-counting-probability-q">
+      <statement>
+        <p>
+          Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Ajukan sedikitnya satu pertanyaan tentang materi yang membuat Anda penasaran.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/counting-probability.ptx" />
+  <xi:include href="exercises/counting-probability.ptx" />
+
+</section>

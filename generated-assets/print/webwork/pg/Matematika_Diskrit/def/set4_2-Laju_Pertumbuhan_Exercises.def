@@ -1,0 +1,35 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/4_2-Laju_Pertumbuhan_Exercises.pg
+screenHeaderFile  = Matematika_Diskrit/header/4_2-Laju_Pertumbuhan_Exercises.pg
+description       = Laju Pertumbuhan
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_1.pg
+problem_id = 1
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_2.pg
+problem_id = 2
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_3.pg
+problem_id = 3
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_4.pg
+problem_id = 4
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_5.pg
+problem_id = 5
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_6.pg
+problem_id = 6
+problem_end
+problem_start
+source_file = Matematika_Diskrit/4-Barisan/4_2-Laju_Pertumbuhan/4_2_6_7.pg
+problem_id = 7
+problem_end

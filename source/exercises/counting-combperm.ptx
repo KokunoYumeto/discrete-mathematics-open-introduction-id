@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_counting-combperm">
+  <title>Latihan Tambahan</title>
+  
+  
+
+  <!-- The following is now also in combinatorial proof exercises -->
+  <exercise>
+    <statement>
+      <p>
+        Berapa banyak segitiga yang titik-titik sudutnya dipilih dari titik-titik yang ditunjukkan di bawah ini?
+        Perhatikan bahwa kita tidak memperbolehkan segitiga degenerat <ndash/> yaitu segitiga yang ketiga titik sudutnya berada pada garis yang sama
+        <ndash/>
+        tetapi kita memperbolehkan segitiga yang bukan segitiga siku-siku.
+        Jelaskan mengapa jawaban Anda benar.
+      </p>
+
+      <sidebyside width="50%">
+
+        <image xml:id="triangle-dots">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=0.7]
+            \foreach \i in {0,...,6} {
+            \fill (\i,0) circle (2pt);
+            }
+            \foreach \i in {1,...,4} {
+            \fill (0,\i) circle (2pt);
+            }
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Lima titik berjarak sama pada sebuah garis vertikal dan enam titik tambahan berjarak sama
+            yang membentang ke kanan pada garis horizontal dari titik terbawah (membentuk sudut siku-siku).
+          </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <hint>
+      <p>
+        Jika Anda memilih sembarang tiga titik, Anda dapat membentuk sebuah segitiga, kecuali jika ketiga titik itu semuanya berada pada
+        sumbu <m>x</m> atau sumbu <m>y</m>. Ada pula cara lain untuk memulai penyelesaian ini, dan setiap
+        metode yang benar seharusnya memberikan jawaban yang sama. </p>
+    </hint>
+    <solution>
+      <p>
+        120.
+      </p>
+    </solution>
+  </exercise>
+
+  
+  <exercise>
+    <statement>
+      <p>
+        Kita telah melihat bahwa rumus untuk <m>P(n,k)</m> adalah <m>\dfrac{n!}{(n-k)!}</m>. Tugas Anda di sini adalah
+        menjelaskan <em>mengapa</em> rumus ini benar. <ol>
+          <li>
+            <p> Misalkan Anda memiliki 12 keping, masing-masing dengan warna
+        berbeda. Berapa banyak tumpukan berbeda yang terdiri atas 5 keping yang dapat Anda buat? Jelaskan jawaban Anda dan mengapa hasilnya
+        sama dengan menggunakan rumus untuk <m>P(12,5)</m>. </p>
+          </li>
+
+          <li>
+            <p> Dengan kembali menggunakan skenario
+        12 keping, apa yang dihitung oleh <m>12!</m>? Apa yang dihitung oleh <m>7!</m>? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+        Jelaskan mengapa masuk akal untuk membagi <m>12!</m> dengan <m>7!</m> ketika menghitung <m>P(12,5)</m> (dalam konteks
+        keping-keping tersebut). </p>
+          </li>
+
+          <li>
+            <p> Apakah penjelasan Anda berlaku untuk bilangan selain 12 dan
+        5? Jelaskan rumus <m>P(n,k) = \frac{n!}{(n-k)!}</m> menggunakan variabel <m>n</m> dan <m>k</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+</exercises>

@@ -1,0 +1,67 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.6.3)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$deg = random(2,5);
+$v = random($deg+1,20);
+$e = Compute("$deg*$v/2");
+$f = Compute("2+$e-$v");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan suatu graf terhubung memiliki [$v] simpul dan setiap simpul berderajat [$deg].
+a.  Berapa banyak sisi yang dimiliki graf tersebut?
+
+a.  Jika graf tersebut planar, berapa banyak muka yang dimilikinya?
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

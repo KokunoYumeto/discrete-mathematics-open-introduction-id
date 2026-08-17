@@ -1,0 +1,165 @@
+
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Truth tables')
+## Level(4)
+## KEYWORDS('proposition','truth table','connectives','deduction rules')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(3.1)
+## Problem1(12)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "contextTF.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "niceTables.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+  "PGchoicemacros.pl"
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Not Randomized (other than multiple choice).');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+Context('TF');
+$showPartialCorrectAnswers = 0;
+
+$s1 = "P \rightarrow Q";
+$s2 = "\neg Q";
+$c = "\neg P";
+@ans = qw(
+    T F F
+    F T F
+    T F T
+    T T T
+);
+$mc = new_multiple_choice();
+$mc ->qa(
+    "Apakah aturan deduksi tersebut sahih?",
+    "Ya, pada setiap baris yang kedua premisnya benar, kesimpulannya juga benar."
+);
+$mc->extra(
+    "Tidak, karena kesimpulannya tidak selalu benar.", 
+    "Tidak, karena kolom untuk kedua premis tersebut tidak identik.", 
+    "Ya, karena ada satu baris yang kedua premisnya benar.", 
+);
+$mc ->makeLast(
+    "Tidak mungkin ditentukan tanpa informasi lebih lanjut."
+);
+
+
+
+
+
+############################################################
+# Body
+############################################################
+
+BEGIN_TEXT
+
+Tentukan apakah aturan deduksi berikut sahih:
+$BCENTER
+\{
+DataTable(
+  [
+    ['','\($s1\)' ],
+    [['', midrule => '1', rowcss  => 'border-bottom: 1px solid; '], '\($s2\)' ],
+    ['\(\therefore\)', '\($c\)' ],
+  ],
+  align => 'cc',
+  center => 0,
+);
+\}
+$ECENTER
+
+
+$PAR
+
+Pertama, buatlah tabel kebenaran untuk pernyataan-pernyataan yang terkait. (Anda dapat melengkapi tabel kebenaran di atas kertas agar dapat membuat kolom untuk langkah-langkah antara; masukkan hanya kolom akhirnya di sini.)
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\($s1\)', '\($s2\)', '\($c\)'],
+
+    ['T', 'T', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['T', 'F', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['F', 'T', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['F', 'F', ans_rule(1), ans_rule(1), ans_rule(1)],
+
+  ],
+  align => 'c|c|c|c|c'
+);
+
+\}
+$ECENTER
+
+$BR
+$PAR
+\{$mc -> print_q() \}
+
+\{$mc -> print_a() \}
+
+END_TEXT
+
+foreach my $i (@ans) {
+  ANS(Compute($i)->cmp());
+}
+
+ANS( checkbox_cmp( $mc->correct_ans() ));
+
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+
+Tabel kebenaran lengkapnya adalah:
+
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\($s1\)', '\($s2\)', '\($c\)'],
+
+    ['T', 'T', $ans[0], $ans[1], $ans[2]],
+    ['T', 'F', $ans[3], $ans[4], $ans[5]],
+    ['F', 'T', $ans[6], $ans[7], $ans[8]],
+    ['F', 'F', $ans[9], $ans[10], $ans[11]],
+
+  ],
+  align => 'c|c|c|c|c'
+);\}
+$ECENTER
+
+$BR 
+
+Hanya ada satu baris yang kedua premisnya benar (baris 4). Pada baris ini, kesimpulannya juga benar. Jadi, aturan deduksi tersebut sahih.
+
+END_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

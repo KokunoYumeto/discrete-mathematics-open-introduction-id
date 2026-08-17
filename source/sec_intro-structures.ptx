@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_intro-structures">
+	<title>Struktur Diskret</title>
+	<subsection>
+		<title>Pendahuluan</title>
+		<investigation>
+		<p>
+			Satu set domino dobel-enam terdiri atas keping-keping yang memuat pasangan bilangan, masing-masing dari 0 sampai 6.
+			Berapa banyak keping dalam satu set domino dobel-enam?  Berapa banyak domino dalam satu set domino dobel-sembilan?  Berapa banyak domino dalam satu set domino dobel-<m>n</m>?
+		</p>
+		</investigation>
+
+		<exercise label="mp_intro_structures">
+			<statement>
+				<p>
+					Luangkan beberapa menit untuk memikirkan pertanyaan-pertanyaan di atas.
+					Kemudian tulislah 2-3 kalimat yang menggambarkan pemikiran Anda.
+					Anda tidak perlu menemukan solusi lengkap, tetapi jelaskan apa yang dapat Anda coba dan apa yang menurut Anda mungkin perlu dilakukan untuk menemukan solusi.
+				</p>
+			</statement>
+			<response/>
+		</exercise>
+
+		<p>
+			Kita menggunakan pendekatan pemecahan masalah untuk mempelajari matematika diskret: Kita akan menelaah beragam pertanyaan yang berciri diskret dan memikirkan cara menjawabnya (serta membuktikan bahwa jawaban kita benar).
+			Ini bukan satu-satunya cara mempelajari matematika diskret.
+			Pendekatan lain adalah mempelajari alat-alat yang digunakan untuk menyelesaikan masalah.
+			Seandainya kita mahasiswa seni, kita dapat mempelajari kuas, kuda-kuda, dan komposisi cat, yang tentu menarik, tetapi menurut saya melukis sendiri pohon-pohon kecil yang ceria itu lebih menyenangkan.
+		</p>
+
+		<p>
+			Meskipun demikian, memahami alat memang membantu kita menggunakannya. Karena itu, dalam bagian ini kita akan menelaah beberapa alat dasar yang digunakan dalam matematika diskret.
+			Kita akan kembali membahasnya sepanjang pembelajaran dan memahaminya lebih baik ketika diperlukan.
+		</p>
+
+		<p>
+			<idx>
+			<h>struktur diskret</h>
+			<see>struktur</see>
+			</idx>
+			<idx>
+			<h>struktur</h>
+			</idx> Alat-alat dalam bidang kita disebut <term>struktur diskret</term>.
+			Struktur diskret adalah objek matematika yang kita gunakan untuk merepresentasikan bagian-bagian dari masalah yang sedang kita selesaikan.
+			<q>Struktur</q> merupakan kata yang tepat di sini karena <q>benda-benda</q> ini memiliki batasan cukup kaku yang menjadikannya sebagaimana adanya, sama seperti gedung apartemen akan memiliki karakteristik yang berbeda dari hanggar pesawat atau jembatan gantung (semuanya merupakan jenis struktur fisik, bukan struktur matematika—sekadar untuk memperjelasnya secara berlebihan dan merusak metafora tadi).
+		</p>
+
+		<p>
+			Struktur yang paling sering kita gunakan dalam matematika diskret adalah <term>himpunan</term>, <term>fungsi</term>, <term>barisan</term>, <term>relasi</term>, dan <term>graf</term>.
+			Sekarang kita akan meninjau masing-masing secara singkat.
+			Seiring kemajuan pembelajaran kita, masing-masing akan dikaji secara lebih terperinci.
+			<!-- Khususnya, jika Anda perlu menyegarkan kembali pemahaman tentang himpunan dan fungsi, atau sama sekali belum banyak mengenalnya, keduanya dibahas lebih terperinci dalam <xref ref="sec_intro-sets" /> dan <xref ref="sec_intro-functions" />.
+      -->
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec_structures-sets">
+		<title>Himpunan</title>
+		<idx><h>himpunan</h></idx>
+		<p>
+			<term>Himpunan</term> adalah kumpulan elemen yang <em>tidak terurut</em>.
+			Definisi ini memang agak samar, tetapi cukup untuk keperluan kita, kecuali jika kita ingin menghabiskan satu buku penuh untuk memahami himpunan secara lebih tepat.
+			Seluruh matematika dapat didefinisikan hanya dengan menggunakan himpunan (bahkan bilangan pun dapat dipandang sebagai himpunan), tetapi itu juga bukan yang akan kita lakukan.
+			Sebaliknya, kita ingin dapat membicarakan kumpulan bilangan dan objek lain, lalu mengumpulkannya dalam sesuatu yang kita sebut <term>himpunan</term>.
+		</p>
+
+		<p>
+			Kita dapat mendeskripsikan himpunan dengan menyatakan secara tepat elemen mana saja yang menjadi anggota himpunan tersebut.
+			Keanggotaan ini dapat kita nyatakan dengan kata-kata (misalnya, misalkan <m>A</m> adalah himpunan semua bilangan asli yang kurang dari 10), dengan mencantumkan semua elemennya secara eksplisit (misalnya,
+			<m>A = \{3, 5, 7\}</m>), atau dengan menggunakan apa yang disebut <term>deskripsi pembentuk himpunan</term> (juga disebut <term>notasi pembentuk himpunan</term>).
+			Contohnya adalah <m>A = \{x \in \N \st x \lt 10\}</m>.
+			Kita membacanya sebagai <q><m>A</m> adalah himpunan bilangan asli yang memenuhi sifat kurang dari 10.</q> Secara lebih tepat, simbol <m>\N</m> menyatakan bilangan asli, yang juga merupakan suatu himpunan: <m>\N = \{0, 1, 2, 3, \ldots\}</m> (ini menunjukkan cara lain untuk mendeskripsikan himpunan).
+			Simbol <m>\in</m> berarti <q>merupakan elemen dari</q>.
+			Simbol <m>\st</m> dibaca <q>sedemikian sehingga</q> dan memberi tahu kita bahwa bagian sesudahnya merupakan <em>syarat</em> yang harus dipenuhi oleh elemen-elemen himpunan tersebut.
+		</p>
+
+		<aside>
+      <p>
+				Dalam buku ini, kita mendefinisikan <term>bilangan asli</term> sebagai bilangan cacah yang dimulai dari 0.
+				Tidak semua buku memasukkan 0 ke dalam himpunan ini.
+				Hal itu sangat bergantung pada bidang matematika yang Anda pelajari.
+      </p>
+		</aside>
+
+		<p>
+			Karena himpunan yang sama dapat dideskripsikan dengan beberapa cara, kita perlu berhati-hati dalam memahami arti dua himpunan yang sama atau berbeda.
+			Suatu himpunan <em>ditentukan</em> oleh keanggotaannya, sehingga keempat bentuk berikut mendeskripsikan himpunan yang persis sama:
+			<ol>
+				<li>
+					<p>
+						<m>\{1, 2, 3, 4\}</m>.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						<m>\{1, 2, 1+1, 1+2, 2+2\}</m>.
+						(Berapa banyak bilangan yang termasuk dalam himpunan ini? Jawabannya bukan 5.)
+					</p>
+				</li>
+
+				<li>
+					<p>
+						<m>\{2, 4, 1, 3\}</m>.
+						(Yang penting hanyalah elemen apa saja yang terdapat dalam kumpulan tersebut, bukan urutan penulisannya.)
+					</p>
+				</li>
+
+				<li>
+					<p>
+						<m>\{x \in \N \st x \lt 5 \text{ dan } x \ge 1\}</m>.
+					</p>
+				</li>
+			</ol>
+		</p>
+
+		<p>
+			Ada banyak hal yang dapat kita <em>lakukan</em> dengan himpunan, yang akan kita bahas lebih terperinci saat diperlukan.
+			Kita akan melihat bahwa sering kali bermanfaat untuk membentuk himpunan baru dari himpunan yang sudah ada (misalnya dengan mengambil <term>gabungan</term> atau <term>irisan</term> himpunan), membandingkan himpunan (menanyakan apakah suatu himpunan merupakan <term>himpunan bagian</term> dari himpunan lain), dan mencari banyaknya elemen suatu himpunan (yang disebut <term>kardinalitas</term>).
+			Kita mungkin juga ingin memasangkan elemen suatu himpunan dengan elemen himpunan lain. Untuk melakukannya, kita dapat menggunakan <term>fungsi</term>, yang akan dibahas berikutnya.
+			Hebatnya, kita juga dapat menggunakan himpunan itu sendiri untuk mendeskripsikan fungsi.
+			Mari kita lihat.
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec_structures-functions">
+		<title>Fungsi</title>
+		<p>
+			<idx>
+			<h>fungsi</h>
+			</idx>
+			<idx>
+			<h>domain</h>
+			</idx>
+			<idx>
+			<h>kodomain</h>
+			</idx>
+			<idx>
+			<h>citra</h>
+			<h>dari suatu elemen</h>
+			</idx> 
+			Salah satu cara mendefinisikan <term>fungsi</term> adalah sebagai aturan yang memasangkan setiap masukan dengan tepat satu keluaran.
+			Keluaran tersebut disebut <term>citra</term> dari masukan.
+			Fungsi juga dilengkapi dengan <term>domain</term>, yaitu himpunan semua masukan, dan <term>kodomain</term>, yaitu himpunan semua keluaran yang diperbolehkan.
+			Kita juga dapat membicarakan <term>daerah hasil</term> fungsi, yaitu himpunan semua keluaran yang <em>benar-benar dihasilkan</em>, atau dengan kata lain, himpunan semua <em>citra</em> elemen-elemen domain.
+		</p>
+
+		<p>
+			Kita menulis <m>f:X \to Y</m> untuk mendeskripsikan fungsi bernama <m>f</m> dengan domain <m>X</m> dan kodomain <m>Y</m>.
+			Namun, ini belum memberi tahu kita <em>fungsi yang mana</em> yang merupakan <m>f</m>.
+			Untuk mendefinisikan fungsi tersebut, kita harus mendeskripsikan aturannya.
+			Hal ini sering dilakukan dengan rumus (misalnya, <m>f(x) = x^2</m> menyatakan bahwa setiap elemen domain dipetakan ke kuadratnya), atau dengan kata-kata (seperti ketika kita baru saja mendeskripsikan fungsi pengkuadratan).
+			Kita juga dapat mendefinisikan fungsi dengan tabel atau grafik.
+		</p>
+
+		<p>
+			Hal utama yang menjadikan suatu aturan sebagai <em>fungsi</em> adalah bahwa setiap masukan memiliki <em>tepat satu</em> keluaran.
+			Dengan kata lain, aturan tersebut harus terdefinisi dengan baik.
+			Keluaran apa yang kita pasangkan dengan masukan 7? Untuk suatu fungsi tertentu, hanya boleh ada satu jawaban.
+		</p>
+
+		<p>
+			Karena fungsi memetakan suatu himpunan (domain) ke himpunan lain (kodomain), terdapat hubungan yang jelas antara himpunan dan fungsi.
+			Namun, ada hubungan lain yang patut diperhatikan: grafik suatu fungsi sering dideskripsikan sebagai <alert>himpunan</alert> titik.
+			Berikut ini contohnya.
+		</p>
+
+		<example>
+			<p>
+				Perhatikan fungsi <m>f:\{1,2,3\} \to \{2, 4, 6\}</m> yang didefinisikan oleh <m>f(x) = 2x</m>.
+				Jika kita ingin menggambar grafik fungsi ini, kita akan menggambar titik-titik <m>(1,2)</m>, <m>(2,4)</m>, dan <m>(3,6)</m> (tetapi kita tidak akan menghubungkan titik-titik tersebut dengan garis karena kita sedang mempelajari matematika diskret; domainnya hanya memuat tiga elemen, bukan tak terhingga banyaknya elemen di antaranya).
+			</p>
+
+			<p>
+				Jadi, fungsi tersebut berasosiasi dengan himpunan titik <m>\{(1,2), (2, 4), (3,6)\}</m>.
+				Bahkan, himpunan titik ini berasosiasi secara tepat dengan fungsi ini (dan hanya fungsi ini).
+				Dengan demikian, kita dapat memandang himpunan titik ini <em>sebagai fungsi itu sendiri</em>.
+			</p>
+		</example>
+
+		<p>
+			Tentu saja, di sini kita menggunakan sebuah objek matematika: <term>pasangan terurut</term>.
+			Objek ini bukan himpunan (karena himpunan tidak terurut).
+			Bagaimana seharusnya kita membicarakan objek-objek terurut? Kita akan membahas pertanyaan ini dalam bagian berikutnya.
+		</p>
+
+		<p>
+			<idx><h>rumus tertutup</h><h>untuk suatu fungsi</h></idx>
+			Ada satu pertimbangan penting lagi tentang cara kita mendefinisikan fungsi dengan suatu aturan.
+			<term>Rumus tertutup</term> adalah rumus yang memberikan setiap keluaran melalui aturan eksplisit yang hanya didasarkan pada masukannya.
+			Inilah yang biasanya kita bayangkan sebagai rumus.
+			Sebagai contoh, <m>f(n) = 3n + 1</m> adalah rumus tertutup karena untuk mencari <m>f(5)</m>, misalnya, kita mengambil masukan 5 dan melakukan sesuatu terhadapnya: mengalikannya dengan 3, lalu menambahkan 1.
+		</p>
+
+		<p>
+			<idx><h>definisi rekursif</h><h>untuk suatu fungsi</h></idx>
+			Lalu, bentuk lain suatu rumus itu apa? <term>Definisi rekursif</term> suatu fungsi memberi tahu kita cara menghitung keluaran untuk suatu masukan <em>berdasarkan keluaran-keluaran lain dari fungsi tersebut</em>.
+			Sebagai contoh, kita dapat menetapkan bahwa <m>f(n) = 2\cdot f(n-1)</m>.
+			Jika kita juga menetapkan <term>syarat awal</term> bahwa <m>f(0) = 3</m>, kita dapat memperoleh <m>f(1) = 2\cdot 3 = 6</m>, lalu <m>f(2) = 2\cdot 6 = 12</m>, dan seterusnya.
+			Berapakah <m>f(5)</m> di sini? Satu-satunya cara menjawabnya adalah dengan mencari <m>f(4)</m>, yang berarti kita perlu mencari <m>f(3)</m>, dan itu dapat kita lakukan karena kita telah menghitung <m>f(2)</m>.
+		</p>
+
+		<p>
+			Definisi rekursif fungsi mungkin kurang berguna untuk mencari keluaran tertentu, tetapi sering kali lebih mudah ditetapkan bagi suatu penerapan tertentu.
+			Kita akan mengkaji fenomena ini lebih jauh ketika mempelajari barisan.
+			Omong-omong soal barisan...
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec_structures-sequences">
+		<title>Barisan</title>
+		<idx><h>barisan</h></idx>
+		<p>
+			Terkadang kita tidak hanya tertarik pada kumpulan bilangan, tetapi juga pada <em>urutan</em> kemunculan bilangan-bilangan tersebut.
+			Dalam kasus seperti itu, kita tidak dapat menggunakan <em>himpunan</em> karena himpunan tidak membedakan urutan elemennya.
+			Sebagai gantinya, kita menelaah <term>barisan</term>.
+		</p>
+
+		<p>
+			<idx><h>barisan hingga</h></idx>
+			<idx><h>barisan, hingga</h></idx>
+			<idx><h>tupel</h><see>barisan, hingga</see></idx>
+			Kita akan menelaah barisan <term>hingga</term> maupun <term>tak hingga</term>.
+			Barisan hingga dapat berupa sesuatu yang sederhana seperti <m>(1,2,3)</m>; ini adalah barisan dengan 3 elemen dalam urutan tertentu tersebut.
+			Kita juga dapat menyebutnya <term>tripel terurut</term>, sebagaimana <m>(7,3)</m> merupakan pasangan terurut.  Secara umum, kita dapat menyebutnya <term><m>n</m>-tupel</term> jika memiliki <m>n</m> elemen (kita mengasumsikan bahwa tupel terurut).
+    </p>
+    
+    <p>
+			Perbedaan utama antara barisan <m>(1,2,3)</m> dan himpunan <m>\{1,2,3\}</m> adalah bahwa dalam barisan kita <q>memedulikan</q> urutan.
+			Artinya, barisan <m>(1,2,3)</m> berbeda dari barisan <m>(2,3,1)</m>, sedangkan himpunan <m>\{1,2,3\}</m> identik dengan <m>\{2,3,1\}</m>.
+		</p>
+
+		<p>
+			Kita akan sering menggunakan barisan sebagai alat pencacahan.
+			Sebagai contoh, pertanyaan pencacahan yang sangat sederhana adalah, <q>Berapa banyak roda yang dimiliki 100 mobil?</q> Alih-alih hanya menjawab satu pertanyaan ini, kita dapat menggeneralisasikannya dan menanyakan berapa banyak roda yang dimiliki <m>n</m> mobil, lalu memperoleh barisan jawaban.
+			Hasilnya adalah barisan tak hingga <m>(4, 8, 12, \ldots )</m>.
+			Urutan kemunculan kelipatan 4 ini penting karena setiap bilangan dalam barisan bersesuaian dengan versi tertentu dari pertanyaan tersebut.
+		</p>
+
+		<p>
+			<idx><h>suku (dari suatu barisan)</h></idx>
+			Kita dapat memandang barisan bilangan sebagai daftar terurut.
+			Kita dapat menyebut <term>suku-sukunya</term> secara sederhana sebagai
+			<me>
+				a_0, a_1, a_2,\ldots
+			</me>
+			dan dapat menyebut keseluruhan barisan sebagai <m>(a_n)_{n\ge 0}</m> atau <m>(a_n)_{n\in \N}</m>.
+		</p>
+
+		<p>
+			Jika ingin sedikit lebih tepat dan abstrak, kita dapat memandang barisan sebagai <em>fungsi</em>.
+			Domainnya adalah bilangan asli atau suatu himpunan bagian yang terdiri atas bilangan-bilangan asli berurutan (seperti <m>\{1,2,3,4\}</m>).
+			Kodomainnya adalah suatu himpunan.
+			Kita memandang domain sebagai posisi-posisi dalam barisan dan citra dari masukan-masukan tersebut sebagai suku-suku barisan.
+		</p>
+
+		<p>
+			<idx><h>barisan Fibonacci</h></idx>
+			Sebagai contoh, kita dapat menelaah barisan Fibonacci <m>(f_n)_{n\ge 1}</m>, yang dimulai dengan <m> 1, 1, 2, 3, 5, 8,\ldots</m>.
+			Berapakah suku ke-4 barisan tersebut? Kita dapat mengatakan <m>f_4 = 3</m> (dengan asumsi bahwa angka 1 yang pertama adalah suku pertama, bukan suku ke-0).
+			Perhatikan bahwa hanya boleh ada satu suku ke-4.
+			Untuk setiap nilai <m>n</m> tertentu, hanya boleh ada satu suku ke-<m>n</m>.
+			Jadi, untuk setiap masukan (posisi suku), hanya ada satu keluaran (suku tersebut).
+			Menulis <m>f(4) = 3</m> sepenuhnya masuk akal, dan bentuk itu memang tampak seperti fungsi.
+			Namun, kita lebih suka menggunakan subskrip.
+		</p>
+
+		<p>
+			Kita juga dapat mendeskripsikan suku-suku suatu barisan dengan menggunakan tabel.
+			Kita dapat menuliskan sesuatu seperti berikut:
+		</p>
+
+		<tabular>
+			<col right="minor" />
+			<col />
+			<col />
+			<col />
+			<col />
+			<col />
+			<row bottom="minor">
+			<cell>
+			<m>n</m>
+			</cell>
+			<cell>1</cell>
+			<cell>2</cell>
+			<cell>3</cell>
+			<cell>4</cell>
+			<cell>...</cell>
+			</row>
+			<row>
+			<cell>
+			<m>a_n</m>
+			</cell>
+			<cell>1</cell>
+			<cell>3</cell>
+			<cell>6</cell>
+			<cell>10</cell>
+			<cell>...</cell>
+			</row>
+		</tabular>
+
+		<p>
+			<idx><h>bilangan segitiga</h></idx>
+			Bentuk ini persis seperti cara merepresentasikan fungsi, meskipun tabel tersebut mendeskripsikan barisan <term>bilangan segitiga</term> (nanti kita akan melihat mengapa bilangan-bilangan itu disebut demikian).
+		</p>
+
+		<p>
+			<idx><h>rumus tertutup</h><h>untuk suatu barisan</h></idx>
+			Karena barisan adalah fungsi, kita dapat menggunakan setiap teknik untuk mendeskripsikan fungsi guna mendeskripsikan barisan.
+			Secara khusus, kita dapat memberikan <term>rumus tertutup</term> untuk suatu barisan dengan memberikan fungsi bagi suku ke-<m>n</m> secara eksplisit.
+			Sebagai contoh,
+			<me>
+				a_n = \frac{n(n+1)}{2}
+			</me>.
+			<idx><h>definisi rekursif</h><h>untuk suatu barisan</h></idx>
+			Sebagai alternatif, kita dapat mendefinisikan barisan secara rekursif dengan menyatakan cara memperoleh suatu suku dari suku sebelumnya.
+			Cara ini sangat berguna, khususnya untuk barisan Fibonacci:
+			<me>
+				f_n = f_{n-1} + f_{n-2}; f_1 = 1, f_2 = 1
+			</me>.
+		</p>
+
+		<p>
+			Sebagian besar upaya kita dalam memahami barisan akan digunakan untuk mengambil suatu definisi rekursif dan mencari rumus tertutup bagi barisan tersebut.
+			Kita akan mempelajari hal ini, beserta semua hal lain yang berkaitan dengan barisan, dalam <xref ref="ch_sequences" />.
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec-relations">
+		<title>Relasi</title>
+		<idx><h>relasi</h></idx>
+		<p>
+			Bagaimana bilangan <m>2</m> dan <m>6</m> saling berhubungan? Ah, saya tahu: <m>2 \lt 6</m>.
+			Selain itu, <m>6</m> merupakan kelipatan dari <m>2</m>.
+			Kedua bilangan tersebut juga sama-sama genap.
+			Dan inilah fakta lainnya: Keduanya <em>tidak sama</em>.
+			Keempat hal ini merupakan contoh <term>relasi</term>: kurang dari, kelipatan dari, sama-sama genap, tidak sama.
+			Masih ada banyak lagi (tak terhingga banyaknya) relasi untuk pasangan bilangan.
+		</p>
+
+		<p>
+			<idx><h>relasi biner</h></idx>
+			<idx><h>tripel Pythagoras</h></idx>
+			Semua contoh di atas merupakan <term>relasi biner</term> karena menghubungkan dua elemen.
+			Kita juga dapat menelaah relasi antara lebih dari dua elemen.
+			Sebagai contoh, kita dapat menelaah relasi <q>tripel Pythagoras</q> pada tiga bilangan, yang berlaku tepat ketika ketiga bilangan itu merupakan panjang sisi-sisi suatu segitiga siku-siku.
+			Jadi, relasi tersebut berlaku untuk tripel <m>(3,4,5)</m>, tetapi tidak untuk <m>(4,5,6)</m> (karena <m>3^2 + 4^2 = 5^2</m>, sedangkan <m>4^2 + 5^2 \ne 6^2</m>).
+		</p>
+
+		<p>
+			Perhatikan bahwa kita dapat membicarakan suatu pasangan atau tripel yang <em>memenuhi</em> suatu relasi.
+			Kita dapat mengatakan bahwa suatu pasangan <em>termasuk</em> dalam relasi tersebut.
+			Cara yang cermat dan formal untuk mendefinisikan relasi adalah sebagai <em>himpunan</em> pasangan terurut (atau tripel, dan seterusnya).
+			Perhatikan himpunan (tak hingga) semua pasangan terurut <m>(a,b)</m> sedemikian sehingga <m>a \lt b</m>.
+			Setiap elemen himpunan ini memuat bilangan-bilangan yang memenuhi relasi <q>kurang dari</q>, dan setiap pasangan bilangan yang memenuhi relasi tersebut merupakan pasangan di dalam himpunan itu.
+			Jadi, kita dapat mengatakan bahwa himpunan pasangan ini <alert>adalah</alert> relasi tersebut.
+		</p>
+
+		<p>
+			<idx><h>irrefleksif</h></idx>
+			<idx><h>antisimetris</h></idx>
+			<idx><h>transitif</h></idx>
+			Relasi dapat memiliki beberapa sifat baku, dan menentukan apakah suatu relasi memiliki sifat tertentu sering kali dapat membantu kita memahami relasi itu dengan lebih baik.
+			Sebagai contoh, relasi kurang dari bersifat <term>irrefleksif</term> karena tidak ada elemen yang kurang dari dirinya sendiri.
+			Relasi ini juga <term>antisimetris</term> karena tidak ada bilangan berbeda <m>a</m> dan <m>b</m> sedemikian sehingga <m>a \lt b</m> dan <m>b \lt a</m>.
+			Relasi ini juga <term>transitif</term> karena jika <m>a \lt b</m> dan <m>b \lt c</m>, maka harus berlaku <m>a \lt c</m>.
+			Namun, ini hanyalah beberapa contoh sifat relasi.
+		</p>
+
+		<p>
+			<idx><h>refleksif</h></idx>
+			<idx><h>simetris</h></idx>
+			<idx><h>relasi ekuivalensi</h></idx>
+			Mengapa kita perlu memedulikan sifat-sifat ini? Ternyata beberapa kelompok sifat sering muncul bersama-sama, dan untuk kumpulan sifat semacam itu kita dapat membuktikan hasil umum tentang relasi-relasi yang memenuhinya.
+			Jadi, jika kita dapat membuktikan bahwa suatu relasi bersifat <term>refleksif</term>, <term>simetris</term>, dan <term>transitif</term> (apa pun arti istilah-istilah itu), kita tahu bahwa relasi tersebut merupakan <term>relasi ekuivalensi</term>, sehingga kita juga tahu bahwa relasi itu memiliki banyak sifat lain.
+			Sebagian besar matematika diskret membahas kajian jenis-jenis relasi tertentu.
+			Salah satu favorit saya adalah relasi yang menghasilkan graf.
+		</p>
+	</subsection>
+
+	<subsection xml:id="subsec_structures-graphs">
+		<title>Graf</title>
+		<idx><h>graf</h></idx>
+		<p>
+			Perhatikan himpunan <m>V = \{1, 2, 3, 4, 5, 6\}</m>.
+			Pasangan bilangan mana dari himpunan tersebut yang jumlahnya 7? Kita dapat memiliki <m>\{1,6\}</m>, <m>\{2, 5\}</m>, atau <m>\{3,4\}</m>.
+			Kita dapat menggambarkan himpunan dan pasangan-pasangan (tak terurut) yang menarik itu (yakni, himpunan bagian beranggota dua) sebagai gambar yang disebut graf:
+		</p>
+
+		<image xml:id="graphs-7sum" width="20%">
+      <latex-image> \begin{tikzpicture} \foreach \x in {1,...,6}{ \coordinate (a\x) at (120-\x*60: 1); } \draw (a1) node[above]{1} -- (a6) node[above]{6} (a2) node[right]{2} -- (a5) node[left]{5} (a3) node[below]{3} -- (a4) node[below]{4}; \foreach \x in {1,...,6}{ \fill (a\x) \v; } \end{tikzpicture} </latex-image>
+			<shortdescription>Graf pasangan bilangan 1 sampai 6 yang jumlahnya 7</shortdescription>
+			<description><p>Graf pasangan bilangan 1 sampai 6 yang jumlahnya 7</p></description>
+		</image>
+
+		<p>
+			Di sisi lain, kita mungkin ingin menelaah pasangan bilangan yang jumlahnya genap.
+			Dengan demikian, kita akan memperoleh gambar berikut.
+		</p>
+
+		<image width="20%">
+			<shortdescription>Graf pasangan bilangan 1 sampai 6 yang jumlahnya genap</shortdescription>
+			<description><p>Graf dengan simpul 1 sampai 6. Sisi-sisinya menghubungkan pasangan 1 dan 3, 1 dan 5, 2 dan 4, 2 dan 6, 3 dan 5, serta 4 dan 6; jumlah setiap pasangan tersebut genap.</p></description>
+			<latex-image label="graphs-evensum" > \begin{tikzpicture} \foreach \x in {1,...,6}{ \coordinate (a\x) at (120-\x*60: 1); } \draw (a1) node[above]{1} -- (a5) node[left]{5} (a2) node[right]{2} -- (a6) node[above]{6} (a3) node[below]{3} -- (a1) (a4) node[below]{4} -- (a6) (a2) -- (a4) (a3) -- (a5); \foreach \x in {1,...,6}{ \fill (a\x) \v; } \end{tikzpicture} </latex-image>
+		</image>
+
+		<p>
+			Kita menyebut struktur diskret ini <term>graf</term>.
+			Graf merupakan suatu jenis relasi yang bersifat <term>simetris</term> (jika <m>a</m> berelasi dengan <m>b</m>, maka <m>b</m> berelasi dengan <m>a</m>) dan <term>irrefleksif</term> (tidak ada elemen yang berelasi dengan dirinya sendiri).
+		</p>
+
+		<p>
+			<idx><h>simpul</h></idx>
+			<idx><h>sisi</h></idx>
+			Namun, kita umumnya memandang graf sebagai gambar titik-titik dan garis-garis, atau secara lebih tepat sebagai himpunan <term>simpul</term> bersama dengan himpunan <term>sisi</term>, dengan setiap sisi merupakan himpunan bagian beranggota dua dari himpunan simpul.
+			Perhatikan bahwa bahkan di sini kita menggunakan struktur <em>himpunan</em> untuk mendefinisikan struktur <em>graf</em>.
+		</p>
+
+		<p>
+			Graf muncul dalam segala macam penerapan di dunia nyata: Di suatu kelas, beberapa mahasiswa saling berteman, jadi anggaplah para mahasiswa sebagai simpul dan hubungan pertemanan sebagai sisi.
+			Dalam geografi, beberapa negara berbagi perbatasan, jadi anggaplah negara-negara sebagai simpul dan hubungkan sepasang simpul dengan suatu sisi jika kedua negara tersebut berbagi perbatasan.
+			Mungkin Anda sedang merencanakan perjalanan dan ingin terbang dari Denver ke Paris.
+			Apakah ada penerbangan langsung, atau Anda harus singgah di Newark? Dengan kata lain, apakah graf penerbangan memiliki sisi antara Denver dan Paris, atau hanya antara Denver dan Newark serta antara Newark dan Paris? Ketika kurir Amazon mengantar paket ke 10 rumah di lingkungan Anda, bagaimana aplikasinya mengetahui urutan pengantaran paket? Teori graf!
+		</p>
+
+		<p>
+			Kajian graf merupakan bidang tersendiri; banyak matematikawan meraih gelar doktor dalam bidang ini dan menulis ratusan makalah setiap tahun.
+			Kita akan mulai menyelami permukaan bidang yang menarik ini dalam <xref ref="ch_graphtheory" />.
+		</p>
+	</subsection>
+
+	<!-- <subsection xml:id="subsubsec_structures-statements">
+		<title>Pernyataan</title>
+		<p>
+			Saatnya membahas secara <em>meta</em>: kita menggunakan bahasa untuk membuat pernyataan tentang matematika, tetapi kita juga dapat menggunakan matematika untuk mempelajari bahasa dan pernyataan itu sendiri.
+			<term>Logika matematika</term> adalah kajian tentang cara pernyataan berperilaku dan berinteraksi.
+			Karena suatu pernyataan hanya dapat bernilai <term>benar</term> atau <term>salah</term>, kajian semacam ini tepat berada dalam ranah matematika diskret.
+		</p>
+
+		<p>
+			Logika menelaah struktur formal pernyataan dan cara kita memastikan bahwa beberapa pernyataan harus merupakan konsekuensi dari pernyataan lain.
+			Sebagai contoh, misalkan Anda meyakini tiga pernyataan berikut:
+			<ol>
+				<li>
+					<p>
+						Dasi kupu-kupu itu keren atau jamur enak sebagai taburan piza.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Jika dasi kupu-kupu itu keren, maka Oscar memakai dasi kupu-kupu.
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Jamur <em>tidak</em> enak sebagai taburan piza.
+					</p>
+				</li>
+			</ol>
+			Dapatkah Anda menyimpulkan apakah Oscar memakai dasi kupu-kupu? Ya! Karena jamur tidak enak sebagai taburan piza, dasi kupu-kupu pasti keren, sehingga Oscar memakainya.
+		</p>
+
+		<p>
+			Kunci yang membuat argumen ini berhasil adalah bentuk logis pernyataan-pernyataan yang terlibat dan kesepakatan kita tentang hubungan antara bentuk-bentuk tersebut dan kebenaran.
+			Pernyataan pertama berbentuk <q><m>P</m> atau <m>Q</m></q>, yang secara simbolis kita tulis <m>P \vee Q</m>.
+			Kita menetapkan aturan mengenai syarat yang membuat <term>disjungsi</term> ini (yakni,
+			pernyataan <q>atau</q>) bernilai benar, hanya berdasarkan nilai kebenaran <m>P</m> dan <m>Q</m>.
+			Serupa dengan itu, pernyataan kedua berbentuk <m>P \imp Q</m>, yang bernilai benar tepat ketika <m>P</m> salah atau <m>Q</m> benar (nanti kita akan meyakinkan diri bahwa ini pilihan yang tepat).
+		</p>
+
+		<p>
+			Kita akan menggunakan pernyataan sepanjang pembelajaran matematika diskret, tetapi akan menelaahnya secara cermat dalam <xref ref="ch_logic" />.
+		</p>
+	</subsection> -->
+
+	<subsection xml:id="subsec_structures-even-more">
+		<title>Lebih Banyak Lagi Struktur</title>
+		<p>
+			<idx><h>multihimpunan</h></idx>
+			<idx><h>geometri hingga</h></idx>
+			<idx><h>desain</h></idx>
+			Daftar struktur kita dapat terus berlanjut, tetapi kita akan berhenti di sini.
+			Kita hanya akan meluangkan sedikit waktu untuk menelaah <term>multihimpunan</term>, yang serupa dengan himpunan, kecuali bahwa multihimpunan dapat memiliki elemen berulang.
+			Karena ini bukan kelas geometri, kita tidak akan menelaah <term>geometri hingga</term> atau <term>desain</term> (yang berada di antara graf dan geometri).
+			Struktur diskret berguna dalam ilmu komputer, tetapi kita tidak akan sampai mempelajari <term>senarai berantai</term> atau <term>pohon merah-hitam</term>.
+			Walaupun aljabar abstrak merupakan bidang yang menarik, kita tidak akan sampai membahas <term>grup</term>, <term>gelanggang</term>, <term>matroid</term>, <term>poset</term>, <term>aljabar Boolean</term>, atau ....
+			Semuanya merupakan contoh himpunan yang padanya kita mendefinisikan operasi tambahan dan mengkaji struktur aljabar dari cara himpunan dan operasi tersebut berinteraksi.
+		</p>
+
+		<p>
+			Intinya, matematika diskret itu luar biasa, dan Anda dapat menghabiskan beberapa masa hidup untuk mempelajarinya.
+			Jadi, tunggu apa lagi? Mari kita terjun dan menyelesaikan sejumlah masalah.
+		</p>
+	</subsection>
+
+	<reading-questions xml:id="rqs-intro-structures" component="runestone">
+    <exercise label="rq-intro-structures-domino-set">
+      <statement>
+        <p>
+					Ingat kembali masalah domino pada awal bagian ini.  Kita menanyakan berapa banyak domino dalam satu <em>set</em> domino dobel-enam.  Apakah ini benar-benar suatu himpunan dalam pengertian matematika kita?  Struktur diskret apa yang akan Anda gunakan untuk merepresentasikan setiap domino secara individual?
+        </p>
+      </statement>
+      <response />
+    </exercise>
+
+    <exercise label="rq-intro-structures-domino-sequence">
+
+      <statement>
+        <p>
+					Satu set domino dobel-nol hanya akan memuat satu domino (kedua sisinya menunjukkan 0).  Satu set dobel-satu akan memuat domino tersebut ditambah domino <m>(1,0)</m> dan <m>(1,1)</m>.  Kita dapat melanjutkan dengan cara ini untuk membentuk suatu barisan set domino.  Carilah tiga suku berikutnya dari barisan tersebut.
+        </p>
+        
+        <p>
+            1, 3, <var width="1"/> , <var width="1"/> , <var width="1"/> , ...
+        </p>
+      </statement>      
+      <setup>
+        <var>
+          <condition number="6">
+							<feedback>Benar</feedback>
+          </condition>
+          <condition string=".*">
+							<feedback>Cobalah mendaftar semua domino dalam set dobel-dua.</feedback>
+          </condition>
+        </var>
+        <var>
+          <condition number="10">
+							<feedback>Benar</feedback>
+          </condition>
+          <condition string=".*">
+							<feedback>Coba lagi</feedback>
+          </condition>
+        </var>
+        <var>
+          <condition number="15">
+							<feedback>Benar</feedback>
+          </condition>
+          <condition string=".*">
+							<feedback>Coba lagi</feedback>
+          </condition>
+        </var>
+      </setup>
+    </exercise>
+
+    <exercise label="rq-intro-structures-q">
+      <statement>
+        <p>
+					Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tulislah setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda penasaran.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+	</reading-questions>
+</section>

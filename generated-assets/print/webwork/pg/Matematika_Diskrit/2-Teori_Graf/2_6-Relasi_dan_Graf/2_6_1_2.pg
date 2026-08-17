@@ -1,0 +1,137 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:25+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.6.1.2)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "parserCheckboxList.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$relationChkBx = CheckboxList(
+  [
+  "\(4\sim 14\)",
+  "\(7\sim 14\)",
+  "\(10 \sim 17\)",
+  "\(17\sim 24\)",
+  "\(10\sim 24\)",
+  "\(20 \sim 10\)",
+  "\(31 \sim 3\)",
+  "\(25 \sim 25\)"
+  ],
+  [1, 2, 3, 4, 6, 7]
+  );
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Jika Anda membagi kelipatan 7 dengan 7, hasilnya adalah bilangan bulat. Jika membagi bilangan lain dengan 7, Anda dapat menuliskan hasilnya sebagai desimal atau sebagai hasil bagi dan sisa. Sebagai contoh, [`19 \div 7`] menghasilkan [`2`] dengan sisa 5 karena kita dapat menulis [`19 = 2\cdot 7 + 5\text{.}`] Sisa ini disebut residu modulo. Dalam pemrograman Python (dan banyak bahasa lain), operator modulo ditulis sebagai [|%|]*. Sebagai contoh, [|19 % 7|]* adalah [|5|]*. Cobalah untuk beberapa bilangan.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Tentukan semua bilangan [`a`] antara 1 dan 31 yang kongruen dengan [`5 \mod 7\text{.}`] Artinya, tentukan semua [`a`] sedemikian sehingga [|a % 7 = 5|]*.
+
+[_]{List(5,12,19,26)}{15}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Karena operasi modulo merupakan fungsi, setiap bilangan memiliki tepat satu residu modulo 7. Artinya, kelas-kelas residu mempartisi bilangan 1 sampai 31: setiap bilangan berada dalam tepat satu himpunan bilangan dengan residu tertentu. Kita telah menemukan himpunan untuk residu 5. Tentukan himpunan-himpunan lainnya.
+
+* [|a % 7 = 0|]*: [_]{List(7,14,21,28)}{15};
+
+* [|a % 7 = 1|]*: [_]{List(1,8,15,22,29)}{15};
+
+* [|a % 7 = 2|]*: [_]{List(2,9,16,23,30)}{15};
+
+* [|a % 7 = 3|]*: [_]{List(3,10,17,24,31)}{15};
+
+* [|a % 7 = 4|]*: [_]{List(4,11,18,25)}{15};
+
+* [|a % 7 = 6|]*: [_]{List(6,13,20,27)}{15}.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Kita dapat menggunakan nilai-nilai residu modulo untuk mendefinisikan relasi pada bilangan 1 sampai 31. Kita mengatakan bahwa [`a \sim b`] jika [|a % 7 = b % 7|]*. Dengan kata lain, dua bilangan berelasi jika keduanya berada dalam himpunan yang sama pada partisi yang ditemukan di atas.
+
+Manakah di antara pernyataan berikut yang benar? Dengan kata lain, pasangan bilangan manakah yang berelasi menurut relasi modulus ini?
+
+[_]{$relationChkBx}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

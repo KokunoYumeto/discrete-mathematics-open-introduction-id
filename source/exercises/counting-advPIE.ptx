@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_counting-advPIE">
+
+<title>Latihan Tambahan</title>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Berdasarkan pertanyaan sebelumnya,
+        berikan pembuktian kombinatorial bagi identitas berikut:
+        <me>
+          {n \choose k} = {n+k-1 \choose k} - \sum_{j=1}^n (-1)^{j+1}{n \choose j}{n+k-(2j+1) \choose k - 2j}
+        </me>.
+      </p>
+    </statement>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Ilustrasikan cara mencacah permutasi tanpa titik tetap dengan menuliskan semua permutasi dari
+        <m>\{1,2,3,4\}</m>, lalu coret permutasi yang memiliki titik tetap.
+        Dengan menggunakan prinsip inklusi–eksklusi, catat permutasi yang Anda coret lebih dari sekali.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kesembilan permutasi tanpa titik tetap tersebut adalah 2143, 2341, 2413, 3142, 3412, 3421, 4123, 4312, dan 4321.
+      </p>
+    </solution>
+  </exercise>
+
+
+      <!-- TODO: Add derangment question to illustrate connection to e -->
+  <exercise>
+	<idx><h>permutasi tanpa titik tetap</h><h>proporsi di antara semua permutasi</h></idx>
+    <statement>
+      <p>
+        Misalkan <m>d_n</m> adalah banyaknya permutasi tanpa titik tetap dari <m>n</m> objek.
+        Sebagai contoh, dengan menggunakan teknik dalam bagian ini, kita memperoleh
+        <me>
+          d_3 = 3!-\left({3 \choose 1}2! - {3 \choose 2}1! + {3 \choose 3}0! \right)
+        </me>.
+        Kita dapat menggunakan rumus
+        <m>{n \choose k}</m> untuk menuliskan semuanya dalam bentuk faktorial.
+        Setelah disederhanakan, untuk <m>d_3</m> kita memperoleh
+        <me>
+          d_3 = 3!\left(1 - \frac{1}{1} + \frac{1}{2} - \frac{1}{6} \right)
+        </me>.
+        Generalisasikan hasil ini untuk memperoleh rumus yang lebih sederhana bagi <m>d_n</m>.
+        Bonus: Untuk <m>n</m> yang besar,
+        kira-kira berapa proporsi di antara semua permutasi yang tidak memiliki titik tetap?
+        Gunakan pengetahuan Anda tentang deret Taylor dari kalkulus.
+      </p>
+    </statement>
+  </exercise>
+
+</exercises>

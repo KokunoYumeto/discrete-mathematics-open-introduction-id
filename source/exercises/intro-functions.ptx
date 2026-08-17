@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_intro-functions">
+
+  <exercise label="ww-functions-two-line">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_4-Functions/0_4_1.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-inj-surj1">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_4-Functions/0_4_2.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-inj-surj2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_4-Functions/0_4_3.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-inj-surj3">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_4-Functions/0_4_4.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-count-inj-surj1">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_4-Functions/0_4_5.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-count-inj-surj2">
+    <webwork>
+      <pg-code>
+        
+      </pg-code>
+    
+      <statement>
+        <p>
+          Tuliskan semua fungsi <m>f: \{1,2\} \to \{a,b,c,d\}</m> (dalam notasi dua baris).
+        </p>
+        <p>
+          Ada berapa banyak fungsi?
+        </p>
+        <p>
+          <var name="16" width="10"/>
+        </p>
+        <p>
+          Berapa banyak yang surjektif?
+        </p>
+        <p>
+          <var name="0" width="10"/>
+        </p>
+        <p>
+          Berapa banyak yang injektif?
+        </p>
+        <p>
+          <var name="12" width="10"/>
+        </p>
+        <p>
+          Berapa banyak yang bijektif?
+        </p>
+        <p>
+          <var name="0" width="10"/>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Terdapat 16 fungsi: tersedia empat pilihan keluaran bagi <m>f(1)</m>, dan untuk setiap pilihan tersebut tersedia empat pilihan keluaran bagi <m>f(2)</m>. Dari fungsi-fungsi ini, 12 bersifat injektif, 0 bersifat surjektif, dan 0 memiliki kedua sifat tersebut (yaitu, bijektif):
+
+<me>
+            f = \twoline{1 \amp 2}{a\amp a} \quad f = \twoline{1 \amp 2}{b \amp b} \quad f = \twoline{1 \amp 2}{c \amp c} \quad f = \twoline{1 \amp 2}{d \amp d}
+</me>
+
+
+
+<me>
+             f = \twoline{1 \amp 2}{a\amp b} \quad f = \twoline{1 \amp 2}{a \amp c} \quad f = \twoline{1 \amp 2}{a \amp d} \quad f = \twoline{1 \amp 2}{b \amp c}
+</me>
+
+
+
+<me>
+             f = \twoline{1 \amp 2}{b \amp a} \quad f = \twoline{1 \amp 2}{c \amp a} \quad f = \twoline{1 \amp 2}{d \amp a} \quad f = \twoline{1 \amp 2}{c \amp b}
+</me>
+
+
+<me>
+             f = \twoline{1 \amp 2}{b \amp d} \quad f = \twoline{1 \amp 2}{d \amp b} \quad f = \twoline{1 \amp 2}{c \amp d} \quad f = \twoline{1 \amp 2}{d \amp c}
+</me>
+
+        </p>
+      </solution>
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan fungsi <m>f:\{1,2,3,4,5\} \to \{1,2,3,4\}</m> yang diberikan oleh tabel berikut: </p>
+
+
+        <tabular>
+          <row bottom="minor">
+            <cell right="minor" halign="center"><m>x</m>
+            </cell>
+            <cell>
+              1</cell>
+            <cell>2</cell>
+            <cell>3</cell>
+            <cell>4</cell>
+            <cell>5</cell>
+          </row>
+          <row>
+            <cell right="minor" halign="center"><m>f(x)</m>
+            </cell>
+            <cell>3</cell>
+            <cell>
+              2</cell>
+            <cell>4</cell>
+            <cell>1</cell>
+            <cell>2</cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Apakah <m>f</m> injektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f</m> surjektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan fungsi tersebut menggunakan notasi dua baris.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <m>
+              f</m> tidak injektif karena <m>f(2) = f(5)</m>; dua masukan yang berbeda memiliki
+              keluaran yang sama. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f</m> surjektif karena setiap elemen kodomain
+              termasuk dalam daerah hasil. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f=\begin{pmatrix}1 \amp 2 \amp 3 \amp 4
+              \amp 5 \\ 3 \amp 2 \amp 4 \amp 1 \amp 2\end{pmatrix}</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan fungsi <m>f:\{1,2,3,4\} \to \{1,2,3,4\}</m> yang diberikan oleh grafik berikut. </p>
+
+      <sidebyside width="40%">
+
+        <image xml:id="graph-function-ques">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=1]
+            \draw[thin, gray!50] (0,0) grid (4.5, 4.5);
+            \draw[&lt;-&gt;, thick] (0,4.5) node[left] {\(f(x)\)} -- (0,0) -- (4.5,0) node[below
+            right] {\(x\)};
+            \foreach \x in {1,2,3,4}
+            \draw (\x,0) node[below] { \x} (0, \x) node[left] { \x};
+            \fill (1,3) circle (.1) (2,4) circle (.1) (3,1) circle (.1) (4,3) circle (.1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Kuadran pertama suatu bidang koordinat. Sumbu horizontal berlabel "x" dan sumbu vertikal
+            berlabel "f(x)". Kedua sumbu diberi label bilangan 1 sampai 4, dengan kisi bilangan bulat.
+            Titik-titik terletak di (1,3), (2,4), (3,1), dan (4,3).
+          </description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Apakah <m>f</m> injektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f</m> surjektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan fungsi tersebut menggunakan notasi dua baris.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise label="ww-functions-rec-quick">
+    <webwork>
+      <pg-code>
+        #could also randomize the initial value for f(0)
+        #$i = random(2,5); 
+
+        $a = random(2,5);
+        $b = random(11,20); 
+
+        $ans = $a**$b;
+
+        #define some variables to make solution explanation clearer 
+        $b1 = $b-1;
+        $b2= $b-2;
+      </pg-code>
+    
+      <statement>
+        <p>
+          Perhatikan fungsi <m>f:\N \to \N</m> yang diberikan secara <em>rekursif</em> oleh <me>
+            f(0) = 1 \text{ dan } f(n+1) = <var name="$a" /> \cdot f(n)
+          </me>. Tentukan <m>f(<var name="$b" />)</m>.
+        </p>
+        <p>
+          <var name="$ans" width="25"/>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-functions-rec-ic">
+    <webwork>
+      <pg-code>
+        $i = random(4,9);
+        $b = random(4,8);
+        $a = random(2,9);
+        $c = random(10,20);
+        $d = random(137,256);
+        $ans1 = 1 + $b*$i;
+        $ans2 = $a + $b*$i;
+        $ans3 = $c + $b*$i;
+        $ans4 = $d + $b*$i;
+      </pg-code>
+    
+      <statement>
+        <p>
+          Misalkan <m>f:\N \to \N</m> memenuhi relasi rekurensi <me>
+            f(n+1) = f(n) + <var name="$i" /></me>. Perhatikan bahwa informasi ini belum cukup untuk mendefinisikan fungsi karena kita tidak memiliki syarat awal. Untuk setiap syarat awal berikut, tentukan nilai <m>f(<var name="$b" />)</m>. 
+          <ol>
+            <li>
+              <p>
+                Jika <m>f(0) = 1</m>.
+              </p>
+              <p>
+                <var name="$ans1" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>f(0) = <var name="$a"/></m>.
+              </p>
+              <p>
+                <var name="$ans2" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>f(0) = <var name="$c"/></m>.
+              </p>
+              <p>
+                <var name="$ans3" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>f(0) = <var name="$d"/></m>.
+              </p>
+              <p>
+                <var name="$ans4" width="10"/>
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>f:\N \to \N</m> memenuhi relasi rekurensi <me>
+          f(n+1) = \begin{cases} \frac{f(n)}{2} \amp \text{ jika } f(n) \text{ genap} \\ 3f(n) + 1
+        \amp \text{ jika } f(n) \text{ ganjil}\end{cases}
+        </me>.
+        Perhatikan bahwa dengan syarat awal <m>f(0) = 1</m>, nilai-nilai fungsi tersebut adalah: <m>f(1) = 4</m>
+        , <m>f(2) = 2</m>, <m>f(3) = 1</m>, <m>f(4) = 4</m>, dan seterusnya, dengan citra yang berulang melalui
+        ketiga bilangan tersebut. Jadi, <m>f</m> TIDAK injektif (dan tentu juga tidak surjektif). Mungkinkah fungsi ini injektif
+        dengan syarat awal lain?<fn> Ternyata pertanyaan ini <em>sangat</em> sulit dijawab
+        secara umum. <em>Konjektur Collatz</em> menyatakan bahwa untuk setiap syarat awal positif,
+        fungsi pada akhirnya akan menghasilkan 1 sebagai keluaran. Ini merupakan masalah terbuka dalam matematika:
+        belum ada yang mengetahui jawabannya. </fn><ol>
+          <li>
+            <p> Jika <m>f</m> memenuhi syarat awal <m>f(0) = 5</m>, apakah <m>f</m>
+        injektif? Jelaskan alasannya atau berikan contoh khusus dua elemen domain yang memiliki
+        citra yang sama. </p>
+          </li>
+
+          <li>
+            <p> Jika <m>f</m> memenuhi syarat awal <m>f(0) = 3</m>, apakah <m>f</m>
+        injektif? Jelaskan alasannya atau berikan contoh khusus dua elemen domain yang memiliki
+        citra yang sama. </p>
+          </li>
+
+          <li>
+            <p> Jika <m>f</m> memenuhi syarat awal <m>f(0) = 27</m>, ternyata
+        <m>f(105) = 10</m> dan tidak ada dua bilangan yang kurang dari 105 yang memiliki citra sama.
+        Mungkinkah <m>f</m> injektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              Buktikan bahwa apa pun syarat awal yang dipilih,
+              fungsi tersebut tidak mungkin surjektif.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk setiap fungsi berikut, tentukan apakah fungsi tersebut injektif dan
+        apakah fungsi tersebut surjektif. <ol>
+          <li><m>f:\N \to \N</m> yang diberikan oleh <m>f(n) = n+4</m>.</li>
+
+          <li><m>f:\Z
+        \to \Z</m> yang diberikan oleh <m>f(n) = n+4</m>.</li>
+
+          <li><m>f:\Z \to \Z</m> yang diberikan oleh <m>f(n) = 5n - 8</m>.</li>
+
+          <li>
+            <m>f:\Z
+        \to \Z</m> yang diberikan oleh <m>f(n) = \begin{cases}n/2 \amp \text{ jika } n \text{ genap} \\ (n+1)/2
+        \amp \text{ jika } n \text{ ganjil} . \end{cases}
+            </m>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <m>
+            f</m> injektif, tetapi tidak surjektif (misalnya, 0 tidak pernah menjadi keluaran). </li>
+
+          <li>
+            <m>
+            f</m> injektif dan surjektif. Berbeda dengan pertanyaan sebelumnya, setiap bilangan bulat merupakan
+            keluaran (dari bilangan bulat yang nilainya 4 lebih kecil). </li>
+
+          <li>
+            <m>f</m> injektif, tetapi tidak surjektif (misalnya, 10
+            bukan 8 kurang dari suatu kelipatan 5). </li>
+
+          <li>
+            <m>f</m> tidak injektif, tetapi
+            surjektif. Setiap bilangan bulat merupakan keluaran (misalnya, dari dua kali bilangan itu sendiri), tetapi beberapa bilangan bulat
+            merupakan keluaran dari lebih dari satu masukan: <m>f(5) = 3 = f(6)</m>. </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A = \{1,2,3,\ldots,10\}</m>. Perhatikan fungsi <m>f:\pow(A) \to \N</m> yang diberikan oleh <m>f(B) =
+        |B|</m>. Artinya, <m>f</m> menerima suatu himpunan bagian dari <m>A</m> sebagai masukan dan menghasilkan kardinalitas
+        himpunan tersebut. <ol>
+          <li>
+            <p> Apakah <m>f</m> injektif? Buktikan jawaban Anda. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f</m> surjektif?
+        Buktikan jawaban Anda. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>f\inv(1)</m>. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>f\inv(0)</m>.</p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>f\inv(12)</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <m>
+              f</m> tidak injektif. Untuk membuktikannya, kita cukup mencari dua elemen berbeda dalam
+              domain yang dipetakan ke elemen kodomain yang sama. Karena <m>f(\{1\}) = 1</m> dan <m>f(\{2\})
+              = 1</m>, kita melihat bahwa <m>f</m> tidak injektif. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f</m> tidak
+              surjektif. Himpunan bagian terbesar dari <m>A</m> adalah <m>A</m> itu sendiri, dan <m>|A| = 10</m>. Jadi, tidak ada
+              bilangan asli yang lebih besar dari 10 yang dapat menjadi keluaran. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f\inv(1) =
+              \{\{1\}, \{2\}, \{3\}, \ldots, \{10\}\}</m> (himpunan semua himpunan bagian beranggota tunggal dari <m>A</m>
+              ). </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f\inv(0) = \{\emptyset\}</m>. Perhatikan bahwa menulis <m>f\inv(0)
+              = \emptyset</m> merupakan kekeliruan; bentuk itu akan menyatakan bahwa tidak ada masukan yang memiliki 0 sebagai keluaran. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f\inv(12)
+              = \emptyset</m> karena tidak ada himpunan bagian dari <m>A</m> yang berkardinalitas 12. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-functions-sum-of-digits">
+    <webwork>
+      <pg-code>
+        Context("Interval");
+
+        $start = random(304,309);
+        $stop = $start+17;
+        $large = random(29,300);
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan <m>X = \{n \in \N \st 0 \le n \le 999\}</m> merupakan himpunan semua bilangan yang memiliki paling banyak tiga digit. Definisikan fungsi <m>f:X \to \N</m> dengan <m>f(abc) = a+b+c</m>, dengan <m>a</m>, <m>b</m>, dan <m>c</m> sebagai digit-digit bilangan dalam <m>X</m> (tuliskan bilangan yang kurang dari 100 dengan nol di depan agar memiliki tiga digit). Dengan kata lain, <m>f</m> menghasilkan jumlah digit-digit masukannya. Sebagai contoh, <m>f(253) = 2 + 5 + 3 =  10</m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Misalkan <m>A = \{n \in X \st <var name="$start"/> \le n \le <var name="$stop"/>\}</m>. Tentukan <m>f(A)</m>.
+          </p>
+          <p>
+            <var name="Set(4,5,6,7,8,9,10,11,12,13)" width="25"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Tentukan <m>f\inv(\{1,3\})</m>.
+          </p>
+          <p>
+            <var name="Set(1, 3, 10, 30, 100, 12, 21, 102, 111, 120, 201, 210, 300)" width="25"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Tentukan <m>f\inv(2)</m>.
+          </p>
+          <p>
+            <var name="Set(2, 20, 200, 11, 101, 110)" width="25"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Tentukan <m>f\inv(<var name="$large"/>)</m>.
+          </p>
+          <p>
+            <var name="Set()" width="25"/>
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan himpunan <m>\N^2 = \N \times \N</m>, yaitu himpunan semua pasangan terurut <m>(a,b)</m> dengan <m>a</m>
+        dan <m>b</m> sebagai bilangan asli. Perhatikan fungsi <m>f: \N^2 \to \N</m> yang diberikan oleh <m>f((a,b)) =a+b</m>
+        . <ol>
+          <li>
+            <p> Misalkan <m>A = \{(a,b) \in \N^2 \st a, b \le 10\}</m>. Tentukan <m>f(A)</m>. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>
+        f\inv(3)</m> dan <m>f\inv(\{0,1,2,3\})</m>. </p>
+          </li>
+
+          <li>
+            <p> Berikan deskripsi geometris bagi <m>
+        f\inv(n)</m> dan <m>f\inv(\{0, 1, \ldots, n\})</m> untuk sembarang <m>n \ge 1</m>. </p>
+          </li>
+
+          <li>
+            <p>
+        Tentukan <m>\card{f\inv(8)}</m> dan <m>\card{f\inv(\{0,1, \ldots, 8\})}</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>f:X \to Y</m> adalah suatu fungsi. Misalkan <m>3 \in Y</m>. Apa yang dapat Anda katakan tentang <m>f\inv(3)</m>
+        jika diketahui bahwa <ol>
+          <li>
+            <p>
+              <m>f</m> injektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>f</m> surjektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>
+        f</m> bijektif? Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <m>|f\inv(3)|
+              \le 1</m>. Dengan kata lain, <m>f\inv(3)</m> merupakan himpunan kosong atau himpunan yang memuat
+              tepat satu elemen. Fungsi injektif tidak mungkin memiliki dua elemen domain yang keduanya
+              dipetakan ke 3. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>|f\inv(3)| \ge 1</m>. Dengan kata lain, <m>f\inv(3)</m> merupakan
+              himpunan yang memuat paling sedikit satu elemen, mungkin lebih. Pada fungsi surjektif, harus ada
+              sesuatu yang dipetakan ke 3. </p>
+          </li>
+
+          <li>
+            <p>
+              <m>|f\inv(3)| = 1</m>. Terdapat tepat satu
+              elemen <m>X</m> yang dipetakan ke 3, sehingga <m>f\inv(3)</m> merupakan himpunan yang memuat
+              satu elemen tersebut. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan himpunan <m>X</m> dan fungsi <m>f:X \to \N</m> sedemikian sehingga <m>f\inv(0) \cup f\inv(1) = X</m>. </p>
+    </statement>
+    <solution>
+      <p>
+        <m>
+        X</m> sebenarnya dapat berupa sembarang himpunan, asalkan <m>f(x) = 0</m> atau <m>f(x) = 1</m> untuk setiap <m>x \in X</m>.
+        Sebagai contoh, <m>X = \N</m> dan <m>f(n) = 0</m> memenuhi syarat. </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Apa yang dapat
+        Anda simpulkan tentang himpunan <m>X</m> dan <m>Y</m> jika diketahui bahwa <ol>
+          <li>
+            <p> terdapat fungsi injektif <m>f:X
+        \to Y</m>? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> terdapat fungsi surjektif <m>f:X \to Y</m>?
+        Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> terdapat fungsi bijektif <m>f:X \to Y</m>? Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>f:X \to Y</m> adalah fungsi. Manakah di antara keadaan berikut yang mungkin? Jelaskan. <ol>
+          <li><m>f</m>
+        injektif tetapi tidak surjektif.</li>
+
+          <li><m>f</m> surjektif tetapi tidak injektif.</li>
+
+          <li>
+            <m>|X| = |Y|</m>
+        dan <m>f</m> injektif tetapi tidak surjektif. </li>
+
+          <li>
+            <m>|X| = |Y|</m> dan <m>f</m> surjektif tetapi
+        tidak injektif. </li>
+
+          <li>
+            <m>|X| = |Y|</m>, <m>X</m> dan <m>Y</m> berhingga, serta <m>f</m> injektif tetapi
+        tidak surjektif. </li>
+
+          <li>
+            <m>|X| = |Y|</m>, <m>X</m> dan <m>Y</m> berhingga, serta <m>f</m> surjektif tetapi
+        tidak injektif. </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>f:X \to Y</m>
+        dan <m>g:Y \to Z</m> adalah fungsi. Kita dapat mendefinisikan <term>komposisi</term>
+            <idx><h>komposisi fungsi</h>
+        </idx>
+        dari <m>f</m> dan <m>g</m> sebagai fungsi <m>g\circ f:X \to Z</m> dengan citra setiap <m>x \in
+        X</m> diberikan oleh <m>g(f(x))</m>. Artinya, masukkan <m>x</m> ke dalam <m>f</m>, lalu masukkan hasilnya ke dalam <m>g</m> (sama
+        seperti komposisi dalam aljabar dan kalkulus). <ol>
+          <li>
+            <p> Jika <m>f</m> dan <m>g</m> keduanya injektif, apakah <m>g\circ
+        f</m> harus injektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Jika <m>f</m> dan <m>g</m> keduanya surjektif,
+        apakah <m>g\circ f</m> harus surjektif? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Misalkan <m>g\circ f</m>
+        injektif. Apa yang dapat Anda katakan, jika ada, tentang <m>f</m> dan <m>g</m>? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+        Misalkan <m>g\circ f</m> surjektif. Apa yang dapat Anda katakan, jika ada, tentang <m>f</m> dan <m>g</m>?
+        Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p> Cobalah beberapa contoh.
+        Bagaimana jika <m>f = \twoline{1\amp 2 \amp 3}{a \amp a \amp b}</m> dan <m>g = \twoline{a\amp b \amp c}{5
+        \amp 6 \amp 7}</m>? </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Perhatikan fungsi <m>f:\Z \to \Z</m> yang diberikan
+        oleh <m>f(n) = \begin{cases}n+1 \amp \text{ jika }n\text{ genap} \\ n-3 \amp \text{ jika }n\text{
+          ganjil} . \end{cases}
+        </m>
+
+        <ol>
+          <li>
+            <p>
+        Apakah <m>f</m> injektif? Buktikan jawaban Anda. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f</m> surjektif? Buktikan
+        jawaban Anda. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              <m>f</m> injektif. </p>
+
+            <proof>
+              <p>
+                Misalkan <m>x</m> dan <m>y</m> merupakan elemen domain <m>\Z</m>. Asumsikan <m>f(x) = f(y)</m>. Jika <m>x</m>
+                dan <m>y</m> keduanya genap, maka <m>f(x) = x+1</m> dan <m>f(y) = y+1</m>. Karena <m>f(x) = f(y)</m>,
+                kita memperoleh <m>x + 1 = y + 1</m>, yang mengakibatkan <m>x = y</m>. Demikian pula, jika <m>x</m> dan <m>y</m>
+                keduanya ganjil, maka <m>x - 3 = y-3</m>, sehingga sekali lagi <m>x = y</m>. Satu-satunya kemungkinan lain adalah
+                <m>x</m> genap dan <m>y</m> ganjil (atau sebaliknya). Namun, dalam hal itu <m>x + 1</m> akan ganjil,
+                sedangkan <m>y - 3</m> akan genap, sehingga tidak mungkin <m>f(x) = f(y)</m>. Oleh karena itu, jika <m>f(x)
+                = f(y)</m>, kita memperoleh <m>x = y</m>, yang membuktikan bahwa <m>f</m> injektif. </p>
+            </proof>
+
+          </li>
+
+          <li>
+            <p>
+              <m>
+              f</m> surjektif. </p>
+
+            <proof>
+              <p> Misalkan <m>y</m> adalah elemen kodomain <m>\Z</m>. Kita akan menunjukkan
+                bahwa terdapat elemen <m>n</m> dalam domain (<m>\Z</m>) sedemikian sehingga <m>f(n) = y</m>. Ada
+                dua kasus. Pertama, jika <m>y</m> genap, misalkan <m>n = y+3</m>. Karena <m>y</m> genap, <m>n</m>
+                ganjil, sehingga <m>f(n) = n-3 = y+3-3 = y</m> seperti yang diinginkan. Kedua, jika <m>y</m> ganjil, misalkan <m>n
+                = y-1</m>. Karena <m>y</m> ganjil, <m>n</m> genap, sehingga <m>f(n) = n+1 = y-1+1 = y</m> seperti
+                yang diperlukan. Oleh karena itu, <m>f</m> surjektif. </p>
+            </proof>
+
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Pada akhir semester, seorang pengajar memberikan nilai huruf kepada setiap mahasiswanya.
+        Apakah hal ini merupakan fungsi?
+        Jika ya, himpunan apa yang menjadi domain dan kodomainnya,
+        dan apakah fungsi tersebut injektif,
+        surjektif, bijektif, atau tidak satu pun di antaranya?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Ya, hal ini merupakan fungsi jika domain dan kodomain dipilih dengan tepat. Domainnya adalah
+        himpunan mahasiswa, sedangkan kodomainnya adalah himpunan nilai yang mungkin. Fungsi tersebut
+        hampir pasti tidak injektif karena kemungkinan ada dua mahasiswa yang memperoleh
+        nilai yang sama. Fungsi tersebut mungkin surjektif <ndash/> sifat ini terpenuhi jika untuk setiap nilai terdapat sedikitnya satu mahasiswa yang
+        memperolehnya. </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Dalam permainan <em>Hearts</em>, masing-masing dari empat pemain
+        menerima 13 kartu dari setumpuk 52 kartu. Apakah pembagian ini merupakan fungsi? Jika ya, himpunan apa yang menjadi
+        domain dan kodomainnya, dan apakah fungsi tersebut injektif, surjektif, bijektif, atau tidak satu pun di antaranya? </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tujuh pemain sedang bermain stud lima kartu.
+        Setiap pemain mula-mula menerima 5 kartu dari setumpuk 52 kartu.
+        Apakah pembagian ini merupakan fungsi?
+        Jika ya, himpunan apa yang menjadi domain dan kodomainnya,
+        dan apakah fungsi tersebut injektif,
+        surjektif, bijektif, atau tidak satu pun di antaranya?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Pembagian ini bukan fungsi.
+      </p>
+    </solution>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Perhatikan fungsi <m>f:\N
+        \to \N</m> yang memberikan banyaknya jabat tangan yang terjadi di sebuah ruangan berisi <m>n</m> orang,
+        dengan asumsi setiap orang berjabat tangan dengan setiap orang lainnya. Berikan definisi rekursif bagi
+        fungsi tersebut. </p>
+    </statement>
+    <hint>
+      <p> Untuk memperoleh relasi rekurensinya, perhatikan berapa banyak jabat tangan <em>baru</em>
+        yang terjadi ketika orang ke-<m>n+1</m> memasuki ruangan. </p>
+    </hint>
+    <solution>
+      <p> Definisi rekursifnya adalah
+        <m>f(0) = 0;~ f(n+1) = f(n) + n</m>. </p>
+    </solution>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>f:X \to Y</m> adalah
+        fungsi dan <m>A \subseteq X</m> merupakan himpunan bagian berhingga dari domain. Apa yang dapat Anda katakan tentang
+        hubungan antara <m>\card{A}</m> dan <m>\card{f(A)}</m>? Perhatikan kasus umum dan
+        apa yang terjadi ketika diketahui bahwa <m>f</m> injektif, surjektif, atau bijektif. </p>
+    </statement>
+    <solution>
+      <p>
+        Secara umum, <m>\card{A} \ge \card{f(A)}</m> karena banyaknya keluaran tidak mungkin melebihi banyaknya
+        masukan (setiap masukan menuju tepat satu keluaran), tetapi banyaknya keluaran dapat lebih sedikit jika
+        fungsi tersebut tidak injektif. Jika fungsi tersebut injektif, maka <m>\card{A} = \card{f(A)}</m>,
+        meskipun kesamaan dapat terjadi bahkan jika <m>f</m> tidak injektif (fungsi tersebut harus injektif ketika <em>
+        dibatasi</em> pada <m>A</m>). Surjektivitas <m>f</m> saja tidak memberikan hubungan tambahan untuk <m>A</m> sembarang.
+        Jika <m>f</m> bijektif, maka <m>\card{A} = \card{f(A)}</m>. </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>f:X \to Y</m> adalah fungsi
+        dan <m>B \subseteq Y</m> merupakan himpunan bagian berhingga dari kodomain. Apa yang dapat Anda katakan tentang
+        hubungan antara <m>\card{B}</m> dan <m>\card{f\inv(B)}</m>? Perhatikan kasus umum
+        dan apa yang terjadi ketika diketahui bahwa <m>f</m> injektif, surjektif, atau bijektif. </p>
+    </statement>
+    <solution>
+      <p>
+        Secara umum, tidak ada hubungan antara <m>\card{B}</m> dan <m>\card{f\inv(B)}</m>. Hal ini
+        karena <m>B</m> mungkin memuat elemen yang tidak termasuk dalam daerah hasil <m>f</m>, sehingga bahkan mungkin
+        <m>f\inv(B) = \emptyset</m>. Di sisi lain, mungkin terdapat banyak elemen
+        domain yang semuanya dipetakan ke sedikit elemen dalam <m>B</m>, sehingga <m>f\inv(B)</m> lebih besar daripada <m>B</m>. </p>
+
+      <p>
+        Lebih khusus lagi, jika <m>f</m> injektif, maka <m>\card{B} \ge \card{f\inv(B)}</m> (karena setiap
+        elemen dalam <m>B</m> berasal dari paling banyak satu elemen domain). Jika <m>f</m>
+        surjektif, maka <m>\card{B} \le \card{f\inv(B)}</m> (karena setiap elemen dalam <m>B</m> harus berasal
+        dari paling sedikit satu elemen domain). Jadi, jika <m>f</m> bijektif, maka <m>\card{B} =
+        \card{f\inv(B)}</m>. </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>f:X \to Y</m> adalah fungsi, <m>A
+        \subseteq X</m>, dan <m>B \subseteq Y</m>. <ol>
+          <li>
+            <p> Apakah <m>f\inv\left(f(A)\right) = A</m>? Selalu,
+        kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f\left(f\inv(B)\right) = B</m>? Selalu,
+        kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+              Jika salah satu atau kedua kesamaan di atas tidak selalu berlaku,
+              adakah hal lain yang dapat Anda nyatakan?
+              Apakah kesamaan selalu berlaku bagi jenis fungsi tertentu?
+              Adakah hubungan selain kesamaan yang selalu berlaku?
+              Selidikilah.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>f:X \to Y</m> adalah fungsi dan <m>A, B \subseteq X</m> merupakan himpunan-himpunan bagian dari domain. <ol>
+          <li>
+            <p> Apakah <m>f(A
+        \cup B) = f(A) \cup f(B)</m>? Selalu, kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>f(A
+        \cap B) = f(A) \cap f(B)</m>? Selalu, kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Salah satu kesamaan ini tidak selalu benar. Cobalah beberapa contoh!
+      </p>
+    </hint>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>f:X \to Y</m> adalah fungsi dan <m>A, B \subseteq Y</m> merupakan himpunan-himpunan bagian dari kodomain. <ol>
+          <li>
+            <p> Apakah <m>f\inv(A
+        \cup B) = f\inv(A) \cup f\inv(B)</m>? Selalu, kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p>
+        Apakah <m>f\inv(A \cap B) = f\inv(A) \cap f\inv(B)</m>? Selalu, kadang-kadang, atau tidak pernah? Jelaskan. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+  </exercise>
+
+</exercises>

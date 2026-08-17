@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_count-conc">
+  <title>Tinjauan Bab</title>
+  <exercise label="ww-counting-presents">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_1.pg" />
+    </webwork>
+  </exercise>
+<!-- Do something with this.  These would actually make fine webwork problems; maybe an exercisegroup? -->
+  <exercise>
+    <statement>
+    <idx><h>dasi kupu-kupu</h></idx>
+    <idx><h>kombinasi</h><h>dibandingkan dengan permutasi</h></idx>
+    <idx><h>permutasi</h><h>dibandingkan dengan kombinasi</h></idx>
+      <p>
+        Untuk setiap persoalan pencacahan berikut,
+        tentukan apakah jawabannya adalah <m>{10\choose 4}</m>,
+        <m>P(10,4)</m>, atau bukan keduanya.
+        Jika jawaban Anda adalah <q>bukan keduanya</q>,
+        nyatakan jawaban yang seharusnya.
+
+        <ol>
+          <li>
+            <p>
+              Ada berapa lintasan kisi terpendek dari <m>(0,0)</m> ke <m>(10,4)</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika Anda memiliki 10 dasi kupu-kupu
+              dan ingin memilih 4 di antaranya untuk minggu depan,
+              ada berapa pilihan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan Anda memiliki 10 dasi kupu-kupu dan akan mengenakan dasi yang berbeda pada masing-masing dari 4 hari berikutnya.
+              Ada berapa pilihan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika Anda ingin mengenakan 4 dari 10 dasi kupu-kupu selama minggu depan (Senin hingga Minggu),
+              ada berapa cara untuk melakukannya?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dari kelompok yang terdiri atas 10 teman sekelas,
+              ada berapa cara untuk mengurutkan 4 teman terbaik Anda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika 10 mahasiswa datang ke ruang dosen mereka, tetapi hanya 4 orang yang dapat masuk sekaligus,
+              ada berapa kombinasi berbeda yang terdiri atas 4 mahasiswa yang dapat menemui dosen terlebih dahulu?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa kata 4 huruf yang dapat dibentuk dari 10 huruf pertama alfabet?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa cara untuk membentuk kata <q>cake</q>
+              dari 10 huruf pertama alfabet?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa cara membagikan 10 apel identik kepada 4 anak?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika Anda memiliki 10 anak
+              (dan tinggal di dalam sepatu)
+              serta 4 jenis sereal, ada berapa cara anak-anak Anda dapat menyantap sarapan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa cara menyusun tepat 4 angka satu dalam string yang terdiri atas 10 digit biner?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Anda ingin memilih 4 bilangan satu digit yang berbeda sebagai pilihan lotre.
+              Ada berapa pilihan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Sepuluh anak menginginkan es krim.
+              Anda memiliki 4 jenis.
+              Ada berapa cara untuk memberikan es krim sebanyak yang mereka inginkan kepada anak-anak tersebut?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa fungsi satu-satu dari
+              <m>\{1,2,\ldots, 10\}</m> ke <m>\{a,b,c,d\}</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa fungsi surjektif dari
+              <m>\{1,2,\ldots, 10\}</m> ke <m>\{a,b,c,d\}</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Masing-masing dari 10 dasi kupu-kupu Anda cocok dengan 4 pasang suspender.
+              Ada berapa setelan pakaian yang dapat Anda buat?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Setelah pesta, masing-masing dari 10 anak memilih satu dari 4 suvenir pesta.
+              Ada berapa hasil yang mungkin?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa subhimpunan 6-elemen dari himpunan <m>\{1,2,\ldots, 10\}</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa cara membagi 11 anak ke dalam 5 tim yang memiliki nama berbeda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa solusi bagi
+              <m>x_1 + x_2 + \cdots + x_5 = 6</m> jika setiap <m>x_i</m> merupakan bilangan bulat taknegatif?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Grup musik Anda melakukan tur.
+              Terdapat 10 kota yang dapat dicapai dengan berkendara,
+              tetapi waktu hanya cukup untuk tampil di 4 kota.
+              Ada berapa pilihan kota untuk tur Anda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa urutan berbeda untuk tampil di 4 kota yang Anda pilih?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dari 10 jenis sereal sarapan yang tersedia, Anda ingin menyantap 4 mangkuk.
+              Ada berapa cara untuk melakukannya?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Terdapat 10 jenis kue kering yang tersedia.
+              Anda ingin membuat tumpukan 4 kue kering.
+              Ada berapa tumpukan berbeda yang dapat Anda buat?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dari rumah Anda di (0,0), Anda ingin pergi ke toko donat di (5,4) atau toko donat di (3,6).
+              Ada berapa lintasan yang dapat Anda tempuh?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa bilangan 10 digit yang tidak memuat substring yang terdiri atas 4 digit identik berturut-turut?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Bukan keduanya. Terdapat <m>{14 \choose 4}</m> lintasan.
+            </p>
+          </li>
+
+          <li><m>{10\choose 4}</m> pilihan dasi kupu-kupu.</li>
+
+          <li><m>P(10,4)</m>, karena urutan penting.</li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Dengan mengasumsikan Anda hanya akan mengenakan keempat dasi itu pada 4 dari 7 hari,
+              tanpa pengulangan:
+              <m>{10\choose 4}P(7,4)</m>.
+            </p>
+          </li>
+
+          <li><m>P(10,4)</m>.</li>
+
+          <li><m>{10\choose 4}</m>.</li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Karena huruf boleh diulang: <m>10^4</m>.
+              Jika pengulangan tidak diperbolehkan, jawabannya adalah <m>P(10,4)</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Sebenarnya, <q>k</q> adalah huruf ke-11 dalam alfabet,
+              sehingga jawabannya adalah 0.
+              Jika <q>k</q> termasuk di antara 10 huruf pertama,
+              hanya akan ada 1 cara <ndash/> yakni menuliskannya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Jawabannya adalah <m>{9\choose 3}</m>
+              (jika setiap anak memperoleh sebuah apel)
+              atau <m>{13 \choose 3}</m>
+              (jika ada anak yang boleh tidak memperoleh apel).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Perhatikan bahwa jawabannya tidak mungkin
+              <m>{10 \choose 4}</m> karena 10 objek dan 4 objek tersebut berasal dari kelompok yang berbeda. Jawabannya adalah <m>4^{10}</m>, dengan mengasumsikan setiap anak menyantap satu jenis sereal.
+            </p>
+          </li>
+
+          <li>
+            <m>{10 \choose 4}</m>. Jangan terkecoh oleh kata <q>menyusun</q>
+            dalam pertanyaan tersebut. Anda memilih 4 dari 10
+            <em>posisi</em> untuk menempatkan angka 1.
+          </li>
+
+          <li>
+            <m>{10 \choose 4}</m>
+            (dengan mengasumsikan urutan tidak relevan).
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya adalah <m>16^{10}</m>
+              (setiap anak memilih ya atau tidak untuk masing-masing dari 4 jenis).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya 0.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya adalah <m>4^{10} - [{4\choose 1}3^{10} - {4\choose 2}2^{10} + {4 \choose 3}1^{10}]</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya adalah <m>10\cdot 4</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya adalah <m>4^{10}</m>.
+            </p>
+          </li>
+
+          <li>
+            <m>{10 \choose 4}</m>
+            (yang sama dengan <m>{10 \choose 6}</m>).
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Jika semua anak dianggap identik
+              dan Anda tidak menginginkan tim kosong,
+              jawabannya adalah <m>{10 \choose 4}</m>.
+              Namun, persoalan ini sama dengan menentukan banyaknya fungsi surjektif dari himpunan berukuran 11 ke himpunan berukuran 5.
+            </p>
+          </li>
+
+          <li><m>{10 \choose 4}</m>.</li>
+
+          <li><m>{10 \choose 4}</m>.</li>
+
+          <li>
+            <p>
+              Bukan keduanya. Jawabannya adalah <m>4!</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Jawabannya adalah <m>{10 \choose 4}</m> jika tidak ada pilihan yang diulang.
+              Jika pengulangan diperbolehkan,
+              persoalannya menjadi <m>x_1 + x_2 + \cdots +x_{10} = 4</m>,
+              yang memiliki <m>{13 \choose 9}</m> solusi dalam bilangan bulat taknegatif.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Karena pengulangan jenis kue kering diperbolehkan,
+              jawabannya adalah <m>10^4</m>.
+              Tanpa pengulangan, jawabannya adalah <m>P(10,4)</m>.
+            </p>
+          </li>
+
+          <li>
+            <m>{10 \choose 4}</m> karena nilai ini sama dengan <m>{9 \choose 4} + {9 \choose 3}</m>.
+          </li>
+
+          <li>
+            <p>
+              Bukan keduanya.
+              Persoalan ini akan menjadi persoalan pencacahan yang rumit
+              (mungkin menggunakan prinsip inklusi–eksklusi).
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-counting-multiple-ties">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_3.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berikan suatu persoalan pencacahan yang jawabannya adalah <m>8\cdot 3 \cdot 3 \cdot 5</m>.
+        Berikan persoalan lain yang jawabannya adalah <m>8 + 3 + 3 + 5</m>.
+      </p>
+    </statement>
+    <solution>
+      <idx><h>dasi kupu-kupu</h></idx>
+      <p>
+        Anda memiliki 8 dasi kupu-kupu ungu,
+        3 dasi kupu-kupu merah, 3 dasi kupu-kupu biru, dan 5 dasi kupu-kupu hijau.
+        Ada berapa cara memilih satu dasi kupu-kupu dari setiap warna untuk dibawa dalam perjalanan? Terdapat <m>8 \cdot 3 \cdot 3 \cdot 5</m> cara.
+        Ada berapa pilihan jika Anda hendak mengenakan satu dasi kupu-kupu besok? Terdapat <m>8 + 3 + 3 + 5</m> pilihan.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-counting-digits">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_5.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-pie-airlines">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_6.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-bs-vs-sets">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_7.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-coefs">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_8.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-words">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_9.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-paths">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_10.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-gridtown">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_11.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-bs-anyweight">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_12.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-bs-weight">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_13.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-words2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_14.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jelaskan dengan menggunakan lintasan kisi mengapa <m>\sum_{k=0}^n {n \choose k} = 2^n</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>2^n</m> adalah banyaknya lintasan kisi yang panjangnya <m>n</m>,
+        sebab pada setiap langkah Anda dapat bergerak ke atas atau ke kanan.
+        Lintasan semacam itu akan berakhir pada garis <m>x + y = n</m>.
+        Jadi, Anda akan berakhir di <m>(0,n)</m>,
+        atau <m>(1,n-1)</m>, atau <m>(2, n-2)</m>, atau
+        <ellipsis/> atau <m>(n,0)</m>.
+        Jika lintasan menuju setiap titik tersebut dicacah secara terpisah,
+        diperoleh <m>{n \choose 0}</m>,
+        <m>{n \choose 1}</m>, <m>{n \choose 2}</m>,
+        <ellipsis/>, <m>{n \choose n}</m>
+        (setiap kali dengan memilih langkah mana di antara <m>n</m> langkah yang bergerak ke kanan).
+        Kedua metode ini mencacah kuantitas yang sama, sehingga hasilnya sama.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-counting-bills">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_16.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-functions">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_17.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-surjections">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_18.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-counting-cookies" xml:id="exr-cookie-counting">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_7-Chapter_Summary/1_7_19.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk bagian mana dari soal sebelumnya
+        (<xref ref="exr-cookie-counting"/>)
+        masuk akal untuk menafsirkan persoalan pencacahan sebagai pencacahan sejumlah fungsi?
+        Nyatakan domain dan kodomain yang sesuai,
+        serta apakah Anda mencacah semua fungsi, fungsi injektif,
+        fungsi surjektif, atau jenis lainnya.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Anda memberikan 4 jenis kue kering kepada dosen Anda yang dipilih dari 10 jenis kue kering berbeda.
+              Persoalan ini tidak mudah ditafsirkan menggunakan fungsi.
+              Kita <em>dapat</em> mengatakan bahwa domain memuat 4 jenis yang akan diberikan kepada dosen dan kodomain memuat 10 jenis yang dapat dipilih,
+              tetapi pencacahan fungsi injektif akan menghasilkan terlalu banyak kemungkinan
+              (tidak penting apakah Anda memilih jenis 3 terlebih dahulu dan jenis 2 kemudian,
+              atau sebaliknya; yang penting adalah kedua jenis tersebut dipilih).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Kita ingin meninjau fungsi injektif dari himpunan <m>\{</m>terbanyak,
+              terbanyak kedua,
+              tersedikit kedua, tersedikit<m>\}</m> ke himpunan 10 jenis kue kering.
+              Kita menginginkan fungsi injektif karena kita tidak dapat memilih jenis kue kering yang sama untuk diberikan dalam jumlah terbanyak sekaligus tersedikit
+              (misalnya).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Persoalan ini tidak cocok ditafsirkan sebagai fungsi.
+              Masalahnya, domain harus berupa 12 kue kering yang Anda panggang,
+              tetapi elemen-elemen ini tidak dapat dibedakan
+              (tidak ada kue kering pertama, kue kering kedua, dan seterusnya).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Domainnya adalah 12 bentuk,
+              sedangkan kodomainnya adalah 10 jenis kue kering.
+              Karena kita dapat menggunakan jenis yang sama untuk bentuk yang berbeda,
+              kita tertarik untuk mencacah semua fungsi di sini.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Di sini kita mensyaratkan agar setiap jenis kue kering diberikan setidaknya satu kali,
+              sehingga sekarang kita menanyakan banyaknya fungsi surjektif di antara fungsi-fungsi yang dicacah pada bagian sebelumnya.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+</exercises>

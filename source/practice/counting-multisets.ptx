@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_stars-and-bars">
+  <title>Soal Latihan</title>
+  
+  
+<!-- TODO: replace this first one with a version that doesn't introduce multisets. -->
+  <exercise label="ww-sb-multisets">
+    <idx><h>multihimpunan</h><h>pencacahan</h></idx>
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_1.pg" />
+    </webwork>
+  </exercise>
+  
+  
+  <exercise label="ww-sb-digits">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_2.pg" />
+    </webwork>
+  </exercise>
+  
+
+  <exercise label="ww-sb-balls">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_4.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sb-sums">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_5.pg" />
+    </webwork>
+  </exercise>
+
+
+
+  <exercise label="ww-sb-yahtzee">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_6.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sb-coins">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_7.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sb-restricted-sums">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_8.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sb-functions">
+    <idx><h>fungsi</h><h>menaik</h><h>pencacahan</h></idx>
+    <idx><h>fungsi</h><h>takmenurun</h><h>pencacahan</h></idx>
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_10.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sb-soda">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_5-Stars_and_Bars/1_5_11.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

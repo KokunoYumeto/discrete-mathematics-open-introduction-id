@@ -1,0 +1,121 @@
+
+    ## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Truth tables')
+## Level(3)
+## KEYWORDS('proposition','truth table','connectives')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(3.1)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "contextTF.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "niceTables.pl",
+  "AnswerFormatHelp.pl",
+  "PGessaymacros.pl",
+  "PGcourse.pl",
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+Context('TF');
+$showPartialCorrectAnswers = 0;
+
+$hyp = "\(P \wedge Q\)";
+$conc = "\(P \vee Q\)";
+$statement = "\((P \wedge Q) \rightarrow (P \vee Q))\)";
+
+@ans = qw(
+  T T T
+  F T T
+  F T T
+  F F T
+);
+@ans_id = map { $_ eq 'T' ? 'B' : 'S' } @ans;
+
+
+############################################################
+# Body
+############################################################
+
+BEGIN_TEXT
+Buatlah tabel kebenaran untuk pernyataan
+\((P \wedge Q) \rightarrow (P \vee Q)\text{.}\)
+
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', $hyp, $conc, $statement],
+
+    ['B', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['B', 'S', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'B', ans_rule(1), ans_rule(1), ans_rule(1)],
+    ['S', 'S', ans_rule(1), ans_rule(1), ans_rule(1)]
+  ],
+  align => 'c|c||c|c|c'
+);
+
+\}
+$ECENTER
+
+END_TEXT
+
+foreach my $i (@ans) {
+  ANS(Compute($i)->cmp());
+}
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+
+Jika Anda mempertimbangkan makna pernyataan ini, wajar bahwa pernyataan tersebut merupakan tautologi (benar dalam setiap kasus). Tabel kebenaran lengkapnya adalah sebagai berikut.
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', $hyp, $conc, $statement],
+
+    ['B', 'B', $ans_id[0], $ans_id[1], $ans_id[2]],
+    ['B', 'S', $ans_id[3], $ans_id[4], $ans_id[5]],
+    ['S', 'B', $ans_id[6], $ans_id[7], $ans_id[8]],
+    ['S', 'S', $ans_id[9], $ans_id[10], $ans_id[11]]
+  ],
+  align => 'c|c||c|c|c'
+);\}
+$ECENTER
+
+
+END_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+
+  

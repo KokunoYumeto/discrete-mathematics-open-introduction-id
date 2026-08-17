@@ -1,0 +1,74 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:35:21+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(23)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan [`A = \{2, 4, 6, 8\}\text{.}`] Misalkan [`B`] adalah suatu himpunan dengan [`|B| = 5\text{.}`]
+a.  Berapakah nilai terkecil dan terbesar yang mungkin untuk [`|A \cup
+                  B|\text{?}`] Jelaskan.
+
+    [@KeyboardInstructions('[_]{5}{5} [` \le |A \cup B| \le `] [_]{9}{5}')@]**
+
+a.  Berapakah nilai terkecil dan terbesar yang mungkin untuk [`|A \cap B|\text{?}`] Jelaskan.
+
+    [@KeyboardInstructions('[_]{0}{5} [` \le |A
+          \cap B| \le `] [_]{4}{5}')@]**
+
+a.  Berapakah nilai terkecil dan terbesar yang mungkin untuk [`|A \times B|\text{?}`] Jelaskan.
+
+    [@KeyboardInstructions('[_]{20}{5} [` \le |A \times B| \le `] [_]{20}{5}')@]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,125 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.8.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("IntegerFunctions");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan kita memiliki 10 kue kering untuk diberikan kepada tiga anak: Albie, Bertie, dan Charlie.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering tersebut tanpa pembatasan?
+
+[_]{Compute(C(12,2))}{5}
+
+[@KeyboardInstructions('(berikan jawaban numerik atau gunakan C(n,k) untuk [`\binom{n}{k}`])')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara kita dapat membagikan kue kering jika setiap anak harus menerima sedikitnya dua kue kering?
+
+[_]{Compute(C(6,2))}{5}
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Berikan terlebih dahulu jumlah minimum kue kering kepada setiap anak. Dengan berapa banyak cara sisa kue kering dapat dibagikan?
+
+END_PGML_HINT
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan berapa banyak cara Anda dapat membagikan kue kering jika Albie menerima sedikitnya 3 kue kering dan Bertie menerima sedikitnya 2 kue kering (sedangkan Charlie tidak memiliki pembatasan)?
+
+[_]{Compute(C(7,2))}{5}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

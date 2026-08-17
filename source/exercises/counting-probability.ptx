@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="ex-counting-probability" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <statement>
+      <p>
+        Dalam poker lima kartu, <term>full house</term> adalah tangan yang memuat tiga kartu dengan satu peringkat dan dua kartu dengan peringkat lain. Sebagai contoh, Anda dapat memiliki tiga kartu berperingkat 7 dan dua kartu berperingkat 4.
+      </p>
+      <p>
+        Tentukan peluang dibagikan sebuah full house dengan dua cara berbeda:
+        <ol>
+          <li>
+            <p>
+              Anggaplah kelima kartu dibagikan sekaligus, sehingga ruang sampelnya memiliki <m>\binom{52}{5}</m> anggota.
+            </p>
+          </li>
+          <li>
+            <p>
+              Anggaplah kartu dibagikan satu per satu, sehingga ruang sampelnya memiliki <m>P(52,5)</m> anggota.
+            </p>
+          </li>
+        </ol>
+        Apakah kedua jawaban tersebut sama? Mengapa hal ini masuk akal?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Sebuah pembangkit bilangan acak memilih bilangan satu digit (0 sampai 9) dengan peluang yang sama. Misalkan pembangkit tersebut menghasilkan lima bilangan.
+      </p>
+      <p>
+        Berapa peluang bahwa kelima bilangan tersebut semuanya berbeda? Jawablah pertanyaan ini dengan dua cara:
+        <ol>
+          <li>
+            <p>
+              Anggaplah bilangan keluar dari pembangkit dalam suatu barisan, sehingga ruang sampelnya memiliki <m>10^5</m> anggota.
+            </p>
+          </li>
+          <li>
+            <p>
+              Anggaplah bilangan keluar sebagai sebuah multihimpunan, atau secara ekuivalen, bilangan-bilangan tersebut harus muncul dalam urutan tak menurun. Gunakan metode batang dan batu untuk mencacah banyaknya anggota ruang sampel.
+            </p>
+          </li>
+        </ol>
+        Apakah kedua jawaban tersebut sama? Mengapa hal ini masuk akal?
+      </p>
+
+    </statement>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Buktikan <xref ref="thm-prob-sum"/>.
+      </p>
+    </statement>
+  </exercise>
+  
+  <exercise>  
+    <statement>
+      <p>
+        Masing-masing dari 10 orang teman memiliki setumpuk kartu yang telah mereka kocok dengan saksama. Setiap orang mengambil satu kartu dari tumpukannya. Berapa peluang bahwa sedikitnya sepasang teman mengambil kartu yang sama?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Gunakan peluang komplemen. Jangan terkejut jika jawaban Anda lebih besar daripada yang diperkirakan.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berapa banyak orang yang harus berada dalam sebuah ruangan agar peluang sedikitnya dua orang memiliki tanggal lahir yang sama mencapai 50%? Anggaplah semua tanggal lahir memiliki peluang yang sama dan tidak ada seorang pun yang lahir pada hari kabisat (29 Februari).
+      </p>
+    </statement>
+  </exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Pada reuni sekolah menengah Anda yang ke-20, Anda bertemu seorang teman lama yang sudah bertahun-tahun tidak terdengar kabarnya. Anda berbicara tentang hewan peliharaan, khususnya kucing dan anjing. Ia memberi tahu bahwa ia memiliki dua hewan peliharaan dan sedikitnya salah satunya adalah kucing. Berapa peluang bahwa kedua hewan tersebut adalah kucing? (Anggaplah memiliki kucing atau anjing sama mungkinnya.)
+    </p>
+  </statement>
+</exercise>
+
+<exercise>
+  <statement>
+    <p>
+      Seorang teman lama lain mendengar percakapan Anda tentang hewan peliharaan dan mengatakan bahwa ia juga memiliki dua hewan peliharaan, serta bahwa hewan yang telah paling lama dipeliharanya adalah kucing. Berapa peluang bahwa kedua hewan tersebut adalah kucing? Mengapa jawaban ini berbeda dari jawaban pertanyaan sebelumnya?
+    </p>
+  </statement>
+</exercise>
+
+
+<exercise>
+  <statement>
+    <p>
+      Anda memainkan permainan tebak cangkir dengan tiga cangkir. Di bawah satu cangkir terdapat dua bola hijau, di bawah cangkir lain terdapat dua bola merah, dan di bawah cangkir ketiga terdapat satu bola hijau serta satu bola merah. Anda menutup mata, lalu teman Anda mengatur ulang letak cangkir-cangkir tersebut. Kemudian Anda membuka mata dan memilih satu cangkir secara acak. Anda melihat bahwa cangkir tersebut memuat sebuah bola hijau. Berapa peluang bahwa bola lainnya di bawah cangkir itu juga berwarna hijau? Jelaskan jawaban Anda menggunakan peluang bersyarat.
+    </p>
+  </statement>
+</exercise>
+
+</exercises>

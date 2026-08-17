@@ -1,0 +1,79 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(4)
+## KEYWORDS('counting','combinations', 'permutations','words','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(14)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(5,11);} until ($n !=6);
+$n2= $n-2;
+$n3 = $n-3;
+
+$ans1 = Compute("$n! - $n2*$n3!");
+$ans2 = Compute("$n! - C($n,3)*$n3!");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Kita akan membentuk kata sepanjang [$n] huruf dari himpunan huruf [`a,b,c,d,e,f \dots`]. Tepat [$n] huruf pertama tersedia dan semua huruf tersebut harus digunakan.
+a. Berapa banyak kata sepanjang [$n] huruf tanpa pengulangan yang tidak memuat subkata "bad" sebagai tiga huruf berurutan?
+
+[_____]{$ans1}
+
+b. Berapa banyak kata yang tidak memuat subkata "bad" sebagai huruf-huruf yang tidak harus berurutan, tetapi muncul dalam urutan tersebut?
+
+[_____]{$ans2}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a. Terdapat [$n2] posisi yang mungkin untuk mengawali subkata tersebut, lalu terdapat [`[$n3]!`] cara untuk menyusun huruf-huruf lain pada [$n3] posisi yang tersisa. Jadi, banyaknya kata yang menghindari subkata "bad" sebagai tiga huruf berurutan adalah [`[$n]! - [$n2]\cdot [$n3]!=[$ans1]\text{.}`]
+
+b. Jika sekarang kita harus menghindari kata yang menempatkan "b" sebelum "a" dan "a" sebelum "d", kita harus memilih posisi ketiga huruf tersebut (dalam urutan itu), lalu menyusun [$n3] huruf yang tersisa. Jadi, terdapat [`[$n]! - {[$n] \choose 3}[$n3]!=[$ans2]`] kata.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

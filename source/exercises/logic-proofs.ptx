@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_logic-proofs">
+  <title>Latihan Tambahan</title>
+  
+  <exercise>
+    <statement>
+      
+      <p> Untuk suatu predikat <m>P(x)</m>, Anda mungkin menduga bahwa pernyataan <m>\forall x P(x)</m> atau <m>\exists x P(x)</m> bernilai benar atau salah. Bagaimana Anda dapat menentukan apakah dugaan Anda benar dalam setiap kasus? Ada empat kemungkinan tindakan: Anda dapat memberikan contoh suatu elemen <m>n</m> dalam semesta pembicaraan yang membuat <m>P(n)</m> benar atau yang membuat <m>P(n)</m> salah, atau Anda dapat menunjukkan bahwa apa pun <m>n</m> yang dipilih, <m>P(n)</m> selalu benar atau selalu salah. <ol>
+          <li>
+            <p> Apa yang perlu Anda lakukan untuk membuktikan bahwa <m>\forall x P(x)</m> benar? </p>
+
+          </li>
+
+          <li>
+            <p> Apa yang perlu Anda lakukan untuk membuktikan bahwa <m>\forall x P(x)</m> salah? </p>
+
+          </li>
+
+          <li>
+            <p> Apa yang perlu Anda lakukan untuk membuktikan bahwa <m>\exists x P(x)</m> benar? </p>
+          </li>
+
+          <li>
+            <p> Apa yang perlu Anda lakukan untuk membuktikan bahwa <m>\exists x P(x)</m> salah? </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p> Klaim <m>\forall x P(x)</m> berarti bahwa <m>P(n)</m> benar untuk setiap <m>n</m> dalam semesta pembicaraan. Jadi, satu-satunya cara untuk membuktikan bahwa <m>\forall x P(x)</m> benar adalah memeriksa atau menunjukkan dengan cara lain bahwa <m>P(n)</m> benar untuk semua <m>n</m> dalam semesta tersebut. </p>
+          </li>
+
+          <li>
+            <p> Untuk membuktikan bahwa <m>\forall x P(x)</m> salah, Anda hanya memerlukan satu contoh elemen dalam semesta yang membuat <m>P(n)</m> salah. Contoh semacam ini sering disebut <term>contoh penyangkal</term>. </p>
+          </li>
+
+          <li>
+            <p> Kita hanya mengklaim bahwa terdapat suatu elemen <m>n</m> dalam semesta pembicaraan yang membuat <m>P(n)</m> benar. Jika Anda dapat menemukan satu elemen seperti itu, klaim tersebut telah terbukti. </p>
+          </li>
+
+          <li>
+            <p> Di sini kita mengklaim bahwa tidak ada elemen yang membuat <m>P(n)</m> benar. Satu-satunya cara untuk memastikan hal ini adalah membuktikan bahwa <em>setiap</em> elemen dalam semesta membuat <m>P(n)</m> salah. Perhatikan bahwa tingkat pembuktian yang diperlukan untuk pernyataan ini sama dengan yang diperlukan untuk membuktikan bahwa <m>\forall x P(x)</m> benar. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk semua bilangan bulat <m>a</m> dan <m>b</m>,
+        jika <m>a + b</m> genap, maka <m>a</m> dan <m>b</m> genap.</q>
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan kontraposisi pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan konvers pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan negasi pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah pernyataan semula benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah kontraposisi dari pernyataan semula benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah konvers dari pernyataan semula benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah negasi dari pernyataan semula benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Untuk semua bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a</m> atau <m>b</m> tidak genap,
+              maka <m>a+b</m> tidak genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk semua bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a</m> dan <m>b</m> genap, maka <m>a+b</m> genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Terdapat bilangan bulat <m>a</m> dan <m>b</m> sedemikian sehingga <m>a+b</m> genap, tetapi <m>a</m> dan <m>b</m> tidak keduanya genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah.
+              Sebagai contoh, ambil <m>a = 3</m> dan <m>b = 5</m>. Nilai <m>a+b = 8</m>,
+              tetapi baik <m>a</m> maupun <m>b</m> tidak genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah, karena kontraposisi ekuivalen dengan pernyataan semula.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Benar.
+              Misalkan <m>a</m> dan <m>b</m> bilangan bulat.
+              Asumsikan keduanya genap.
+              Dengan demikian, <m>a = 2k</m> dan <m>b = 2j</m> untuk suatu bilangan bulat <m>k</m> dan <m>j</m>.
+              Maka <m>a+b = 2k + 2j = 2(k+j)</m>, sehingga bernilai genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Benar, karena pernyataan semula salah.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Untuk setiap pernyataan di bawah ini,
+        tentukan metode pembuktian yang sebaiknya digunakan.
+        Kemudian jelaskan bagaimana pembuktiannya dimulai dan diakhiri.
+        Anda mendapat nilai bonus jika dapat melengkapi bagian tengahnya.
+
+        <ol>
+          <li>
+            <p>
+              Tidak ada bilangan bulat <m>x</m> dan <m>y</m> sedemikian sehingga <m>x</m> merupakan bilangan prima yang lebih besar dari 5 dan <m>x = 6y + 3</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk semua bilangan bulat <m>n</m>,
+              jika <m>n</m> merupakan kelipatan 3, maka <m>n</m> dapat ditulis sebagai jumlah bilangan bulat berurutan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk semua bilangan bulat <m>a</m> dan <m>b</m>,
+              jika <m>a^2 + b^2</m> ganjil, maka <m>a</m> atau <m>b</m> ganjil.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Pembuktian dengan kontradiksi.
+              Awal pembuktian: Andaikan, demi memperoleh kontradiksi,
+              bahwa terdapat bilangan bulat <m>x</m> dan <m>y</m> sedemikian sehingga <m>x</m> merupakan bilangan prima yang lebih besar dari 5 dan <m>x = 6y + 3</m>.
+              Akhir pembuktian:
+              <ellipsis/> hal ini merupakan suatu kontradiksi,
+              sehingga tidak ada bilangan bulat semacam itu.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Pembuktian langsung.
+              Awal pembuktian: Misalkan <m>n</m> suatu bilangan bulat.
+              Asumsikan <m>n</m> merupakan kelipatan 3.
+              Akhir pembuktian: Oleh karena itu, <m>n</m> dapat ditulis sebagai jumlah bilangan bulat berurutan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Pembuktian melalui kontraposisi.
+              Awal pembuktian: Misalkan <m>a</m> dan <m>b</m> bilangan bulat.
+              Asumsikan <m>a</m> dan <m>b</m> genap.
+              Akhir pembuktian: Oleh karena itu, <m>a^2 + b^2</m> genap.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk semua bilangan bulat <m>n</m>,
+        jika <m>n</m> genap, maka <m>8n</m> genap.</q>
+
+        <ol>
+          <li>
+            <p>
+              Buktikan pernyataan tersebut.
+              Jenis pembuktian apa yang Anda gunakan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah konversnya benar?
+              Buktikan atau berikan contoh penyangkal.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Pembuktian langsung.
+
+              <proof>
+                <p>
+                  Misalkan <m>n</m> suatu bilangan bulat.
+                  Asumsikan <m>n</m> genap.
+                  Dengan demikian, <m>n = 2k</m> untuk suatu bilangan bulat <m>k</m>.
+                  Jadi, <m>8n = 16k = 2(8k)</m>.
+                  Oleh karena itu, <m>8n</m> genap.
+                </p>
+              </proof>
+
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Konversnya salah.
+              Artinya, terdapat bilangan bulat <m>n</m> sedemikian sehingga <m>8n</m> genap, tetapi <m>n</m> ganjil.
+              Sebagai contoh, ambil <m>n = 3</m>.
+              Maka <m>8n = 24</m> genap, tetapi <m>n = 3</m> ganjil.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  
+  <exercise>
+    <statement>
+      <p>
+        Permainan TENZI menggunakan 40 dadu bersisi enam
+        (masing-masing bernomor 1 sampai 6).
+        Misalkan Anda melempar ke-40 dadu tersebut.
+
+        <ol>
+          <li>
+            Buktikan bahwa sedikitnya tujuh dadu akan menunjukkan angka yang sama.
+          </li>
+
+          <li>
+            <p>
+              Berapa banyak dadu yang harus Anda lempar agar dijamin terdapat empat dadu yang semuanya menunjukkan angka yang sama atau semuanya menunjukkan angka berbeda?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Ini merupakan contoh penerapan prinsip sarang merpati.
+              Kita dapat membuktikannya melalui kontraposisi.
+            </p>
+
+            <proof>
+              <p>
+                Misalkan setiap angka muncul paling banyak 6 kali.
+                Jadi, terdapat paling banyak enam angka 1, enam angka 2, dan seterusnya.
+                Jumlah keseluruhannya paling banyak 36 dadu, sehingga tidak mungkin Anda telah melempar ke-40 dadu.
+              </p>
+            </proof>
+
+          </li>
+
+          <li>
+            <p>
+              Kita dapat melempar 9 dadu tanpa memperoleh empat angka yang sama maupun empat angka yang semuanya berbeda:
+              tiga angka 1, tiga angka 2, dan tiga angka 3.
+              Kita akan membuktikan bahwa setiap kali 10 dadu dilempar,
+              selalu diperoleh empat angka yang sama atau empat angka yang semuanya berbeda.
+            </p>
+
+            <proof>
+              <p>
+                Misalkan Anda melempar 10 dadu, tetapi TIDAK ada empat hasil lemparan yang sama.
+                Artinya, setiap angka muncul paling banyak tiga kali.
+                Jika hanya ada tiga angka berbeda,
+                jumlah dadunya paling banyak 9,
+                sehingga pasti ada 4 angka berbeda,
+                yang memberikan 4 dadu dengan hasil yang semuanya berbeda.
+              </p>
+            </proof>
+
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa untuk semua bilangan bulat <m>n</m>, <m>n</m> genap jika dan hanya jika <m>3n</m> genap. Artinya, buktikan kedua implikasi berikut: Jika <m>n</m> genap, maka <m>3n</m> genap, dan jika <m>3n</m> genap, maka <m>n</m> genap. 
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Salah satu implikasi dapat dibuktikan secara langsung; implikasi lainnya dapat dibuktikan melalui kontraposisi.
+      </p>
+    </hint>
+  </exercise>
+
+
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>\sqrt 3</m> merupakan bilangan irasional.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Soal ini pada dasarnya meminta Anda memodifikasi pembuktian bahwa <m>\sqrt{2}</m> merupakan bilangan irasional. Dalam pembuktian tersebut Anda menunjukkan bahwa bilangan-bilangan tertentu genap; di sini Anda akan menunjukkan bahwa bilangan-bilangan tersebut merupakan kelipatan 3.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan berikut: <q>Untuk semua bilangan bulat <m>a</m> dan <m>b</m>,
+        jika <m>a</m> genap dan <m>b</m> merupakan kelipatan 3, maka <m>ab</m> merupakan kelipatan 6.</q>
+
+        <ol>
+          <li>
+            <p>
+              Buktikan pernyataan tersebut.
+              Jenis pembuktian apa yang Anda gunakan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Nyatakan konversnya.
+              Apakah konvers tersebut benar?
+              Buktikan atau berikan contoh penyangkal.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Bagian (a) dapat dibuktikan dengan pembuktian langsung yang relatif mudah. Carilah contoh penyangkal untuk bagian (b).
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan pernyataan berikut: <q>Untuk semua bilangan bulat <m>n</m>,
+        jika <m>5n</m> ganjil, maka <m>n</m> ganjil.</q>
+        Nyatakan dengan jelas metode pembuktian yang Anda gunakan.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan pernyataan berikut: <q>Untuk semua bilangan bulat <m>a</m>, <m>b</m>,
+        dan <m>c</m>,
+        jika <m>a^2 + b^2 = c^2</m>, maka <m>a</m> atau <m>b</m> genap.</q>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Pembuktian dengan kontradiksi cocok digunakan di sini karena Anda dapat mengasumsikan bahwa <m>a</m> <em>dan</em> <m>b</m> keduanya ganjil. Simpulkan bahwa <m>c^2</m> genap dan karena itu merupakan kelipatan 4 (mengapa? dan mengapa hal tersebut merupakan kontradiksi?).
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <idx><h>bilangan prima</h></idx>
+    <statement>
+      <p>
+        Misalkan Anda ingin membuktikan implikasi berikut:
+      </p>
+
+      <blockquote>
+        <p>
+          Untuk semua bilangan asli <m>n</m>, jika <m>n</m> prima, maka <m>n</m> soliter.
+        </p>
+      </blockquote>
+
+      <p>
+        Tuliskan bagian awal dan akhir argumen jika Anda membuktikan pernyataan tersebut:
+
+        <ol>
+          <li>
+            <p>
+              Secara langsung
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Melalui kontraposisi
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan kontradiksi
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Anda tidak perlu menuliskan bagian tengah pembuktian
+        (karena Anda tidak mengetahui arti soliter).
+        Namun, pastikan Anda memberikan beberapa baris pertama dan terakhir agar struktur logis pembuktian yang Anda gunakan terlihat jelas.
+      </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda memiliki koleksi prangko langka bernilai 5 sen dan 8 sen.
+        Anda harus segera mengirim surat dan, karena tidak memiliki prangko lain, memutuskan menggunakan sebagian koleksi tersebut. Pertanyaannya, berapa nilai biaya kirim yang dapat Anda susun?
+
+        <ol>
+          <li>
+            <p>
+              Buktikan bahwa jika Anda menggunakan prangko dari kedua jenis masing-masing dalam jumlah genap, nilai biaya kirim yang diperoleh pasti genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan Anda memperoleh nilai biaya kirim yang genap.
+              Buktikan bahwa sedikitnya salah satu jenis prangko digunakan dalam jumlah genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan Anda memperoleh biaya kirim tepat 72 sen.
+              Buktikan bahwa sedikitnya 6 prangko dari salah satu jenis telah digunakan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Gunakan metode pembuktian yang berbeda untuk setiap bagian.  
+      </p>
+    </hint>
+  </exercise>
+
+
+
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>x=y</m> jika dan hanya jika <m>xy=\dfrac{(x+y)^2}{4}</m>.
+        Perhatikan bahwa Anda perlu membuktikan dua
+        <q>arah</q>,
+        yaitu bagian <q>jika</q> dan bagian <q>hanya jika</q>.
+      </p>
+    </statement>
+      <!-- TODO: needs solution -->
+  </exercise>
+
+  
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>\log(7)</m> merupakan bilangan irasional.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Perhatikan bahwa jika <m>\log(7) = \frac{a}{b}</m>, maka <m>7 = 10^\frac{a}{b}</m>. Dapatkah suatu pangkat dari 7 sama dengan suatu pangkat dari 10?
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa persamaan <m>x^2 = 4y + 3</m> tidak memiliki solusi bilangan bulat.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Bagaimana jika solusi semacam itu ada? Simpulkan bahwa <m>x</m> harus ganjil, lalu lanjutkan hingga memperoleh kontradiksi.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <idx><h>bilangan prima</h></idx>
+    <statement>
+      <p>
+        Buktikan bahwa setiap bilangan prima yang lebih besar dari 3 bernilai satu lebih besar atau satu lebih kecil daripada suatu kelipatan 6.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Buktikan kontraposisinya dengan pembuktian per kasus. Terdapat 4 kasus yang perlu diperhatikan.
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+  
+  <exercise>
+    <statement>
+      <p>
+        <q>Teman</q> Anda menunjukkan sebuah <q>pembuktian</q>
+        yang ia tulis untuk menunjukkan bahwa <m>1 = 3</m>.
+        Berikut pembuktiannya:
+      </p>
+
+      <proof>
+        <p>
+          Saya mengklaim bahwa <m>1 = 3</m>.
+          Tentu saja kita boleh melakukan operasi apa pun pada satu ruas persamaan asalkan melakukan operasi yang sama pada ruas lainnya.
+          Jadi, kurangi kedua ruas dengan 2.
+          Kita memperoleh <m>-1 = 1</m>.
+          Sekarang kuadratkan kedua ruas untuk memperoleh <m>1 = 1</m>.
+          Kita semua sepakat bahwa persamaan ini benar.
+        </p>
+      </proof>
+
+      <p>
+        Apa yang sebenarnya terjadi?
+        Apakah argumen teman Anda sah?
+        Apakah argumen tersebut merupakan pembuktian bagi klaim <m>1=3</m>?
+        Jelaskan dengan cermat berdasarkan pengetahuan kita tentang logika.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Pembuktian teman Anda memang membuktikan sesuatu, tetapi apa? Implikasi apa yang mengikuti dari pembuktian tersebut? Apakah hal itu membantu?  
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+
+  <exercise>
+    <idx><h>kartu remi</h></idx>
+    <statement>
+      <p>
+        Satu set kartu remi standar berisi 52 kartu yang terdiri atas 4 jenis (hati,
+        wajik,
+        sekop, dan keriting), masing-masing dengan 13 nilai berbeda (As, 2, 3, <ellipsis/>, 10, J, Q, K).
+        Jika Anda mengambil sejumlah kartu secara acak, Anda mungkin memperoleh atau tidak memperoleh sepasang kartu
+        (dua kartu dengan nilai yang sama)
+        ataupun tiga kartu dari jenis yang sama.
+        Namun, jika Anda mengambil cukup banyak kartu,
+        keberadaan susunan tersebut dapat dijamin.
+        Untuk setiap kondisi berikut,
+        tentukan jumlah minimum kartu yang perlu diambil agar kartu-kartu yang diminta pasti diperoleh.
+        Buktikan jawaban Anda.
+
+        <ol>
+          <li>
+            <p>
+              Tiga kartu bernilai sama
+              (misalnya, tiga kartu bernilai 7).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Lima kartu berjenis sama
+              (misalnya, lima kartu hati).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tiga kartu yang semuanya berjenis sama atau semuanya berjenis berbeda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda menghadiri sebuah pesta bersama 19 teman terdekat
+        (jadi, termasuk Anda, terdapat 20 orang di pesta tersebut).
+        Jelaskan mengapa sedikitnya dua orang di pesta itu pasti memiliki jumlah teman yang sama di antara para tamu.
+        Asumsikan bahwa hubungan pertemanan selalu timbal balik.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Perhatikan himpunan <em>banyaknya</em> teman yang dimiliki setiap orang. Jika setiap orang memiliki jumlah teman yang berbeda, himpunan ini harus memuat 20 elemen. Apakah hal itu mungkin? Mengapa tidak?
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <idx><h>Doctor Who</h></idx>
+    <statement>
+      <p>
+        Teman Anda memberikan daftar 115 episode Doctor Who terbaik menurutnya
+        (diurutkan dari yang terbaik).
+        Ternyata Anda telah menonton 60 episode di antaranya.
+        Buktikan bahwa sedikitnya ada dua episode yang telah Anda tonton dan posisinya dalam daftar teman Anda berselisih tepat empat.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Soal ini terasa seperti penerapan prinsip sarang merpati, meskipun sedikit lebih rumit. Setidaknya, Anda dapat mencoba meniru gaya pembuktian yang digunakan pada prinsip sarang merpati. Bagaimana jarak antarepisode harus diatur agar tidak ada dua dari 60 episode yang posisinya berselisih tepat 4?
+      </p>
+    </hint>
+      <!-- TODO: needs instructor solution -->
+  </exercise>
+
+  <exercise>
+    <idx>
+      <h>papan catur</h>
+      <h>petak yang hilang</h>
+    </idx>
+    <statement>
+      <p>
+        Misalkan Anda memiliki papan catur berukuran <m>n\times n</m>, tetapi anjing Anda telah memakan salah satu petak sudutnya. Anda memiliki keping domino yang masing-masing menutupi tepat dua petak papan. Dapatkah Anda menutupi petak-petak yang tersisa dengan domino yang tidak saling tumpang tindih?
+        Syarat apa yang harus dipenuhi oleh <m>n</m>?
+        Berikan syarat perlu dan cukup
+        (artinya, tentukan secara tepat nilai <m>n</m> mana yang dapat digunakan dan mana yang tidak).
+        Buktikan jawaban Anda.
+      </p>
+
+      <sidebyside width="20%">
+
+        <image>
+
+          <latex-image label="checkerboard-minus-1">
+            \begin{tikzpicture}[scale=.25]
+              \foreach \x in {0,2,...,6}{
+              \foreach \y in {0,2,...,6}{
+              \draw[fill=white!85!black] (\x,\y) rectangle (\x+1, \y+1) rectangle (\x+2,\y+2);
+              }}
+              \draw (0,0) grid (8,8);
+              \draw[white, fill=white] (7,7) rectangle (8,8);
+              \draw[very thick] (0,0) -- (8,0) --(8,7) -- (7,7) -- (7,8) -- (0,8) -- (0,0);
+            \end{tikzpicture}
+          </latex-image>
+          <description>Papan catur berukuran 8 kali 8 dengan petak sudut kanan atas dihilangkan. Petak-petaknya diarsir gelap secara berselang-seling mengikuti pola papan catur. </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>papan catur</h><h>petak yang hilang</h></idx>
+    <statement>
+      <p>
+        Bagaimana jika dua petak sudut yang saling berhadapan hilang dari papan catur <m>n\times n</m> Anda?
+        Buktikan bahwa berapa pun nilai <m>n</m>,
+        Anda tidak akan dapat menutupi petak-petak yang tersisa dengan domino yang tidak saling tumpang tindih.
+      </p>
+
+      <sidebyside width="20%">
+
+        <image>
+
+            <latex-image label="checkerboard-minus-2">
+              \begin{tikzpicture}[scale=.25]
+                \foreach \x in {0,2,...,6}{
+                \foreach \y in {0,2,...,6}{
+                \draw[fill=white!85!black] (\x,\y) rectangle (\x+1, \y+1) rectangle (\x+2,\y+2);
+                }}
+                \draw (0,0) grid (8,8);
+                \draw[white, fill=white] (7,7) rectangle (8,8) (0,0) rectangle (1,1);
+                \draw[very thick] (0,1) -- (1,1) -- (1,0) -- (8,0) --(8,7) -- (7,7) -- (7,8) -- (0,8) -- (0,1);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Papan catur berukuran 8 kali 8 dengan petak sudut kanan atas dan kiri bawah dihilangkan. Petak-petaknya diarsir gelap secara berselang-seling mengikuti pola papan catur. 
+            </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+  </exercise>
+
+</exercises>

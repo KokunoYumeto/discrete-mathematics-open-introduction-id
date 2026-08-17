@@ -1,0 +1,174 @@
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Truth tables')
+## Level(4)
+## KEYWORDS('proposition','truth table','connectives','deduction rules')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(3.1)
+## Problem1(13)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "contextTF.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "niceTables.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+  "PGchoicemacros.pl"
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Not Randomized (other than multiple choice).');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+Context('TF');
+$showPartialCorrectAnswers = 0;
+
+$s1 = "P \rightarrow (Q \vee R)";
+$s2 = "\neg(P \rightarrow Q)";
+$c = "R";
+@ans = qw(
+    T F
+    T F 
+    T T
+    F T
+    T F
+    T F
+    T F
+    T F
+);
+$mc = new_multiple_choice();
+$mc ->qa(
+    "Apakah aturan deduksi tersebut sahih?",
+    "Ya, pada setiap baris yang kedua premisnya benar, kesimpulannya juga benar."
+);
+$mc->extra(
+    "Tidak, karena pernyataan-pernyataan tersebut tidak selalu benar.", 
+    "Tidak, karena kolom untuk kedua premis tersebut tidak identik.", 
+    "Ya, karena ada satu baris yang kedua premisnya benar.", 
+);
+$mc ->makeLast(
+    "Tidak mungkin ditentukan tanpa informasi lebih lanjut."
+);
+
+
+
+
+
+############################################################
+# Body
+############################################################
+
+BEGIN_TEXT
+
+Tentukan apakah aturan deduksi berikut sahih:
+
+$BCENTER
+\{
+DataTable(
+  [
+    ['','\($s1\)' ],
+    [['', midrule => '1', rowcss  => 'border-bottom: 1px solid; '], '\($s2\)' ],
+    ['\(\therefore\)', '\($c\)' ],
+  ],
+  align => 'cc',
+  center => 0,
+);
+\}
+$ECENTER
+
+$PAR
+
+Pertama, buatlah tabel kebenaran untuk pernyataan-pernyataan yang terkait. (Anda dapat melengkapi tabel kebenaran di atas kertas agar dapat membuat kolom untuk langkah-langkah antara; masukkan hanya kolom akhirnya di sini.)
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\(R\)', '\($s1\)', '\($s2\)'],
+
+    ['T', 'T', 'T', ans_rule(1), ans_rule(1)],
+    ['T', 'T', 'F', ans_rule(1), ans_rule(1)],
+    ['T', 'F', 'T', ans_rule(1), ans_rule(1)],
+    ['T', 'F', 'F', ans_rule(1), ans_rule(1)],
+    ['F', 'T', 'T', ans_rule(1), ans_rule(1)],
+    ['F', 'T', 'F', ans_rule(1), ans_rule(1)],
+    ['F', 'F', 'T', ans_rule(1), ans_rule(1)],
+    ['F', 'F', 'F', ans_rule(1), ans_rule(1)],
+  ],
+  align => 'c|c|c|c|c'
+);
+
+\}
+$ECENTER
+
+$BR
+$PAR
+\{$mc -> print_q() \}
+
+\{$mc -> print_a() \}
+
+END_TEXT
+
+foreach my $i (@ans) {
+  ANS(Compute($i)->cmp());
+}
+
+ANS( checkbox_cmp( $mc->correct_ans() ));
+
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_SOLUTION
+
+Tabel kebenaran lengkapnya adalah:
+
+
+$BCENTER
+\{
+DataTable(
+  [
+    [['\(P\)', headrow => 1, midrule => 1], '\(Q\)', '\(R\)', '\($s1\)', '\($s2\)'],
+
+    ['T', 'T', 'T', $ans[0], $ans[1],],
+    ['T', 'T', 'F', $ans[2], $ans[3],],
+    ['T', 'F', 'T', $ans[4], $ans[5],],
+    ['T', 'F', 'F', $ans[6], $ans[7], ],
+    ['F', 'T', 'T', $ans[8], $ans[9], ],
+    ['F', 'T', 'F', $ans[10], $ans[11], ],
+    ['F', 'F', 'T', $ans[12], $ans[13], ],
+    ['F', 'F', 'F', $ans[14], $ans[15], ],
+  ],
+  align => 'c|c|c|c|c'
+);\}
+$ECENTER
+
+$BR 
+
+Hanya ada satu baris yang kedua premisnya benar (baris 3). Pada baris ini, kesimpulannya juga benar, sehingga aturan deduksi tersebut sahih.
+
+END_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_gt-coloring">
+<title>Latihan Soal</title>
+
+
+
+  <exercise label="ww-gt-coloring-apps">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_4-Coloring/4_4_extra-7.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-chromatic-number">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_4-Coloring/4_4_extra-1.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-chromatic-index">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_4-Coloring/4_4_extra-5.pg" />
+    </webwork>
+  </exercise>
+  <exercise label="ww-gt-chromatic-TF">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/4-Graph_Theory/4_4-Coloring/4_4_extra-4.pg" />
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-gt-chromnum" component="interactive">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/OpenProblemLibrary/NAU/setGraphTheory/KnownChromatic.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

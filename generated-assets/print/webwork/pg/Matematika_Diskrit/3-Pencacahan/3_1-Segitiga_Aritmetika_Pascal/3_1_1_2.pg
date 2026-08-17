@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.1.2)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserAutoStrings.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+loadMacros("parserAutoStrings.pl");
+AutoStrings();
+$paths2 = List(String("DDDR"), String("DDRD"), String("DRDD"), String("RDDD"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Ada berapa lintasan menuju petak pada baris 4, kolom 2 (secara diagonal di bawah dan di sebelah kiri angka 6)? Tuliskan semua lintasan sebagai string D/R.
+
+[_]{$paths2}{20}
+
+Berapa banyak lintasan yang diperoleh? Dengan kata lain, angka berapa yang harus ditempatkan pada petak papan catur tersebut?
+
+[_]{4}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq-strong-induction">
+
+  <title>Latihan Tambahan</title>
+ 
+
+  <exercise>
+    <idx><h>sepak bola Amerika</h></idx>
+    <statement>
+      <p>
+        Misalkan sebuah tim sepak bola Amerika hanya mencetak gol lapangan bernilai 3 poin dan touchdown bernilai 7 poin
+        (abaikan kemungkinan safety,
+        kegagalan poin tambahan, dan konversi dua poin).
+        Buktikan dengan induksi <em>kuat</em> bahwa tim tersebut dapat memperoleh setiap jumlah poin yang sedikitnya 12.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Jika tiga kasus dasar telah dibuktikan, dapatkah Anda selalu memastikan bahwa tiga poin lagi dapat diperoleh?
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <idx><h>sudut dalam</h></idx>
+    <statement>
+      <p>
+        Buktikan dengan induksi <em>kuat</em> bahwa jumlah sudut dalam sebuah segi-<m>n</m> konveks adalah
+        <m>(n-2)\cdot 180^\circ</m>. (Segi-<m>n</m> konveks adalah poligon bersisi <m>n</m> yang setiap sudut dalamnya kurang dari <m>180^\circ</m>.)
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Mulailah dengan segi-<m>(k+1)</m>, lalu bagilah menjadi dua poligon yang lebih kecil.
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+  <exercise>
+    <idx><h>representasi biner</h></idx>
+    <statement>
+      <p>
+        Buktikan bahwa setiap bilangan bulat positif merupakan pangkat dari 2 atau dapat ditulis sebagai jumlah beberapa pangkat dari 2 yang saling berbeda.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Pembuktian akan dilakukan dengan induksi kuat.
+      </p>
+
+      <proof>
+        <p>
+          Misalkan <m>P(n)</m> adalah pernyataan,
+          <q><m>n</m> merupakan pangkat dari 2 atau dapat ditulis sebagai jumlah beberapa pangkat dari 2 yang saling berbeda.</q>
+          Kita akan menunjukkan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+        </p>
+
+        <p>
+          Kasus dasar: <m>1 = 2^0</m> merupakan pangkat dari 2, sehingga <m>P(1)</m> benar.
+        </p>
+
+        <p>
+          Langkah induksi: Misalkan <m>P(k)</m> benar untuk semua <m>k \lt n</m>.
+          Jika <m>n</m> merupakan pangkat dari 2, kita selesai.
+          Jika tidak, misalkan <m>2^x</m> adalah pangkat terbesar dari 2 yang benar-benar lebih kecil daripada <m>n</m>.
+          Perhatikan <m>n - 2^x</m>,
+          yang merupakan bilangan lebih kecil, bahkan lebih kecil daripada <m>n</m> maupun <m>2^x</m>.
+          Jadi, <m>n-2^x</m> merupakan pangkat dari 2 atau dapat ditulis sebagai jumlah beberapa pangkat dari 2 yang saling berbeda, tetapi tidak satu pun dari pangkat-pangkat itu merupakan <m>2^x</m>.
+          Dengan demikian, setelah menyertakan <m>2^x</m>, kita telah menulis <m>n</m> sebagai jumlah beberapa pangkat dari 2 yang saling berbeda.
+        </p>
+
+        <p>
+          Oleh karena itu, berdasarkan prinsip induksi matematika (kuat),
+          <m>P(n)</m> benar untuk semua <m>n \ge 1</m>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>barisan Fibonacci</h></idx>
+    <statement>
+      <p>
+        Buktikan dengan induksi kuat
+        bahwa setiap bilangan asli merupakan bilangan Fibonacci atau dapat ditulis sebagai <em>jumlah</em>
+        bilangan-bilangan Fibonacci yang <em>berbeda</em>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Seperti pada soal sebelumnya, dalam langkah induksi kita ingin mengurangkan sesuatu dari <m>n</m>. Pada soal itu kita mengurangkan pangkat terbesar dari 2 yang kurang dari <m>n</m>. Jadi, apa yang sebaiknya Anda kurangkan di sini?
+      </p>
+      <p>
+        Perhatikan bahwa Anda masih perlu memastikan bahwa jumlah yang diperoleh dari hipotesis induksi, bersama dengan bilangan yang Anda kurangkan, merupakan jumlah bilangan-bilangan Fibonacci yang <em>berbeda</em>. Bahkan, Anda dapat membuktikan bahwa tidak ada dua bilangan Fibonacci dalam jumlah tersebut yang berurutan!
+      </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Sebelumnya kita telah membuktikan bahwa untuk setiap pohon, banyaknya sisi selalu satu kurangnya dari banyaknya simpul. Artinya, pohon dengan <m>v</m> simpul dan <m>e</m> sisi memenuhi <m>v = e+1</m>.
+      </p>
+
+      <p>
+        Berikan pembuktian alternatif untuk fakta ini dengan menggunakan induksi kuat pada banyaknya simpul. Lakukan dengan mengambil sebuah simpul bukan daun dan <q>membelahnya</q> menjadi dua simpul yang masing-masing termasuk dalam pohon yang berbeda.
+      </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan suatu bilangan riil <m>x</m> memiliki sifat bahwa <m>x + \frac{1}{x}</m> merupakan bilangan bulat.
+        Buktikan bahwa <m>x^n + \frac{1}{x^n}</m> merupakan bilangan bulat untuk semua bilangan asli <m>n</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda perlu menggunakan induksi kuat.
+        Untuk langkah induksi, coba kalikan <m>\left (x^k + \frac{1}{x^{k}}\right)\left(x+\frac{1}{x}\right)</m>, lalu kelompokkan suku-suku yang bersama-sama membentuk bilangan bulat.
+      </p>
+    </hint>
+    
+  </exercise>
+
+
+    <!-- This is a nice problem, to include here, as an example, or save for homework.  It requires some double induction.-->
+  <exercise>
+    <idx><h>induksi ganda</h><see>induksi, ganda</see></idx>
+    <idx><h>induksi</h><h>ganda</h></idx>
+    <idx><h>barisan Fibonacci</h><h>identitas</h></idx>
+    <introduction>
+      <p>
+        Berikut ini contoh teknik induksi yang lebih rumit, yang disebut
+        <term>induksi ganda</term>.
+      </p>
+      
+        <p>
+          Anda akan membuktikan bahwa bilangan-bilangan Fibonacci memenuhi identitas <m>F_n^2 + F_{n+1}^2 = F_{2n+1}</m>.
+          Salah satu caranya adalah dengan membuktikan identitas yang lebih umum,
+          <me>
+            F_mF_n + F_{m+1}F_{n+1} = F_{m+n+1}
+          </me>,
+          lalu memperhatikan bahwa ketika <m>m = n</m>, kita memperoleh hasil yang diinginkan.
+        </p>
+        
+        <p>
+          Perhatikan bahwa sekarang kita memiliki dua variabel,
+          sehingga kita ingin membuktikan hal ini untuk semua <m>m \ge 0</m> <em>dan</em>
+          semua <m>n \ge 0</m> secara bersamaan.
+          Untuk setiap pasangan <m>(m,n)</m> tersebut,
+          misalkan <m>P(m,n)</m> adalah pernyataan <m>F_mF_n + F_{m+1}F_{n+1} = F_{m+n+1}</m>.
+        </p>
+        </introduction>
+          
+        <task>
+          <statement>
+            <p>
+              Pertama, tetapkan <m>m = 0</m>, lalu berikan pembuktian dengan induksi matematika bahwa <m>P(0,n)</m> berlaku untuk semua <m>n \ge 0</m>.
+              Perhatikan bahwa pembuktian ini akan sangat mudah.
+            </p>
+          </statement>
+        </task>
+
+          <task>
+            <statement>
+            <p>
+              Sekarang tetapkan <m>n</m> sembarang, lalu berikan pembuktian dengan induksi matematika <em>kuat</em>
+              bahwa <m>P(m,n)</m> berlaku untuk semua <m>m \ge 0</m>.
+            </p>
+          </statement>
+        </task>
+
+          <task>
+            <statement>
+            <p>
+              Sekarang Anda dapat menyimpulkan bahwa <m>P(m,n)</m> berlaku untuk semua <m>m,n\ge 0</m>.
+              Apakah Anda memercayainya?
+              Jelaskan mengapa induksi semacam ini sah.
+              Sebagai contoh,
+              mengapa pembuktian Anda di atas menjamin bahwa <m>P(2,3)</m> benar?
+            </p>
+          </statement>
+          </task>
+  </exercise>
+<!-- The previous problem can be done with simultaneous induction, which could also make a nice problem -->
+<!-- Maybe one more double induction problem, without the scafolding? -->
+  <exercise>
+    <idx><h>teka-teki</h><h>pembagian persegi</h></idx>
+    <statement>
+      <p>
+        Diberikan sebuah persegi,
+        Anda dapat memotongnya menjadi persegi-persegi yang lebih kecil dengan membuat potongan sepanjang garis-garis yang sejajar dengan sisi persegi semula
+        (garis-garis ini tidak harus membentang sepanjang seluruh sisi persegi semula).
+        Sebagai contoh, dengan memotong sepanjang garis-garis di bawah ini,
+        Anda akan membagi sebuah persegi menjadi 6 persegi yang lebih kecil:
+      </p>
+
+      <sidebyside width="35%">
+
+        <image>
+
+        <latex-image>
+          \begin{tikzpicture}[scale=.75]
+          \draw (0,0) rectangle (3,3) (0,0) rectangle (2,2) (1,2) -- (1,3) (2,2) -- (2,3) (2,2) -- (3,2) (2,1)-- (3,1);
+          \end{tikzpicture}
+        </latex-image>
+        <description>Satu persegi besar dengan lima persegi yang panjang sisinya setengah panjang sisi persegi tersebut, tersusun mengitari sisi atas dan kanan sehingga membentuk persegi yang lebih besar lagi.</description>
+        </image>
+
+      </sidebyside>
+
+      <p>
+        Buktikan dengan induksi kuat
+        bahwa sebuah persegi dapat dipotong menjadi <m>n</m> persegi yang lebih kecil untuk setiap <m>n \ge 6</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda akan memerlukan tiga kasus dasar. Ini petunjuk yang sangat baik karena menyiratkan bahwa untuk membuktikan <m>P(n)</m> benar, Anda perlu menggunakan fakta bahwa <m>P(n-3)</m> benar. Jadi, Anda perlu menemukan cara untuk menambah banyaknya persegi sebesar 3.
+      </p>
+    </hint>
+  </exercise>
+
+
+
+</exercises>

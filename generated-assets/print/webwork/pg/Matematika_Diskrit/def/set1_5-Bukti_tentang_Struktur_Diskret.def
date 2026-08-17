@@ -1,0 +1,15 @@
+openDate          = 08/17/2026 at 12:00am
+dueDate           = 02/17/2027 at 10:00pm
+answerDate        = 02/17/2027 at 10:00pm
+paperHeaderFile   = Matematika_Diskrit/header/1_5-Bukti_tentang_Struktur_Diskret.pg
+screenHeaderFile  = Matematika_Diskrit/header/1_5-Bukti_tentang_Struktur_Diskret.pg
+description       = Bukti tentang Struktur Diskret
+problemListV2
+problem_start
+source_file = Matematika_Diskrit/1-Logika_dan_Pembuktian/1_5-Bukti_tentang_Struktur_Diskret/1_5_1_1.pg
+problem_id = 1
+problem_end
+problem_start
+source_file = Matematika_Diskrit/1-Logika_dan_Pembuktian/1_5-Bukti_tentang_Struktur_Diskret/1_5_1_3.pg
+problem_id = 3
+problem_end

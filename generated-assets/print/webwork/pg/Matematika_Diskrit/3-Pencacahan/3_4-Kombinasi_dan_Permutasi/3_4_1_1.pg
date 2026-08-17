@@ -1,0 +1,111 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "parserAutoStrings.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+loadMacros("parserAutoStrings.pl");
+AutoStrings();
+$chiplist1 = List(String(RB), String(RG), String(RY), String(RP), String(RR), String(BB), String(BG), String(BY), String(BP), String(BR));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Berapa banyak tumpukan dua keping yang mungkin jika keping paling bawah harus berwarna merah atau biru?
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Daftarkan semua tumpukan dua keping yang mungkin.  Sebagai contoh, tumpukan dengan keping merah di bawah dan keping hijau di atas dapat ditulis sebagai "RG".
+
+[_]{$chiplist1}{50}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dengan menggunakan prinsip penjumlahan, kita melihat bahwa terdapat [_]{5}{5} tumpukan yang memiliki keping biru di bawah dan [_]{5}{5} tumpukan lain yang memiliki keping merah di bawah, sehingga seluruhnya terdapat [_]{10}{10} tumpukan yang mungkin.
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Jika kita menggunakan prinsip perkalian, terdapat [_]{2}{5} pilihan untuk keping paling bawah dan [_]{5}{5} pilihan untuk keping paling atas, sehingga terdapat [_]{10}{10} tumpukan yang mungkin.
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,72 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(5)
+## KEYWORDS('counting','stars and bars','combinations')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(7)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(5,13);} until ($n !=7);
+$t = $n + 3; #total bars and stars (n + 4 -1)
+$ans = Compute("1/(C([$t],[$n]))");
+
+
+####################
+# Body
+####################
+
+BEGIN_PGML
+Teman Anda mengatakan bahwa ia memegang [$n] keping uang logam (hanya koin 1 sen atau _penny_, 5 sen atau _nickel_, 10 sen atau _dime_, dan 25 sen atau _quarter_). Jika Anda menebak banyaknya uang logam dari setiap jenis yang ia miliki, ia akan memberikan semuanya kepada Anda. Jika Anda menebak secara acak, berapakah peluang bahwa tebakan Anda benar?
+
+[_____]{$ans}
+
+
+END_PGML
+
+BEGIN_PGML_HINT
+Peluangnya adalah 1 dibagi banyaknya kombinasi berbeda dari [$n] keping uang logam yang mungkin dimiliki teman Anda.
+END_PGML_HINT
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Kita harus menentukan banyaknya kombinasi berbeda dari [$n] keping uang logam yang mungkin. Misalkan setiap batu merepresentasikan satu keping uang logam dan setiap batang merepresentasikan perpindahan dari satu jenis uang logam ke jenis berikutnya. Sebagai contoh, jika kita memiliki 7 keping uang logam, [` **|*||**** `] merepresentasikan 2 _penny_, satu _nickel_, tanpa _dime_, dan 4 _quarter_. Banyaknya diagram batang dan batu dengan total [$t] simbol ([$n] batu dan 3 batang) adalah [`{[$t] \choose [$n]}\text{.}`] Jadi peluang Anda menebak dengan benar adalah [`[$ans]\text{.}`]
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

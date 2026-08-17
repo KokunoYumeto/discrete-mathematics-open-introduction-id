@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-planar">
+
+  <title>Latihan Tambahan</title>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Mungkinkah suatu graf planar memiliki 6 simpul, 10 sisi, dan 5 muka?
+        Jelaskan.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Tidak.
+        Graf planar (terhubung) harus memenuhi rumus Euler:
+        <m>v - e + f = 2</m>.
+        Dalam kasus ini, <m>v - e + f = 6 - 10 + 5 = 1</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Graf <m>G</m> memiliki 6 simpul dengan derajat <m>2, 2, 3, 4, 4, 5</m>.
+        Berapa banyak sisi yang dimiliki <m>G</m>?
+        Mungkinkah <m>G</m> planar?
+        Jika ya, berapa banyak muka yang dimilikinya?
+        Jika tidak, jelaskan.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>G</m> memiliki 10 sisi karena <m>10 = \frac{2+2+3+4+4+5}{2}</m>.
+        Graf tersebut mungkin planar,
+        dan jika demikian, menurut rumus Euler graf itu akan memiliki 6 muka:
+        <m>6-10+f = 2</m> berarti <m>f = 6</m>.
+        Namun, untuk memastikan bahwa graf tersebut benar-benar planar,
+        kita perlu menggambar graf dengan derajat simpul tersebut tanpa sisi yang berpotongan.
+        Hal ini dapat dilakukan dengan mencoba berbagai kemungkinan
+        (dan memang mungkin).
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Mungkinkah graf terhubung dengan 7 simpul dan 10 sisi digambar tanpa sisi yang berpotongan sehingga menghasilkan 4 muka? Jelaskan.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Apa yang dinyatakan oleh rumus Euler?
+      </p>
+    </hint>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Mungkinkah graf dengan 10 simpul dan sejumlah sisi menjadi graf planar terhubung? Jelaskan.
+      </p>
+    </statement>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Adakah graf planar terhubung dengan jumlah muka ganjil yang setiap simpulnya berderajat 6? Buktikan jawaban Anda.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda dapat menggunakan lema jabat tangan untuk menyatakan banyaknya sisi dalam <m>v</m>, yaitu banyaknya simpul.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Saya memikirkan sebuah polihedron yang memiliki 12 muka.
+        Tujuh muka berbentuk segitiga dan empat muka berbentuk segiempat.
+        Polihedron tersebut memiliki 11 simpul, termasuk simpul-simpul di sekeliling muka yang belum diketahui.
+        Berapa banyak sisi yang dimiliki muka terakhir?
+      </p>
+    </statement>
+<!-- I should check that this is actually possible as a polyhedron -->
+    <solution>
+      <p>
+        Misalkan muka terakhir memiliki <m>n</m> sisi
+        dan juga <m>n</m> simpul.
+        Dengan demikian, jumlah sisi polihedron tersebut adalah <m>(7 \cdot 3 + 4 \cdot 4 + n)/2 = (37 + n)/2</m>.
+        Secara khusus,
+        kita mengetahui bahwa muka terakhir harus memiliki jumlah sisi ganjil.
+        Kita juga mengetahui bahwa <m> v = 11 </m>.
+        Berdasarkan rumus Euler, berlaku <m>11 - (37+n)/2 + 12 = 2</m>,
+        dan dengan menyelesaikannya untuk <m>n</m>, kita memperoleh <m>n = 5</m>,
+        sehingga muka terakhir berbentuk segilima.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan beberapa polihedron klasik.
+
+        <ol>
+          <li>
+            <p>
+              Sebuah <em>oktahedron</em> adalah polihedron beraturan yang tersusun atas 8 segitiga sama sisi
+              (bentuknya agak menyerupai dua limas yang alasnya direkatkan menjadi satu).
+              Gambarkan representasi graf planar dari sebuah oktahedron.
+              Berapa banyak simpul, sisi, dan muka yang dimiliki oktahedron
+              (dan graf Anda)?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Desain tradisional bola sepak merupakan
+              (proyeksi sferis dari)
+              ikosahedron terpenggal.
+              Bangun ini terdiri atas 12 segilima beraturan dan 20 segienam beraturan.
+              Tidak ada dua segilima yang bertetangga
+              (jadi setiap sisi segilima hanya berbatasan dengan segienam).
+              Berapa banyak simpul,
+              sisi, dan muka yang dimiliki ikosahedron terpenggal?
+              Jelaskan bagaimana Anda memperoleh jawaban tersebut.
+              Bonus: gambarkan representasi graf planar dari ikosahedron terpenggal.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <q>Teman</q> Anda mengaku telah membuat polihedron cembung dari 2 segitiga, 2 persegi, 6 segilima, dan 5 segidelapan.
+              Buktikan bahwa teman Anda berbohong.
+              Petunjuk: setiap simpul polihedron cembung harus berbatasan dengan sedikitnya tiga muka.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan rumus Euler menggunakan argumen penyangkal minimal, dengan minimalitas ditentukan oleh jumlah sisi terkecil.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Andaikan terdapat graf <m>G</m> dengan jumlah sisi paling sedikit yang tidak memenuhi rumus Euler. 
+        </p>
+        
+        <p>
+			       Perhatikan bahwa <m>G</m> tidak mungkin berupa pohon karena untuk setiap pohon berlaku <m>v = e+1</m> dan <m>f = 1</m>, sehingga <m>v - e + f = 2</m>. Oleh karena itu, <m>G</m> harus memuat suatu siklus. Pilih sembarang sisi <m>e_0</m> yang merupakan bagian dari suatu siklus dalam <m>G</m>, lalu tinjau graf <m>G' = G-e_0</m> yang diperoleh dengan menghapus hanya sisi <m>e_0</m> dari <m>G</m>.
+        </p>
+    
+       <p>
+        Karena <m>G'</m> memiliki lebih sedikit sisi daripada <m>G</m>, graf tersebut harus memenuhi rumus Euler. Artinya, <m>v' - e' + f' = 2</m>, dengan <m>v'</m>, <m>e'</m>, dan <m>f'</m> masing-masing menyatakan banyaknya simpul, sisi, dan muka pada <m>G'</m>. Karena <m>G'</m> diperoleh dengan menghapus satu sisi dari suatu siklus dalam <m>G</m>, berlaku <m>v' = v</m>, <m>e'=e-1</m>, dan <m>f' = f-1</m>. Oleh karena itu, <m>v - (e-1) + (f-1) = 2</m>, sehingga <m>v - e + f = 2</m> juga berlaku. Ini merupakan kontradiksi, sehingga graf <m>G</m> semacam itu tidak mungkin ada.
+       </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan rumus Euler menggunakan argumen penyangkal minimal, dengan minimalitas ditentukan oleh jumlah <em>simpul</em> terkecil.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Rumus Euler (<m>v - e + f = 2</m>) berlaku bagi semua graf planar
+        <em>terhubung</em>.
+        Bagaimana jika suatu graf tidak terhubung?
+        Misalkan suatu graf planar memiliki dua komponen.
+        Berapakah nilai <m>v - e + f</m> sekarang?
+        Bagaimana jika graf tersebut memiliki <m>k</m> komponen?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        <idx><h>graf planar</h><h>graf nonplanar</h><h>graf Petersen</h></idx>
+        <idx><h>graf Petersen</h></idx>
+        <idx>
+          <h>graf nonplanar</h><h>graf Petersen</h>
+        </idx>
+        <idx><h>graf</h><h>Petersen</h></idx>
+        Buktikan bahwa <term>graf Petersen</term>
+        (di bawah ini) tidak planar.
+      </p>
+
+      <image width="28%" xml:id="img_pertersen_graph">
+        <latex-image label="petersen_graph">
+          \begin{tikzpicture}[scale=.7]
+            \draw[thick] (18:2) -- (90:2) -- (162:2)  -- (234:2) -- (306:2) -- cycle;
+            \draw[thick] (18:1) --  (162:1)  -- (306:1) -- (90:1) -- (234:1) --cycle;
+            \foreach \x in {18, 90, 162, 234, 306}
+            \draw[thick] (\x:1) \v -- (\x:2) \v;
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar graf Petersen: sepuluh simpul tersusun sebagai sebuah segilima besar yang mengelilingi pentagram kecil (bintang bersudut lima). Sisi-sisi membentuk keliling segilima besar dan garis-garis pentagram yang berpotongan. Setiap simpul pada segilima besar bertetangga dengan simpul terdekat pada pentagram di bagian dalam.   
+        </description>
+      </image>
+
+    </statement>
+    <hint>
+      <p>
+        Berapa panjang siklus terpendeknya? (Besaran ini biasanya disebut
+        <term>panjang siklus terpendek (girth)</term> suatu graf.)
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa setiap graf planar dengan <m>v</m> simpul dan <m>e</m> sisi memenuhi <m>e \le 3v - 6</m>.
+      </p>
+    </statement>
+    <solution>
+
+      <proof>
+        <p>
+          Kita mengetahui bahwa dalam setiap graf planar, banyaknya muka <m>f</m> memenuhi
+          <m>3f \le 2e</m> karena setiap muka dibatasi oleh sedikitnya tiga sisi,
+          sedangkan setiap sisi membatasi dua muka.
+          Gabungkan hal ini dengan rumus Euler:
+          <me>
+            v - e + f = 2
+          </me>
+          <me>
+            v - e + \frac{2e}{3} \ge 2
+          </me>
+          <me>
+            3v - e \ge 6
+          </me>
+          <me>
+            3v - 6 \ge e
+          </me>.
+        </p>
+      </proof>
+
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa setiap graf planar harus memiliki simpul berderajat paling tinggi 5.
+      </p>
+    </statement>
+  </exercise>
+  
+  <exercise xml:id="exr-grotzsch-nonplanar">
+    <statement>
+      <p>
+        Berikan bukti yang cermat bahwa graf di bawah ini tidak planar.
+      </p>
+      <image width="30%" xml:id="img-grotzsch1">
+        <latex-image>
+          \begin{tikzpicture}[scale=0.8]
+            \foreach \x in {0,...,4}{
+          \draw (0,0) \v -- (90+\x*72:1) \v -- (162+\x*72:2) \v -- (90+\x*72:2) -- (162+\x*72:1);
+          }
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf dengan 11 simpul. Satu simpul berada di pusat, kemudian lima simpul tersebar merata pada suatu lingkaran di sekelilingnya, dan lima simpul lagi tersebar merata pada lingkaran yang mengelilingi lingkaran pertama. Sisi-sisi membentuk sebuah segilima pada lingkaran luar simpul. Setiap simpul luar juga bertetangga dengan dua simpul dalam, yaitu dua simpul yang berada di kedua sisi simpul terdekat dengannya. Terakhir, setiap simpul dalam juga bertetangga dengan simpul pusat. 
+        </description>
+      </image>
+    </statement>
+    <hint>
+      <p>
+        Panjang siklus terpendek (girth) graf tersebut adalah 4.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jelaskan mengapa kita tidak dapat menggunakan jenis bukti yang sama seperti dalam <xref ref="exr-grotzsch-nonplanar"/> untuk membuktikan bahwa graf di bawah ini tidak planar. Kemudian jelaskan bagaimana Anda tetap mengetahui bahwa graf tersebut tidak planar.
+      </p>
+      <image width="30%" xml:id="img-grotzsch-plus">
+        <latex-image>
+          \begin{tikzpicture}[scale=0.8]
+            \foreach \x in {0,...,4}{
+            \draw (0,0) \v -- (90+\x*72:1) \v -- (162+\x*72:2) \v -- (90+\x*72:2) -- (162+\x*72:1);
+            \draw[black!80!blue] (90+\x*72:1) -- (162+\x*72:1);
+            }
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf dengan 11 simpul. Satu simpul berada di pusat, kemudian lima simpul tersebar merata pada suatu lingkaran di sekelilingnya, dan lima simpul lagi tersebar merata pada lingkaran yang mengelilingi lingkaran pertama. Sisi-sisi membentuk segilima pada lingkaran luar simpul dan juga pada lingkaran dalam simpul. Setiap simpul luar juga bertetangga dengan dua simpul dalam, yaitu dua simpul yang berada di kedua sisi simpul terdekat dengannya. Terakhir, setiap simpul dalam juga bertetangga dengan simpul pusat.
+        </description>
+      </image>
+    </statement>
+    <hint>
+      <p>
+        Apa yang terjadi pada panjang siklus terpendek (girth)? Hati-hati: banyaknya sisi juga berbeda. Sebaiknya periksa rumus Euler.
+      </p>
+    </hint>
+  </exercise>
+
+
+
+
+
+
+
+
+</exercises>

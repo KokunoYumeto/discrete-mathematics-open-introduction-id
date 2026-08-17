@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice_counting-repeats">
+  <title>Soal Latihan</title>
+  
+  <exercise label="ww-addmult-pie-possible">
+    <webwork>
+      <pg-code>
+        #set sizes of A and B
+        $a = random(8, 15);
+        do {$b = random(16,25);} until ($b &gt; $a + 3); #ensure that |B| is in fact &gt; |A|
+        $ans3 = $b+$a;
+      </pg-code>
+    
+      <introduction>
+        <p>
+          Misalkan Anda memiliki himpunan <m>A</m> dan <m>B</m> dengan <m>\card{A} = <var name="$a"/></m> dan <m>\card{B} = <var name="$b"/></m>.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Berapakah nilai terbesar yang mungkin untuk <m>\card{A \cap B}</m>?
+          </p>
+          <p>
+            <var name="$a" width="10"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Berapakah nilai terkecil yang mungkin untuk <m>\card{A \cap B}</m>?
+          </p>
+
+          <p>
+            <var name="0" width="10"/>
+          </p>
+        </statement>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Apa saja nilai yang mungkin untuk <m>\card{A \cup B}</m>?
+          </p>
+          <p component="interactive">
+            <var name="$b" width="10"/>  <m>\le \card{A \cup B} \le</m> <var name="$ans3" width="10"/>
+          </p>
+        </statement>
+      </task>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-addmult-union-plus-int">
+    <webwork>
+      <pg-code>
+        $a = random(2, 11);
+        do {$b = random(2, 11);} until ($b !=$a);
+        $ans = Compute("$a + $b");
+      </pg-code>
+    
+      <statement>
+        <p>
+          Jika <m>\card{A} = <var name="$a"/></m> dan <m>\card{B} = <var name="$b"/></m>, berapakah <m>\card{A \cup B} + \card{A \cap B}</m>?
+        </p>
+        <p>
+          <var name="$ans" width="10"/>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-addmult-pie-tv">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_1-Additive_and_Multiplicative_Principles/1_1_7.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-addmult-pie-potato">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_1-Additive_and_Multiplicative_Principles/1_1_8.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-binom-bitstrings">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_2-Binomial_Coefficients/1_2_4.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-addmult-pie-multiples1">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_1-Additive_and_Multiplicative_Principles/1_1_9.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-addmult-pie-multiples2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_1-Additive_and_Multiplicative_Principles/1_1_10.pg" />
+    </webwork>
+  </exercise>
+
+
+  <exercise label="ww-addmult-words">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_1-Additive_and_Multiplicative_Principles/1_1_12.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-binom-gridtown">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/1-Counting/1_2-Binomial_Coefficients/1_2_11.pg" />
+    </webwork>
+  </exercise>
+
+</exercises>

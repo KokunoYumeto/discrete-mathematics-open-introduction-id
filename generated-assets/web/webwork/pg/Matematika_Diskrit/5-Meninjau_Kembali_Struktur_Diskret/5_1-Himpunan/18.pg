@@ -1,0 +1,82 @@
+
+      ## DBsubject('Set theory and logic')
+## DBchapter('Operations on sets')
+## DBsection('Power sets')
+## Level(4)
+## KEYWORDS('set', 'cardinality', 'subset')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.3)
+## Problem1(18)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+############################################################
+# Header
+############################################################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+############################################################
+# PG Setup
+############################################################
+Context("Interval");
+do { $max = random(5,15,1); } until ( $max != 10 ); #diff from textbook.
+
+$ans1 = $max;
+$ans2 = Compute("$max*($max-1)/2");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Misalkan [`A = \{1,2,\ldots, [$max]\}\text{.}`] Berapa banyak himpunan bagian dari [`A`] yang memuat tepat satu anggota (yaitu, berapa banyak himpunan bagian tunggal)?
+
+[_____]{$ans1}
+
+Berapa banyak himpunan bagian yang memuat tepat dua anggota?
+
+[_____]{$ans2}
+
+END_PGML
+
+############################################################
+# Hint
+############################################################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+
+BEGIN_PGML_HINT
+Tuliskan himpunan-himpunan tersebut, atau setidaknya mulailah menuliskannya lalu carilah sebuah pola.
+
+END_PGML_HINT
+
+BEGIN_PGML_SOLUTION
+Masing-masing dari [$max] anggota dapat membentuk sebuah himpunan tunggal, sehingga terdapat [$max] himpunan bagian semacam itu.
+
+Untuk menghitung himpunan bagian beranggota dua, perhatikan bahwa terdapat [$max - 1] himpunan yang memuat 1, kemudian [$max-2] himpunan yang memuat 2 tetapi tidak memuat 1,
+kemudian [$max - 3] himpunan yang memuat 3 tetapi tidak memuat 1 atau 2, dan seterusnya. Jadi, [$ans2] dapat diperoleh dengan menjumlahkan bilangan dari 1 sampai [$max-1].
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+
+    

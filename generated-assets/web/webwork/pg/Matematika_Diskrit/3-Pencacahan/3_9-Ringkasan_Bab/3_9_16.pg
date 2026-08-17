@@ -1,0 +1,116 @@
+
+      ## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Multiple techniques)
+## Level(5)
+## KEYWORDS('counting','combinations', 'stars and bars','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.7)
+## Problem1(16)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$n = random(15,25);} until ($n !=20);
+$k = random(5,8);
+
+$t = $n+$k -1; #total stars (n) and bars 
+$b = $k -1; #total number bars
+$tk = $t-$k; #total number of stars and bars if each gets 1 to start
+$s = $n -$k; #number of stars left if each gets 1 to start
+
+#part a (each gets at least one)
+$ans1 = Compute("C($tk,$s)");
+#$ans1 = Compute("C(19,15)");
+
+#part b (some may get no dollars)
+$ans2 = Compute("C($t, $n)");
+#$ans2 = Compute("C(24,20)");
+#part c (each gets at least one and not more than c)
+$c = random(6,9);
+$next = 0;
+for ($j = 1; $j<=($n/$c); $j++)
+{
+$next = $next + (-1)**($j+1)*C($k, $j)*C(($tk-$c*$j),$b)
+}
+$ans3 = Compute("$ans1-$next");
+#$ans3 = Compute("C(19,15) - (C(5,1)*C(12,8) - C(5,2)*C(5,1))");
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Misalkan Anda memiliki [$n] lembar uang satu dolar untuk dibagikan sebagai hadiah kepada [$k] mahasiswa matematika diskret terbaik Anda. Berapa banyak cara pembagiannya jika:
+a.  masing-masing dari [$k] mahasiswa memperoleh sedikitnya 1 dolar?
+
+    [_____]{$ans1}
+
+
+b.  beberapa mahasiswa boleh tidak memperoleh apa pun?
+
+    [_____]{$ans2} 
+
+
+c.  setiap mahasiswa memperoleh sedikitnya 1 dolar, tetapi tidak lebih dari [$c] dolar?
+
+    [__]{$ans3}{width => 15} 
+
+
+
+END_PGML
+
+####################
+# Hint
+####################
+#Set value of $showHint in PGcourse.pl for course-wide attempt threshhold for revealing hints
+BEGIN_PGML_HINT
+Gunakan metode batang dan batu.
+
+
+END_PGML_HINT
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`{[$tk] \choose [$s]}=[$ans1]`] cara.
+b.  [`{[$t] \choose [$n]}=[$ans2]`] cara.
+c.  [`\displaystyle \sum_{j=0}^{\lfloor [$n]/[$c]\rfloor}(-1)^j{[$k] \choose j}{[$tk]-j[$c] \choose [$b]}=[$ans3]`] cara.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

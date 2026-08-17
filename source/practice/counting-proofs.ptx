@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="practice-comb-proofs">
+
+<title>Soal Latihan</title>
+
+  <exercise label="parsons-comb-proof-basic">
+    <statement>
+      <p>
+        Buatlah pembuktian kombinatorial untuk identitas <m>10+10 = 2\cdot 10</m>.
+      </p>
+    </statement>
+    <blocks>
+      <block order="1">
+        <choice correct="yes"><p>Perhatikan pertanyaan, <q>Ada berapa bilangan dua digit yang diawali dengan 3 atau 4?</q></p></choice>
+        <choice><p>Perhatikan pertanyaan, <q>Ada berapa pizza dengan 2 taburan yang dapat Anda buat dengan memilih dari 10 taburan?</q></p></choice>
+      </block>
+      <block order="2">
+          <p>Cara pertama untuk menjawab pertanyaan ini menghasilkan <m>10+10</m>.</p>
+      </block>
+      <block order="3">
+        <choice correct="yes">
+          <p>Hal ini karena terdapat 10 bilangan yang diawali dengan 3 dan 10 bilangan lainnya yang diawali dengan 4.
+          </p>
+        </choice>
+        <choice>
+          <p>Hal ini karena terdapat 10 pilihan untuk taburan pertama dan 10 pilihan untuk taburan kedua.
+          </p>
+        </choice>
+      </block>
+      <block order="5">
+        <p>Jawaban kedua untuk pertanyaan tersebut adalah <m>2\cdot 10</m>.</p>
+      </block>
+      <block order="6">
+        <choice correct="yes">
+          <p>Hal ini karena Anda memiliki 2 pilihan untuk digit pertama dan 10 pilihan untuk digit kedua.
+          </p>
+        </choice>
+        <choice>
+          <p>Hal ini karena Anda harus memilih 2 taburan yang identik atau dua taburan yang berbeda.
+          </p>
+        </choice>
+      </block>
+      <block order="7">
+       <p>Karena kedua ekspresi menjawab pertanyaan yang sama, keduanya harus sama. Jadi, <m>10+10 = 2\cdot 10</m>.</p>
+      </block>
+    </blocks>
+  </exercise>
+
+  <exercise label="rs-comb-proof-question">
+    <statement>
+      <p>
+        Jika Anda diminta memberikan pembuktian kombinatorial untuk identitas <m>\binom{n}{2}\binom{n-2}{k} = \binom{n}{k}\binom{n-k}{2}</m>, manakah di antara pertanyaan berikut yang layak digunakan?
+      </p>
+    </statement>
+    <choices randomize="yes" multiple-correct="yes">
+      <choice>
+        <statement>
+          <p>
+            Ada berapa cara untuk memilih <m>2</m> rasa es krim dari <m>n</m> pilihan dan <m>k</m> taburan untuk sundae Anda?
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Ini tidak akan membantu karena ketika kita berpindah dari satu ruas persamaan ke ruas lainnya, kita tidak menghitung hal yang sama. Kita memerlukan pertanyaan yang membuat <m>k</m> benda dan <m>2</m> benda berasal dari himpunan yang sama, yang terdiri atas <m>n</m> benda.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            Ada berapa cara untuk memilih <m>k</m> dasi kupu-kupu yang akan dimasukkan ke bagasi tercatat dan 2 dasi kupu-kupu lainnya yang akan dimasukkan ke bagasi kabin, dari koleksi <m>n</m> dasi kupu-kupu?
+          </p>
+        </statement>
+      </choice>
+      
+
+      <choice>
+        <statement>
+          <p>
+            Ada <m>n</m> siswa dalam Klub Matematika. Ada berapa cara untuk memilih suatu subhimpunan berukuran <m>2</m> atau <m>k</m> yang akan menjalankan penggalangan dana musim gugur?
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Jika kita menginginkan <m>2</m> atau <m>k</m> orang, kita harus menjumlahkan banyaknya hasil dari masing-masing pilihan.
+          </p>
+        </feedback>
+      </choice>
+      <choice correct="yes">
+        <statement>
+          <p>
+            Dari kelas yang terdiri atas <m>n</m> siswa, ada berapa cara untuk memilih 2 siswa sebagai pengawas dan <m>k</m> siswa lainnya sebagai anggota panitia perencana pesta?
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+
+</exercises>

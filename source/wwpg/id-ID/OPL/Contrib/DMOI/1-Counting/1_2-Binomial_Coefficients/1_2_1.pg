@@ -1,0 +1,93 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(4)
+## KEYWORDS('counting','multiplicative principle','multiple techniques','sets','cardinality')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.2)
+## Problem1(1)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$n = random(7,16);
+$A = Set(1..$n);
+$odd= ceil($n/2);
+$eve=int($n/2);
+$n3= $n-3; #number of elements for subset left after choosing 2,3,5
+
+$ans1 = 2**$n;
+$ans2 = 2**$n3;
+$ans3 = $ans1 - 2**$eve; #total subsets minus those that don't contain odd
+$ans4= Compute("C($eve,1)*2**$odd");
+####################
+# Body
+####################
+BEGIN_PGML
+Misalkan [`S = [$A]`].
+a.  Berapa banyak himpunan bagian yang dimiliki [`S`]?
+
+    [_____]{$ans1}
+
+
+b.  Berapa banyak himpunan bagian yang memuat [`\{2,3,5\}`] sebagai himpunan bagian?
+
+    [_____]{$ans2}
+
+
+c.  Berapa banyak himpunan bagian yang memuat sedikitnya satu bilangan ganjil?
+
+    [_____]{$ans3}
+
+
+d.  Berapa banyak himpunan bagian yang memuat tepat satu bilangan genap?
+
+    [_____]{$ans4}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`2^{[$n]} = [$ans1]`] himpunan bagian. Untuk masing-masing dari [$n] anggota, kita memilih apakah anggota tersebut disertakan atau tidak.
+b.  [`2^{[$n3]} = [$ans2]`] himpunan bagian. Untuk masing-masing dari [$n3] anggota yang tersisa, kita memilih apakah anggota tersebut disertakan atau tidak.
+c.  [`2^{[$n]} - 2^{[$eve]} = [$ans3]`] himpunan bagian. Dari banyaknya semua himpunan bagian, kurangi banyaknya himpunan bagian yang tidak memuat bilangan ganjil. Banyaknya himpunan semacam itu adalah [`2^{[$eve]}`], karena untuk setiap anggota genap kita memilih apakah anggota tersebut disertakan atau tidak.
+d.  [`{[$eve] \choose 1}\cdot 2^{[$odd]} =[$ans4]`] himpunan bagian. Pertama pilih satu bilangan genap. Kemudian, untuk setiap bilangan ganjil, pilih apakah bilangan tersebut disertakan atau tidak.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_counting-non-disjoint">
+  <title>Hasil yang Tidak Saling Lepas</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Menggunakan diagram Venn untuk menghitung banyaknya hasil dalam gabungan himpunan-himpunan yang tidak saling lepas.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menerapkan prinsip inklusi–eksklusi untuk dua dan tiga himpunan.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menjelaskan mengapa prinsip inklusi–eksklusi berlaku.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <subsection>
+    <title>Pratinjau Bagian</title>
+        <investigation>
+      <p>
+        Sebuah kampanye pemasaran dari mulut ke mulut yang baru-baru ini dilakukan oleh <em>The Pie Hole</em>
+        menyurvei para pelanggan mengenai pai yang mereka sukai.
+        Mereka ditanya apakah menyukai pai (A) apel, (B) blueberry, atau (C) ceri
+        (responden menjawab ya atau tidak untuk setiap jenis pai,
+        dan boleh menjawab ya untuk lebih dari satu jenis).
+        Tabel berikut menunjukkan hasil survei tersebut.
+      </p>
+
+
+        <tabular halign="center">
+          <row bottom="minor">
+            <cell right="minor" halign="right">Pai yang disukai:</cell>
+            <cell>A</cell>
+            <cell>B</cell>
+            <cell>C</cell>
+            <cell>AB</cell>
+            <cell>AC</cell>
+            <cell>BC</cell>
+            <cell>ABC</cell>
+          </row>
+          <row>
+            <cell right="minor" halign="right">Banyak orang:</cell>
+            <cell>20</cell>
+            <cell>13</cell>
+            <cell>26</cell>
+            <cell>9</cell>
+            <cell>15</cell>
+            <cell>7</cell>
+            <cell>5</cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        Berapa banyak responden yang menyukai sedikitnya satu jenis pai?
+        Jelaskan juga mengapa jawabannya bukan 95.
+      </p>
+    </investigation>
+    
+    <p>
+      Dalam <xref ref="sec_counting-combine-outcomes"/> kita telah mempelajari <xref ref="principle-sum" text="custom">prinsip penjumlahan</xref> sebagai cara menggabungkan dua (atau lebih) himpunan hasil yang <em>saling lepas</em>.  Apa yang terjadi jika hasil-hasilnya tidak saling lepas?     
+    </p>
+
+    <p>
+      Kita perlu melakukan sesuatu yang berbeda.  Misalnya, ketika menghitung banyaknya kartu permainan yang merupakan kartu bergambar atau kartu merah, kita tidak dapat menerapkan prinsip penjumlahan lalu menyatakan bahwa terdapat <m>12 + 26 = 38</m> kartu.  Masalahnya adalah tepat enam kartu sekaligus merupakan kartu bergambar dan kartu merah.  Ada beberapa cara untuk menangani hal ini yang akan kita pelajari dalam bagian ini.
+    </p>
+    <worksheet xml:id="PA-counting-non-disjoint">
+      <title>Kegiatan Pratinjau</title>
+      <exercise label="pa-counting-non-disjoint-1">
+        <webwork>
+          <pg-code>
+            Context()->strings->add(111 => {}, 110 => {}, 101 => {}, 100 => {},'011' => {}, '001' => {}, '010' => {}, '000' => {});
+            $start1 = List(String(111), String(110), String(101), String(100));
+            $weight2 = List(String(110), String(101), String('011'));
+            $either = List(String(111), String(110), String(101), String(100), String('011')); 
+          </pg-code>
+        
+          <introduction>
+            <p>
+              Perhatikan delapan string bit berpanjang 3.  Mari kita tentukan banyaknya string yang diawali dengan 1 atau berbobot 2 (yakni, memuat tepat dua angka 1).
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                Daftarkan semua string bit berpanjang 3 yang diawali dengan 1.
+              </p>
+              <p>
+                <var name="$start1" width="40"/>
+              </p>
+              <instruction>(pisahkan string dengan koma)</instruction>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Daftarkan semua string bit berpanjang 3 yang berbobot 2.
+              </p>
+              <p>
+              <var name="$weight2" width="40"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Sekarang daftarkan semua string bit berpanjang 3 yang diawali dengan 1 atau berbobot 2.  Namun, bekerjalah dengan hemat: jangan menyusunnya dari awal. Gunakan daftar Anda dari kedua tugas di atas.
+              </p>
+              <p>
+                <var name="$either" width="50"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berapa banyak string dalam daftar-daftar tersebut?
+                <ul>
+                  <li>
+                    <p>
+                      String yang diawali dengan 1: <var name="4" width="5"/>
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      String berbobot 2: <var name="3" width="5"/>
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      String yang diawali dengan 1 atau berbobot 2: <var name="5" width="5"/>
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      String yang diawali dengan 1 <em>dan</em> berbobot 2: <var name="2" width="5"/>
+                    </p>
+                  </li>
+                </ul>
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+      <exercise label="pa-counting-non-disjoint-2">
+        <statement>
+          <p>
+            Bagaimana Anda menggabungkan kedua daftar di atas?  Jelaskan cara Anda melakukannya.  Kemudian pikirkan metode lain yang dapat digunakan, dan jelaskan bagaimana metode itu berbeda.
+          </p>
+        </statement>
+        <response />
+      </exercise>
+      <exercise label="pa-counting-non-disjoint-3">
+        <webwork>
+       
+          <statement>
+            <p>
+              Xiang dan Omari sedang membahas matematikawan favorit mereka sepanjang sejarah.  Xiang memiliki daftar 7 matematikawan favorit, sedangkan Omari memiliki daftar 5 matematikawan.  Mereka mendapati bahwa 3 matematikawan terdapat dalam kedua daftar.  Berapa banyak matematikawan dalam daftar gabungan mereka?
+            </p>
+            <p>
+              <var name="9" width="5"/>
+            </p>
+          </statement>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+  <subsection xml:id="subsec_counting-venn">
+    <title>Menghitung dengan Diagram Venn</title>
+    <idx><h>diagram Venn</h><h>untuk menghitung</h></idx>
+    <idx><h>prinsip inklusi–eksklusi</h></idx>
+    <idx><h>PIE</h><see>prinsip inklusi–eksklusi</see></idx>
+    <idx><h>inklusi–eksklusi</h><see>prinsip inklusi–eksklusi</see></idx>
+
+    <p>
+      Untuk memahami cara menangani penggabungan himpunan hasil yang tidak saling lepas, akan berguna jika kita memakai beberapa notasi dari teori himpunan, yang akan kita tinjau secara singkat di sini.  
+    </p>  
+    
+    <p>
+      <idx><h>gabungan</h></idx>
+      Misalkan <m>A</m> adalah himpunan hasil untuk kejadian pertama dan <m>B</m> adalah himpunan hasil untuk kejadian kedua.  Ketika kita menanyakan banyaknya cara salah satu kejadian dapat terjadi, himpunan hasil yang baru terdiri atas semua hasil yang berada dalam <m>A</m>, atau <m>B</m>, atau keduanya.  Himpunan ini tidak lain adalah <term>gabungan</term> dari himpunan <m>A</m> dan <m>B</m>, yang ditulis <m>A \cup B</m>.
+    </p>
+
+    <p>
+      <idx><h>irisan</h></idx>
+      <idx><h>saling lepas</h></idx>
+      <idx><h>himpunan kosong</h></idx>
+      Prinsip penjumlahan hanya berlaku ketika tidak ada hasil yang termasuk dalam kedua kejadian.  Elemen-elemen yang terdapat dalam himpunan <m>A</m> maupun <m>B</m> merupakan elemen-elemen dalam <term>irisan</term> keduanya, yang ditulis <m>A \cap B</m>.  Irisan dua himpunan itu sendiri merupakan suatu himpunan.  Jika himpunan <m>A</m> dan <m>B</m> <term>saling lepas</term>, maka <em>tidak ada</em> elemen dalam irisannya, sehingga irisan tersebut merupakan <term>himpunan kosong</term>, yang ditulis <m>\emptyset</m>.
+    </p>
+
+    <p>
+      <idx><h>kardinalitas</h></idx>
+      Kita menghitung <em>banyaknya</em> hasil, sehingga yang benar-benar kita perhatikan adalah <term>ukuran</term> (atau <term>kardinalitas</term>) himpunan-himpunan tersebut.  Ukuran suatu himpunan <m>X</m> kita tulis sebagai <m>\card{X}</m>.
+    </p>
+
+    <p>
+      Dengan notasi ini, kita dapat menyatakan kembali prinsip penjumlahan sebagai berikut.
+    </p>
+
+    <principle>
+			<title>Prinsip Penjumlahan (dengan himpunan)</title>
+			<idx><h>prinsip penjumlahan</h><h>menggunakan himpunan</h></idx>
+			<idx><h>kardinalitas</h><h>gabungan</h></idx>
+			<idx><h>gabungan himpunan</h><h>kardinalitas</h></idx>
+			<statement>
+				<p>
+					Diberikan dua himpunan <m>A</m> dan <m>B</m>, jika <m>A \cap B = \emptyset</m>,
+					maka
+					<me>
+						\card{A \cup B} = \card{A} + \card{B}
+					</me>.
+				</p>
+			</statement>
+		</principle>
+
+
+    <p>
+      Sekarang perhatikan apa yang terjadi pada prinsip penjumlahan ketika himpunan-himpunannya TIDAK saling lepas.
+      Misalkan kita ingin menentukan <m>\card{A \cup B}</m> dan mengetahui bahwa
+      <m>\card{A} = 10</m> serta <m>\card{B} = 8</m>.  Jika kita mengetahui bahwa kedua himpunan itu saling lepas, maka <m>\card{A \cup B}</m> akan bernilai 18.  Namun, jika kedua himpunan itu tidak diketahui saling lepas, kita memerlukan informasi tambahan.
+      Kita harus mengetahui berapa banyak dari 8 elemen dalam <m>B</m> yang juga merupakan elemen <m>A</m>.
+      Misalkan kita juga mengetahui bahwa <m>\card{A \cap B} = 6</m>.
+      Sekarang kita dapat mengatakan secara tepat berapa banyak elemen yang berada dalam <m>A</m>, dan,
+      di antara elemen-elemen tersebut,
+      berapa banyak yang berada dalam <m>B</m> dan berapa banyak yang tidak (6 dari 10 elemen berada dalam <m>B</m>,
+      sehingga 4 berada dalam <m>A</m> tetapi tidak dalam <m>B</m>).
+      Kita dapat mengisi diagram Venn
+      sebagai berikut:
+    </p>
+
+      <image width="40%">
+
+        <latex-image>
+          \begin{tikzpicture}
+            \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+            \draw (0,0) node{6} (-1,0) node{4} (1,0) node{2};
+          \end{tikzpicture}
+        </latex-image>
+        <description>Dua lingkaran beririsan yang berlabel A dan B.  Di dalam daerah yang dibatasi oleh kedua lingkaran terdapat angka 6.  Angka 4 berada di daerah di dalam A tetapi di luar B.  Angka 2 berada di daerah di dalam B tetapi di luar A.</description>
+      </image>
+
+
+    <p>
+      Ini menyatakan bahwa terdapat 6 elemen dalam <m>A \cap B</m>, 4 elemen dalam <m>A</m> tetapi tidak dalam <m>B</m> (yang dapat kita tulis sebagai <m>\card{A \setminus B} = 4</m>), dan 2 elemen dalam <m>B</m> tetapi tidak dalam <m>A</m> (ditulis <m>\card{B \setminus A} = 2</m>).
+      Sekarang <em>ketiga</em> himpunan ini memang <em>saling lepas</em>,
+      sehingga kita dapat menggunakan prinsip penjumlahan untuk menentukan banyaknya elemen dalam <m>A \cup B</m>.
+      Banyaknya adalah <m>6 + 4 + 2 = 12</m>.
+    </p>
+    
+<!-- Example? -->
+ <example xml:id="eg-2-set-bit-string-venn">
+  <statement>
+    <p>
+      Berapa banyak string bit berpanjang <m>7</m> dan berbobot <m>4</m> yang diawali dengan <m>11</m> atau diakhiri dengan <m>00</m>, atau keduanya?
+    </p>
+  </statement>
+  <solution>
+    <p>
+      Misalkan <m>A</m> adalah himpunan string bit berpanjang <m>7</m> dan berbobot <m>4</m> yang diawali dengan <m>11</m>.  Kita memiliki <m>\card{A} = \binom{5}{2} = 10</m>.  Misalkan <m>B</m> adalah himpunan string bit berpanjang <m>7</m> dan berbobot <m>4</m> yang diakhiri dengan <m>00</m>.  Kita memiliki <m>\card{B} = \binom{5}{4} = 5</m>.
+    </p>
+    <p>
+      Namun, tidak benar bahwa <m>\card{A \cup B} = 10 + 5 = 15</m>, sebab string seperti 1101100 diawali dengan <m>11</m> sekaligus diakhiri dengan <m>00</m>. String itu termasuk dalam 10 string yang diawali dengan <m>11</m> dan lima string yang diakhiri dengan <m>00</m>.  Kita harus menentukan banyaknya string yang termasuk dalam <m>A</m> sekaligus <m>B</m>.  Kita memiliki <me>\card{A \cap B} = \binom{3}{2} = 3</me> (dan memang terdapat tiga string dalam irisan: 1111000, 1110100, dan 1101100).
+    </p>
+
+    <p>
+      Sekarang kita dapat mengisi diagram Venn:
+    </p>
+    <image width="40%">
+      <latex-image>
+        \begin{tikzpicture}
+          \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+          \draw (0,0) node{3} (-1,0) node{7} (1,0) node{2};
+        \end{tikzpicture}
+      </latex-image>
+      <description>Dua lingkaran beririsan yang berlabel A dan B.  Di dalam daerah yang dibatasi oleh kedua lingkaran terdapat angka 3.  Angka 7 berada di daerah di dalam A tetapi di luar B.  Angka 2 berada di daerah di dalam B tetapi di luar A.</description>
+    </image>
+    <p>
+      Lingkaran untuk <m>A</m> memuat total 10 elemen, yaitu 3 elemen yang juga termasuk dalam <m>B</m> dan 7 elemen lain yang hanya termasuk dalam <m>A</m>.  Lingkaran untuk <m>B</m> memuat total 5 elemen, yaitu 3 elemen yang juga termasuk dalam <m>A</m> dan 2 elemen lain yang hanya termasuk dalam <m>B</m>.  Banyaknya elemen dalam <m>A \cup B</m> adalah jumlah elemen di setiap daerah <me>\card{A \cup B} = 7+3+2 = 12</me>.
+    </p>
+  </solution>
+ </example>
+
+    <p>
+      Kita dapat melakukan hal serupa untuk tiga himpunan.
+    </p>
+
+    <example xml:id="eg-3set-venn">
+      <statement>
+        <p>
+          Sebanyak 41 mahasiswa mengikuti ujian dalam tiga mata kuliah, yaitu Aljabar, Biologi,
+          dan Kimia.
+          Tabel berikut menunjukkan banyaknya mahasiswa yang tidak lulus dalam setiap mata kuliah dan dalam berbagai kombinasinya:
+        </p>
+
+
+          <tabular halign="center">
+            <row bottom="minor">
+              <cell right="minor" halign="right">Mata kuliah:</cell>
+              <cell>A</cell>
+              <cell>B</cell>
+              <cell>C</cell>
+              <cell>AB</cell>
+              <cell>AC</cell>
+              <cell>BC</cell>
+              <cell>ABC</cell>
+            </row>
+            <row>
+              <cell right="minor" halign="right">Tidak lulus:</cell>
+              <cell>12</cell>
+              <cell>5</cell>
+              <cell>8</cell>
+              <cell>2</cell>
+              <cell>6</cell>
+              <cell>3</cell>
+              <cell>1</cell>
+            </row>
+          </tabular>
+
+
+        <p>
+          Berapa banyak mahasiswa yang tidak lulus sedikitnya satu mata kuliah?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Jawabannya bukan 37, meskipun jumlah bilangan-bilangan di atas adalah 37.
+          Sebagai contoh,
+          meskipun 12 mahasiswa tidak lulus Aljabar, 2 di antaranya juga tidak lulus Biologi, 6 juga tidak lulus Kimia,
+          dan 1 di antaranya tidak lulus ketiga mata kuliah tersebut.
+          Bahkan, 1 mahasiswa yang tidak lulus ketiga mata kuliah itu dihitung sebanyak 7 kali dalam total 37.
+          Untuk memperjelas,
+          mari kita anggap mahasiswa yang tidak lulus Aljabar sebagai elemen himpunan <m>A</m>,
+          dan demikian pula untuk himpunan <m>B</m> dan <m>C</m>.
+          Satu mahasiswa yang tidak lulus ketiga mata kuliah merupakan satu-satunya elemen himpunan <m>A \cap B \cap C</m>.
+          Jadi, dalam diagram Venn:
+        </p>
+
+        <sidebyside width="36%">
+
+          <image>
+
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel \threesetbox;
+                \draw (0,-.35) node{1};
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Tiga lingkaran beririsan yang berlabel A, B, dan C.  Daerah pusat di dalam ketiga lingkaran memuat angka 1.
+            </description>
+          </image>
+
+        </sidebyside>
+
+        <p>
+          Sekarang mari kita isi irisan-irisan lainnya.
+          Kita mengetahui bahwa <m>A\cap B</m> memuat 2 elemen,
+          tetapi 1 elemen sudah dihitung.
+          Jadi, kita harus menempatkan angka 1 di daerah tempat <m>A</m> dan <m>B</m> beririsan
+          (tetapi tidak dengan <m>C</m>).
+          Dengan cara serupa, kita menghitung kardinalitas <m>(A\cap C) \setminus B</m>,
+          dan <m>(B \cap C) \setminus A</m>:
+        </p>
+
+        <sidebyside width="36%">
+
+          <image>
+
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel \threesetbox;
+                \draw (0,-.35) node{1} (0,.4) node{1} (-.6,-.65) node{5} (.6,-.65) node{2};
+              \end{tikzpicture}
+            </latex-image>
+              <description>
+              Tiga lingkaran beririsan yang berlabel A, B, dan C.  Daerah pusat di dalam ketiga lingkaran memuat angka 1.  Daerah di atasnya, di dalam A dan B tetapi di luar C, memuat angka 1.  Daerah di dalam A dan C tetapi di luar B memuat angka 5.  Daerah di dalam B dan C tetapi di luar A memuat angka 2.
+            </description>
+          </image>
+
+        </sidebyside>
+
+        <p>
+          Selanjutnya, kita menentukan bilangan-bilangan yang harus ditempatkan di daerah-daerah yang tersisa, termasuk di luar ketiga lingkaran.
+          Bilangan terakhir ini adalah banyaknya mahasiswa yang lulus semua mata kuliah:
+        </p>
+
+        <sidebyside width="36%">
+
+          <image>
+
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+                \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel \threesetbox;
+                \draw (0,-.35) node{1} (0,.4) node{1} (-.6,-.65) node{5} (.6,-.65) node{2};
+                \draw (-1,.3) node{5} (1,.3) node{1} (0,-1.5) node{0} (-1.5,-1.75) node{26};
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Tiga lingkaran beririsan yang berlabel A, B, dan C.  Daerah pusat di dalam ketiga lingkaran memuat angka 1.  Daerah di atasnya, di dalam A dan B tetapi di luar C, memuat angka 1.  Daerah di dalam A dan C tetapi di luar B memuat angka 5.  Daerah di dalam B dan C tetapi di luar A memuat angka 2.  Daerah yang hanya di dalam A memuat angka 5; daerah yang hanya di dalam B memuat angka 1; daerah yang hanya di dalam C memuat angka 0.  Angka 26 berada di luar ketiga lingkaran.
+            </description>
+          </image>
+
+        </sidebyside>
+
+        <p>
+          Kita memperoleh angka 5 untuk daerah <q>hanya <m>A</m></q>
+          karena seluruh lingkaran untuk <m>A</m> harus memuat total 12,
+          sedangkan 7 sudah diperhitungkan.
+          Dengan cara serupa, kita menghitung bahwa daerah <q>hanya <m>B</m></q>
+          memuat hanya 1 mahasiswa dan daerah <q>hanya <m>C</m></q>
+          tidak memuat mahasiswa.
+        </p>
+
+        <p>
+          Jadi, banyaknya mahasiswa yang tidak lulus sedikitnya satu mata kuliah adalah 15
+          (jumlah bilangan dalam ketujuh daerah saling lepas yang berada di dalam gabungan ketiga himpunan).
+          Banyaknya mahasiswa yang lulus ketiga mata kuliah adalah 26:
+          jumlah seluruh mahasiswa, 41,
+          dikurangi 15 mahasiswa yang tidak lulus sedikitnya satu mata kuliah.
+        </p>
+
+        <p>
+          Perhatikan bahwa kita juga dapat menjawab pertanyaan-pertanyaan lain.
+          Misalnya, berapa banyak mahasiswa yang hanya tidak lulus Kimia?
+          Tidak ada.
+          Berapa banyak yang lulus Aljabar tetapi tidak lulus Biologi maupun Kimia?
+          Ini bersesuaian dengan daerah di dalam <m>B</m> dan <m>C</m> tetapi di luar <m>A</m>,
+          yang memuat 2 mahasiswa.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Berikut suatu fakta matematika yang menarik.
+      <me>
+        12 + 5 + 8 - 2 - 6 - 3 + 1 = 15
+      </me>.
+      Apakah sekadar kebetulan bahwa cara menggabungkan banyaknya mahasiswa yang tidak lulus setiap mata kuliah dalam contoh di atas menghasilkan banyaknya mahasiswa yang tidak lulus sedikitnya satu mata kuliah?  Hal ini menunjukkan bahwa mungkin ada cara yang lebih sederhana untuk menentukan ukuran gabungan himpunan-himpunan yang tidak saling lepas.
+    </p>
+  </subsection>
+
+<subsection xml:id="subsec-pie">
+  <title>Prinsip Inklusi–Eksklusi</title>
+  <p>
+    Akan berguna jika kita dapat menuliskan sebuah rumus aljabar yang merangkum apa yang telah kita lakukan dalam contoh-contoh sebelumnya.
+    Lebih baik lagi jika rumus aljabar ini merupakan perumuman dari kasus ketika himpunan-himpunannya memang <em>saling lepas</em>.
+  </p>
+
+  <p>
+    Perhatikan kembali contoh dengan <m>\card{A} = 10</m>, <m>\card{B} = 8</m>, dan <m>\card{A \cap B} = 6</m>.  Kita menyatakan bahwa <m>\card{A \cup B} = 12</m>, yang diperoleh dengan menjumlahkan <m>4 + 6 + 2</m>.
+  </p>    
+  
+  <p>
+    Jika <m>A</m> dan <m>B</m> saling lepas, maka <m>\card{A \cup B}</m> akan bernilai <m>\card{A} + \card{B} = 10 + 8 = 18</m>.
+    Kita melihat bahwa hasil itu lebih besar tepat sebesar 6, yang kebetulan sama dengan <m>\card{A \cap B}</m>.
+    Jadi, kita dapat menduga,
+    <me>
+      \card{A \cup B} = \card{A} + \card{B} - \card{A \cap B}
+    </me>.
+    Ini masuk akal!  Ketika kita menambahkan banyaknya elemen dalam <m>A</m> dengan banyaknya elemen dalam <m>B</m>, kita telah menghitung enam elemen yang termasuk dalam kedua himpunan tepat dua kali.  Jadi, jika kita mengurangkannya sekali, setiap elemen tersebut terhitung tepat satu kali.
+  </p>
+
+
+  <p>
+    Dengan kata lain, kita memperoleh:
+  </p>
+
+  <theorem xml:id="thm-pie-2">
+    <title>Kardinalitas Gabungan (2 Himpunan)</title>
+    <idx><h>prinsip inklusi–eksklusi</h><h>untuk 2 himpunan</h></idx>
+    <idx><h>kardinalitas</h><h>gabungan</h></idx>
+    <p>
+      Untuk sembarang himpunan hingga <m>A</m> dan <m>B</m>,
+      <me>
+        \card{A \cup B} = \card{A} + \card{B} - \card{A \cap B}
+      </me>.
+    </p>
+  </theorem>
+
+  <example>
+    <statement>
+      <p>
+        Berapa banyak string bit berpanjang <m>7</m> dan berbobot <m>4</m> yang diawali dengan <m>11</m> atau diakhiri dengan <m>00</m>, atau keduanya?  Gunakan <xref ref="thm-pie-2"/> dan bandingkan dengan <xref ref="eg-2-set-bit-string-venn"/>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kita memiliki <m>\card{A} = \binom{5}{2} = 10</m>, <m>\card{B} = \binom{5}{4} = 5</m>, dan <m>\card{A \cap B} = \binom{3}{2} = 3</m>.  Oleh karena itu:
+        <me>
+          \card{A \cup B} = 10 + 5 - 3 = 12
+        </me>.
+        Ini masuk akal karena tiga string bit yang diawali dengan <m>11</m> dan diakhiri dengan <m>00</m> terhitung dalam 10 string yang diawali dengan <m>11</m> dan sekali lagi dalam 5 string yang diakhiri dengan <m>00</m>. Jadi, sebelum mengurangkannya, kita telah menghitung string-string tersebut satu kali terlalu banyak.
+      </p>
+    </solution>
+  </example>
+
+    <p>
+      Untuk tiga himpunan, kita juga dapat menghitung elemen-elemen dalam gabungannya dengan secara cermat mengurangi elemen-elemen yang telah kita hitung beberapa kali.  Karena ada lebih banyak cara himpunan-himpunan tersebut dapat bertumpang tindih, rumusnya lebih rumit.
+    </p>
+
+    <theorem xml:id="thm-pie-3">
+      <title>Kardinalitas Gabungan (3 Himpunan)</title>
+      <idx>
+        <h>prinsip inklusi–eksklusi</h>
+        <h>untuk 3 himpunan</h>
+      </idx>
+      <idx>
+        <h>kardinalitas</h>
+        <h>gabungan</h>
+      </idx>
+    <statement>
+      <p>
+        Untuk sembarang himpunan hingga <m>A</m>, <m>B</m>, dan <m>C</m>,
+        <md>
+          <mrow>\card{A \cup B \cup C} = \amp \card{A} + \card{B} + \card{C} </mrow>
+            <mrow> - \amp \card{A \cap B} - \card{A \cap C} - \card{B \cap C} </mrow> 
+            <mrow> + \amp \card{A \cap B \cap C} </mrow>
+        </md>.
+      </p>
+    </statement>
+    </theorem>
+
+    <p>
+      Untuk menentukan berapa banyak elemen yang berada dalam sedikitnya salah satu dari <m>A</m>,
+      <m>B</m>,
+      atau <m>C</m>, kita menjumlahkan semua elemen dalam masing-masing himpunan tersebut.
+      Namun, ketika melakukan itu,
+      setiap elemen yang berada dalam <m>A</m> dan <m>B</m> dihitung dua kali.
+      Demikian pula, setiap elemen yang berada dalam <m>A</m> dan <m>C</m> dihitung dua kali,
+      begitu juga elemen dalam <m>B</m> dan <m>C</m>,
+      sehingga kita mengurangi setiap kelompok tersebut satu kali dari jumlah kita.
+      Namun, bagaimana dengan elemen-elemen yang berada dalam <m>A \cap B \cap C</m> (dalam ketiga himpunan)?
+      Kita telah menambahkannya tiga kali,
+      tetapi juga mengurangkannya tiga kali.
+      Elemen-elemen tersebut belum terhitung.
+      Jadi, pada akhir perhitungan kita menambahkannya kembali.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berapa banyak bilangan dalam <m>\{1, 2, \ldots, 50\}</m> yang merupakan kelipatan 2, 3, atau 5?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Di antara bilangan dalam <m>\{1, 2, \ldots, 50\}</m>, misalkan <m>A</m> adalah himpunan kelipatan 2, <m>B</m> adalah himpunan kelipatan 3, dan <m>C</m> adalah himpunan kelipatan 5.  
+          Kita memiliki <m>\card{A} = 25</m>, <m>\card{B} = 16</m>, dan <m>\card{C} = 10</m>.  (Bilangan-bilangan ini dapat diperoleh melalui pembagian; misalnya, karena sepertiga bilangan merupakan kelipatan tiga, kita dapat menghitung <m>50/3 = 16.66</m>, sehingga terdapat 16 kelipatan 3 dalam himpunan tersebut.) 
+          
+          Beberapa bilangan dalam himpunan tersebut merupakan kelipatan 2 sekaligus 3, seperti <m>6, 12, 18,\ldots</m>, yakni semua kelipatan 6.  Terdapat <m>\card{A \cap B} = 8</m> bilangan semacam itu.  Dengan cara serupa, terdapat <m>\card{A \cap C} = 5</m> kelipatan 2 sekaligus 5 (kelipatan 10), dan <m>\card{B \cap C} = 3</m> kelipatan 3 sekaligus 5 (kelipatan 15).  Terdapat <m>\card{A \cap B \cap C} = 1</m> kelipatan ketiganya (hanya bilangan 30).  
+        </p>
+
+        <p>
+          Dengan menggunakan <xref ref="thm-pie-3"/>, kita memperoleh:
+          <me>
+            \card{A \cup B \cup C} = 25 + 16 + 10 - 8 - 5 - 3 + 1 = 36
+          </me>.
+        </p>
+
+        <p>
+          Mari kita gunakan contoh ini untuk memahami teorema tersebut dengan lebih baik.  Perhatikan bilangan <m>21</m>.  Dalam himpunan mana bilangan ini dihitung?  Bilangan tersebut berada dalam <m>B</m>, tetapi tidak dalam <m>A</m> ataupun <m>C</m>, sehingga dihitung di antara 16 kelipatan <m>3</m> dan tidak dihitung dalam himpunan lain. Dengan demikian, bilangan itu terhitung tepat sekali dalam hitungan lengkap kita.  Hal yang sama berlaku bagi semua bilangan lain yang merupakan kelipatan hanya salah satu dari <m>2</m>, <m>3</m>, atau <m>5</m>.
+        </p>
+
+        <p>
+          Bilangan <m>18</m> berada dalam himpunan <m>A</m> dan <m>B</m>, sehingga juga berada dalam <m>A \cap B</m>.  Bilangan ini dihitung di antara 25 kelipatan <m>2</m>, 16 kelipatan <m>3</m>, dan 8 kelipatan <m>6</m>.  Jadi, bilangan ini ditambahkan dua kali ke dalam total kita dan dikurangkan sekali, yang berarti bilangan tersebut terhitung tepat satu kali.  Hal yang sama berlaku bagi semua bilangan yang termasuk dalam tepat dua dari masing-masing himpunan.
+        </p>
+
+        <p>
+          Bagaimana dengan <m>30</m>?  Bilangan ini termasuk dalam semua himpunan.  Oleh karena itu, bilangan ini ditambahkan ke dalam total kita tiga kali, ketika kita menambahkan kelipatan <m>2</m>, <m>3</m>, dan <m>5</m>.  Namun, bilangan ini juga dikurangkan tiga kali, satu kali untuk setiap pasangan dari ketiga himpunan.  Jadi, bilangan ini sama sekali tidak terhitung dalam total kita... sampai kita menambahkannya kembali pada langkah terakhir, sehingga akhirnya terhitung tepat sekali.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Proses menambahkan, kemudian mengurangkan, lalu menambahkan kembali,
+      dan seterusnya disebut <term>Prinsip Inklusi–Eksklusi</term>,
+      atau cukup disebut <term>PIE</term>. Prinsip ini dapat diterapkan pada berapa pun banyaknya himpunan, tetapi rumusnya menjadi semakin rumit seiring bertambahnya himpunan.  Sebagai contoh, berikut bentuk PIE untuk empat himpunan.  
+      <md>
+        <mrow>\card{A \cup B \cup C \cup D} = \amp \card{A} + \card{B} + \card{C} + \card{D} </mrow>
+        <mrow> - \amp \card{A \cap B} - \card{A \cap C} - \card {A \cap D} - \card{B \cap C} - \card{B \cap D} - \card{C \cap D}</mrow>
+        <mrow> + \amp \card{A \cap B \cap C} + \card{A \cap B \cap D} + \card{A \cap C \cap D} + \card{B \cap C \cap D}</mrow>
+        <mrow> - \amp  \card{A \cap B \cap C \cap D} </mrow>
+      </md>.
+      Fiuh!  Untuk lima himpunan, rumusnya adalah... hanya bercanda.  Meskipun tidak menuliskannya, semoga kita semua dapat membayangkan apa yang <em>harus</em> ditulis.  Dalam praktiknya, PIE untuk lebih dari tiga himpunan hanya digunakan ketika kita dapat menyederhanakan perhitungan dengan mengenali bahwa, misalnya, semua irisan dua himpunan akan berukuran sama.  Beberapa contoh mengenai hal ini dipelajari dalam <xref ref="sec_advPIE"/>.
+    </p>
+  </subsection>
+
+  <subsection xml:id="subsec-overlaps-and-the-product-principle">
+    <title>Tumpang Tindih dan Prinsip Perkalian</title>
+    <p>
+      Semua yang telah kita bahas sejauh ini dalam bagian ini berkaitan dengan cara prinsip penjumlahan diterapkan ketika himpunan-himpunan hasil tidak saling lepas.  Apakah kita perlu mencemaskan tumpang tindih dengan cara serupa ketika menerapkan prinsip perkalian?
+    </p>
+
+    <p>
+      Tidak juga.  
+    </p>
+    <p>
+      Salah satu kegunaan prinsip perkalian adalah menghitung peluang, dan dalam konteks tersebut kita memang membedakan kejadian yang <term>saling bebas</term> dan yang <term>saling bergantung</term>.  Kita akan mempelajari hal ini lebih lanjut dalam <xref ref="sec-counting-probability"/>.  Pada dasarnya, untuk menentukan peluang terjadinya dua kejadian, kita dapat mengalikan peluang masing-masing jika dan hanya jika kedua kejadian tersebut <em>saling bebas</em>: hasil salah satu kejadian tidak memengaruhi hasil kejadian lainnya. 
+    </p>
+
+    <p>
+      Meskipun menentukan peluang berkaitan erat dengan menghitung hasil, prinsip perkalian itu sendiri tidak mensyaratkan bahwa himpunan-himpunan hasil harus saling lepas atau membedakan kejadian yang saling bergantung dan yang saling bebas.  Yang <em>penting</em> adalah banyaknya hasil untuk kejadian kedua tidak berubah berdasarkan hasil mana yang terjadi pada kejadian pertama.
+    </p>
+
+    <p>
+      Salah satu pembedaan yang <em>memang</em> sering kita buat ketika menerapkan prinsip perkalian adalah apakah hasil suatu kejadian dapat <q>diulang.</q>  Perhatikan contoh berikut.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berapa banyak kata 3 huruf (barisan tiga huruf) yang ada jika,
+          <ol>
+            <li>pengulangan diperbolehkan?</li>
+            <li>pengulangan tidak diperbolehkan?</li>
+          </ol> 
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Dengan menerapkan prinsip perkalian secara cermat, kita menggabungkan tiga kejadian: <m>A</m> adalah kejadian memilih huruf pertama, <m>B</m> adalah kejadian memilih huruf kedua, dan <m>C</m> adalah kejadian memilih huruf ketiga.  Jika kita ingin menghitung banyaknya kata ketika huruf dalam kata boleh diulang, maka setiap kejadian memuat 26 hasil.  Jadi, banyaknya kata 3 huruf adalah <m>26^3 = 17,576</m> ketika pengulangan diperbolehkan.
+        </p>
+
+        <p>
+          Ketika pengulangan tidak diperbolehkan, banyaknya hasil untuk kejadian <m>A</m> tetap 26, tetapi banyaknya hasil untuk <m>B</m> hanya 25. Apa pun hasil kejadian <m>A</m>, huruf tersebut tidak dapat dipilih untuk posisi kedua dalam kata. Demikian pula, apa pun hasil kejadian <m>A</m> dan <m>B</m>, banyaknya hasil untuk kejadian <m>C</m> selalu 24, yaitu sembarang huruf yang tidak dipilih dalam dua kejadian pertama.   Jadi, banyaknya kata 3 huruf tanpa huruf berulang adalah <m>26\cdot 25\cdot 24 = 15,600</m>.
+        </p>
+        
+        <p>
+          Agak aneh bahwa himpunan hasil yang sebenarnya untuk kejadian <m>B</m> berbeda bagi setiap kemungkinan hasil kejadian <m>A</m>.  Namun, hal ini tidak menjadi masalah selama <em>ukuran</em> himpunan hasilnya tidak berubah. 
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Selanjutnya, kita akan mempelajari masalah seperti contoh sebelumnya secara jauh lebih mendalam dalam <xref ref="sec_counting-combperm"/>.  Namun sebelumnya, berikut contoh terakhir ketika prinsip perkalian TIDAK dapat digunakan dengan mudah.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Jelaskan mengapa prinsip perkalian TIDAK berlaku untuk pertanyaan pencacahan berikut: Berapa banyak kata 3 huruf yang huruf-hurufnya tersusun menurut urutan alfabet?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Hal pertama yang mungkin kita coba adalah menjadikan kejadian <m>A</m> sebagai pemilihan huruf pertama, <m>B</m> sebagai pemilihan huruf kedua, dan <m>C</m> sebagai pemilihan huruf ketiga.  Terdapat 26 hasil untuk kejadian <m>A</m>.  Berapa banyak hasil untuk kejadian <m>B</m>?  Jika kita memilih <m>w</m> sebagai huruf pertama, kita dapat memilih satu huruf dari himpunan <m>\{w, x, y, z\}</m> sebagai huruf kedua, sehingga tampaknya terdapat <m>4</m> hasil untuk kejadian <m>B</m>.  Namun, jika kita memilih <m>a</m> sebagai huruf pertama, sembarang huruf dapat digunakan sebagai huruf kedua, sehingga kejadian <m>B</m> memiliki <m>26</m> hasil.  Celaka!
+        </p>
+
+        <p>
+          Masalahnya adalah banyaknya hasil untuk huruf kedua (dan ketiga) dalam kata berubah bergantung pada hasil kejadian sebelumnya.  Kejadian-kejadian tersebut tidak saling bebas, dan lebih dari itu, <em>banyaknya</em> hasil pada setiap tahap juga bergantung pada hasil sebelumnya, sehingga prinsip perkalian tidak berlaku.
+        </p>
+
+      </solution>
+    </example>
+    <p>
+      Kita akan melihat cara menjawab masalah pencacahan di atas ketika huruf boleh diulang dalam <xref ref="sec_counting-multisets"/>.  Jika kita membatasi pertanyaannya lebih lanjut dan mensyaratkan bahwa huruf-hurufnya berbeda (serta tersusun menurut urutan alfabet), kita sudah mengetahui cara menjawabnya.  Karena untuk sembarang <em>himpunan</em> tiga huruf terdapat tepat satu kata 3 huruf yang menyusun huruf-huruf tersebut menurut urutan alfabet, kita cukup menghitung banyaknya himpunan tiga huruf.  Banyaknya adalah <m>\binom{26}{3}</m>.  Lalu kita tinggal melihat <xref ref="fig-pascal-large" text="custom">segitiga Pascal</xref> untuk mendapatkan nilainya... aduh.  Segitiga kita tidak sampai sejauh itu.  Sepertinya kita perlu memikirkan cara menghitung nilainya tanpa segitiga tersebut.  Mari lanjutkan!
+    </p>
+  </subsection>
+  <reading-questions xml:id="rqs-counting-non-disjoint">
+   
+    <exercise label="rq-counting-non-disjoint-pie">
+      <statement>
+        <p>
+          Manakah di antara pilihan berikut yang paling tepat menggambarkan kegunaan Prinsip Inklusi–Eksklusi?
+        </p>
+      </statement>
+      <choices>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Untuk menghitung ukuran gabungan dua atau lebih himpunan yang tidak harus saling lepas.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Benar.  Perhatikan bahwa Prinsip Inklusi–Eksklusi tetap berlaku dengan baik meskipun himpunan-himpunannya saling lepas; semua irisannya hanya berukuran 0.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Untuk menghitung ukuran gabungan dua atau lebih himpunan, asalkan semuanya saling lepas.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Jika himpunan-himpunannya saling lepas, Anda tidak perlu menggunakan Prinsip Inklusi–Eksklusi.  Anda cukup menjumlahkan ukuran himpunan-himpunan tersebut.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Untuk menghitung ukuran irisan himpunan hasil dari dua atau lebih kejadian yang saling bebas.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Prinsip Inklusi–Eksklusi melibatkan irisan himpunan, tetapi tidak digunakan untuk menentukan ukuran irisan tersebut.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Untuk menentukan ukuran irisan himpunan hasil dari kejadian-kejadian yang saling bergantung.
+            </p>
+          </statement>
+          <feedback>
+            <p>
+              Prinsip Inklusi–Eksklusi melibatkan irisan himpunan, tetapi tidak digunakan untuk menentukan ukuran irisan tersebut.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise label="rq-counting-non-disjoint-3set">
+      <statement>
+        <p>
+          Mengapa Prinsip Inklusi–Eksklusi <em>menambahkan</em> ukuran irisan tiga himpunan, bukan mengurangkannya?  Jelaskan dengan kata-kata Anda sendiri.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+
+    <exercise label="rq-counting-non-disjoint-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang
+          bagian ini yang membuat Anda ingin tahu lebih lanjut.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/counting-non-disjoint.ptx"/>
+  <xi:include href="exercises/counting-non-disjoint.ptx"/>
+</section>

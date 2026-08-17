@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_intro-sets">
+
+  <exercise label="ww-sets-ops">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_1.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-least">
+    <webwork>
+      <pg-code>
+        Context('Interval');
+        #define variables for problem parts a and b
+        $a=random(1,5,1);
+        $b= random(1,5,1);
+        $aplusb = $a+$b;
+
+        $sr = Compute(sqrt($a+$b));
+        $ans1high = ceil($sr);
+        #define variables to be used in printing the solutions
+        $ans1plus1 = $ans1high+1;
+        $ans1plus2 = $ans1high+2;
+        $ans1hs = $ans1high*$ans1high - $a;
+        $ans1low = ceil($sr-1);
+        $ans1ls = $ans1low*$ans1low-$a;
+
+        #define variables for problem parts c and d
+        $c= random(1,5,1);
+        $cplus1 = $c +1 ;
+        $cplus4 = $c +4 ;
+        $cplus9 = $c +9;
+      </pg-code>
+    
+      <statement>
+        <p>
+          Tentukan elemen terkecil dari setiap himpunan berikut, jika ada.
+          <ol>
+            <li>
+              <p>
+                <m>\{n \in \mathbb{N} : n^2 - <var name="$a"/> \ge <var name="$b" />\}</m>
+              </p>
+              <p>
+                <var name="$ans1high" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>\{n \in \mathbb{N} : n^2 - <var name="$aplusb" /> \in \mathbb{N}\}</m>
+              </p>
+              <p>
+                <var name="$ans1high" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>\{n^2+<var name="$c" /> : n \in \mathbb{N}\}</m>
+              </p>
+              <p>
+                <var name="$c" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>\{n \in \mathbb{N} : n = k^2 + <var name="$c" /> \text{ untuk suatu } k \in \mathbb{N}\}</m>
+              </p>
+              <p>
+                <var name="$c" width="10"/>
+              </p>
+            </li>
+          </ol>
+        </p>
+        <instruction>(jika tidak ada elemen terkecil, masukkan 'none')</instruction>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Himpunan ini adalah <m>\{<var name="$ans1high"/>, <var name="$ans1plus1"/>, <var name="$ans1plus2"/>, \ldots\}</m> karena setiap elemennya harus berupa bilangan asli yang kuadratnya sekurang-kurangnya <var name="$a"/> lebih besar daripada <var name="$b"/>. Karena <m><var name="$ans1high"/>^2 - <var name="$a"/> = <var name="$ans1hs"/></m>, sedangkan <m><var name="$ans1low"/>^2 - <var name="$a"/> = <var name="$ans1ls"/></m>, bilangan asli pertama yang memenuhi syarat tersebut adalah <var name="$ans1high"/>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Kita memperoleh himpunan yang sama seperti pada bagian sebelumnya, dan bilangan taknegatif terkecil yang membuat <m>n^2 - <var name="$aplusb"/></m> menjadi bilangan asli adalah <var name="$ans1high"/>.
+              </p>
+              <p>
+                Perhatikan bahwa jika kita tidak menetapkan <m>n \ge 0</m> melalui syarat <m>n \in \mathbb N</m>, maka setiap bilangan bulat yang lebih kecil daripada <m>-<var name="$ans1high"/></m> juga akan berada dalam himpunan tersebut, sehingga tidak akan ada elemen terkecil.
+              </p>
+            </li>
+            <li>
+              <p>
+                Himpunan ini adalah <m>\{<var name="$c"/>, <var name="$cplus1"/>, <var name="$cplus4"/>, <var name="$cplus9"/>, \ldots\}</m>, yaitu himpunan bilangan yang menjadi <em>hasil</em> dari menguadratkan suatu bilangan asli lalu menambahkan <var name="$c"/>. (<m>0^2 + <var name="$c"/> = <var name="$c"/></m>, <m>1^2 + <var name="$c"/> = <var name="$cplus1"/></m>, <m>2^2 + <var name="$c"/> = <var name="$cplus4"/></m>, dan seterusnya.) Jadi, elemen terkecil himpunan tersebut adalah <var name="$c"/>.  
+              </p>
+            </li>
+            <li>
+              <p>
+                Sekarang kita mencari bilangan asli yang diperoleh dengan mengambil suatu bilangan asli, menguadratkannya, lalu menambahkan <var name="$c"/>. Himpunannya adalah <m>\{<var name="$c"/>, <var name="$cplus1"/>, <var name="$cplus4"/>, <var name="$cplus9"/>, \ldots\}</m>, sama seperti pada bagian sebelumnya. Jadi, sekali lagi, elemen terkecilnya adalah <var name="$c"/>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-cards">
+    <webwork>
+      <pg-code>
+        # part a
+$a1 = random(2,6); 
+do {$an = random(29,43);} until ($an !=37);
+$a11 = $a1+1;
+$a12 = $a1+2;
+$a13 = $a1+3;
+$ans1 = $an-$a1 + 1;
+
+#part b
+$b1 = random(-7,-1);
+do {$bn = random(90,100); } until ($bn !=100);
+$ans2 = $bn-$b1 + 1; 
+
+#part c
+
+$B =
+Set(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97);
+do {$b = random(20,40);} until ($b !=20);
+
+$A = Set(1..$b);
+$int= $A->intersect($B);
+
+if (20 &lt;= $b &amp;&amp; $b &lt;= 22)
+{
+$ans3 = 8;
+}
+elsif (23 &lt;=$b &amp;&amp; $b &lt;=28)
+{
+$ans3 = 9;
+}
+elsif (29 &lt;=$b &amp;&amp; $b &lt;=30)
+{
+$ans3 = 10;
+}
+elsif (31 &lt;=$b &amp;&amp; $b &lt;=36)
+{
+$ans3 = 11;
+}
+elsif (37 &lt;=$b &amp;&amp; $b &lt;=40)
+{
+$ans3 = 12;
+}
+      </pg-code>
+    
+      <statement>
+        <p>
+          Tentukan kardinalitas berikut.
+          <ol>
+            <li>
+              <p>
+                <m>|A|</m> jika <m>A = \{<var name="$a1"/>, <var name="$a11"/>, <var name="$a12"/>, <var name="$a13"/>,\ldots, <var name="$an"/>\}</m>.
+              </p>
+              <p>
+                <var name="$ans1" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>|A|</m> jika <m>A = \{x \in \mathbb{Z} : <var name="$b1"/> \le x \le <var name="$bn"/>\}</m>.
+              </p>
+              <p>
+                <var name="$ans2" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>|A \cap B|</m> jika <m>A = \{x \in \mathbb{N} : x \le <var name="$b"/>\}</m> dan <m>B = \{x \in \mathbb{N} : x \text{ prima }\}</m>.
+              </p>
+              <p>
+                <var name="$ans3" width="10"/>
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-large-common-subset">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_4.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-smallest-superset">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_5.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-subset-card">
+    <webwork>
+      <pg-code>
+        $amin = random(20,40);
+        $amax = random(50,70);
+        do {$bmin = random(10,30); } until ($bmin &lt; $amin);
+        $bmax = random($amin+1, $amax - 1);
+        $size = $bmax - $amin + 1;
+      </pg-code>
+    
+      <statement>
+        <p>
+          Misalkan <m>A = \{n \in \mathbb{N} : <var name="$amin"/> \le n \lt <var name="$amax"/>\}</m> dan <m>B = \{n \in \mathbb{N} : <var name="$bmin"/> \lt n \le <var name="$bmax"/>\}</m>. Misalkan <m>C</m> adalah himpunan sedemikian sehingga <m>C \subseteq A</m> dan <m>C \subseteq B</m>. Berapa kardinalitas terbesar yang mungkin bagi <m>C</m>?
+        </p>
+        <p>
+          <var name="$size" width="10"/>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-number-of-between">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_7.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-ops2">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_8.pg" />
+    </webwork>
+  </exercise>
+
+  <exercise label="ww-sets-ops-builder">
+    <webwork>
+      <pg-code>
+        Context("Interval");
+        #$A = Set(4,5,6,7,8,9,10,11);
+        #$ans1 = Set(4,6,8,10);
+        #$ans2 = Set(5,7,9,11);
+
+        $amin = random(1,5,1);
+        $amax = random(12,20,1);
+        $A = Set($amin .. $amax-1);
+
+        $B = Set(2,4,6,8,10,12,14,16,18,20);   #B is the set of all evens, but for this problem we only care about those less than 20, since the max value of A is less than 20
+        $Int = $A->intersect($B);
+        $C = $A -$Int;
+      </pg-code>
+    
+      <statement>
+        <p>
+          Misalkan <m>A = \{x \in \mathbb{N} : <var name="$amin"/> \le x \lt <var name="$amax"/>\}</m> dan <m>B = \{x \in \mathbb{N} : x \text{ genap}\}</m>.
+          <ol>
+            <li>
+              <p>
+                Tentukan <m>A \cap B</m>.
+              </p>
+              <p>
+                <var name="$Int" width="10"/>
+              </p>
+            </li>
+            <li>
+              <p>
+                Tentukan <m>A \setminus B</m>.
+              </p>
+              <p>
+                <var name="$C" width="10"/>
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A = \{x \in \mathbb{N} : 3 \le x \le 13\}</m>, <m>B = \{x \in \mathbb{N} : x \mbox{ genap} \}</m>,
+        dan <m>C = \{x \in \mathbb{N} : x \mbox{ ganjil} \}</m>. <ol>
+          <li>
+            <p> Tentukan <m>A \cap B</m>. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>A
+        \cup B</m>. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>B \cap C</m>. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>B \cup C</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berikan contoh himpunan <m>A</m> dan <m>B</m> sedemikian sehingga <m>A\cap B = \{3, 5\}</m> dan <m>A \cup B = \{2,
+        3, 5, 7, 8\}</m>. </p>
+    </statement>
+    <solution>
+      <p> Sebagai contoh, <m>A = \{2,3,5,7,8\}</m> dan <m>B = \{3,5\}</m>
+        . </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Berikan contoh himpunan <m>A</m> dan <m>B</m> sedemikian sehingga <m>A
+        \subseteq B</m> dan <m>A \in B</m>. </p>
+    </statement>
+    <solution>
+      <p> Sebagai contoh, <m>A = \{1,2,3\}</m> dan <m>B =
+        \{1,2,3,4,5,\{1,2,3\}\}</m>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Ingat bahwa <m>\Z =
+        \{\ldots,-2,-1,0, 1,2,\ldots\}</m> (himpunan bilangan bulat). Misalkan <m>\Z^+ = \{1, 2, 3, \ldots\}</m> adalah himpunan
+        bilangan bulat positif. Misalkan <m>2\Z</m> adalah himpunan bilangan bulat genap, <m>3\Z</m> adalah himpunan kelipatan 3, dan
+        seterusnya. <ol>
+          <li>
+            <p> Apakah <m>\Z^+ \subseteq 2\Z</m>? Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Apakah <m>2\Z \subseteq \Z^+</m>?
+        Jelaskan. </p>
+          </li>
+
+          <li>
+            <p> Tentukan <m>2\Z \cap 3\Z</m>. Deskripsikan himpunan tersebut dengan kata-kata dan dengan
+        notasi himpunan. </p>
+          </li>
+
+          <li>
+            <p> Nyatakan <m>\{x \in \Z \st \exists y\in \Z (x = 2y \vee x = 3y)\}</m>
+        sebagai gabungan atau irisan dua himpunan yang telah dideskripsikan dalam soal ini. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Tidak.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tidak.
+            </p>
+          </li>
+
+          <li>
+            <m>2\Z \cap 3\Z</m> adalah himpunan semua
+            bilangan bulat yang merupakan kelipatan 2 sekaligus 3 (jadi, kelipatan 6). Oleh karena itu, <m>2\Z \cap 3\Z
+            = \{x \in \Z \st \exists y\in \Z(x = 6y)\}</m>. </li>
+
+          <li><m>2\Z \cup 3\Z</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Ambil <m>\Z^+</m> sebagai semesta. Misalkan <m>A_2</m> adalah himpunan semua kelipatan 2 selain <m>2</m>. Misalkan <m>A_3</m> adalah himpunan semua
+        kelipatan 3 selain 3. Demikian seterusnya, sehingga <m>A_n</m> adalah himpunan semua kelipatan <m>n</m>
+        selain <m>n</m>, untuk setiap <m>n \ge 2</m>. Deskripsikan (dengan kata-kata) himpunan <m>\bar{A_2 \cup A_3 \cup
+          A_4 \cup \cdots}</m>. </p>
+    </statement>
+    <hint>
+      <p> Mungkin akan membantu jika Anda terlebih dahulu memikirkan gabungan <m>A_2
+        \cup A_3</m>. Kemudian pikirkan bilangan mana yang <em>tidak</em> berada dalam gabungan tersebut. Apa yang akan
+        terjadi ketika Anda juga menyertakan <m>A_5</m>? </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Gambarlah diagram Venn untuk
+        merepresentasikan setiap himpunan berikut: <ol>
+          <li><m>A \cup \bar B</m>
+          </li>
+
+          <li><m>\bar{(A \cup B)}</m>
+          </li>
+
+          <li><m>A
+        \cap (B \cup C)</m>
+          </li>
+
+          <li><m>(A \cap B) \cup C</m>
+          </li>
+
+          <li><m>\bar A \cap B \cap
+              \bar C</m>
+          </li>
+
+          <li><m>(A \cup B) \setminus C</m>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol cols="2">
+          <li>
+            <p>
+              <m>A
+              \cup \bar B</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+              <shortdescription>Diagram Venn dua himpunan, A dan B. Setiap daerah diarsir kecuali daerah yang hanya berada di dalam B.</shortdescription>
+            <latex-image label="A-or-not-B">
+                  \begin{tikzpicture}[fill=gray!50, scale=.5]
+                  \fill \circleA;
+                  \begin{scope}
+                  \clip \circleB \twosetbox;
+                  \fill \twosetbox;
+                  \end{scope}
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+
+          <li>
+            <p>
+              <m>\bar{(A
+              \cup B)}</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+              <shortdescription>Diagram Venn dua himpunan, A dan B. Satu-satunya daerah yang diarsir adalah daerah di luar kedua lingkaran.</shortdescription>
+                    <latex-image label="not-A-or-B">
+                  \begin{tikzpicture}[scale=.5, fill=gray!50]
+                  \fill \twosetbox;
+                  \fill[white] \circleA \circleB;
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+
+          <li>
+            <p>
+              <m>A
+              \cap (B \cup C)</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+                <shortdescription>Diagram Venn tiga himpunan, A, B, dan C. Tiga dari delapan daerah diarsir: daerah tengah yang dimiliki bersama oleh semua himpunan, daerah yang dimiliki bersama oleh A dan B, serta daerah yang dimiliki bersama oleh A dan C.</shortdescription>
+                    <latex-image label="A-and-B-or-C">
+                  \begin{tikzpicture}[fill=gray!50, scale=.5]
+                  \begin{scope}
+                  \clip \circleA;
+                  \fill \circleB \circleC;
+                  \end{scope}
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel
+                  \threesetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+
+          <li>
+            <p>
+              <m>(A \cap B) \cup C</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+                <shortdescription>Diagram Venn tiga himpunan, A, B, dan C. Seluruh C diarsir, demikian pula daerah yang dimiliki bersama oleh A dan B.</shortdescription>
+            <latex-image label="A-and-B-cup-C">
+                  \begin{tikzpicture}[fill=gray!50, scale=.5]
+                  \begin{scope}
+                  \clip \circleA;
+                  \fill \circleB;
+                  \end{scope}
+                  \fill \circleC;
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel
+                  \threesetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+
+          <li>
+            <p>
+              <m>\bar A \cap B \cap \bar C</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+                <shortdescription>Diagram Venn tiga himpunan, A, B, dan C. Satu-satunya daerah yang diarsir adalah daerah yang hanya berada di dalam B.</shortdescription>
+            <latex-image label="not-A-cap-B-cap-not-C">
+                  \begin{tikzpicture}[fill=gray!50, scale=.5]
+                  \fill \circleB;
+                  \begin{scope}
+                  \clip \circleB;
+                  \fill[white] \circleA \circleC;
+                  \end{scope}
+
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel
+                  \threesetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+
+          <li>
+            <p>
+              <m>(A
+              \cup B) \setminus C</m>: </p>
+
+            <sidebyside width="40%">
+
+              <image>
+                <shortdescription>Diagram Venn tiga himpunan, A, B, dan C. Daerah yang diarsir adalah daerah yang hanya berada di dalam A, daerah yang hanya berada di dalam B, dan daerah yang berada di dalam A dan B (tetapi di luar C).</shortdescription>
+            <latex-image label="A-or-B-less-C">
+                  \begin{tikzpicture}[fill=gray!50, scale=.5]
+                  \fill \circleA;
+                  \fill \circleB;
+                  \fill[white] \circleC;
+                  \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel
+                  \threesetbox;
+                  \end{tikzpicture}
+                </latex-image>
+              </image>
+
+            </sidebyside>
+
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Deskripsikan, dalam bentuk <m>A</m> dan <m>B</m> (dengan menggunakan notasi himpunan), suatu himpunan yang memiliki diagram Venn
+        berikut: </p>
+
+      <sidebyside width="20%">
+
+        <image>
+            <shortdescription>Diagram Venn dua himpunan, A dan B. Daerah yang hanya berada di dalam A dan daerah yang hanya berada di dalam B diarsir, tetapi daerah yang berada di dalam keduanya tidak diarsir.</shortdescription>       
+            <latex-image label="not-A-and-B">
+            \begin{tikzpicture}[fill=gray!50, scale=0.5]
+            \scope
+            \clip (-2,-2) rectangle (2,2)
+            (1,0) circle (1);
+            \fill (0,0) circle (1);
+            \endscope
+            \scope
+            \clip (-2,-2) rectangle (2,2)
+            (0,0) circle (1);
+            \fill (1,0) circle (1);
+            \endscope
+            \draw[thick] (0,0) circle (1) (-1,.7) node [text=black,above] {\(A\)}
+            (1,0) circle (1) (2,.7) node [text=black,above] {\(B\)}
+            (-1.5,-1.5) rectangle (2.5,1.5);
+            \end{tikzpicture}
+          </latex-image>
+        </image>
+
+      </sidebyside>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A = \{a, b, c, d\}</m>. Tentukan <m>\pow(A)</m>. </p>
+    </statement>
+    <hint>
+      <p>
+        Kita mencari sebuah himpunan yang memuat 16 himpunan.
+      </p>
+    </hint>
+    <solution>
+      <p>
+        <md>
+          <mrow>\pow(A) = \{\amp
+        \emptyset, \{a\}, \{b\}, \{c\}, \{d\}, \{a,b\}, \{a,c\}, \{a,d\}, \{b,c\}, \{b,d\},</mrow>
+          <mrow>\amp
+        \{c,d\}, \{a,b,c\}, \{a,b,d\}, \{a,c,d\}, \{b,c,d\}, \{a,b,c,d\}\}</mrow>
+        </md>. </p>
+    </solution>
+  </exercise>
+
+  <exercise label="ww-sets-singles-doubles">
+    <webwork>
+      <xi:include parse="text"
+        href="../wwpg/id-ID/OPL/Contrib/DMOI/0-Introduction_and_Preliminaries/0_3-Sets/0_3_18.pg" />
+    </webwork>
+  </exercise>
+  <!-- TODO: write a multiple-select WW problem like this: -->
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A = \{1,2,3,4,5,6\}</m>. Tentukan semua himpunan <m>B \in \pow(A)</m> yang memenuhi sifat <m>\{2,3,5\}
+        \subseteq B</m>. </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Berikan contoh himpunan <m>A</m> dan <m>B</m>
+        sedemikian sehingga <m>|A| = 4</m>, <m>|B| = 5</m>, dan <m>|A \cup B| = 9</m>. </p>
+    </statement>
+    <solution>
+      <p> Sebagai
+        contoh, <m>A = \{1,2,3,4\}</m> dan <m>B = \{5,6,7,8,9\}</m> menghasilkan <m>A \cup B =
+          \{1,2,3,4,5,6,7,8,9\}</m>. </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p> Berikan contoh himpunan <m>A</m>
+        dan <m>B</m> sedemikian sehingga <m>|A| = 3</m>, <m>|B| = 4</m>, dan <m>|A \cup B| = 5</m>. </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Adakah himpunan <m>A</m> dan <m>B</m> sedemikian sehingga <m>|A| = |B|</m>, <m>|A\cup B| = 10</m>, dan <m>|A\cap B| =
+          5</m>? Jelaskan. </p>
+    </statement>
+  </exercise>
+
+  <exercise label="ww-sets-possible-sizes">
+    <webwork>
+        <statement>
+          <p> Misalkan <m>A = \{2, 4, 6, 8\}</m>. Misalkan <m>B</m>
+          adalah suatu himpunan dengan <m>|B| = 5</m>. <ol>
+              <li>
+                <p> Berapakah nilai terkecil dan terbesar yang mungkin untuk <m>|A \cup
+                  B|</m>? Jelaskan. </p>
+                <instruction>
+                  <var name="5" width="5"/> <m> \le |A \cup B| \le </m> <var name="9" width="5"/>
+              </instruction>
+            </li>
+
+              <li>
+                <p>
+          Berapakah nilai terkecil dan terbesar yang mungkin untuk <m>|A \cap B|</m>? Jelaskan. </p>
+                <instruction>
+                  <var name="0" width="5"/> <m> \le |A
+          \cap B| \le </m> <var name="4" width="5"/>
+              </instruction>
+            </li>
+
+              <li>
+                <p> Berapakah nilai terkecil dan
+          terbesar yang mungkin untuk <m>|A \times B|</m>? Jelaskan. </p>
+                <instruction>
+                  <var name="20" width="5"/> <m> \le |A \times B| \le </m> <var name="20" width="5"/>
+              </instruction>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+    </webwork>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>X = \{n \in \N \st 10 \le n \lt 20\}</m>. Berikan contoh himpunan dengan sifat-sifat
+        berikut dan jelaskan dengan sangat singkat mengapa setiap contoh tersebut memenuhi syarat. <ol>
+          <li>
+            <p> Suatu himpunan <m>A \subseteq \N</m> dengan <m>|A| =
+        10</m> sedemikian sehingga <m>X \setminus A = \{10, 12, 14\}</m>. </p>
+          </li>
+
+          <li>
+            <p> Suatu himpunan <m>B \in \pow(X)</m>
+        dengan <m>|B| = 5</m>. </p>
+          </li>
+
+          <li>
+            <p> Suatu himpunan <m>C \subseteq \pow(X)</m> dengan <m>|C| = 5</m>. </p>
+          </li>
+
+          <li>
+            <p>
+        Suatu himpunan <m>D \subseteq X \times X</m> dengan <m>|D| = 5</m>
+            </p>
+          </li>
+
+          <li>
+            <p> Suatu himpunan <m>E
+        \subseteq X</m> sedemikian sehingga <m>|E| \in E</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>A</m>, <m>B</m>, dan <m>C</m> adalah himpunan. <ol>
+          <li>
+            <p> Misalkan <m>A \subseteq B</m> dan <m>B \subseteq C</m>.
+        Apakah ini berarti bahwa <m>A \subseteq C</m>? Buktikan jawaban Anda. Petunjuk: Untuk membuktikan bahwa <m>A \subseteq C</m>,
+        Anda harus membuktikan implikasi, <q>Untuk setiap <m>x</m>, jika <m>x \in A</m>, maka <m>x \in C</m>.</q>
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Misalkan <m>A \in B</m> dan <m>B \in C</m>. Apakah ini berarti bahwa <m>A \in C</m>? Berikan contoh
+        untuk membuktikan bahwa hal ini TIDAK selalu terjadi (dan jelaskan mengapa contoh Anda memenuhi syarat). Anda semestinya
+        dapat memberikan contoh dengan <m>|A| = |B| = |C| = 2</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dalam satu pak kartu remi standar terdapat 26 kartu merah dan 12 kartu bergambar.
+        Dengan menggunakan himpunan dan pengetahuan Anda tentang kardinalitas, jelaskan
+        mengapa hanya ada 32 kartu yang berwarna merah atau merupakan kartu bergambar.
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement category="bonus">
+      <p>
+        Berikan contoh himpunan <m>A</m> dengan <m>|A| = 3</m> yang hanya memuat himpunan-himpunan lain dan memiliki
+        sifat berikut: Untuk setiap himpunan <m>B \in A</m>, berlaku pula <m>B \subseteq A</m>. Jelaskan mengapa
+        contoh Anda memenuhi sifat tersebut. (Sebagai informasi: Himpunan yang memiliki sifat ini disebut <term>transitif</term>.) <idx><h>himpunan
+        transitif</h>
+        </idx>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+  <idx><h>teka-teki</h><h>kardinalitas</h>
+    </idx>
+    <statement>
+      <p>
+        Perhatikan himpunan <m>A</m> dan <m>B</m>, dengan <m>A = \{3, |B|\}</m> dan <m>B = \{1, |A|, |B|\}</m>.
+        Tentukan kedua himpunan tersebut. </p>
+    </statement>
+    <solution>
+      <p> Di sini kita perlu sedikit berhati-hati. Jika <m>B</m>
+        memuat 3 elemen, maka <m>A</m> hanya memuat bilangan 3 (yang dituliskan dua kali). Dengan demikian,
+        <m>|A| = 1</m>, sehingga <m>B = \{1, 3\}</m>, yang hanya memiliki 2 elemen. Jadi, <m>|B| \ne
+        3</m>. Ini berarti bahwa <m>|A| = 2</m>, sehingga <m>B</m> setidaknya memuat elemen 1 dan 2. Karena <m>\card{B}
+        \ne 3</m>, harus berlaku <m>\card{B} = 2</m>, yang sesuai dengan definisi <m>B</m>. </p>
+      
+      <p>
+        Oleh karena itu, harus berlaku <m>A = \{2,3\}</m> dan <m>B = \{1, 2\}</m>.
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Jelaskan mengapa tidak ada himpunan <m>A</m> yang memenuhi <m>A = \{2, \card{A}\}</m>. </p>
+    </statement>
+    <hint>
+      <p>
+        Sekilas tampaknya Anda dapat mendefinisikan himpunan <m>A</m> dengan cara ini. Namun, pertimbangkan dua
+        nilai yang mungkin untuk <m>\card{A}</m>. </p>
+    </hint>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p> Tentukan semua himpunan <m>A</m>, <m>B</m>,
+        dan <m>C</m> yang memenuhi persamaan berikut. <md>
+          <mrow>A = \amp \{1, \card{B}, \card{C}\}</mrow>
+          <mrow>B = \amp
+            \{2, \card{A}, \card{C}\}</mrow>
+          <mrow>C = \amp \{1, 2, \card{A}, \card{B}\}</mrow>
+        </md>
+        . </p>
+    </statement>
+  </exercise>
+
+</exercises>

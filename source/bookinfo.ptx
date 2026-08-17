@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<docinfo xmlns:xi="http://www.w3.org/2001/XInclude">
+  <brandlogo url="http://discrete.openmathbooks.org/dmoi4.html" source="images/cover4.png" />
+
+  <document-id>dmoi-4</document-id>
+
+  <!-- Build-only compatibility key for the upstream WeBWorK custom macro.
+       The AIM server hosts this exact library name from the source edition;
+       the Indonesian reader title remains the book/title below. -->
+  <initialism>Discrete_Mathematics</initialism>
+
+  <blurb shelf="Matematika">
+    Edisi keempat Matematika Diskrit: Sebuah Pengantar Terbuka karya Levin, dirilis pada Agustus 2024.  Edisi baru ini menyajikan susunan topik yang lebih baik, jauh lebih banyak latihan, dan interaktivitas yang jauh lebih kaya.  Terdapat bagian tentang relasi dan probabilitas, serta penekanan yang lebih kuat pada struktur diskrit.
+  </blurb>
+
+  <macros> 
+    \usepackage{cancel}
+    \def\d{\displaystyle} 
+    \def\N{\mathbb N} 
+    \def\B{\mathbf B} 
+    \def\Z{\mathbb Z} 
+    \def\Q{\mathbb Q} 
+    \def\R{\mathbb R} 
+    \def\C{\mathbb C} 
+    \def\U{\mathcal U} 
+    \def\x{\mathbf{x}}
+    \def\y{\mathbf{y}}
+    \def\X{\mathcal{X}}
+    \def\Y{\mathcal{Y}}
+    \def\pow{\mathcal P} 
+    \def\inv{^{-1}} 
+    \def\st{:} 
+    \def\iff{\leftrightarrow} 
+    \def\Iff{\Leftrightarrow} 
+    \def\imp{\rightarrow} 
+    \def\Imp{\Rightarrow} 
+    \def\isom{\cong} 
+    
+    \def\bar{\overline} 
+    \def\card#1{\left| #1 \right|} 
+    \def\twoline#1#2{\begin{pmatrix}#1 \\ #2 \end{pmatrix}} 
+
+    \def\mchoose#1#2{
+      \left.\mathchoice
+        {\left(\kern-0.48em\binom{#1}{#2}\kern-0.48em\right)}
+        {\big(\kern-0.30em\binom{\smash{#1}}{\smash{#2}}\kern-0.30em\big)}
+        {\left(\kern-0.30em\binom{\smash{#1}}{\smash{#2}}\kern-0.30em\right)}
+        {\left(\kern-0.30em\binom{\smash{#1}}{\smash{#2}}\kern-0.30em\right)}
+      \right.}
+    \def\o{\circ}
+
+  </macros>
+
+  <latex-image-preamble> 
+  	\usepackage{adjustbox}
+    \usepackage{tikz} 
+    \usepackage{pgfplots}
+    \usepackage{skak} <!-- untuk catur -->
+    \pgfplotsset{
+        every axis/.append style={
+            axis lines=middle,
+            xlabel={\(x\)},
+            ylabel={\(y\)},
+            grid = both,
+        }
+    }
+    \usetikzlibrary{positioning,matrix,arrows} 
+    \usetikzlibrary{shapes,decorations,shadows,fadings,patterns} 
+    \usetikzlibrary{decorations.markings} 
+    \usetikzlibrary{calc}
+    \newcommand{\vtx}[2]{node[fill,circle,inner sep=0pt, minimum size=4pt,label=#1:#2]{}} 
+    \newcommand{\va}[1]{\vtx{above}{#1}} 
+    \newcommand{\vb}[1]{\vtx{below}{#1}} 
+    \newcommand{\vr}[1]{\vtx{right}{#1}} 
+    \newcommand{\vl}[1]{\vtx{left}{#1}} 
+    \renewcommand{\v}{\vtx{above}{}} 
+    \def\vo{node[circle, color=black, fill=white, inner sep=2pt, minimum size = 17pt, draw]{}}
+    <xi:include href="assets/tikz-defs.tex" parse="text"/>
+  </latex-image-preamble>
+
+
+  <rename element="investigation" xml:lang="id-ID">Selidiki!</rename>
+  <rename element="assemblage" xml:lang="id-ID">Ringkasan</rename>
+  <rename element="inlineexercise" xml:lang="id-ID">Cobalah</rename>
+  <rename element="aside" xml:lang="id-ID">Omong-omong...</rename>
+  <!-- <rename element="example" xml:lang="id-ID">Contoh!</rename> -->
+  <cross-references text="type-global" />
+
+
+  <!-- Berbagai pengaya pihak ketiga memerlukan semacam token -->
+  <!-- Penggunaan elemen di sini memiliki dua tujuan -->
+  <!-- (1) sebagai penanda untuk mengaktifkan pengaya -->
+  <!-- (2) untuk menyimpan token, sedangkan MBX menyediakan kode generik -->
+  <!-- Ini untuk Mesin Telusur Khusus Google dalam HTML -->
+
+  <!-- Dipindahkan ke custom-html.xsl pada 29/5/19 -->
+  <!-- <search> <google> <cx>000445521324161818100:qhc2ahxtur8</cx> </google> </search> <analytics> <google> <tracking>UA-66485406-1</tracking> </google> </analytics> -->
+</docinfo>

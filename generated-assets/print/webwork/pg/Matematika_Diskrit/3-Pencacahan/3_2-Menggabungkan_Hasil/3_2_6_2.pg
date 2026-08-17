@@ -1,0 +1,103 @@
+
+      #######################################
+###    Generated from PreTeXt source   
+###    on 2018-05-17T08:45:02-06:00    
+###                                    
+###   http://mathbook.pugetsound.edu   
+###                                    
+#######################################
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Principles (addition, subtraction, multiplication))
+## Level(5)
+## KEYWORDS('counting',' multiplicative principle', 'additive principle','multiple techniques')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.1)
+## Problem1(2)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context('Numeric');
+
+#define random values for the number of ties you have
+do {$a = random(2,8);} until ($a !=3) and ($a != 5);
+do {$b = random(2,8);} until ($b != $a);
+$ans1 = Compute("[$a]+[$b]");
+$ans2 = Compute("[$a]*[$b]");
+
+#define random values for the number of shirts, pants, skirts, and dresses
+do {$c=random(2,8); } until ($c != 5) and ($c !=4) and ($c !=3);
+do {$d = random(2,8);} until ($d !=$c);
+do {$f = random(2,8);} until ($f !=$c) and ($f !=$d);
+do {$g = random(2,8);} until ($g !=$c) and ($g !=$d) and ($g !=$f);
+$ans3 = Compute("[$c]*[$d] + [$c]*[$f] + [$g] ");
+
+
+####################
+# Body
+####################
+BEGIN_PGML
+Untuk wawancara masuk perguruan tinggi, Anda harus mengenakan dasi. Anda memiliki [$a] dasi panjang biasa dan [$b] dasi kupu-kupu yang menarik.
+a.  Berapa banyak pilihan dasi yang Anda miliki?
+
+    [_____]{$ans1}
+
+
+b.  Ternyata wawancara tersebut diadakan oleh sekolah tinggi badut, sehingga sebaiknya Anda mengenakan satu dasi panjang dan satu dasi kupu-kupu sekaligus. Berapa banyak pilihan yang Anda miliki sekarang?
+
+    [_____]{$ans2}
+
+
+c.  Untuk pakaian lainnya, Anda memiliki [$c] kemeja, [$d] rok, [$f] celana panjang, dan [$g] gaun. Anda ingin memilih sebuah kemeja untuk dipadukan dengan rok atau celana panjang, atau cukup mengenakan sebuah gaun. Berapa banyak pilihan pakaian yang tersedia, tanpa menghitung dasi?
+
+    [_____]{$ans3}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  [`[$a] + [$b] = [$ans1]`] pilihan dasi. Gunakan prinsip penjumlahan.
+
+
+b.  [`[$a] \cdot  [$b] = [$ans2]`] pasangan dasi. Gunakan prinsip perkalian.
+c.  [`[$c] \cdot ([$d]+[$f]) + [$g] = [$ans3]`] pilihan pakaian.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

@@ -1,0 +1,61 @@
+## DBsubject(Graph theory)
+## DBchapter(Trees)
+## DBsection('')
+## Level(4)
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(4.2)
+## Problem1()
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+## KEYWORDS('graph theory', 'trees','forest','exploration')
+
+##############################################################
+#  Initialization
+##############################################################
+
+DOCUMENT();      
+
+loadMacros(
+    "PGstandard.pl",
+    "MathObjects.pl",
+    "PGML.pl",
+);
+
+TEXT(beginproblem());
+
+##############################################################
+#  Problem Setup
+##############################################################
+
+Context("Numeric");
+
+# number of vertices
+$v = list_random(20,25,40,50,80,100,125,200,250,400,500,800,1000,1250,2000,2500);
+$e = $v-1;
+$avgDeg = 2*$e/$v;
+
+$ans = $v;
+
+##############################################################
+#  Text
+##############################################################
+
+
+BEGIN_PGML
+Derajat rata-rata sebuah pohon adalah [$avgDeg] (artinya, jika Anda menjumlahkan derajat semua simpul lalu membaginya dengan banyaknya simpul, hasilnya adalah [$avgDeg]).
+
+Berapa banyak simpul yang dimiliki pohon tersebut?
+
+[_________]{$ans}
+
+END_PGML
+
+
+##############################################################
+#  Answers and Solutions
+##############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_seq-strong-induction">
+  <title>Induksi Kuat</title>
+  <idx>
+    <h>pembuktian</h>
+    <h>dengan induksi kuat</h>
+  </idx>
+  <idx>
+    <h>induksi kuat</h>
+  </idx>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+					Menjelaskan perbedaan antara pembuktian dengan induksi dan pembuktian dengan induksi kuat.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menggunakan induksi kuat untuk membuktikan pernyataan.
+				</p>
+			</li> 
+		</ol>
+	</objectives>
+	
+  <subsection xml:id="subsec-going-farther-back">
+    <title>Pratinjau Bagian</title>
+    
+    <investigation>
+    <p>
+        Mulailah dengan selembar kertas berbentuk persegi.
+        Anda ingin memotong persegi ini menjadi persegi-persegi yang lebih kecil tanpa menyisakan bagian terbuang
+        (setiap potongan kertas yang dihasilkan harus berbentuk persegi).
+        Jelas bahwa persegi tersebut dapat dipotong menjadi 4 persegi.
+        Anda juga dapat memotongnya menjadi 9 persegi.
+        Ternyata persegi tersebut dapat dipotong menjadi 7 persegi
+        (meskipun ukurannya tidak semuanya sama).
+        Jumlah persegi berapa saja yang mungkin dihasilkan?
+      </p>
+    </investigation>
+    <p>
+      Terkadang, untuk membuktikan bahwa <m>P(k+1)</m> benar,
+      akan membantu jika kita mengetahui bahwa <m>P(k)</m>
+      <em>dan</em> <m>P(k-1)</m> <em>dan</em>
+      <m>P(k-2)</m> semuanya benar. Hal ini tentu terjadi ketika kita membuktikan sesuatu tentang relasi rekurensi yang dinyatakan sebagai kombinasi dua suku sebelumnya.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa <m>2^n</m> merupakan solusi bagi relasi rekurensi <m>a_n = 5a_{n-1} - 6a_{n-2}</m> dengan syarat awal <m>a_0 = 1</m> dan <m>a_1 = 2</m>.
+        </p>
+      </statement>
+      <solution>
+        <proof>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan,
+            <q><m>a_n = 2^n</m>.</q> Kita akan menunjukkan bahwa pernyataan ini benar untuk semua <m>n \ge 0</m>.
+          </p>
+
+          <p>
+            Kasus dasar: <m>a_0 = 2^0 = 1</m> dan <m>a_1 = 2^1 = 2</m> keduanya sesuai dengan syarat awal.
+          </p>
+
+          <p>
+            Langkah induksi: Misalkan <m>k \ge 1</m> sembarang. Asumsikan <m>P(k)</m> dan <m>P(k-1)</m> keduanya benar. Artinya, asumsikan <m>a_k = 2^k</m> dan <m>a_{k-1} = 2^{k-1}</m>. Kita akan menunjukkan bahwa <m>P(k+1)</m> benar. Perhatikan <m>a_{k+1}</m>. Kita memiliki
+            <md>
+              <mrow>a_{k+1} = \amp 5a_k - 6a_{k-1}</mrow>
+              <mrow>= \amp 5\cdot 2^k - 6\cdot 2^{k-1}</mrow>
+              <mrow>= \amp 10 \cdot 2^{k-1} - 6 \cdot 2^{k-1}</mrow>
+              <mrow>= \amp 4\cdot 2^{k-1}</mrow>
+              <mrow>= \amp 2^{k+1}</mrow>
+            </md>.
+            Oleh karena itu, berdasarkan prinsip induksi matematika, <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.
+          </p>
+          </proof>
+        <p>
+          Sebenarnya, hampir saja kita menerapkan prinsip induksi matematika. Apakah yang kita lakukan sah?
+        </p>
+      </solution>
+    </example>
+
+<p>
+  Ada pula kalanya kita ingin meninjau lebih jauh ke belakang dan menggunakan asumsi bahwa <m>P(j)</m> benar untuk <m>j</m> yang jauh lebih kecil daripada <m>k+1</m>. Inilah gagasan di balik <term>induksi kuat</term> dan topik bagian singkat ini.
+</p>
+  
+<worksheet xml:id="PA-strong-indcution">
+  <title>Kegiatan Pratinjau</title>
+  
+  
+  <exercise label="pa-strong-indcution-1">
+    <idx><h>teka-teki</h><h>batang cokelat</h></idx>
+  <webwork>
+    <pg-code>
+      Context()->variables->add(n => "Real", a => "Real", b => "Real");
+    </pg-code>
+
+    <introduction>
+    <p>
+      Perhatikan teka-teki berikut:
+    </p>
+    
+    <blockquote>
+    <p>
+      Anda memiliki sebatang cokelat berbentuk persegi panjang
+      yang tersusun atas <m>n</m> petak cokelat identik.
+      Anda dapat mematahkan batang tersebut sepanjang garis di antara sembarang baris atau kolom.
+      Berapa kali Anda harus mematahkan batang itu agar terurai menjadi <m>n</m> petak cokelat tunggal?
+    </p>
+  </blockquote>    
+  <p>
+    Pada awalnya, pertanyaan ini mungkin tampak mustahil dijawab.
+      Mungkin yang dimaksud adalah jumlah <em>paling sedikit</em> pematahan yang diperlukan.
+      Mari kita selidiki.
+  </p>
+</introduction>
+  <task>
+    <statement>
+      <p>
+        Misalkan Anda memulai dengan batang berukuran <m>1\times 3</m>. Berapa kali Anda perlu mematahkannya agar terurai menjadi petak-petak tunggal?
+      </p>
+      <p>
+        <var name="2" width="5"/>
+      </p>
+    </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Jika Anda memiliki batang berukuran <m>1\times 4</m>, berapa kali pematahan yang diperlukan?
+        </p>
+        <p>
+          <var name="3" width="5" />
+        </p>
+        <p>
+          Jika Anda memiliki 4 petak yang tersusun sebagai persegi <m>2\times 2</m>, pematahan pertama akan membagi cokelat menjadi dua batang berukuran <m>1 \times 2</m>. Kemudian masing-masing batang memerlukan <var name="1" width="5"/> kali pematahan lagi, sehingga diperlukan total <var name="3" width="5"/> kali pematahan untuk menguraikan persegi <m>2\times 2</m> menjadi petak-petak tunggal.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Batang yang terdiri atas <m>6</m> petak dapat berukuran <m>1 \times 6</m>, yang memerlukan <var name="5" width="5" /> kali pematahan, atau berukuran <m>2 \times 3</m>.
+        </p>
+        
+        <p>
+          Sekarang ada dua cara untuk melanjutkan.
+          <ol>
+            <li>
+              <p>
+                Patahkan batang menjadi dua batang berukuran <m>1 \times 3</m>. Masing-masing memerlukan <var name="2" width="5" /> kali pematahan lagi, sehingga semuanya memerlukan <var name="5" width="5"/> kali pematahan.
+              </p>
+            </li>
+            <li>
+              <p>
+                Patahkan batang menjadi satu batang berukuran <m>1\times 2</m> dan satu batang berukuran <m>2 \times 2</m>. Batang <m>1 \times 2</m> memerlukan <var name="1" width="5" /> kali pematahan lagi dan batang <m>2 \times 2</m> memerlukan <var name="3" width="5" /> kali pematahan lagi, sehingga semuanya memerlukan <var name="5" width="5" /> kali pematahan.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Berdasarkan data di atas, apa dugaan kita mengenai jumlah pematahan yang diperlukan untuk menguraikan batang yang terdiri atas <m>n</m> petak menjadi petak-petak tunggal, jika dinyatakan dalam <m>n</m>?
+        </p>
+        <p>
+          Diperlukan <var name="Compute('n-1')" width="10" /> kali pematahan untuk menguraikan batang yang terdiri atas <m>n</m> petak menjadi petak-petak tunggal.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Apakah kita memercayai dugaan ini? Misalkan satu pematahan membagi batang menjadi dua batang yang lebih kecil, masing-masing terdiri atas <m>a</m> dan <m>b</m> petak. Jika dugaan tersebut benar, berapa kali pematahan lagi yang diperlukan untuk menguraikan batang berukuran <m>a</m>?
+
+        </p>
+        <p>
+          <var name="Compute('a-1')" width="10" />
+        </p>
+        <p>
+          Berapa kali pematahan lagi yang diperlukan untuk menguraikan batang berukuran <m>b</m>?
+        </p>
+        <p>
+          <var name="Compute('b-1')" width="10" />
+        </p>
+        <p>
+          Dengan menyertakan pematahan pertama, berapa jumlah seluruh pematahan tersebut jika dinyatakan dalam <m>a</m> dan <m>b</m>?
+        </p>
+        <p>
+          <var name="Compute('1+a-1+b-1')" width="10" />
+        </p>
+        <p>
+          Namun, berapakah <m>a+b</m>? Kita memperoleh <m>a</m> dan <m>b</m> dengan membagi <m>n</m> petak menjadi dua bagian, sehingga <m>a+b = </m><var name="Compute('n')" width="5"/>. Jadi, jumlah seluruh pematahan adalah <var name="Compute('n-1')" width="10" />.
+        </p>
+      </statement>
+    </task>
+  </webwork>
+</exercise>
+</worksheet>
+
+    </subsection>
+
+    <subsection>
+      <title>Bagi dan Taklukkan</title>
+      
+      <p>
+        Bayangkan definisi rekursif sebagai petunjuk untuk membangun tangga. Anda dapat membangun tangga setinggi yang diinginkan karena Anda memiliki petunjuk untuk membuat anak tangga berikutnya, asalkan Anda sedang berdiri di anak tangga sebelumnya.
+
+      </p>
+
+      <p>
+        Induksi adalah teknik pembuktian yang bersesuaian. Untuk membuktikan bahwa Anda dapat menaiki tangga setinggi yang diinginkan, Anda membuktikan bahwa Anda dapat naik ke anak tangga pertama (kasus dasar), lalu membuktikan bahwa dari sembarang anak tangga Anda dapat mencapai anak tangga berikutnya (langkah induksi).
+      </p>
+
+      <p>
+        Lebih khusus lagi, misalkan Anda mencoba membuktikan bahwa Anda dapat mencapai anak tangga ke-4. Anda telah berhasil membuktikan bahwa Anda dapat mencapai anak tangga ke-1 dan bahwa dari sembarang anak tangga Anda dapat mencapai anak tangga berikutnya. Jadi, Anda dapat mencapai anak tangga ke-1, lalu dari anak tangga ke-1 mencapai anak tangga ke-2. Dari anak tangga ke-2 Anda dapat mencapai anak tangga ke-3, dan dari anak tangga ke-3 mencapai anak tangga ke-4. Oleh karena itu, Anda dapat mencapai anak tangga ke-4.
+      </p>
+
+      <p>
+        Namun, perhatikan bahwa sepanjang proses itu Anda mengetahui bahwa Anda telah melewati anak tangga ke-1 sampai ke-3. Dengan demikian, kita dapat saja mengasumsikan bahwa kita telah melewati semua anak tangga di bawah anak tangga berikutnya yang hendak dicapai. Inilah gagasan di balik <term>induksi kuat</term>.
+      </p>
+
+      <p>
+        Metafora tangga yang lebih baik untuk induksi kuat adalah membayangkan tangga-tangga sebagai benda yang dapat ditumpuk. Kita ingin menunjukkan bahwa 20 anak tangga dapat dinaiki. Mari kita membaginya menjadi dua tangga yang lebih kecil, misalnya tangga dengan 12 anak tangga dan tangga dengan 8 anak tangga. Kita dapat mengasumsikan bahwa kedua tangga ini dapat dinaiki karena 20 adalah ukuran terkecil yang belum kita yakini dapat dinaiki. Jika kedua tangga itu disatukan, kita memperoleh <m>12+8 = 20</m> anak tangga.
+      </p>
+
+      <p>
+        Sebaiknya kita turun dari metafora yang goyah ini sebelum terluka. Mari kita lihat definisi formal induksi kuat.
+      </p>
+
+      <assemblage>
+        <title>Struktur Pembuktian dengan Induksi Kuat</title>
+        <idx><h>induksi</h><h>kuat</h></idx>
+  
+        <p>
+          Mulailah dengan menyatakan apa yang ingin kita buktikan:
+          <q>Misalkan <m>P(n)</m> adalah pernyataan<ellipsis/>.</q>
+          Kemudian buktikan dua fakta:
+  
+          <ol>
+            <li>
+              <p>
+                Kasus dasar: Buktikan bahwa <m>P(0)</m> benar. (Mungkin Anda juga perlu membuktikan kasus dasar lain yang diperlukan.)
+          <idx><h>kasus dasar</h></idx>
+          <idx><h>induksi</h><h>kasus dasar</h><h>untuk induksi kuat</h></idx>
+              </p>
+            </li>
+  
+            <li>
+              <p>
+                Langkah induksi: Asumsikan <m>P(j)</m> benar untuk semua <m>j \le k</m>.
+                Buktikan bahwa <m>P(k+1)</m> benar.
+          <idx><h>langkah induksi</h></idx>
+          <idx><h>induksi</h><h>langkah induksi</h><h>untuk induksi kuat</h></idx>
+  
+              </p>
+            </li>
+          </ol>
+  
+          Simpulkan, <q>Oleh karena itu, berdasarkan induksi kuat,
+          <m>P(n)</m> benar untuk semua <m>n \ge 0</m>.</q>
+        </p>
+      </assemblage>
+
+    <p>
+      Tentu saja, jika diperlukan, 0 boleh diganti dengan kasus dasar yang lebih besar.<fn>
+      Secara teknis,
+      induksi kuat tidak mengharuskan Anda membuktikan kasus dasar secara terpisah.
+      Hal ini karena ketika membuktikan langkah induksi,
+      Anda harus menunjukkan bahwa <m>P(0)</m> benar
+      dengan mengasumsikan bahwa <m>P(k)</m> benar untuk semua <m>k \lt 0</m>.
+      Namun, asumsi ini tidak membantu, sehingga Anda tetap harus membuktikan <m>P(0)</m>.
+      Untuk amannya, kita akan selalu mencantumkan kasus dasar secara terpisah.
+      </fn></p>
+
+      <p>
+        Untuk menggambarkan induksi kuat, mari kita kembali ke masalah batang cokelat.
+      </p>
+
+      <proposition xml:id="prop-chocolate">
+        <statement>
+
+              <p>
+                Untuk batang cokelat persegi panjang yang terdiri atas <m>n</m> petak,
+                selalu diperlukan <m>n-1</m> kali pematahan untuk menguraikan batang tersebut menjadi petak-petak tunggal.
+              </p>
+            </statement>
+      </proposition>
+
+    <proof>
+      <p>
+        Misalkan <m>P(n)</m> adalah pernyataan,
+        <q>Diperlukan <m>n-1</m> kali pematahan untuk menguraikan batang cokelat yang terdiri atas <m>n</m> petak menjadi petak-petak tunggal.</q>
+      </p>
+
+      <p>
+        Kasus dasar: Perhatikan <m>P(2)</m>.
+        Petak-petak tersebut harus tersusun sebagai persegi panjang <m>1\times 2</m>,
+        dan kita memerlukan <m>2-1 = 1</m> kali pematahan untuk menguraikannya menjadi petak-petak tunggal.
+      </p>
+
+      <p>
+        Langkah induksi:
+        Tetapkan <m>k\ge 2</m> sembarang dan asumsikan <m>P(j)</m> benar untuk semua <m>j \le k</m>.
+        Perhatikan batang cokelat persegi panjang yang terdiri atas <m>(k+1)</m> petak.
+        Patahkan batang itu sekali sepanjang sembarang garis antarbaris atau antarkolom.
+        Hasilnya adalah dua batang cokelat,
+        misalnya masing-masing berukuran <m>a</m> dan <m>b</m>.
+        Artinya, kita memiliki batang cokelat persegi panjang yang terdiri atas <m>a</m> petak,
+        batang cokelat persegi panjang yang terdiri atas <m>b</m> petak, dan <m>a+b = k+1</m>.
+      </p>
+
+      <p>
+        Kita juga mengetahui bahwa <m>a \le k</m> dan <m>b \le k</m>,
+        sehingga berdasarkan hipotesis induksi,
+        <m>P(a)</m> dan <m>P(b)</m> benar.
+        Untuk menguraikan batang yang terdiri atas <m>a</m> petak menjadi petak-petak tunggal diperlukan <m>a-1</m> kali pematahan;
+        untuk menguraikan batang yang terdiri atas <m>b</m> petak menjadi petak-petak tunggal diperlukan <m>b-1</m> kali pematahan.
+        Dengan melakukan ini, batang semula terurai menjadi petak-petak tunggal.
+        Secara keseluruhan, kita melakukan pematahan pertama,
+        ditambah <m>a-1</m> dan <m>b-1</m> kali pematahan,
+        sehingga jumlahnya <me>1+a-1+b-1 = a+b-1 = k+1 - 1 = k</me> kali pematahan.
+        Jadi, <m>P(k+1)</m> benar.
+      </p>
+
+      <p>
+        Oleh karena itu, berdasarkan induksi kuat,
+        <m>P(n)</m> benar untuk semua <m>n \ge 2</m>.
+      </p>
+    </proof>
+
+    <p>
+      Berikut ini contoh yang lebih relevan secara matematis:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa setiap bilangan asli yang lebih besar dari 1 merupakan bilangan prima
+              <idx><h>bilangan prima</h></idx>
+          atau dapat ditulis sebagai hasil kali bilangan-bilangan prima.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Pertama, gagasannya:
+          Jika kita mengambil suatu bilangan <m>n</m>, mungkin bilangan itu prima.
+          Jika demikian, kita selesai.
+          Jika tidak, bilangan itu komposit,
+          sehingga merupakan hasil kali dua bilangan yang lebih kecil.
+          Masing-masing faktor ini lebih kecil daripada <m>n</m>
+          (tetapi setidaknya 2),
+          sehingga kita dapat mengulangi argumen tersebut untuk kedua bilangan itu.
+          Kita telah mereduksi masalah menjadi kasus yang lebih kecil.
+        </p>
+
+        <p>
+          Sekarang pembuktian formalnya:
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>P(n)</m> adalah pernyataan,
+            <q><m>n</m> merupakan bilangan prima atau dapat ditulis sebagai hasil kali bilangan-bilangan prima.</q>
+            Kita akan membuktikan bahwa <m>P(n)</m> benar untuk semua <m>n \ge 2</m>.
+          </p>
+
+          <p>
+            Kasus dasar: <m>P(2)</m> benar karena <m>2</m> memang bilangan prima.
+          </p>
+
+          <p>
+            Langkah induksi: Asumsikan <m>P(j)</m> benar untuk semua <m>j \le k</m>.
+            Kita ingin menunjukkan bahwa <m>P(k+1)</m> benar.
+            Artinya, kita ingin menunjukkan bahwa <m>k+1</m> merupakan bilangan prima atau merupakan hasil kali bilangan-bilangan prima.
+            Jika <m>k+1</m> prima, kita selesai.
+            Jika tidak, <m>k+1</m> memiliki lebih dari 2 pembagi,
+            sehingga kita dapat menulis <m>k+1 = m_1 \cdot m_2</m>,
+            dengan <m>m_1</m> dan <m>m_2</m> lebih kecil daripada <m>k+1</m>
+            (dan lebih besar dari 1).
+            Berdasarkan hipotesis induksi,
+            <m>m_1</m> dan <m>m_2</m> masing-masing merupakan bilangan prima atau dapat ditulis sebagai hasil kali bilangan-bilangan prima.
+            Dalam kedua hal tersebut,
+            kita memperoleh bahwa <m>m_1\cdot m_2 = k+1</m> dapat ditulis sebagai hasil kali bilangan-bilangan prima.
+          </p>
+
+          <p>
+            Jadi, berdasarkan induksi kuat,
+            <m>P(n)</m> benar untuk semua <m>n \ge 2</m>.
+          </p>
+        </proof>
+
+      </solution>
+    </example>
+
+    <p>
+      Pilihan antara induksi biasa dan induksi kuat bergantung pada pernyataan yang ingin Anda buktikan.
+      Agar aman, Anda selalu dapat menggunakan induksi kuat.
+      Metode ini memang <em>lebih kuat</em>,
+      sehingga dapat melakukan semua yang dapat dilakukan oleh induksi <q>lemah</q>.
+      <idx><h>induksi</h><h>perbandingan induksi biasa dan induksi kuat</h></idx>
+      Meskipun demikian, induksi biasa sering kali lebih mudah digunakan karena hipotesis induksi hanya dapat digunakan di satu tempat.
+      Selain itu, ada nilai
+      <em>keanggunan</em> dalam pembuktian.
+      Jika suatu pernyataan dapat dibuktikan dengan alat yang lebih sederhana, sebaiknya kita melakukannya.
+    </p>
+
+    <!-- <p>
+      <idx><h>induction</h><h>contrasting regular and strong</h></idx>
+      As a final contrast between the two forms of induction,
+      consider once more the stamp problem.
+      Regular induction worked by showing how to increase postage by one cent
+      (either replacing three 5-cent stamps with two 8-cent stamps,
+      or three 8-cent stamps with five 5-cent stamps).
+      We could give a slightly different proof using strong induction.
+      First, we could show <em>five</em> base cases:
+      it is possible to make 28, 29, 30, 31, and 32 cents
+      (we would actually say how each of these is made).
+      Now assume that it is possible to make <m>k</m> cents of postage for all <m>k \lt n</m> as long as <m>k \ge 28</m>.
+      As long as <m>n &gt; 32</m>,
+      this means in particular we can make <m>k = n-5</m> cents.
+      Now add a 5-cent stamp to get make <m>n</m> cents.
+    </p> -->
+  </subsection>
+ <reading-questions xml:id="rqs-seq-strong-induction">
+  
+    <exercise label="rq-seq-strong-induction-tf">
+      <statement correct="no">
+        <p>
+          Benar atau salah: Untuk membuktikan langkah induksi dalam pembuktian dengan induksi kuat, Anda harus mengasumsikan bahwa <m>P(k+1)</m> benar dan membuktikan bahwa <m>P(j)</m> benar untuk semua <m>j \le k</m>.
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          Ini terbalik. Anda tetap membuktikan kasus berikutnya; bedanya, Anda boleh mengasumsikan semua kasus sebelumnya (bukan hanya satu kasus tepat sebelumnya).
+        </p>
+      </feedback>
+    </exercise>
+
+    <exercise label="rq-seq-strong-induction-compare">
+      <statement>
+        <p>
+          Manakah di antara pernyataan berikut tentang hubungan antara pembuktian dengan induksi dan pembuktian dengan induksi kuat yang benar?
+        </p>
+      </statement>
+      <choices randomize="yes" multiple-correct="yes">
+        <choice correct="yes">
+          <statement>
+            <p>
+              Setiap pembuktian dengan induksi dapat ditulis sebagai pembuktian dengan induksi kuat.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Setiap pembuktian dengan induksi kuat dapat ditulis sebagai pembuktian dengan induksi.
+            </p>
+          </statement>
+        </choice>
+        <choice>
+          <statement>
+            <p>
+              Induksi kuat <q>lebih kuat</q> karena kasus dasarnya lebih kuat.
+            </p>
+          </statement>
+        </choice>
+        <choice correct="yes">
+          <statement>
+            <p>
+              Induksi kuat <q>lebih kuat</q> karena hipotesis induksinya lebih kuat.
+            </p>
+          </statement>
+        </choice>
+      </choices>
+    </exercise>
+
+
+
+    <exercise label="rq-seq-strong-induction-q">
+      <statement>
+        <p> Apa yang ingin Anda tanyakan? Tuliskan
+          setidaknya satu pertanyaan tentang isi bagian ini yang mungkin membuat Anda atau teman sekelas penasaran setelah membaca bagian ini.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+  <xi:include href="practice/seq-strong-induction.ptx"/>
+  <xi:include href="exercises/seq-strong-induction.ptx"/>
+</section>

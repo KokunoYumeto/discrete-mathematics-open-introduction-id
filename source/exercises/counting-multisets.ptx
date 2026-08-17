@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_multisets">
+
+  <title>Latihan Tambahan</title>
+  
+  
+  
+
+  <exercise>
+    <statement>
+      <p>
+        Setiap masalah pencacahan di bawah ini dapat diselesaikan dengan batang dan batu.
+        Untuk masing-masing masalah, jelaskan hasil yang direpresentasikan oleh diagram
+        <me>
+          \o\o\o|\o||\o\o|
+        </me>
+        jika jumlah batang dan batunya tepat untuk masalah tersebut.
+        Jika tidak, jelaskan mengapa diagram itu tidak merepresentasikan hasil apa pun,
+        dan seperti apa diagram yang benar.
+
+        <ol>
+          <li>
+            <p>
+              Ada berapa cara untuk mengambil segenggam 6 permen jeli dari stoples yang berisi 5 rasa berbeda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa cara untuk membagikan 5 lolipop identik kepada 6 anak?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa kata 6 huruf yang dapat Anda bentuk dengan menggunakan 5 huruf vokal dalam urutan alfabetis?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa solusi untuk persamaan
+              <m>x_1 + x_2 + x_3 + x_4 = 6</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Anda mengambil 3 rasa stroberi, 1 limau, 0 akar manis, 2 bluberi, dan 0 permen karet.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ini terbalik.
+              Kita tidak ingin batu merepresentasikan anak-anak karena anak-anak tersebut tidak identik,
+              sedangkan batu-batunya identik.
+              Sebaliknya, kita harus menggunakan 5 batu
+              (untuk lolipop)
+              dan 5 batang untuk berpindah di antara 6 anak.
+              Sebagai contoh,
+              <me>
+                \o\o||\o\o\o|||
+              </me>
+              merepresentasikan hasil ketika anak pertama memperoleh 2 lolipop,
+              anak ketiga memperoleh 3, dan anak-anak lainnya tidak memperoleh satu pun.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ini adalah kata AAAEOO.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ini tidak merepresentasikan suatu solusi.
+              Setiap batu seharusnya merepresentasikan satu dari 6 satuan yang jumlahnya 6, dan batang-batang seharusnya
+              <em>menandai perpindahan</em>
+              di antara variabel-variabel yang berbeda.
+              Kita memiliki satu batang terlalu banyak.
+              Salah satu contoh diagram yang benar adalah
+              <me>
+                \o|\o\o||\o\o\o
+              </me>,
+              yang merepresentasikan bahwa
+              <m>x_1 = 1</m>,
+              <m>x_2 = 2</m>,
+              <m>x_3 = 0</m>, dan
+              <m>x_4 = 3</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Selesaikan ketiga masalah pencacahan di bawah ini.
+        Kemudian jelaskan mengapa wajar jika semuanya memiliki jawaban yang sama.
+        Artinya, jelaskan bagaimana masing-masing dapat ditafsirkan sebagai masalah yang lain.
+
+        <ol>
+          <li>
+            <p>
+              Ada berapa cara untuk membagikan 8 kue kepada 3 anak?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa solusi dalam bilangan bulat taknegatif untuk
+              <m>x+y+z = 8</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ada berapa kemasan berbeda yang masing-masing berisi 8 krayon yang dapat Anda buat dengan krayon merah,
+              biru, dan kuning?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <introduction>
+      <p>
+        Kita telah merepresentasikan multihimpunan dengan diagram batang dan batu, lalu menghitung banyaknya diagram batang dan batu untuk memperoleh banyaknya multihimpunan. Proses ini hanya sah jika setiap multihimpunan berkorespondensi dengan tepat satu diagram batang dan batu, dan sebaliknya.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Tuliskan dengan jelas aturan untuk mengubah multihimpunan menjadi diagram batang dan batu. Artinya, deskripsikan fungsi <m>f</m> yang menerima multihimpunan sebagai masukan dan menghasilkan diagram batang dan batu sebagai keluaran.
+        </p>
+      </statement>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Buktikan bahwa fungsi <m>f</m> merupakan bijeksi. Artinya, buktikan bahwa setiap diagram batang dan batu berkorespondensi dengan tepat satu multihimpunan, dan sebaliknya.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Hal ini sebenarnya memerlukan pembuktian empat fakta: setiap multihimpunan berkorespondensi dengan sedikitnya satu diagram, dan setiap diagram berkorespondensi dengan sedikitnya satu multihimpunan; lalu setiap multihimpunan berkorespondensi dengan paling banyak satu diagram, dan setiap diagram berkorespondensi dengan paling banyak satu multihimpunan. Dengan kata lain, kita harus membuktikan bahwa fungsi tersebut terdefinisi dengan baik, injektif, dan surjektif.
+        </p>
+      </hint>
+    </task>
+  </exercise>
+</exercises>

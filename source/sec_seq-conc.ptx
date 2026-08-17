@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_sequences-conc">
+  <title>Ringkasan Bab</title>
+  <introduction>
+    <investigation>
+      <p>
+        Setiap hari persediaan biji kopi espresso ajaib berlapis cokelat Anda menjadi dua kali lipat
+        (setiap biji membelah menjadi dua),
+        tetapi kemudian Anda memakan 5 biji.
+        Pada awal hari ke-0 Anda memiliki 10 biji.
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan beberapa suku pertama barisan tersebut.
+              Kemudian berikan definisi rekursif untuk barisan itu dan jelaskan bagaimana Anda mengetahui bahwa definisi tersebut benar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Buktikan dengan induksi
+              bahwa digit terakhir dari banyaknya biji yang Anda miliki pada hari ke-<m>n</m> selalu 5 untuk setiap <m>n \ge 1</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan rumus tertutup untuk suku ke-<m>n</m> barisan tersebut dan buktikan kebenarannya dengan induksi.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </investigation>
+    <p>
+      Dalam bab ini, kita mempelajari barisan dan induksi matematika. Pada awalnya, keduanya mungkin tampak tidak sepenuhnya berkaitan, tetapi terdapat satu penghubung: penalaran rekursif. Ketika terdapat banyak kasus (bahkan mungkin tak berhingga), sering kali lebih mudah menjelaskan suatu kasus tertentu dengan menyatakan hubungannya dengan kasus-kasus lain daripada menjelaskannya dari awal. Untuk barisan, kita dapat menjelaskan suku ke-<m>n</m> dengan menyatakan hubungannya dengan suku <em>sebelumnya</em>. Ketika menunjukkan bahwa suatu pernyataan yang melibatkan peubah <m>n</m> benar untuk setiap nilai <m>n</m>, kita dapat menjelaskan mengapa kasus <m>n = k</m> benar berdasarkan alasan mengapa kasus <m>n = k-1</m> benar.
+    </p>
+
+    <p>
+      Meskipun memikirkan masalah secara rekursif sering kali lebih mudah daripada memikirkannya secara langsung
+      (setidaknya setelah Anda terbiasa dengan cara berpikir ini),
+      tujuan akhir kita adalah melampaui deskripsi rekursif tersebut.
+      Untuk barisan, kita ingin menemukan <em>rumus tertutup</em>
+      bagi suku ke-<m>n</m>.
+      Untuk pembuktian, kita ingin mengetahui bahwa pernyataan itu benar untuk suatu <m>n</m> tertentu
+      (bukan hanya dengan mengasumsikan bahwa pernyataan tersebut benar untuk nilai <m>n</m> sebelumnya).
+      Dalam bab ini, kita melihat beberapa metode untuk beralih dari deskripsi rekursif ke deskripsi langsung.
+    </p>
+
+    <p>
+      <ul>
+        <li>
+          <p>
+            Jika suku-suku suatu barisan bertambah dengan beda tetap atau rasio tetap
+            (keduanya merupakan deskripsi rekursif),
+            maka barisan dengan beda tetap merupakan barisan aritmetika, sedangkan barisan dengan rasio tetap merupakan barisan geometri,
+            dan kita memiliki rumus tertutup untuk keduanya berdasarkan suku awal serta beda atau rasio tetapnya.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jika suku-suku suatu barisan bertambah dengan laju polinomial
+            (yaitu, jika beda antarsukunya membentuk barisan dengan rumus tertutup polinomial),
+            maka barisan tersebut diberikan oleh suatu rumus tertutup polinomial
+            (dengan derajat satu lebih tinggi daripada derajat rumus untuk barisan bedanya).
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jika suku-suku suatu barisan bertambah dengan laju eksponensial,
+            kita mengharapkan rumus tertutup barisan tersebut berbentuk eksponensial.
+            Barisan-barisan ini sering memiliki rumus rekursif yang relatif sederhana,
+            dan <em>teknik akar karakteristik</em>
+            memungkinkan kita menemukan rumus tertutupnya.
+          </p>
+        </li>
+
+        <li>
+          <p>
+            Jika kita ingin membuktikan bahwa suatu pernyataan benar untuk setiap nilai <m>n</m>
+            (mulai dari suatu nilai awal yang kecil),
+            dan kita dapat menjelaskan mengapa pernyataan untuk <m>n = k</m> mengakibatkan pernyataan untuk <m>n = k+1</m>,
+            maka <em>prinsip induksi matematika</em>
+            menjamin bahwa pernyataan tersebut benar untuk setiap nilai <m>n</m>
+            (mulai dari kasus dasarnya).
+          </p>
+        </li>
+      </ul>
+    </p>
+
+    <p>
+      Sepanjang bab ini, kita berusaha memahami <em>mengapa</em>
+      fakta-fakta di atas benar.
+      Sebagian dari tujuan pembuktian,
+      baik dengan induksi maupun tidak, adalah mencapai pemahaman tersebut:
+      pembuktian menjelaskan mengapa kebenaran matematika memang benar.
+      Ketika mengembangkan kemampuan bernalar tentang matematika,
+      kita perlu memastikan bahwa metode penalaran kita sahih.
+      Cabang matematika yang menentukan apakah suatu penalaran sahih atau tidak adalah
+      <em>logika matematika</em>,
+      yang telah dibahas dalam bab Logika.
+    </p>
+  </introduction>
+
+  <xi:include href="exercises/seq-conc.ptx"/>
+</section>

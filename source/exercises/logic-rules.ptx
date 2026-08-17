@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises-logic-rules">
+  <title>Latihan Tambahan</title>
+
+  <exercise>
+    <idx><h>kesatria dan penipu</h>
+      </idx>
+    <idx><h>teka-teki</h><h>kesatria dan penipu</h>
+      </idx>
+      <statement>
+      <p>
+        Anda menjumpai dua troll yang sedang bermain Stratego<registered />. Mereka berkata kepada Anda: </p>
+
+      <blockquote>
+        <p>
+          Troll 1: Jika kami sepupu, maka kami berdua adalah penipu.
+        </p>
+
+        <p>
+          Troll 2: Kami sepupu, atau kami berdua adalah penipu.
+        </p>
+      </blockquote>
+
+      <p>
+        Mungkinkah kedua troll tersebut adalah kesatria?
+        Ingatlah bahwa setiap troll adalah kesatria yang selalu berkata benar atau penipu yang selalu berbohong.  Jelaskan jawaban Anda dan bagaimana tabel kebenaran dapat digunakan untuk menemukannya.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda mungkin dapat menalar setiap kasus secara langsung, tetapi cobalah membuat tabel kebenaran.  Gunakan dua pernyataan: <m>P</m> menyatakan <q>kami sepupu</q> dan <m>Q</m> menyatakan <q>kami berdua adalah penipu</q>.  
+      </p>
+    </hint>
+    </exercise>
+
+    <exercise>
+      <statement>
+        <p>
+          Selanjutnya, Anda menjumpai tiga troll yang mengenakan tanda nama.
+          Mereka berkata:
+          <dl width="narrow">
+          <li>
+            <title>Pat</title>
+            <p>
+              Jika Quinn atau saya adalah kesatria, maka Ryan juga kesatria.
+            </p>
+          </li>
+  
+          <li>
+            <title>Quinn</title>
+            <p>
+              Ryan adalah kesatria, dan jika Pat adalah kesatria, maka saya juga kesatria.
+            </p>
+          </li>
+  
+          <li>
+            <title>Ryan</title>
+            <p>
+              Quinn adalah penipu, tetapi Pat dan saya sama-sama kesatria atau sama-sama penipu.
+            </p>
+          </li>
+          </dl>
+          Buatlah tabel kebenaran yang memuat ketiga pernyataan tersebut.  Kemudian gunakan tabel itu untuk menentukan jenis setiap troll.
+        </p>
+      </statement>
+    </exercise>
+
+  <exercise>
+    <statement>
+      <p> Perhatikan pernyataan tentang sebuah pesta, <q>Jika hari ini ulang tahun Anda atau akan ada kue,
+          maka akan ada kue.</q>
+
+        <ol>
+          <li>
+            <p> Nyatakan pernyataan di atas dengan simbol. Sebutkan dengan jelas
+        pernyataan mana yang dilambangkan dengan <m>P</m> dan mana yang dilambangkan dengan <m>Q</m>. </p>
+          </li>
+
+          <li>
+            <p>
+              Buatlah tabel kebenaran untuk pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Dengan mengasumsikan pernyataan tersebut benar, apa
+              (jika ada)
+              yang dapat Anda simpulkan jika diketahui bahwa akan ada kue?
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Dengan mengasumsikan pernyataan tersebut benar, apa
+              (jika ada)
+              yang dapat Anda simpulkan jika diketahui bahwa tidak akan ada kue?
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Misalkan Anda mengetahui bahwa pernyataan tersebut bohong.
+              Apa yang dapat Anda simpulkan?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <m>
+            P</m>: Hari ini ulang tahun Anda; <m>Q</m>: Akan ada kue. <m>(P \vee Q) \imp Q</m>
+          </li>
+
+          <li>
+            <p>
+              Petunjuk: Anda seharusnya memperoleh tiga nilai B dan satu nilai S.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Hanya bahwa akan ada kue.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Hari ini BUKAN ulang tahun Anda!
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Hari ini ulang tahun Anda, tetapi tidak akan ada kue.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+ 
+  <exercise>
+    <statement>
+      <p>
+        Geoff Poshingten sedang berada di restoran piza mewah dan memutuskan untuk memesan calzone. Ketika
+        pramusaji menanyakan isian yang ia inginkan, Geoff menjawab, <q>Saya ingin pepperoni atau sosis.
+          Selain itu, jika ada sosis, maka harus ada juga daging puyuh.
+          Oh, dan jika ada pepperoni atau daging puyuh, maka harus ada juga keju ricotta.</q>
+
+        <ol>
+          <li>
+            <p>
+              Nyatakan pesanan Geoff dengan simbol logika.
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Pramusaji itu tahu bahwa Geoff adalah pembohong atau orang yang selalu berkata benar
+              (jadi, semua yang ia katakan salah atau semuanya benar).
+              Yang manakah Geoff?
+            </p>
+          </li>
+
+          <li>
+            <p>
+        Apa, jika ada,
+              yang dapat disimpulkan oleh pramusaji mengenai bahan-bahan calzone yang diinginkan Geoff?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Tuliskan tiga pernyataan menggunakan simbol <m>P, Q, R, S</m>. Jika Geoff adalah orang yang
+        selalu berkata benar, ketiga pernyataan tersebut benar. Jika ia pembohong, ketiganya
+        salah. Namun, dalam kedua kasus itu, kita belum mengetahui apakah keempat pernyataan atomik
+        tersebut benar atau salah karena ia tidak mengucapkannya secara tersendiri. </p>
+      
+      <p>
+        Tabel kebenaran mungkin membantu, meskipun barangkali tidak mutlak diperlukan.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan apakah kedua pernyataan berikut ekuivalen secara logis: <m>\neg(P \imp Q)</m>
+        dan <m>P \wedge \neg Q</m>. Jelaskan bagaimana Anda mengetahui bahwa jawaban Anda benar. </p>
+    </statement>
+    <solution>
+      <p>
+        Buatlah tabel kebenaran untuk masing-masing pernyataan, lalu bandingkan keduanya.
+        Kedua pernyataan tersebut ekuivalen secara logis.
+      </p>
+    </solution>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Sederhanakan pernyataan-pernyataan berikut (sehingga negasi hanya muncul tepat di depan variabel). <ol>
+          <li><m>\neg(P
+        \imp \neg Q)</m>.</li>
+
+          <li>
+            <m>(\neg P \vee
+              \neg Q) \imp \neg (\neg Q \wedge R)</m>. </li>
+
+          <li>
+            <m>\neg((P \imp \neg Q) \vee \neg (R \wedge
+        \neg
+              R))</m>. </li>
+
+          <li>
+            <p>
+              Tidak benar bahwa jika Sam bukan laki-laki maka Chris adalah perempuan,
+              dan bahwa Chris bukan perempuan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>P
+            \wedge Q</m>.</li>
+
+          <li>
+            <m>(\neg P \vee \neg Q) \imp (Q \vee \neg R)</m> atau, dengan terlebih dahulu mengganti
+            implikasi dengan disjungsi: <m>(P \wedge Q) \vee (Q \vee \neg R)</m>. </li>
+
+          <li>
+            <p>
+              <m>(P
+              \wedge Q) \wedge (R \wedge \neg R)</m>. Pernyataan ini selalu salah, sehingga juga
+              ekuivalen dengan <m>P \wedge \neg P</m>. </p>
+          </li>
+
+          <li>
+            <p>
+              Sam adalah perempuan dan Chris adalah laki-laki, atau Chris adalah perempuan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gunakan hukum De Morgan dan fakta ekuivalensi logis lain yang Anda ketahui untuk menyederhanakan
+        pernyataan-pernyataan berikut. Tunjukkan semua langkah Anda. Pada pernyataan akhir, negasi hanya boleh
+        muncul tepat di sebelah variabel pernyataan atau predikat (<m>P</m>, <m>Q</m>, <m>E(x)</m>, dan sebagainya),
+        dan tidak boleh ada negasi ganda. Sebaiknya gunakan hanya konjungsi, disjungsi, dan
+        negasi. <ol>
+          <li>
+            <m>\neg((\neg P \wedge Q) \vee \neg(R \vee \neg S))</m>. </li>
+
+          <li>
+            <m>\neg((\neg P \imp \neg
+        Q) \wedge (\neg Q \imp R))</m> (berhati-hatilah dengan implikasinya). </li>
+
+          <li>
+            <p>
+              Untuk kedua bagian di atas,
+              verifikasikan jawaban Anda menggunakan tabel kebenaran.
+              Artinya, gunakan tabel kebenaran untuk memeriksa bahwa pernyataan yang diberikan dan bentuk
+        penyederhanaan yang Anda usulkan memang ekuivalen secara logis.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan, <q>Jika suatu bilangan merupakan bilangan segitiga atau bilangan kuadrat, maka bilangan itu bukan bilangan prima</q>
+
+        <ol>
+          <li>
+            <p> Buatlah
+        tabel kebenaran untuk pernyataan <m>(T \vee S) \imp \neg P</m>. </p>
+          </li>
+
+          <li>
+            <p> Jika Anda
+        menganggap pernyataan tersebut <em>salah</em>, sifat apa saja yang harus dimiliki oleh suatu contoh penyangkal?
+        Jelaskan dengan merujuk pada tabel kebenaran Anda. </p>
+          </li>
+
+          <li>
+            <p>
+              Jika pernyataan tersebut benar,
+              apa yang dapat Anda simpulkan tentang bilangan 5657, yang sudah pasti merupakan bilangan prima?
+              Sekali lagi, jelaskan menggunakan tabel kebenaran.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Akan ada tiga baris yang pernyataannya bernilai salah.
+            </p>
+          </li>
+          <li>
+            <p>
+              Perhatikan tiga baris yang bernilai salah, lalu nyatakan nilai kebenaran <m>T</m>, <m>
+              S</m>, dan <m>P</m> pada baris-baris tersebut. </p>
+          </li>
+          <li>
+            <p> Carilah baris tempat <m>P</m>
+              bernilai benar dan seluruh pernyataan juga bernilai benar. </p>
+          </li>
+        </ol>
+      </p>
+    </hint>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tommy Flanagan menceritakan kepada Anda apa yang ia santap kemarin sore. Ia berkata, <q>Saya makan
+        berondong jagung atau kismis.
+          Selain itu, jika saya makan roti lapis mentimun, maka saya minum soda.
+          Namun, saya tidak minum soda ataupun teh.</q> Tentu saja, Anda tahu bahwa Tommy adalah pembohong
+        terburuk di dunia dan semua yang ia katakan salah. Apa yang sebenarnya disantap Tommy? </p>
+
+      <p> Jelaskan alasan jawaban Anda dengan
+        menuliskan semua pernyataan Tommy menggunakan variabel pernyataan (<m>P, Q, R, S, T</m>), mengambil
+        negasinya, lalu menggunakannya untuk menyimpulkan apa yang sebenarnya disantap Tommy. </p>
+    </statement>
+    <hint>
+      <p> Tuliskan
+        tiga pernyataan, lalu ambil negasi masing-masing (karena ia pembohong). Anda seharusnya
+        menemukan bahwa Tommy makan satu jenis makanan dan minum satu jenis minuman. (<m>Q</m> menyatakan roti lapis mentimun.) </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dapatkah Anda merangkai implikasi? Artinya, jika <m>P \imp Q</m> dan <m>Q \imp R</m>, apakah itu
+        berarti <m>P \imp R</m>?
+              Buktikan bahwa aturan deduksi berikut valid:
+            </p>
+
+
+              <tabular halign="center">
+                <row>
+                  <cell />
+                  <cell><m>P
+                      \imp Q</m>
+                  </cell>
+                </row>
+                <row bottom="minor">
+                  <cell />
+                  <cell><m>Q \imp R</m>
+                  </cell>
+                </row>
+                <row>
+                  <cell><m>
+                      \therefore</m>
+                  </cell>
+                  <cell><m>P \imp R</m>
+                  </cell>
+                </row>
+              </tabular>
+    </statement>
+  </exercise>
+
+  
+  
+
+  
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>P</m> dan <m>Q</m>
+        adalah pernyataan proposisional (yang mungkin majemuk). Buktikan bahwa <m>P</m> dan <m>Q</m> ekuivalen secara
+        logis jika dan hanya jika <m>P \iff Q</m> merupakan tautologi. </p>
+    </statement>
+    <hint>
+      <p>
+        Apa arti konsep-konsep ini jika dinyatakan dalam tabel kebenaran?
+      </p>
+    </hint>
+    <!-- TODO: needs solution -->
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>P_1, P_2, \ldots, P_n</m> dan <m>Q</m> adalah pernyataan proposisional
+        (yang mungkin majemuk). Misalkan pula bahwa </p>
+
+
+        <tabular>
+          <row>
+            <cell />
+            <cell><m>P_1</m>
+            </cell>
+          </row>
+          <row>
+            <cell />
+            <cell><m>P_2</m>
+            </cell>
+          </row>
+          <row>
+            <cell />
+            <cell><m>
+                \vdots</m>
+            </cell>
+          </row>
+          <row bottom="minor">
+            <cell />
+            <cell><m>P_n</m>
+            </cell>
+          </row>
+          <row>
+            <cell><m>
+                \therefore</m>
+            </cell>
+            <cell><m>Q</m>
+            </cell>
+          </row>
+        </tabular>
+
+
+      <p>
+        merupakan aturan deduksi yang valid. Buktikan bahwa pernyataan <me>
+          (P_1 \wedge P_2 \wedge \cdots \wedge P_n) \imp Q
+        </me> merupakan tautologi. </p>
+    </statement>
+    <!-- TODO: needs solution -->
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan-pernyataan di bawah ini.
+        Nyatakan masing-masing dengan simbol menggunakan predikat <m>F(x,y)</m> untuk <q>orang <m>x</m> dapat ditipu pada waktu <m>y</m>.</q> Tentukan apakah ada pernyataan yang ekuivalen satu sama lain, atau apakah ada yang mengimplikasikan pernyataan lain, dalam konteks ini maupun secara umum.
+      </p>
+  
+      <p>
+        <ol>
+          <li>
+            <p>
+              Anda dapat menipu beberapa orang sepanjang waktu.
+            </p>
+          </li>
+  
+          <li>
+            <p>
+              Anda dapat menipu semua orang pada suatu waktu.
+            </p>
+          </li>
+  
+          <li>
+            <p>
+              Anda selalu dapat menipu beberapa orang.
+            </p>
+          </li>
+  
+          <li>
+            <p>
+              Kadang-kadang Anda dapat menipu semua orang.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p> Misalkan <m>P(x)</m> adalah suatu predikat sehingga pernyataan <m>\forall x P(x)</m> benar. Apakah <m>\exists x P(x)</m> juga benar? Dengan kata lain, apakah pernyataan <m>\forall x P(x) \imp \exists x P(x)</m> selalu benar? Apakah konversnya selalu benar? Asumsikan semesta pembicaraannya tidak kosong. </p>
+    </statement>
+    <hint>
+      <p> Cobalah sebuah contoh. Bagaimana jika <m>P(x)</m> adalah predikat <q><m>x</m> merupakan bilangan prima</q>? Bagaimana jika predikatnya adalah <q>Jika <m>x</m> habis dibagi 4, maka bilangan itu genap</q>? Tentu saja, contoh tidak cukup untuk membuktikan sesuatu secara umum, tetapi justru itulah inti pertanyaan ini. </p>
+    </hint>
+
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Menyederhanakan negasi akan sangat berguna ketika kita mencoba membuktikan suatu
+        pernyataan dengan mempertimbangkan apa yang terjadi jika pernyataan itu salah. Untuk setiap pernyataan di bawah ini, tuliskan
+        <em>negasi</em>-nya dalam bentuk sesederhana mungkin. Jangan hanya mengatakan, <q>Tidak benar bahwa <ellipsis /></q> 
+        <ol>
+          <li>
+            <p>
+              Setiap bilangan merupakan bilangan genap atau ganjil.
+            </p>
+          </li>
+          <li>
+            <p>
+        Ada suatu barisan yang sekaligus merupakan barisan aritmetika dan geometri.
+            </p>
+          </li>
+          <li>
+            <p>
+        Untuk setiap bilangan <m>n</m>, jika <m>n</m> prima, maka <m>n+3</m> tidak prima. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Mungkin akan membantu jika pernyataan-pernyataan tersebut dinyatakan dengan simbol, lalu aturan-aturan formal digunakan untuk
+        menyederhanakan negasi (yaitu aturan untuk kuantor dan hukum De Morgan). Setelah disederhanakan,
+        untuk pernyataan pertama, misalnya, Anda seharusnya memperoleh <m>\forall x(\neg E(x) \wedge \neg O(x))</m>.
+        Kemudian nyatakan kembali hasilnya dalam bahasa Indonesia. </p>
+    </hint>
+  </exercise>
+
+
+  <exercise>
+    <statement>
+      <p>
+        Kita dapat menyederhanakan pernyataan dalam logika predikat dengan menggunakan aturan untuk memindahkan negasi
+        melewati kuantor sebelum menerapkan ekuivalensi logis pada bagian proposisional di <q>dalamnya</q>.
+        Sederhanakan pernyataan-pernyataan di bawah ini (sehingga negasi hanya muncul tepat di sebelah
+        predikat). <ol>
+          <li>
+            <m>\neg \exists x \forall y (\neg O(x) \vee E(y))</m>. </li>
+
+          <li>
+            <m>\neg \forall x \neg
+        \forall y \neg(x \lt y \wedge \exists z (x \lt z \vee y \lt z))</m>. </li>
+
+          <li>
+            <p> Ada suatu bilangan <m>
+        n</m> sehingga tidak ada bilangan lain yang kurang dari atau sama dengan <m>n</m>. </p>
+          </li>
+
+          <li>
+            <p>
+        Tidak benar bahwa untuk setiap bilangan <m>n</m> terdapat dua bilangan lain yang mengapit <m>n</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <m>\forall
+            x \exists y (O(x) \wedge \neg E(y))</m>. </li>
+
+          <li>
+            <m>\exists x \forall y (x \ge y \vee \forall
+              z (x \ge z \wedge y \ge z))</m>. </li>
+
+          <li>
+            <p> Ada suatu bilangan <m>n</m> sehingga setiap bilangan lain
+              lebih besar secara ketat daripada <m>n</m>. </p>
+          </li>
+
+          <li>
+            <p> Ada suatu bilangan <m>n</m>
+              yang tidak terletak di antara dua bilangan lain mana pun. </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Sederhanakan pernyataan-pernyataan di bawah ini hingga simbol negasi hanya muncul tepat di sebelah
+        predikat. <ol>
+          <li>
+            <p>
+              <m>\neg \forall x \forall y (x \lt y \vee y \lt x)</m>. </p>
+          </li>
+          <li>
+            <p>
+              <m>\neg(\exists
+        x P(x) \imp \forall y P(y))</m>. </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+  
+</exercises>

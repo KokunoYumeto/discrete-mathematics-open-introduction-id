@@ -1,0 +1,1137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_structures-functions">
+  <title>Fungsi</title>
+
+  <introduction>
+    <p>
+      Bagian ini memuat banyak perincian tentang fungsi, yang sebagian besar seharusnya sudah dikenal dari konteks nondiskret.
+      Saat membaca, pertimbangkan bagaimana cara kita membicarakan fungsi di sini mungkin berbeda dari yang Anda ketahui dari bidang matematika lainnya.
+    </p>
+
+    <p>
+      <idx><h>fungsi</h></idx>
+      <idx><h>domain</h></idx>
+      <idx><h>kodomain</h></idx>
+      <idx><h>citra</h><h>dari suatu elemen</h></idx>
+      <term>Fungsi</term> adalah aturan yang memasangkan setiap masukan dengan tepat satu keluaran.
+      Kita menyebut keluaran tersebut sebagai <term>citra</term> dari masukan.
+      Himpunan semua masukan suatu fungsi disebut <term>domain</term>.
+      Himpunan semua keluaran yang diperbolehkan disebut <term>kodomain</term>.
+      Kita menulis <m>f:X \to Y</m> untuk mendeskripsikan fungsi bernama <m>f</m>, dengan domain <m>X</m> dan kodomain <m>Y</m>.
+      Namun, bentuk ini belum memberi tahu kita <em>fungsi mana</em> yang dinyatakan oleh <m>f</m>.
+      Untuk mendefinisikan fungsi tersebut, kita harus mendeskripsikan aturannya.
+      Hal ini sering dilakukan dengan memberikan rumus untuk menghitung keluaran dari setiap masukan (meskipun tentu saja ini bukan satu-satunya cara untuk mendeskripsikan aturan tersebut).
+    </p>
+
+    <p>
+      Sebagai contoh, perhatikan fungsi <m>f:\N \to \N</m> yang didefinisikan oleh <m>f(x) = x^2 + 3</m>.
+      Di sini domain dan kodomainnya merupakan himpunan yang sama (bilangan asli).
+      Aturannya: ambil masukan, kalikan dengan dirinya sendiri, lalu tambahkan 3.
+      Aturan ini berlaku karena dapat kita terapkan pada setiap bilangan asli (setiap elemen domain), dan hasilnya selalu berupa bilangan asli (elemen kodomain).
+      Namun, perhatikan bahwa tidak setiap bilangan asli benar-benar menjadi keluaran (tidak ada cara untuk memperoleh 0, 1, 2, 5, dan seterusnya).
+      Himpunan bilangan asli yang <em>menjadi</em> keluaran disebut <term>daerah hasil</term>
+      <idx><h>daerah hasil suatu fungsi</h> </idx>
+      fungsi (dalam kasus ini, daerah hasilnya adalah <m>\{3, 4, 7, 12, 19, 28, \ldots\}</m>, yaitu semua bilangan asli yang nilainya 3 lebih besar daripada suatu kuadrat sempurna).
+    </p>
+
+    <p>
+      Hal utama yang menjadikan suatu aturan sebagai <em>fungsi</em> adalah bahwa setiap masukan memiliki <em>tepat satu</em> keluaran.
+      Artinya, aturan tersebut harus terdefinisi dengan baik.
+      Keluaran apa yang dipasangkan dengan masukan 7? Untuk suatu fungsi tertentu, hanya boleh ada satu jawaban.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Berikut ini semuanya merupakan contoh fungsi:
+          <ol>
+            <li>
+              <p>
+                <m>f:\Z \to \Z</m> yang didefinisikan oleh <m>f(n) = 3n</m>. Domain dan kodomainnya sama-sama berupa himpunan bilangan bulat. Namun, daerah hasilnya hanya berupa himpunan kelipatan bulat dari 3.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>g: \{1,2,3\} \to \{a,b,c\}</m> yang didefinisikan oleh <m>g(1) = c</m>, <m>g(2) = a</m>, dan <m>g(3) = a</m>. Domainnya adalah himpunan <m>\{1,2,3\}</m>, kodomainnya adalah himpunan <m>\{a,b,c\}</m>, dan daerah hasilnya adalah himpunan <m>\{a,c\}</m>. Perhatikan bahwa <m>g(2)</m> dan <m>g(3)</m> merupakan elemen kodomain yang sama. Hal ini tidak menjadi masalah karena setiap elemen domain tetap hanya memiliki satu keluaran.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>h:\{1,2,3,4\} \to \N</m> yang didefinisikan oleh tabel berikut:
+              </p>
+
+              <tabular>
+                <row bottom="minor">
+                  <cell right="minor" halign="center"><m>x</m> </cell>
+                  <cell>1</cell>
+                  <cell>2</cell>
+                  <cell>3</cell>
+                  <cell> 4</cell>
+                </row>
+
+                <row>
+                  <cell right="minor" halign="center"><m>h(x)</m> </cell>
+                  <cell>3</cell>
+                  <cell>6</cell>
+                  <cell>9</cell>
+                  <cell> 12</cell>
+                </row>
+              </tabular>
+
+              <p>
+                Di sini domainnya adalah himpunan berhingga <m>\{1,2,3,4\}</m>, sedangkan kodomainnya adalah himpunan bilangan asli, <m>\N</m>.
+                Pada awalnya, Anda mungkin mengira fungsi ini sama dengan <m>f</m> yang didefinisikan di atas.
+                Keduanya sama sekali tidak sama.
+                Meskipun aturannya sama, domain dan kodomainnya berbeda, sehingga keduanya merupakan fungsi yang berbeda.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Hanya karena suatu aturan dapat dideskripsikan dengan cara yang sama seperti ketika menulis fungsi, bukan berarti aturan tersebut merupakan fungsi.
+          Berikut ini BUKAN fungsi.
+          <ol>
+            <li>
+              <p>
+                <m>f:\N \to \N</m> yang didefinisikan oleh <m>f(n) = \frac{n}{2}</m>. Aturan ini bukan fungsi karena tidak setiap masukan memiliki keluaran. Ke mana <m>f</m> memetakan 3? Aturannya menyatakan bahwa <m>f(3) = \frac{3}{2}</m>, tetapi <m> \frac{3}{2}</m> bukan elemen kodomain.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Perhatikan aturan yang memasangkan setiap orang dengan nomor teleponnya.
+                Jika himpunan orang dipandang sebagai domain dan himpunan nomor telepon sebagai kodomain, aturan ini bukan fungsi karena sebagian orang memiliki dua nomor telepon.
+                Menukar himpunan domain dan kodomain juga tidak menyelesaikan masalah karena beberapa nomor telepon dimiliki oleh lebih dari satu orang (dengan asumsi sebagian rumah tangga masih memiliki telepon rumah ketika Anda membaca ini).
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </example>
+  </introduction>
+
+
+  <subsection>
+    <title>Mendeskripsikan Fungsi</title>
+
+    <idx><h>fungsi</h><h>cara mendeskripsikan</h> </idx>
+    <p>
+      Kita perlu membedakan fungsi dari deskripsinya.
+      Fungsi adalah objek matematika abstrak yang dalam arti tertentu tetap ada, baik dibicarakan oleh seseorang maupun tidak.
+      Namun, ketika kita <em>ingin</em> membicarakan fungsi tersebut, kita memerlukan cara untuk mendeskripsikannya.
+      Suatu fungsi tertentu dapat dideskripsikan dengan beberapa cara.
+    </p>
+
+    <p>
+      <idx><h sortby="aturan empat"><em>aturan empat</em> </h> </idx>
+      Beberapa buku kalkulus membahas <em>Aturan Empat</em>, yaitu bahwa setiap fungsi dapat dideskripsikan dengan empat cara: secara aljabar (rumus), secara numerik (tabel), secara grafis, atau dengan kata-kata.
+      Dalam matematika diskret, kita tetap dapat menggunakan semua cara tersebut untuk mendeskripsikan fungsi, tetapi kita juga dapat lebih spesifik karena perhatian utama kita tertuju pada fungsi yang domainnya berupa <m>\N</m> atau himpunan bagian berhingga dari <m>\N</m>.
+    </p>
+
+    <p>
+      <idx><h>grafik (suatu fungsi)</h> </idx>
+      Mendeskripsikan fungsi secara grafis biasanya berarti menggambar grafik fungsi tersebut, yaitu memplot titik-titik pada bidang.
+      Kita dapat melakukannya dan mungkin memperoleh grafik seperti berikut untuk fungsi <m>f:\{1,2,3\} \to \{1,2,3\}</m>.
+    </p>
+
+    <image width="30%" xml:id="discrete-function-graph">
+      <latex-image>
+          \begin{tikzpicture}[scale=0.75]
+          \draw[thin, gray!50] (0,0) grid (3.5, 3.5);
+          \draw[-&gt;, thick] (0,0) -- (0,3.5);
+          \draw[-&gt;, thick] (0,0) -- (3.5,0);
+          \fill (1,2) circle (3pt) (2,1) circle (3pt) (3,3) circle (3pt);
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Grafik kuadran pertama, lengkap dengan sumbu dan kisi persegi panjang.
+        Titik-titik pada kisi terletak di (1,2), (2,1), dan (3,3).
+      </description>
+    </image>
+
+    <p>
+      Menghubungkan titik-titik tersebut atau mencoba menyesuaikannya dengan suatu kurva adalah tindakan yang sama sekali KELIRU.
+      Domainnya hanya memiliki tiga elemen.
+      Adanya kurva akan berarti bahwa domain memuat suatu interval bilangan real secara utuh.
+    </p>
+
+    <p>
+      Berikut cara lain untuk merepresentasikan fungsi yang sama:
+    </p>
+
+    <image width="17%" xml:id="arrow-function-example">
+      <latex-image>
+          \begin{tikzpicture}[scale=0.85]
+          \draw[-&gt;] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+          \draw[-&gt;] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+          \draw[-&gt;] (1,1) node[above] {3} -- (1,0) node[below] {3};
+          \end{tikzpicture}
+      </latex-image>
+
+      <description>
+        Dua baris yang memuat bilangan 1, 2, dan 3 dari kiri ke kanan.
+        Panah mengarah dari 1 di baris atas ke 2 di baris bawah, dari 2 di baris atas ke 1 di baris bawah, dan lurus ke bawah dari 3 di baris atas ke 3 di baris bawah.
+      </description>
+    </image>
+
+    <p>
+      Gambar ini menunjukkan bahwa fungsi <m>f</m> memetakan 1 ke 2, 2 ke 1, dan 3 ke 3: ikuti saja panahnya.
+    </p>
+
+    <p>
+      Diagram panah yang digunakan untuk mendefinisikan fungsi di atas dapat sangat membantu dalam memvisualisasikan fungsi.
+      Kita akan sering bekerja dengan fungsi yang domainnya <em>berhingga</em>, sehingga gambar seperti ini sering lebih berguna daripada grafik fungsi tradisional.
+    </p>
+
+    <p>
+      Perhatikan bahwa untuk domain berhingga, sering kali tidak mungkin menemukan rumus aljabar yang memberikan keluaran bagi setiap masukan.
+      Tentu saja, kita dapat menggunakan fungsi yang didefinisikan secara sepotong-sepotong, seperti
+      <me>
+        f(x) = \begin{cases} x+1 \amp \text{ jika } x = 1 \\ x-1 \amp \text{ jika } x = 2 \\ x \amp \text{ jika } x = 3\end{cases}
+      </me>.
+      Bentuk ini mendeskripsikan fungsi yang persis sama dengan di atas, tetapi kita semua dapat sepakat bahwa cara tersebut tidak masuk akal.
+    </p>
+
+    <p>
+      Karena kita akan sangat sering menggunakan fungsi dengan domain dan kodomain kecil, mari kita gunakan suatu notasi untuk mendeskripsikannya.
+      Kita hanya memerlukan cara yang jelas untuk menyatakan citra setiap elemen domain.
+      Bahkan, tabel nilai dapat digunakan dengan sempurna:
+    </p>
+
+    <tabular>
+      <row bottom="minor">
+        <cell right="minor" halign="center"><m> x</m> </cell>
+        <cell>0</cell>
+        <cell>1</cell>
+        <cell>2</cell>
+        <cell>3</cell>
+        <cell>4</cell>
+      </row>
+
+      <row>
+        <cell right="minor" halign="center"><m>f(x)</m> </cell>
+        <cell> 3</cell>
+        <cell>3</cell>
+        <cell>2</cell>
+        <cell>4</cell>
+        <cell>1</cell>
+      </row>
+    </tabular>
+
+    <p>
+      <idx><h>notasi dua baris</h> </idx>
+      <idx><h>fungsi</h><h>notasi dua baris</h> </idx>
+      Kita menyederhanakannya lebih lanjut dengan menulisnya sebagai suatu <q>matriks</q>, dengan setiap masukan tepat di atas keluarannya:
+      <me>
+        f = \twoline{0 \amp 1 \amp 2\amp 3 \amp 4}{3 \amp 3 \amp 2 \amp 4 \amp 1}
+      </me>.
+      Perhatikan bahwa ini hanyalah notasi, bukan jenis matriks yang dijumpai dalam mata kuliah aljabar linear (misalnya, tidak masuk akal untuk melakukan operasi terhadap matriks-matriks ini atau mereduksi barisnya).
+    </p>
+
+    <p>
+      Salah satu kelebihan notasi dua baris dibandingkan diagram panah adalah bahwa dengan notasi dua baris, kita lebih sulit secara tidak sengaja mendefinisikan aturan yang bukan fungsi.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Manakah di antara diagram berikut yang merepresentasikan fungsi? Misalkan <m>X = \{1,2,3,4\}</m> dan <m>Y = \{a,b,c,d\}</m>.
+        </p>
+
+        <sidebyside widths="25% 25% 25%" margins="auto">
+          <image xml:id="f-arrows" width="75%">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+              \draw[-&gt;] (-1.5,1) node[above] {1} -- (1.5,0) node[below] {\(d\)};
+              \draw[-&gt;] (-.5,1) node[above] {2} -- (-1.5,0) node[below] {\(a\)};
+              \draw[-&gt;] (.5,1) node[above] {3} -- (.5, 0) node[below] {\(c\)};
+              \draw[-&gt;] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {\(b\)};
+              \node[above] at (0,1.5) {$f:X \to Y$};
+              \end{tikzpicture}
+            </latex-image>
+
+            <description>
+              Gambar berlabel f:X ke Y dengan dua baris bilangan dan huruf serta panah-panah di antara kedua baris.
+              Baris atas memuat bilangan 1, 2, 3, dan 4.
+              Baris bawah memuat huruf a, b, c, dan d.
+              Panah mengarah dari 1 ke d, 2 ke a, 3 ke c, dan 4 ke b.
+            </description>
+          </image>
+
+          <image xml:id="g-arrows" width="75%">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+              \draw[-&gt;] (-1.5,1) node[above] {1} -- (1.5,0) node[below] {\(d\)};
+              \draw[-&gt;] (-.5,1) node[above] {2} -- (-1.6,0) node[below] {\(a\)};
+              \draw[-&gt;] (.5,1) node[above] {3} -- (-1.4, 0);
+              \draw[-&gt;] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {\(b\)};
+              \draw (.5,0) node[below] {\(c\)};
+              \node[above] at (0,1.5) { $g:X \to Y$};
+              \end{tikzpicture}
+            </latex-image>
+
+            <description>
+              Gambar berlabel g:X ke Y dengan dua baris bilangan dan huruf serta panah-panah di antara kedua baris.
+              Baris atas memuat bilangan 1, 2, 3, dan 4.
+              Baris bawah memuat huruf a, b, c, dan d.
+              Panah mengarah dari 1 ke d, 2 ke a, 3 ke a, dan 4 ke b.
+            </description>
+          </image>
+
+          <image xml:id="h-arrows" width="75%">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+              \draw (-1.5,1) node[above] {1};
+              \draw[-&gt;] (-.5,1) node[above] {2} (-.6,1) -- (-1.5,0) node[below] {\(a\)};
+              \draw[-&gt;] (-.4,1) -- (.5,0);
+              \draw[-&gt;] (.5,1) node[above] {3} -- (1.5, 0) node[below] {\(d\)};
+              \draw[-&gt;] (1.5,1) node[above] {4} -- (-.5, 0) node[below] {\(b\)};
+              \draw (.5,0) node[below] {\(c\)};
+              \node[above] at (0,1.5) {$h:X \to Y$};
+              \end{tikzpicture}
+            </latex-image>
+
+            <description>
+              Gambar berlabel h:X ke Y dengan dua baris bilangan dan huruf serta panah-panah di antara kedua baris.
+              Baris atas memuat bilangan 1, 2, 3, dan 4.
+              Baris bawah memuat huruf a, b, c, dan d.
+              Panah mengarah dari 2 ke a dan juga dari 2 ke c, dari 3 ke d, serta dari 4 ke b.
+            </description>
+          </image>
+        </sidebyside>
+      </statement>
+
+      <solution>
+        <p>
+          <m> f</m> merupakan fungsi. Demikian pula <m>g</m>. Tidak menjadi masalah jika suatu elemen kodomain bukan citra dari masukan mana pun, dan tidak menjadi masalah jika <m>a</m> dari kodomain merupakan citra dari 2 dan 3 dari domain. Dengan notasi dua baris, kita dapat menuliskan fungsi-fungsi ini sebagai
+          <me>
+            f= \begin{pmatrix} 1 \amp 2 \amp 3 \amp 4 \\ d \amp a \amp c \amp b \end{pmatrix} \qquad g = \begin{pmatrix} 1 \amp 2 \amp 3 \amp 4 \\ d \amp a \amp a \amp b \end{pmatrix}
+          </me>
+          .
+        </p>
+
+        <p>
+          Namun, <m>h</m> BUKAN fungsi.
+          Bahkan, aturan ini gagal karena dua alasan.
+          Pertama, elemen 1 dari domain tidak dipetakan ke elemen mana pun dari kodomain.
+          Kedua, elemen 2 dari domain dipetakan ke lebih dari satu elemen kodomain (<m>a</m> dan <m>c</m>).
+          Perhatikan bahwa salah satu saja dari kedua masalah ini sudah cukup untuk membuat suatu aturan bukan fungsi.
+          Secara umum, kedua pemetaan berikut bukan fungsi:
+        </p>
+
+        <sidebyside widths="18% 27%" margins="auto">
+          <image xml:id="not-function-a">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+              \fill (-1, 1.2) circle (.1) (0,1.2) circle (.1) (1, 1.2) circle (.1);
+              \draw[-&gt;] (-1, 1) -- (-.5,0);
+              \draw[-&gt;] (1,1) -- (.5, 0);
+              \draw (-.5, -0.2) circle (.1) (.5, -0.2) circle (.1);
+              \end{tikzpicture}
+            </latex-image>
+
+            <description>
+              Tiga titik hitam berjajar di atas dan dua titik putih berjajar di bawah.
+              Sebuah panah mengarah dari titik hitam kiri ke titik putih kiri, dan sebuah panah lain mengarah dari titik hitam kanan ke titik putih kanan.
+            </description>
+          </image>
+
+          <image xml:id="not-function-b">
+            <latex-image>
+              \begin{tikzpicture}[scale=0.9]
+              \fill (-1, 1.2) circle (.1) (0,1.2) circle (.1) (1, 1.2) circle (.1);
+              \draw[-&gt;] (-1.1, 1) -- (-1.5, 0);
+              \draw[-&gt;] (-.9, 1) -- (-.5, 0);
+              \draw[-&gt;] (0,1) -- (.5,0);
+              \draw[-&gt;] (1,1) -- (1.5, 0);
+              \draw (-.5, -0.2) circle (.1) (.5, -0.2) circle (.1) (-1.5, -0.2) circle (.1) (1.5,
+              -0.2) circle (.1);
+              \end{tikzpicture}
+            </latex-image>
+
+            <description>
+              Tiga titik hitam berjajar di atas dan empat titik putih berjajar di bawah.
+              Dua panah mengarah dari titik hitam kiri ke masing-masing dari dua titik putih paling kiri.
+              Masing-masing titik hitam lainnya memiliki panah yang mengarah ke bawah menuju titik putih yang berada di bawah dan sedikit di sebelah kanannya.
+            </description>
+          </image>
+        </sidebyside>
+
+        <p>
+          Mungkin juga bermanfaat untuk memikirkan cara menulis notasi dua baris bagi <m>h</m>.
+          Kita akan memperoleh bentuk seperti berikut:
+          <me>
+            h=\twoline{1 \amp 2 \amp 3 \amp 4}{\amp a,c? \amp d \amp b}
+          </me>.
+          Tidak ada apa pun di bawah 1 (buruk), dan kita perlu menempatkan lebih dari satu hal di bawah 2 (sangat buruk).
+          Untuk aturan yang benar-benar merupakan fungsi, notasi dua baris selalu dapat <q>digunakan.</q>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Kita juga akan mempelajari fungsi dengan domain <m>\N</m>.
+      Dalam hal ini notasi dua baris tidak berguna, tetapi sering kali fungsi dapat dideskripsikan secara aljabar.
+      Bahkan tabel agak kurang praktis karena tidak mendeskripsikan fungsi secara lengkap.
+      Sebagai contoh, perhatikan fungsi <m>f:\N \to \N</m> yang diberikan oleh tabel berikut.
+    </p>
+
+    <tabular>
+      <row bottom="minor">
+        <cell right="minor" halign="center"><m>x</m> </cell>
+        <cell>0</cell>
+        <cell>1</cell>
+        <cell>2</cell>
+        <cell>3</cell>
+        <cell> 4</cell>
+        <cell>5</cell>
+        <cell><m>\ldots</m> </cell>
+      </row>
+
+      <row>
+        <cell right="minor" halign="center"><m>f(x)</m> </cell>
+        <cell>0</cell>
+        <cell> 1</cell>
+        <cell>4</cell>
+        <cell>9</cell>
+        <cell>16</cell>
+        <cell>25</cell>
+        <cell><m>\ldots</m> </cell>
+      </row>
+    </tabular>
+
+    <p>
+      Apakah nilai-nilai yang saya berikan sudah cukup bagi Anda untuk menentukan <m>f(6)</m>? Anda mungkin menduga bahwa <m>f(6) = 36</m>, tetapi tidak ada cara untuk <em>mengetahuinya</em> dengan pasti.
+      Mungkin saja saya sedang bersikap usil dan sebenarnya menetapkan <m>f(6) = 42</m>.
+      Bahkan, untuk setiap bilangan asli <m>n</m>, terdapat fungsi yang sesuai dengan tabel di atas, tetapi memenuhi <m>f(6) = n</m>.
+    </p>
+
+    <p>
+      Baiklah, anggaplah saya memang menetapkan <m>f(6) = 36</m> dan aturan yang Anda duga mengatur fungsi tersebut memang benar-benar aturannya.
+      Jika demikian, saya harus menyatakan aturan itu.
+      <m>f(n) = n^2</m>.
+      Sekarang tidak ada lagi kemungkinan salah tafsir.
+    </p>
+
+    <p>
+      Memberikan rumus eksplisit yang menghitung citra setiap elemen domain merupakan cara yang sangat baik untuk mendeskripsikan fungsi.
+      Kita akan menyebut aturan eksplisit seperti ini sebagai <term>rumus tertutup</term> bagi fungsi tersebut.
+      <idx><h>rumus tertutup</h><h>untuk suatu fungsi</h> </idx>
+    </p>
+
+    <p>
+      Ada cara lain yang sangat berguna untuk mendeskripsikan fungsi berdomain <m>\N</m>, yang secara khusus memanfaatkan struktur bilangan asli.
+      Kita dapat mendefinisikan fungsi secara <em>rekursif</em>!
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Perhatikan fungsi <m>f:\N \to \N</m> yang diberikan oleh <m>f(0) = 0</m> dan <m>f(n+1) = f(n) + 2n+1</m>.
+          Tentukan <m>f(6)</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Aturan tersebut menyatakan bahwa <m>f(6) = f(5) + 11</m> (kita menggunakan <m>6 = n+1</m>, sehingga <m>n = 5</m>).
+          Namun, kita belum mengetahui nilai <m>f(5)</m>.
+          Nah, kita tahu bahwa <m>f(5) = f(4) + 9</m>.
+          Jadi, kita perlu menghitung <m>f(4)</m>, yang mengharuskan kita mengetahui <m> f(3)</m>, yang selanjutnya mengharuskan kita mengetahui <m>f(2)</m>,<ellipsis /> apakah proses ini akan berakhir?
+        </p>
+
+        <p>
+          Ya! Proses ini selalu berakhir karena domain kita adalah <m>\N</m>, yang memiliki elemen terkecil.
+          Selain itu, nilai <m>f(0)</m> diberikan secara eksplisit, sehingga semuanya dapat dihitung.
+          Kita dapat memilih untuk menghitung naik sampai <m>f(6)</m>, alih-alih menghitung turun dari <m>f(6)</m>:
+          <md>
+            <mrow>f(1) = \amp f(0) + 1 = \amp 0 + 1 = 1</mrow>
+            <mrow>f(2) = \amp f(1) + 3 = \amp 1 + 3 = 4</mrow>
+            <mrow>f(3) = \amp f(2) + 5 = \amp 4 + 5 = 9</mrow>
+            <mrow>f(4) = \amp f(3) + 7 = \amp 9 + 7 = 16</mrow>
+            <mrow>f(5) = \amp f(4) + 9 = \amp 16 + 9 = 25</mrow>
+            <mrow>f(6) = \amp f(5) + 11 = \amp 25 + 11 = 36</mrow>
+          </md>
+        </p>
+
+        <p>
+          Tampaknya fungsi yang didefinisikan secara rekursif ini sama dengan fungsi yang didefinisikan secara eksplisit oleh <m>f(n) = n^2</m>.
+          Benarkah demikian? Nanti kita akan membuktikannya.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Fungsi yang didefinisikan secara rekursif sering lebih mudah dibentuk dari masalah <q>dunia nyata</q> karena fungsi tersebut mendeskripsikan bagaimana nilai-nilainya berubah.
+      Namun, kemudahan ini ada harganya.
+      Citra suatu masukan tunggal lebih sulit dihitung karena Anda perlu mengetahui citra elemen-elemen lain (yang mendahuluinya) dalam domain.
+    </p>
+
+    <assemblage>
+      <title>Fungsi yang Didefinisikan secara Rekursif</title>
+
+      <idx><h>fungsi yang didefinisikan secara rekursif</h> </idx>
+      <p>
+        <idx><h>syarat awal</h><h>untuk suatu fungsi</h> </idx>
+        <idx><h>relasi rekurensi</h><h>untuk suatu fungsi</h> </idx>
+        Untuk fungsi <m>f:\N \to \N</m>, suatu <term>definisi rekursif</term> terdiri atas <term>syarat awal</term> beserta <term>relasi rekurensi</term>.
+        Syarat awal adalah nilai <m>f(0)</m> yang diberikan secara eksplisit.
+        Relasi rekurensi adalah rumus untuk <m>f(n+1)</m> dalam hal <m>f(n)</m> (dan mungkin juga <m>n</m> itu sendiri).
+      </p>
+    </assemblage>
+
+    <example>
+      <statement>
+        <p>
+          Berikan definisi rekursif bagi fungsi-fungsi yang dideskripsikan berikut.
+          <ol>
+            <li>
+              <p>
+                <m>f:\N \to \N</m> memberikan banyaknya siput dalam terarium Anda <m>n</m> tahun setelah terarium tersebut dibuat, dengan asumsi Anda memulai dengan 3 siput dan banyaknya siput berlipat dua setiap tahun.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>g:\N \to \N</m> memberikan banyaknya push-up yang Anda lakukan <m>n</m> hari setelah memulai tantangan push-up, dengan asumsi Anda mampu melakukan 7 push-up pada hari ke-0 dan setiap hari mampu melakukan 2 push-up lebih banyak daripada hari sebelumnya.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>h:\N \to \N</m> yang didefinisikan oleh <m>h(n) = n!</m>. Ingat bahwa <m>n! = 1 \cdot 2 \cdot 3 \cdot \cdots \cdot (n-1)\cdot n</m> adalah hasil kali semua bilangan dari <m>1</m> sampai <m>n</m>. Kita juga mendefinisikan <m>0! = 1</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Syarat awalnya adalah <m>f(0) = 3</m>.
+                Untuk memperoleh <m>f(n+1)</m>, kita melipatduakan banyaknya siput dalam terarium pada tahun sebelumnya, yang diberikan oleh <m>f(n)</m>.
+                Jadi, <m>f(n+1) = 2f(n)</m>.
+                Definisi rekursif lengkap memuat kedua hal tersebut dan ditulis sebagai
+                <me>
+                  f(0) = 3;~ f(n+1) = 2f(n)
+                </me>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Diketahui bahwa pada hari ke-0 Anda mampu melakukan 7 push-up, sehingga <m>g(0) = 7</m>.
+                Banyaknya push-up yang mampu Anda lakukan pada hari ke-<m>n+1</m> adalah 2 lebih banyak daripada pada hari ke-<m>n</m>, yang diberikan oleh <m>g(n)</m>.
+                Jadi,
+                <me>
+                  g(0) = 7;~ g(n+1) = g(n) + 2
+                </me>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Di sini <m>h(0) = 1</m>.
+                Untuk memperoleh relasi rekurensinya, pikirkan cara mendapatkan <m>h(n+1) = (n+1)!</m> dari <m>h(n) = n!</m>.
+                Jika keduanya dituliskan sebagai hasil kali, terlihat bahwa <m>(n+1)!</m> sama seperti <m>n!</m>, hanya saja hasil kalinya memiliki satu faktor tambahan, yaitu <m>n+1</m>.
+                Jadi, kita memperoleh
+                <me>
+                  h(0) = 1;~ h(n+1) = (n+1)\cdot h(n)
+                </me>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+
+  <subsection xml:id="subsec_surj-inj-bij">
+    <title>Surjeksi, Injeksi, dan Bijeksi</title>
+
+    <idx><h>surjeksi</h> </idx>
+    <idx><h>injeksi</h> </idx>
+    <idx><h>bijeksi</h> </idx>
+    <p>
+      Sekarang kita beralih untuk menyelidiki sifat-sifat khusus yang mungkin dimiliki atau tidak dimiliki suatu fungsi.
+    </p>
+
+    <p>
+      Dalam contoh-contoh di atas, Anda mungkin memperhatikan bahwa kadang-kadang terdapat elemen kodomain yang tidak termasuk dalam daerah hasil.
+      Ketika hal semacam ini <em>tidak</em> terjadi (yaitu ketika semua elemen kodomain termasuk dalam daerah hasil), kita mengatakan bahwa fungsi tersebut merupakan fungsi <term>pada</term>
+      <idx><h>fungsi pada</h><see> surjeksi</see> </idx>
+      atau bahwa fungsi tersebut memetakan domain <em>pada</em> kodomain.
+      Istilah ini seharusnya masuk akal: fungsi tersebut menempatkan seluruh domain pada kodomain.
+      Istilah matematis bagi fungsi pada adalah <term>surjeksi</term>,
+      <idx><h>surjeksi</h> </idx>
+      dan fungsi pada disebut fungsi <term>surjektif</term>.
+    </p>
+
+    <p>
+      Dalam gambar:
+    </p>
+
+    <sidebyside widths="30% 30%" margins="auto">
+      <image xml:id="surjective-ex">
+        <latex-image>
+          \begin{tikzpicture}
+          \fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle
+          (.1);
+          \draw[-&gt;] (-1.5, 1) -- (-1,0);
+          \draw[-&gt;] (-.5,1) -- (0, 0);
+          \draw[-&gt;] (.5, 1) -- (.9,0);
+          \draw[-&gt;] (1.5,1) -- (1.1,0);
+          \draw (-1, -0.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1);
+          \node[below] at (0,-.5) {Surjektif};
+          \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Empat titik hitam berjajar di atas dan tiga titik putih berjajar di bawah.
+          Panah mengarah dari titik-titik atas ke titik-titik bawah; masing-masing dari dua titik putih paling kiri menerima satu panah.
+          Titik putih paling kanan menerima dua panah yang berasal dari dua titik hitam berbeda.
+          Gambar diberi label "Surjektif".
+        </description>
+      </image>
+      <!--
+      <caption>Surjective.</caption>
+      -->
+      <image xml:id="non-surjective-ex">
+        <latex-image>
+          \begin{tikzpicture}
+          \fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle
+          (.1);
+          \draw[-&gt;] (-1.5, 1) -- (-1.1,0);
+          \draw[-&gt;] (-.5,1) -- (-.9, 0);
+          \draw[-&gt;] (.5, 1) -- (.9,0);
+          \draw[-&gt;] (1.5,1) -- (1.1,0);
+          \draw (-1, -0.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle (.1);
+          \node[below] at (0,-.5) {Tidak surjektif};
+          \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Empat titik hitam berjajar di atas dan tiga titik putih berjajar di bawah.
+          Panah mengarah dari titik-titik atas ke titik-titik bawah; titik putih kiri dan kanan masing-masing menerima dua panah.
+          Titik putih tengah tidak menerima panah.
+          Gambar diberi label "Tidak surjektif".
+        </description>
+      </image>
+      <!--
+      <caption>Not surjective.</caption>
+      -->
+    </sidebyside>
+
+    <example>
+      <statement>
+        <p>
+          Fungsi manakah yang surjektif (yaitu, pada)?
+          <ol>
+            <li>
+              <m>f:\Z \to \Z</m> yang didefinisikan oleh <m>f(n) = 3n</m>.
+            </li>
+
+            <li>
+              <m>g: \{1,2,3\} \to \{a,b,c\}</m> yang didefinisikan oleh <m>g = \begin{pmatrix}1 \amp 2 \amp 3 \\ c \amp a \amp a \end{pmatrix}</m>.
+            </li>
+
+            <li>
+              <p>
+                <m>h:\{1,2,3\} \to \{1,2,3\}</m> yang didefinisikan sebagai berikut:
+              </p>
+
+              <image width="20%" xml:id="ex-surj-q">
+                <latex-image>
+          \begin{tikzpicture}
+                    \draw[-&gt;] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+                    \draw[-&gt;] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+                    \draw[-&gt;] (1,1) node[above] {3} -- (1,0) node[below] {3};
+                    \end{tikzpicture}
+                </latex-image>
+
+                <description>
+                  Dua baris yang memuat bilangan 1, 2, dan 3 dari kiri ke kanan.
+                  Panah mengarah dari 1 di baris atas ke 2 di baris bawah, dari 2 di baris atas ke 1 di baris bawah, dan lurus ke bawah dari 3 di baris atas ke 3 di baris bawah.
+                </description>
+              </image>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <m> f</m> tidak surjektif. Terdapat elemen kodomain yang tidak termasuk dalam daerah hasil. Sebagai contoh, tidak ada <m>n \in \Z</m> yang dipetakan ke bilangan 1 (menurut aturan tersebut, <m>\frac{1}{3}</m> akan dipetakan ke 1, tetapi <m>\frac{1}{3}</m> tidak termasuk dalam domain). Bahkan, daerah hasil fungsi tersebut adalah <m>3\Z</m> (kelipatan bulat dari 3), yang tidak sama dengan <m>\Z</m>.
+            </li>
+
+            <li>
+              <m>g</m> tidak surjektif. Tidak ada <m>x \in \{1,2,3\}</m> (domain) yang memenuhi <m>g(x) = b</m>, sehingga <m>b</m>, yang termasuk dalam kodomain, tidak termasuk dalam daerah hasil. Perhatikan bahwa terdapat elemen kodomain yang <q>hilang</q> dari baris bawah matriks.
+            </li>
+
+            <li>
+              <m>h</m> surjektif. Setiap elemen kodomain juga termasuk dalam daerah hasil. Tidak ada elemen kodomain yang terlewat.
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Agar menjadi fungsi, suatu aturan tidak boleh memasangkan satu elemen domain dengan dua atau lebih elemen kodomain yang berbeda.
+      Namun, kita telah melihat bahwa kebalikannya <em>diperbolehkan</em>: suatu fungsi dapat memasangkan elemen kodomain yang sama dengan dua atau lebih elemen domain yang berbeda.
+      Ketika hal ini <em>tidak</em> terjadi (yaitu ketika setiap elemen kodomain merupakan citra dari paling banyak satu elemen domain), kita mengatakan bahwa fungsi tersebut <term>satu-satu</term>.
+      <idx><h>fungsi satu-satu</h><see>injeksi</see> </idx>
+      Sekali lagi, istilah ini masuk akal: setiap elemen kodomain merupakan citra dari paling banyak satu elemen domain.
+      Dengan kata lain, paling banyak satu masukan untuk setiap keluaran.
+      Istilah matematis bagi fungsi satu-satu adalah <term>injeksi</term>.
+      <idx><h>injeksi</h> </idx>
+      Fungsi satu-satu disebut fungsi <term>injektif</term>.
+    </p>
+
+    <p>
+      Dalam gambar:
+    </p>
+
+    <sidebyside widths="40% 40%" margins="auto">
+      <image xml:id="injective-ex">
+        <latex-image>
+          \begin{tikzpicture}
+          \fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle
+          (.1);
+          \draw[-&gt;] (-1.5, 1) -- (-2,0);
+          \draw[-&gt;] (-.5,1) -- (-1, 0);
+          \draw[-&gt;] (.5, 1) -- (1,0);
+          \draw[-&gt;] (1.5,1) -- (2,0);
+          \draw (-2, -0.2) circle (.1) (-1, -.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle
+          (.1) (2, -0.2) circle (.1);
+          \node[below] at (0,-.5) {Injektif};
+          \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Empat titik hitam berjajar di atas dan lima titik putih berjajar di bawah.
+          Panah mengarah dari titik-titik atas ke titik-titik bawah.
+          Setiap titik hitam memiliki panah yang mengarah ke titik putih yang berbeda.
+          Titik putih tengah tidak menerima panah.
+          Gambar diberi label "Injektif".
+        </description>
+      </image>
+      <!--
+      <caption>Injective.</caption>
+      -->
+      <image xml:id="non-injective-ex">
+        <latex-image>
+          \begin{tikzpicture}
+          \fill (-1.5, 1.2) circle (.1) (-.5,1.2) circle (.1) (.5, 1.2) circle (.1) (1.5,1.2) circle
+          (.1);
+          \draw[-&gt;] (-1.5, 1) -- (-2,0);
+          \draw[-&gt;] (-.5,1) -- (-1, 0);
+          \draw[-&gt;] (.5, 1) -- (.9,0);
+          \draw[-&gt;] (1.5,1) -- (1.1,0);
+          \draw (-2, -0.2) circle (.1) (-1, -.2) circle (.1) (0, -0.2) circle (.1) (1, -0.2) circle
+          (.1) (2, -0.2) circle (.1);
+          \node[below] at (0,-.5) {Tidak injektif};
+          \end{tikzpicture}
+        </latex-image>
+
+        <description>
+          Empat titik hitam berjajar di atas dan lima titik putih berjajar di bawah.
+          Panah mengarah dari titik-titik atas ke titik-titik bawah.
+          Dua titik hitam masing-masing memiliki panah yang mengarah ke titik putih berbeda.
+          Dua titik hitam lainnya memiliki panah yang mengarah ke titik putih yang sama.
+          Dua titik putih tidak menerima panah.
+          Gambar diberi label "Tidak injektif".
+        </description>
+      </image>
+      <!--
+      <caption> Not injective. </caption>
+      -->
+    </sidebyside>
+
+    <example>
+      <statement>
+        <p>
+          Fungsi manakah yang injektif (yaitu, satu-satu)?
+          <ol>
+            <li>
+              <m>f:\Z \to \Z</m> yang didefinisikan oleh <m>f(n) = 3n</m>.
+            </li>
+
+            <li>
+              <m>g: \{1,2,3\} \to \{a,b,c\}</m> yang didefinisikan oleh <m>g = \begin{pmatrix}1 \amp 2 \amp 3 \\ c \amp a \amp a \end{pmatrix}</m>.
+            </li>
+
+            <li>
+              <p>
+                <m>h:\{1,2,3\} \to \{1,2,3\}</m> yang didefinisikan sebagai berikut:
+              </p>
+
+              <image width="20%" label="img-function-eg">
+                <latex-image>
+                    \begin{tikzpicture}
+                      \draw[-&gt;] (-1,1) node[above] {1} -- (0,0) node[below] {2};
+                      \draw[-&gt;] (0,1) node[above] {2} -- (-1,0) node[below] {1};
+                      \draw[-&gt;] (1,1) node[above] {3} -- (1,0) node[below] {3};
+                    \end{tikzpicture}
+                </latex-image>
+
+                <description>
+                  Dua baris yang memuat bilangan 1, 2, dan 3 dari kiri ke kanan.
+                  Panah mengarah dari 1 di baris atas ke 2 di baris bawah, dari 2 di baris atas ke 1 di baris bawah, dan lurus ke bawah dari 3 di baris atas ke 3 di baris bawah.
+                </description>
+              </image>
+            </li>
+          </ol>
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <m> f</m> injektif. Setiap elemen kodomain merupakan citra dari <em>paling banyak</em> satu elemen domain. Jika <m>x</m> merupakan kelipatan tiga, hanya <m>x/3</m> yang dipetakan ke <m>x</m>. Jika <m>x</m> bukan kelipatan 3, tidak ada masukan yang bersesuaian dengan keluaran <m>x</m>.
+            </li>
+
+            <li>
+              <m>g</m> tidak injektif. Kedua masukan <m>2</m> dan <m>3</m> dipasangkan dengan keluaran <m>a</m>. Perhatikan bahwa terdapat elemen kodomain yang muncul lebih dari sekali pada baris bawah matriks.
+            </li>
+
+            <li>
+              <m>h</m> injektif. Setiap keluaran hanya muncul satu kali.
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Berhati-hatilah: <q>surjektif</q> dan <q>injektif</q> BUKAN sifat yang berlawanan.
+      Dari kedua contoh di atas, Anda dapat melihat bahwa ada fungsi yang surjektif tetapi tidak injektif, injektif tetapi tidak surjektif, keduanya sekaligus, atau bukan keduanya.
+      Jika suatu fungsi sekaligus satu-satu dan pada (merupakan injeksi dan surjeksi), kita mengatakan bahwa fungsi tersebut merupakan <term>bijeksi</term>,
+      <idx><h>bijeksi</h> </idx>
+      atau bahwa fungsi tersebut merupakan fungsi <term>bijektif</term>.
+    </p>
+
+    <p>
+      Untuk menggambarkan perbedaan antara kedua sifat ini, perhatikan definisi yang lebih formal bagi masing-masing sifat secara berdampingan.
+    </p>
+
+    <assemblage>
+      <title>Injektif vs. Surjektif</title>
+
+      <p>
+        Suatu fungsi bersifat <term>injektif</term> jika setiap elemen kodomain merupakan citra dari <em>paling banyak</em> satu elemen domain.
+      </p>
+
+      <p>
+        Suatu fungsi bersifat <term>surjektif</term> jika setiap elemen kodomain merupakan citra dari <em>paling sedikit</em> satu elemen domain.
+      </p>
+    </assemblage>
+
+    <p>
+      Perhatikan bahwa kedua sifat tersebut ditentukan oleh apa yang terjadi pada elemen-elemen kodomain: elemen tersebut dapat muncul berulang kali sebagai citra, atau dapat <q>terlewat</q> (tidak menjadi citra).
+      Fungsi injektif tidak memiliki pengulangan, tetapi mungkin melewatkan elemen atau mungkin juga tidak.
+      Fungsi surjektif tidak melewatkan elemen, tetapi mungkin memiliki pengulangan atau mungkin juga tidak.
+      Fungsi bijektif adalah fungsi yang tidak memiliki pengulangan dan tidak melewatkan elemen.
+    </p>
+  </subsection>
+  <!-- Modify this to include the image of a set.  Then make some exercises about it -->
+  <subsection oldPERMID="uqw">
+    <title>Citra dan Citra Invers</title>
+
+    <idx><h>citra</h> </idx>
+    <idx><h>citra invers</h> </idx>
+    <p>
+      Ketika membahas fungsi, kita memiliki notasi untuk membicarakan suatu elemen domain (misalkan <m>x</m>) dan elemen kodomain yang bersesuaian dengannya (kita menulis <m>f(x)</m>, yang <em>merupakan</em> citra dari <m>x</m>).
+      Kadang-kadang kita ingin membicarakan semua elemen yang merupakan citra dari suatu himpunan bagian domain.
+      Akan berguna pula jika kita dapat memulai dari suatu elemen kodomain (misalkan <m>y</m>) dan membicarakan elemen mana saja dari domain (jika ada) yang memiliki elemen tersebut sebagai citra.
+      Kita dapat menulis <q>semua <m>x</m> dalam domain yang memenuhi <m>f(x) = y</m>,</q> tetapi ungkapan ini cukup panjang.
+      Berikut suatu notasi yang memudahkan kita.
+    </p>
+
+    <p>
+      <idx><h>citra</h><h>dari suatu himpunan</h> </idx>
+      Untuk menangani situasi pertama, kita memerlukan cara untuk mendeskripsikan <em>himpunan</em> citra dari elemen-elemen dalam suatu himpunan bagian domain.
+      Misalkan <m>f:X \to Y</m> adalah fungsi dan <m>A \subseteq X</m> merupakan suatu himpunan bagian domain (mungkin seluruh domain).
+      Kita akan menggunakan notasi <m>f(A)</m> untuk menyatakan <term>citra <m>A</m> oleh <m>f</m></term>, yaitu himpunan elemen dalam <m>Y</m> yang merupakan citra dari elemen-elemen dalam <m>A</m>.
+      Dengan kata lain, <m>f(A) = \{f(a) \in Y \st a \in A\}</m>.
+      <notation>
+        <usage><m>f(A)</m> </usage>
+        <description>
+          citra <m>A</m> oleh <m>f</m>
+        </description>
+      </notation>
+    </p>
+
+    <p>
+      <idx><h>citra invers</h> </idx>
+      <idx><h>citra invers lengkap</h> </idx>
+      Kita juga dapat bergerak ke arah sebaliknya.
+      Kita dapat menanyakan elemen-elemen domain mana yang dipetakan ke suatu himpunan tertentu dalam kodomain.
+      Misalkan <m>f:X \to Y</m> adalah fungsi dan <m>B \subseteq Y</m> merupakan himpunan bagian kodomain.
+      Kita akan menulis <m> f\inv(B)</m> untuk <term>citra invers <m>B</m> oleh <m>f</m></term>, yaitu himpunan elemen dalam <m> X</m> yang citranya merupakan elemen dalam <m>B</m>.
+      Dengan kata lain, <m>f\inv(B) = \{x \in X \st f(x) \in B\}</m> .
+      <notation>
+        <usage><m>f\inv(B)</m> </usage>
+        <description>
+          citra invers <m>B</m> oleh <m>f</m>
+        </description>
+      </notation>
+    </p>
+
+    <p>
+      Kita sering tertarik pada elemen-elemen yang citranya merupakan suatu elemen tertentu <m>y</m> dalam kodomain.
+      Notasi di atas dapat digunakan: <m>f\inv(\{y\})</m> adalah himpunan semua elemen domain yang dipetakan oleh <m>f</m> ke <m>y</m>.
+      Masuk akal untuk memandangnya sebagai himpunan: mungkin tidak ada apa pun yang dipetakan ke <m>y</m> (jika <m>y</m> tidak termasuk dalam daerah hasil), sehingga <m>f\inv(\{y\}) = \emptyset</m>.
+      Atau, <m>f</m> mungkin memetakan beberapa elemen ke <m>y</m> (jika <m>f</m> tidak injektif).
+      Untuk memudahkan penulisan, biasanya kita menghilangkan kurung kurawal himpunan di sekitar <m>y</m> dan menulis <m>f\inv(y)</m> untuk himpunan tersebut.
+    </p>
+
+    <p>
+      <idx><h>citra invers</h><h>perbandingan dengan fungsi invers</h> </idx>
+      PERINGATAN: <m> f\inv(y)</m> bukan fungsi invers! Fungsi invers hanya ada bagi bijeksi, tetapi <m> f\inv(y)</m> terdefinisi bagi sembarang fungsi <m>f</m>.
+      Intinya: <m>f\inv(y)</m> merupakan <em>himpunan</em>, bukan <em>elemen</em> domain.
+      Bentuk ini hanyalah notasi ringkas untuk <m>f\inv(\{y\})</m>.
+      Untuk memperjelas perbedaan tersebut, kita menyebut <m>f\inv(y)</m> sebagai <term>citra invers lengkap <m>y</m> oleh <m>f</m></term>.
+      Bentuk itu bukan citra <m>y</m> oleh <m>f\inv</m> (karena fungsi <m>f\inv</m> mungkin tidak ada).
+    </p>
+
+    <example oldPERMID="gWL">
+      <statement>
+        <p oldPERMID="MmW">
+          Perhatikan fungsi <m>f:\{1,2,3,4,5,6\} \to \{a,b,c,d\}</m> yang diberikan oleh
+          <me oldPERMID="bav">
+            f = \begin{pmatrix}1 \amp 2 \amp 3 \amp 4 \amp 5 \amp 6 \\ a \amp a \amp b \amp b \amp b \amp c\end{pmatrix}
+          </me>.
+          Tentukan <m>f(\{1,2,3\})</m>, <m>f\inv(\{a,b\})</m>, dan <m>f\inv(d)</m>.
+        </p>
+      </statement>
+
+      <solution oldPERMID="CEP">
+        <p>
+          <m>f(\{1,2,3\}) = \{a,b\}</m> karena <m>a</m> dan <m>b</m> merupakan elemen kodomain yang dituju oleh <m>f</m> ketika memetakan <m> 1</m>, <m>2</m>, dan <m>3</m>.
+        </p>
+
+        <p>
+          <m>f\inv(\{a,b\}) = \{1,2,3,4,5\}</m> karena tepat elemen-elemen inilah yang dipetakan oleh <m>f</m> ke <m>a</m> dan <m>b</m>.
+        </p>
+
+        <p>
+          <m>f\inv(d) = \emptyset</m> karena <m>d</m> tidak termasuk dalam daerah hasil <m>f</m>.
+        </p>
+      </solution>
+    </example>
+
+    <example>
+      <statement>
+        <p>
+          Perhatikan fungsi <m>g:\Z \to \Z</m> yang didefinisikan oleh <m>g(n) = n^2 + 1</m>.
+          Tentukan <m>g(1)</m> dan <m>g(\{1\})</m>.
+          Kemudian tentukan <m> g\inv(1)</m>, <m>g\inv(2)</m>, dan <m>g\inv(3)</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Perhatikan bahwa <m>g(1) \ne g(\{1\})</m>.
+          Yang pertama merupakan elemen: <m>g(1) = 2</m>.
+          Yang kedua merupakan himpunan: <m>g(\{1\}) = \{2\}</m> .
+        </p>
+
+        <p>
+          Untuk menentukan <m>g\inv(1)</m>, kita perlu mencari semua bilangan bulat <m>n</m> yang memenuhi <m>n^2 + 1 = 1</m>.
+          Jelas bahwa hanya 0 yang memenuhi, sehingga <m>g\inv(1) = \{0\}</m> (perhatikan bahwa meskipun hanya terdapat satu elemen, kita tetap menuliskannya sebagai himpunan yang memuat satu elemen).
+        </p>
+
+        <p>
+          Untuk menentukan <m> g\inv(2)</m>, kita perlu mencari semua <m>n</m> yang memenuhi <m>n^2 + 1 = 2</m>.
+          Kita memperoleh <m>g\inv(2) = \{-1,1\}</m>.
+        </p>
+
+        <p>
+          Terakhir, jika <m>n^2 + 1 = 3</m>, kita mencari <m>n</m> yang memenuhi <m>n^2 = 2</m>.
+          Tidak ada bilangan bulat semacam itu, sehingga <m>g\inv(3) = \emptyset</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Karena <m>f\inv(y)</m> merupakan himpunan, masuk akal untuk menanyakan <m>\card{f\inv(y)}</m>, yaitu banyaknya elemen domain yang dipetakan ke <m>y</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tentukan fungsi <m>f:\{1,2,3,4,5\} \to \N</m> yang memenuhi <m>\card{f\inv(7)} = 5</m>.
+        </p>
+      </statement>
+
+      <solution>
+        <p>
+          Hanya ada satu fungsi semacam itu.
+          Kita memerlukan lima elemen domain yang dipetakan ke bilangan <m>7 \in \N</m>.
+          Karena domain hanya memiliki lima elemen, semuanya harus dipetakan ke 7.
+          Jadi,
+          <me>
+            f = \begin{pmatrix}1 \amp 2 \amp 3 \amp 4 \amp 5 \\ 7 \amp 7 \amp 7 \amp 7 \amp 7\end{pmatrix}
+          </me>
+          .
+        </p>
+      </solution>
+    </example>
+
+
+    <paragraphs>
+      <title>Definisi Fungsi</title>
+
+      <p>
+        Berikut rangkuman semua konsep dan definisi utama yang kita gunakan ketika bekerja dengan fungsi.
+        <ul>
+          <li>
+            <p>
+              <idx><h> fungsi</h> </idx>
+              <idx><h>domain</h> </idx>
+              <idx><h>kodomain</h> </idx>
+              <term>Fungsi</term> adalah aturan yang memasangkan setiap elemen suatu himpunan, yang disebut <term>domain</term>, dengan tepat satu elemen himpunan kedua, yang disebut <term>kodomain</term>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>fungsi</h><h> notasi</h> </idx>
+              Notasi: <m>f:X \to Y</m> merupakan cara kita menyatakan bahwa fungsi tersebut bernama <m>f</m>, domainnya adalah himpunan <m>X</m>, dan kodomainnya adalah himpunan <m>Y</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>notasi dua baris</h> </idx>
+              <idx><h>fungsi</h><h>notasi dua baris</h> </idx>
+              Untuk menetapkan aturan bagi fungsi dengan domain kecil, gunakan <term>notasi dua baris</term> dengan menulis matriks yang menempatkan setiap keluaran tepat di bawah masukan yang bersesuaian, seperti berikut:
+              <me>
+                f = \begin{pmatrix}1 \amp 2 \amp 3 \amp 4 \\ 2 \amp 1 \amp 3 \amp 1 \end{pmatrix}
+              </me>
+              .
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>citra</h><h>dari suatu elemen</h> </idx>
+              <m>f(x) = y</m> berarti bahwa elemen <m>x</m> dalam domain (masukan) dipasangkan dengan elemen <m>y</m> dalam kodomain. Kita mengatakan bahwa <m>y</m> merupakan keluaran. Sebagai alternatif, kita menyebut <m>y</m> sebagai <term>citra <m>x</m> oleh <m>f</m></term> .
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>daerah hasil suatu fungsi</h> </idx>
+              <term>Daerah hasil</term> merupakan himpunan bagian dari kodomain.
+              Daerah hasil adalah himpunan semua elemen yang menjadi citra dari paling sedikit satu elemen domain.
+              Dengan kata lain, daerah hasil adalah himpunan semua keluaran.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h> injeksi</h> </idx>
+              Suatu fungsi bersifat <term>injektif</term> (merupakan <term>injeksi</term> atau fungsi <term>satu-satu</term>) jika setiap elemen kodomain merupakan citra dari <term>paling banyak</term> satu elemen domain.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>surjeksi</h> </idx>
+              Suatu fungsi bersifat <term>surjektif</term> (merupakan <term>surjeksi</term> atau fungsi <term>pada</term>) jika setiap elemen kodomain merupakan citra dari <term>paling sedikit</term> satu elemen domain.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>bijeksi</h> </idx>
+              <term>Bijeksi</term> adalah fungsi yang sekaligus merupakan injeksi dan surjeksi.
+              Dengan kata lain, setiap elemen kodomain merupakan citra dari <term>tepat satu</term> elemen domain.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h> citra</h><h>dari suatu elemen</h> </idx>
+              <term>Citra</term> suatu elemen <m>x</m> dalam domain adalah elemen <m>y</m> dalam kodomain yang menjadi tujuan pemetaan <m>x</m>.
+              Dengan kata lain, citra <m>x</m> oleh <m>f</m> adalah <m>f(x)</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>citra invers</h> </idx>
+              <idx><h>citra invers lengkap</h> </idx>
+              <term>Citra invers lengkap</term> suatu elemen <m>y</m> dalam kodomain, yang ditulis <m>f\inv(y)</m>, adalah <em>himpunan</em> semua elemen domain yang dipetakan oleh fungsi ke <m>y</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>citra</h><h>dari suatu himpunan bagian</h> </idx>
+              <term>Citra</term> suatu himpunan bagian <m>A</m> dari domain adalah himpunan <m>f(A) = \{f(a) \in Y \st a \in A\}</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              <idx><h>citra invers</h><h>dari suatu himpunan bagian</h> </idx>
+              <term>Citra invers</term> suatu himpunan bagian <m>B</m> dari kodomain adalah himpunan <m>f\inv(B) = \{x \in X \st f(x) \in B\}</m>.
+            </p>
+          </li>
+        </ul>
+      </p>
+    </paragraphs>
+
+    <reading-questions xml:id="rqs-intro-functions">
+      <exercise label="rq-intro-functions-codom-range">
+        <statement>
+          <p>
+            Jelaskan dengan kata-kata Anda sendiri hubungan antara kodomain suatu fungsi dan daerah hasil fungsi tersebut.
+          </p>
+        </statement>
+        <response />
+      </exercise>
+
+      <exercise label="rq-intro-functions-equal-sizes" >
+        <statement>
+          <p>
+            Jika suatu fungsi memiliki domain dan kodomain yang sama besar, apakah fungsi tersebut harus <em>surjektif</em>? Apakah harus <em>injektif</em>? Mungkinkah hanya salah satu sifat tersebut yang terpenuhi? Jelaskan secara singkat pemikiran Anda.
+          </p>
+        </statement>
+        <response />
+      </exercise>
+
+      <exercise label="rq-intro-functions-q"  component="runestone">
+        <statement>
+          <p>
+            Pertanyaan apa yang Anda miliki? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang mungkin membuat Anda atau teman sekelas penasaran setelah membacanya.
+          </p>
+        </statement>
+        <response />
+      </exercise>
+    </reading-questions>
+  </subsection>
+  <!--
+  <xi:include href="practice/intro-functions.ptx"/>
+  -->
+  <xi:include href="exercises/intro-functions.ptx"/>
+</section>

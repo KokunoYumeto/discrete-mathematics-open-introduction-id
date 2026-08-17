@@ -1,0 +1,1664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_logic-proofs">
+	<title>Pembuktian</title>
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+
+		<ul>
+			<li>
+				<p>
+					Mengidentifikasi struktur logis serta membedakan <em>pembuktian langsung</em>, <em>pembuktian melalui kontraposisi</em>, dan <em>pembuktian dengan kontradiksi</em>.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Mengidentifikasi kekeliruan dalam pembuktian yang salah dan menentukan apakah kekeliruan tersebut terletak pada logika atau konsep matematika.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menerapkan definisi untuk membuktikan pernyataan dengan menggunakan gaya pembuktian dasar.
+				</p>
+			</li>
+		</ul>
+	</objectives>
+	<subsection xml:id="logic-proofs-intro">
+		<title>Pratinjau Bagian</title>
+
+		<investigation>
+			<idx><h>sudoku</h></idx>
+			<p>
+				Sebuah <term>teka-teki sudoku mini</term> adalah kisi persegi berukuran <m>4\times 4</m> yang dibagi menjadi empat kotak <m>2\times 2</m>.
+				Tujuannya adalah mengisi setiap petak dengan digit 1 sampai 4 sedemikian rupa sehingga tidak ada digit yang berulang pada baris, kolom, ataupun kotak mana pun.
+			</p>
+
+			<p>
+				Berikut adalah teka-teki sudoku mini sederhana yang dapat Anda coba selesaikan.
+			</p>
+
+			<image width="25%">
+				<shortdescription>
+					Sudoku 4x4 dengan digit yang telah diberikan.
+				</shortdescription>
+				<latex-image label="img-sudoku-example">
+				\begin{tikzpicture}
+					\sudokuFour{
+						2,~,~,1,
+						~,4,~,~,
+						~,~,3,~,
+						~,~,~,~
+					}
+				\end{tikzpicture}
+				</latex-image>
+			</image>
+
+			<p>
+				Anda mungkin memperhatikan bahwa pada solusi teka-teki di atas, keempat sudut luarnya berbeda dan keempat petak tengahnya juga berbeda.  
+			</p>
+			
+			<p>
+				Tujuan pertanyaan <em>Selidiki!</em> ini adalah membuktikan bahwa hal tersebut bukan kebetulan: Misalkan keempat sudut sebuah teka-teki sudoku mini berisi bilangan yang semuanya berbeda (ditandai dengan # di bawah).
+				Buktikan bahwa keempat petak tengahnya (ditandai dengan * di bawah) juga harus berisi bilangan yang berbeda-beda.
+			</p>
+
+			<image width="25%">
+				<shortdescription>
+					Sudoku 4x4 dengan digit yang telah diberikan.
+				</shortdescription>
+				<latex-image label="img-sudoku-invst-thm">
+				\begin{tikzpicture}
+					\sudokuFour{
+						\#,~,~,\#,
+						~,*,*,~,
+						~,*,*,~,
+						\#, , ,\#
+					}
+				\end{tikzpicture}
+				</latex-image>
+			</image>
+		</investigation>
+
+		<exercise label="ip-logic-proofs">
+			<statement>
+				<p>
+					Cobalah menempatkan bilangan ke dalam teka-teki sudoku mini yang kosong.
+					Lihat apakah Anda dapat menemukan keadaan yang menyangkal pernyataan yang diminta untuk dibuktikan dalam kegiatan <em>Selidiki!</em>.
+					Apa yang menghalangi Anda? Jelaskan secara singkat apakah menurut Anda pernyataan tersebut benar atau salah, beserta alasannya.
+				</p>
+			</statement>
+			<response/>
+		</exercise>
+
+		<p>
+			<idx><h>Goldbach</h></idx>
+			Siapa pun yang tidak percaya bahwa matematika mengandung kreativitas jelas belum pernah mencoba menulis pembuktian.
+			Menemukan cara untuk meyakinkan dunia bahwa suatu pernyataan tertentu niscaya benar merupakan pekerjaan besar dan sering kali cukup menantang.
+			Tidak ada jalan yang menjamin keberhasilan dalam mencari pembuktian.
+			Sebagai contoh, pada musim panas tahun 1742, seorang matematikawan Jerman bernama Christian Goldbach mempertanyakan apakah setiap bilangan bulat genap yang lebih besar dari 2 dapat dituliskan sebagai jumlah dua bilangan prima.
+			Berabad-abad kemudian, kita masih belum memiliki pembuktian untuk fakta yang tampaknya benar ini (komputer telah memeriksa bahwa konjektur Goldbach berlaku untuk semua bilangan yang kurang dari <m>4\times 10^{18}</m>, tetapi belum ditemukan pembuktian bahwa pernyataan tersebut berlaku untuk <em>semua</em> bilangan).
+		</p>
+
+		<p>
+			Menulis pembuktian dapat dikatakan sebagai suatu seni.
+			Seperti seni apa pun, agar benar-benar mahir melakukannya, Anda memerlukan inspirasi sekaligus teknik dasar.
+			Sebagaimana musisi dapat mempelajari penjarian yang tepat dan pelukis dapat mempelajari cara memegang kuas dengan benar, kita dapat mempelajari cara menyusun argumen dengan tepat.
+			<!-- A good place to start might be to study a classic.
+			-->
+		</p>
+		<!--
+		<theorem>
+			<statement>
+				<p>
+					There are infinitely many primes.
+					<idx> <h>prime numbers</h> </idx>
+				</p>
+			</statement>
+		</theorem>
+		--> <!--
+		<proof>
+			<p>
+				Suppose this were not the case.
+				That is, suppose there are only finitely many primes.
+				Then there must be a last, largest prime, call it <m>p</m>.
+				Consider the number
+				<me>
+					N = p! + 1 = (p \cdot (p-1) \cdot \cdots 3\cdot 2 \cdot 1) + 1
+				</me>.
+			</p>
+
+			<p>
+				Now <m>N</m> is certainly larger than <m>p</m>.
+				Also, <m>N</m> is not divisible by any number less than or equal to <m>p</m>, since every number less than or equal to <m>p</m> divides <m>p!</m>.
+				Thus the prime factorization of <m>N</m> contains prime numbers (possibly just <m>N</m> itself) all greater than <m>p</m>.
+				So <m>p</m> is not the largest prime, a contradiction.
+				Therefore there are infinitely many primes.
+			</p>
+		</proof>
+
+		<p>
+			This proof is an example of a <em>proof by contradiction</em>, one of the standard styles of mathematical proof.
+			First and foremost, the proof is an argument.
+			It contains sequence of statements, the last being the <em>conclusion</em> which follows from the previous statements.
+			The argument is valid so the conclusion must be true if the premises are true.
+			Let's go through the proof line by line.
+		</p>
+
+		<p>
+			<ol>
+				<li>
+					<p>
+						Suppose there are only finitely many primes.
+						<em>[this is a premise.
+						Note the use of <q>suppose.</q>]</em>
+					</p>
+				</li>
+
+				<li>
+					<p>
+						There must be a largest prime, call it <m>p</m>.
+						<em>[follows from line 1, by the definition of <q>finitely many.</q>]</em>
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Let <m>N = p! + 1</m>.
+						<em>[basically just notation, although this is the inspired part of the proof; looking at <m>p! + 1</m> is the key insight.]</em>
+					</p>
+				</li>
+
+				<li>
+					<m>N</m> is larger than <m>p</m>. <em>[by the definition of <m>p!</m>]</em>
+				</li>
+
+				<li>
+					<m>N</m> is not divisible by any number less than or equal to <m>p</m> . <em>[by definition, <m>p!</m> is divisible by each number less than or equal to <m>p</m>, so <m>p! + 1</m> is not.]</em>
+				</li>
+
+				<li>
+					<p>
+						The prime factorization of <m>N</m> contains prime numbers greater than <m>p</m>.
+						<em>[since <m>N</m> is divisible by each prime number in the prime factorization of <m>N</m>, and by line 5.]</em>
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Therefore <m>p</m> is not the largest prime.
+						<em>[by line 6, <m>N</m> is divisible by a prime larger than <m>p</m>.]</em>
+					</p>
+				</li>
+
+				<li>
+					<p>
+						This is a contradiction.
+						<em>[from line 2 and line 7: the largest prime is <m>p</m> and there is a prime larger than <m>p</m>.]</em>
+					</p>
+				</li>
+
+				<li>
+					<p>
+						Therefore there are infinitely many primes.
+						<em>[from line 1 and line 8: our only premise lead to a contradiction, so the premise is false.]</em>
+					</p>
+				</li>
+			</ol>
+		</p>
+
+		<p>
+			We should say a bit more about the last line.
+			Up through line 8, we have a valid argument with the premise <q>there are only finitely many primes</q> and the conclusion <q>there is a prime larger than the largest prime.</q> This is a valid argument as each line follows from previous lines.
+			So if the premises are true, then the conclusion <em>must</em> be true.
+			However, the conclusion is NOT true.
+			The only way out: the premise must be false.
+		</p>
+
+		<p>
+			The sort of line-by-line analysis we did above is a great way to really understand what is going on.
+			Whenever you come across a proof in a textbook, you really should make sure you understand what each line is saying and why it is true.
+		</p>
+		-->
+		<p>
+			Kita dapat memandang sebuah pembuktian melalui dua sudut pandang yang berbeda tetapi saling beririsan.
+			Pertama, kita dapat memikirkan struktur <em>logis</em> suatu pembuktian.
+			Di bawah ini kita akan membahas tiga gaya pembuktian yang berbeda tepat pada struktur logisnya.
+			Kedua, kita dapat melihat <em>isi matematis</em> pembuktian tersebut.
+			Bagaimana pembuktian itu menunjukkan pemahaman atas konsep matematika? Apakah definisi objek matematika digunakan dengan benar? Bagaimana definisi-definisi tersebut berinteraksi satu sama lain?
+		</p>
+
+		<p>
+			<idx><h>tautologi</h></idx>
+			Ingat bahwa dalam <xref ref="sec_logic-rules"/> kita mengatakan bahwa <term>tautologi</term> adalah pernyataan yang niscaya benar, tetapi tidak memberi tahu kita sesuatu yang menarik.
+			Demikian pula, jika sebuah pembuktian sepenuhnya bergantung pada bentuk logis pernyataan yang dibuktikannya, pembuktian itu tidak akan memberi tahu kita sesuatu yang menarik tentang matematika.
+			Karena itu, selain struktur logisnya, semua pembuktian yang kita bahas <em>harus</em> melibatkan perpaduan beberapa konsep matematika.
+		</p>
+
+		<p>
+			Dalam bagian ini, kita akan melihat contoh bagaimana interaksi antara struktur logis dan struktur matematis berlangsung.
+			Kita akan memandang struktur logis sebagai <em>kerangka</em> atau <em>perancah</em> pembuktian dan melihat berbagai bentuk yang dapat dimiliki kerangka tersebut.
+			Kemudian kita akan melihat bagaimana isi matematis pembuktian mengisi perincian kerangka itu, yakni bagaimana isi tersebut melengkapinya.
+		</p>
+
+		<p>
+			Sering kali sulit untuk bersikap cermat terhadap pembuktian ketika pernyataan yang hendak kita buktikan tampak terlalu jelas atau terlalu akrab.
+			Meskipun kita tentu ingin membuktikan fakta sederhana tentang bilangan, misalnya bahwa jumlah dua bilangan genap adalah genap, keakraban kita dengan bilangan dapat membuat tugas ini sulit dipandang dengan sungguh-sungguh.
+			Oleh karena itu, kita akan mulai dengan membuktikan beberapa fakta dalam konteks yang mudah-mudahan terasa baru: teka-teki sudoku mini.
+		</p>
+
+
+		<!-- Preview activity? -->
+
+		<xi:include href="activities/four-proofs.ptx" />
+
+	</subsection>
+
+
+	<subsection>
+		<title>Pembuktian Langsung</title>
+
+		<idx> <h>pembuktian langsung</h> </idx>
+		<p>
+			Gaya pembuktian yang paling sederhana adalah <term>pembuktian langsung</term>.
+			Sering kali, yang diperlukan untuk membuktikan sesuatu hanyalah penjelasan sistematis tentang makna setiap hal yang terlibat.
+			Anda menelaah definisi, menjelaskan dan <em>menguraikan</em> maknanya dengan cermat, hingga terlihat bahwa kesimpulannya benar.
+		</p>
+
+		<p>
+			Untuk menggambarkan pentingnya definisi dalam pembuktian, mari kita berikan beberapa definisi yang cermat tentang teka-teki sudoku mini.
+		</p>
+
+		<definition xml:id="def-mini-sudoku">
+			<title>Definisi Sudoku Mini</title>
+			<idx><h>sudoku</h></idx>
+			<statement>
+				<p>
+					Sebuah <term>teka-teki sudoku mini</term> adalah kisi persegi <m>4\times 4</m> yang terisi sebagian dan dibagi menjadi empat kotak <m>2\times 2</m>.
+					Setiap petak dapat kosong atau berisi digit 1 sampai 4.
+				</p>
+
+				<p>
+					Kita mengatakan bahwa sebuah teka-teki sudoku mini <term>valid</term> apabila tidak ada digit 1 sampai 4 yang muncul lebih dari sekali pada baris, kolom, ataupun kotak mana pun.
+				</p>
+
+				<p>
+					Sebuah <term>solusi</term> teka-teki sudoku mini adalah teka-teki valid tanpa petak kosong, dengan setiap petak yang semula tidak kosong tetap tidak berubah.
+				</p>
+
+				<p>
+					Kita mengatakan bahwa sebuah teka-teki sudoku mini <term>dapat diselesaikan secara unik</term> jika tepat terdapat satu solusi.
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Pertama, mari kita buktikan fakta yang berguna dan <q>jelas</q> tentang setiap teka-teki sudoku mini yang valid.
+		</p>
+
+
+		<proposition xml:id="prop-mini-sudoku-full">
+			<statement>
+				<p>
+					Dalam setiap solusi teka-teki sudoku mini, masing-masing digit 1 sampai 4 muncul tepat sekali pada setiap baris, setiap kolom, dan setiap kotak, sehingga secara keseluruhan muncul empat kali.
+				</p>
+			</statement>
+		</proposition>
+
+		<p>
+			Itu jelas, kata Anda! Bukankah tepat demikian arti teka-teki yang valid? Ya, teka-teki lengkap yang valid, yaitu yang kita maksud dengan solusi, bukan? Baiklah, tidak persis, karena valid berarti tidak ada digit yang berulang...
+			bukankah itu hal yang sama?
+		</p>
+
+		<p>
+			Ya! Tepat sekali! Menjelaskan hal ini merupakan pembuktian langsung.
+		</p>
+
+
+		<proof>
+			<p>
+				Misalkan Anda memiliki sebuah solusi teka-teki sudoku mini.
+				Artinya, Anda memiliki kisi <m>4 \times 4</m> yang valid dan setiap petaknya diisi dengan digit 1 sampai 4.<fn>Definisi <term>solusi</term></fn> Karena teka-teki tersebut <em>valid</em>, tidak ada digit yang berulang pada baris, kolom, ataupun kotak mana pun<fn>Definisi <term>valid</term></fn>.
+				Karena sebuah baris memuat empat bilangan yang tidak berulang dan hanya ada empat digit yang mungkin, setiap digit tersebut harus muncul tepat sekali.
+				Hal ini berlaku untuk setiap baris, setiap kolom, dan setiap kotak.
+			</p>
+
+			<p>
+				Untuk setiap digit, karena digit tersebut muncul tepat sekali dalam empat baris yang berbeda, digit itu muncul tepat empat kali.
+				Dengan demikian, pembuktian selesai.
+			</p>
+		</proof>
+
+		<remark>
+			<p>
+				Selain sekadar menjelaskan definisi, pembuktian tersebut memuat satu gagasan matematis penting: Jika empat bilangan berbeda dipilih dari suatu himpunan yang terdiri atas empat bilangan, maka keempat bilangan itu semuanya terpilih.
+				Anda mungkin ingin menjelaskan pula mengapa hal ini benar, atau cukup mengatakan bahwa ini merupakan contoh prinsip sarang merpati (yang akan segera kita jelaskan).
+				Seberapa banyak yang perlu Anda jelaskan bergantung pada siapa pembaca pembuktian Anda.
+				Sedikit sikap waspada ketika menulis pembuktian adalah hal yang baik.
+			</p>
+
+			<p>
+				Memang, dalam kebanyakan konteks, kita bahkan tidak perlu menuliskan pembuktian di atas secara lengkap.
+				Mungkin cukup dikatakan, <q>Jelas bahwa hal ini mengikuti definisi.</q> Namun, saat ini kita sedang belajar menulis pembuktian, sehingga bersikap sangat terperinci dapat berguna agar kita dapat berfokus pada struktur pembuktian dan pentingnya menerapkan definisi.
+			</p>
+		</remark>
+
+		<p>
+			Mari kita buktikan sesuatu tentang sebuah teka-teki sudoku tertentu.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa untuk setiap solusi teka-teki sudoku mini di bawah ini, jika solusi tersebut memiliki angka 2 pada petak kiri atas (r1c1), maka solusi itu akan memuat angka 2 pada petak kanan bawah (r4c4).
+				</p>
+
+				<image width="25%">
+					<shortdescription>
+						Sebuah teka-teki sudoku mini.
+					</shortdescription>
+					<latex-image label="img-sudoku-first-proof">
+						\begin{tikzpicture}
+							\sudokuFour{
+								~,1,3,~,
+								~,~,~,1,
+								~,~,~,3,
+								~,~,~,~
+							}
+						\end{tikzpicture}
+					</latex-image>
+				</image>
+			</statement>
+
+			<solution>
+				<p>
+					Kita tidak tahu apakah teka-teki tersebut dapat diselesaikan secara unik (sebenarnya tidak), meskipun perhatikan bahwa saat ini teka-teki itu valid.
+					Yang ingin kita buktikan adalah bahwa <em>jika</em> angka 2 berada pada petak kiri atas dalam suatu solusi tertentu, <em>maka</em> solusi tersebut memuat angka 2 pada petak kanan bawah.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>S</m> adalah sebuah solusi teka-teki tersebut, dan andaikan <m>S</m> memuat angka 2 pada petak kiri atas.
+						Karena <m>S</m> adalah teka-teki yang valid, tidak ada digit yang berulang pada baris, kolom, ataupun kotak mana pun.
+						Perhatikan dahulu baris teratas.
+						Karena baris tersebut sudah memuat 1, 2, dan 3, petak kosong yang tersisa (r1c4) harus berisi 4.
+					</p>
+
+					<p>
+						Sekarang perhatikan kolom 4 (kolom paling kanan).
+						Karena sekarang kita tahu bahwa petak kanan atas berisi 4, kolom ini sudah memuat 1, 3, dan 4.
+						Jadi, petak kosong terakhir (r4c4) harus berisi 2.
+					</p>
+
+					<p>
+						Dengan demikian, <m>S</m> memuat angka 2 pada petak kanan bawah, sebagaimana yang perlu kita buktikan.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<p>
+			Perhatikan bentuk umum argumen di atas.
+			Kita berusaha membuktikan suatu implikasi <m>P \imp Q</m>: Jika terdapat angka 2 di r1c1, maka terdapat angka 2 di r4c4.
+			Kita mulai dengan mengandaikan bahwa <m>P</m> benar.
+			Dari sana, kita menyimpulkan sesuatu, lalu dari sesuatu tersebut kita menyimpulkan <m>Q</m>.
+			Persis seperti inilah bentuk pembuktian langsung atas implikasi <m>P \imp Q</m> (dapat pula terdapat lebih banyak langkah di antara <m>P</m> dan <m>Q</m>).
+		</p>
+
+		<blockquote>
+			<p>
+				Andaikan <m>P</m>.
+				Jelaskan, jelaskan, <ellipsis />, jelaskan.
+				Oleh karena itu, <m>Q</m>.
+			</p>
+		</blockquote>
+
+		<p>
+			<idx><h>sembarang</h></idx>
+			Satu pertimbangan tambahan yang perlu kita buat adalah bahwa kita sering membuktikan pernyataan umum dan universal, yakni pernyataan berbentuk <m>\forall x (P(x) \imp Q(x))</m>.
+			Untuk menangani kuantor tersebut, kita menetapkan satu <em>instans sembarang</em> dari <m>x</m>.
+			Di atas, kita mengatakan, <q>Misalkan <m>S</m> adalah sebuah solusi teka-teki tersebut.</q> Karena kita tidak membuat asumsi tambahan tentang <m>S</m> selain bahwa <m>P</m> benar untuknya, kita mengatakan bahwa <m>S</m> adalah solusi <em>sembarang</em>.
+		</p>
+
+		<p>
+			Jika kita ingin membuktikan bahwa semua persegi adalah persegi panjang, pertama-tama kita menyadari bahwa ini sama dengan mengatakan, <q>Untuk setiap bangun, jika bangun tersebut adalah persegi, maka bangun itu adalah persegi panjang.</q> Dalam simbol, <m>\forall x (S(x) \imp R(x))</m>.
+			Kita akan mengandaikan bahwa <m>P(x)</m> benar dan menyimpulkan <m>Q(x)</m>.
+			<m>x</m> yang mana yang kita gunakan? Suatu anggota sembarang, agar pembuktian kita dapat diterapkan pada <em>semua</em> kemungkinan <m>x</m>.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa untuk setiap teka-teki sudoku mini dengan tiga petak kosong, jika teka-teki tersebut memiliki solusi, maka teka-teki itu dapat diselesaikan secara unik.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Apakah ini jelas? Jika sebuah teka-teki memiliki solusi, maka teka-teki itu dapat diselesaikan secara unik, bukan? Sama sekali tidak! Perhatikan kembali <xref ref="def-mini-sudoku" text="title"/>: Hanya karena sebuah teka-teki memiliki solusi, tidak berarti teka-teki itu memiliki tepat satu solusi (yaitu,
+					dapat diselesaikan secara unik).
+					Namun, sekalipun kita tidak menganggap hal ini memerlukan pembuktian, mari kita kembali bersikap waspada dan memanfaatkannya sebagai alasan untuk berfokus pada struktur logis pembuktian.
+				</p>
+
+				<p>
+					Perhatikan bahwa kita membuktikan klaim tersebut benar, apa pun teka-teki sudoku mini yang menjadi titik awal kita.
+					Kita mungkin memulai dengan teka-teki ini:
+				</p>
+
+				<image width="25%">
+					<shortdescription>
+						Sudoku 4x4 dengan hanya satu digit yang belum terisi.
+					</shortdescription>
+					<latex-image label="img-sudoku-almost-done-eg">
+						\begin{tikzpicture}
+							\sudokuFour{
+								3,~,4,2,
+								2,4,3,1,
+								1,~,~,4,
+								4,2,1,3
+							}
+						\end{tikzpicture}
+					</latex-image>
+				</image>
+
+				<p>
+					Jelas hanya ada satu cara untuk melengkapi teka-teki tersebut: Baris teratas hanya memiliki satu petak kosong sehingga hanya satu digit yang dapat ditempatkan di sana, lalu kolom 2 dan 3 masing-masing hanya memiliki satu petak kosong sehingga keduanya dapat diisi secara unik.
+				</p>
+
+				<p>
+					Menelaah satu contoh sering kali membantu ketika menyusun pembuktian, tetapi membuktikan pernyataan umum hanya dengan sebuah contoh <alert>TIDAK PERNAH</alert> merupakan pembuktian yang benar.
+				</p>
+
+				<p>
+					Walaupun terdapat <em>hanya</em> sekitar 152,58 miliar teka-teki sudoku mini (dan sebagian besar tidak valid, lebih sedikit lagi yang memiliki solusi, dan bahkan lebih sedikit lagi yang memiliki tepat satu petak kosong), kita tentu tidak ingin memeriksa semua teka-teki yang mungkin.
+					Sebagai gantinya, kita tetapkan sebuah teka-teki sudoku mini valid yang sembarang.
+					Kita andaikan teka-teki itu memiliki sebuah solusi dan tepat tiga petak kosong.
+					Dari sini, kita buktikan bahwa hanya ada satu solusi yang mungkin.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>P</m> adalah sebuah teka-teki sudoku mini yang sembarang.
+						Andaikan <m>P</m> memiliki tepat tiga petak kosong dan <m>S</m> adalah sebuah solusi.
+					</p>
+						
+					<p>
+						Karena <m>P</m> sembarang, kita tidak mengetahui susunan ketiga petak kosong itu. Ketiganya dapat berada pada baris yang berbeda, dua di antaranya dapat berada pada baris yang sama, atau ketiganya dapat berada pada baris yang sama.  
+					</p>
+
+					<p>
+						Jika semua petak kosong berada pada baris yang berbeda, maka setiap baris memiliki tepat satu petak kosong. Tiga petak lainnya diisi dengan tiga digit yang berbeda (karena teka-teki itu valid), sehingga hanya ada satu pilihan untuk mengisi petak kosong. Bilangan ini harus sama dengan bilangan yang digunakan dalam solusi <m>S</m>.
+					</p>
+
+					<p>
+						Sekarang pertimbangkan kasus ketika dua petak kosong berada pada baris yang sama dan petak ketiga berada pada baris yang berbeda. Baris yang memuat petak kosong ketiga memiliki tiga digit berbeda, sehingga hanya ada satu pilihan untuk petak terakhir, dan isinya harus sama dengan <m>S</m>. Setelah petak ini diisi, dua petak kosong lainnya pasti berada pada dua kolom berbeda yang masing-masing memiliki tiga digit terisi. Pada setiap kolom ini, ketiga digit yang telah terisi berbeda, sehingga hanya ada satu pilihan untuk petak kosongnya. Jadi, sekali lagi, setiap solusi harus tepat sama dengan <m>S</m>.
+					</p>
+
+					<p>
+						Terakhir, jika ketiga petak kosong berada pada baris yang sama, semuanya berada pada kolom yang berbeda. Jadi, dengan menggunakan argumen yang sama seperti ketika petak-petak kosong berada pada baris yang berbeda, tetapi kali ini menggunakan kolom, kita melihat bahwa <m>S</m> adalah satu-satunya solusi.
+					</p>
+
+					<p>
+						Kita telah mempertimbangkan semua kasus yang mungkin, dan dalam setiap kasus, <m>S</m> adalah satu-satunya solusi, sehingga <m>P</m> dapat diselesaikan secara unik.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<p>
+			Tentu saja, pembuktian langsung juga dapat digunakan untuk membuktikan pernyataan dalam matematika.
+		</p>
+
+		<example xml:id="eg-logic-proofs-sqr-even-even">
+			<statement>
+				<p>
+					Buktikan: Untuk semua bilangan bulat <m>n</m>, jika <m>n</m> genap, maka <m>n^2</m> genap.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Format pembuktiannya adalah sebagai berikut: Misalkan <m>n</m> adalah bilangan bulat sembarang.
+					Andaikan <m>n</m> genap.
+					Jelaskan, jelaskan, jelaskan.
+					Oleh karena itu, <m>n^2</m> genap.
+				</p>
+
+				<p>
+					Untuk mengisi perinciannya, kita menjelaskan arti <m>n</m> genap, lalu melihat apa akibatnya bagi <m>n^2</m>.
+					<em>Definisi</em> yang relevan di sini adalah, <q>Suatu bilangan bulat <m>n</m> disebut <term>genap</term> jika terdapat bilangan bulat <m>k</m> sedemikian rupa sehingga <m>n = 2k</m>.</q> Berikut adalah pembuktian lengkapnya.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>n</m> adalah bilangan bulat sembarang.
+						Andaikan <m>n</m> genap.
+						Maka <m>n = 2k</m> untuk suatu bilangan bulat <m>k</m>.
+						Sekarang <m>n^2 = (2k)^2 = 4k^2 = 2(2k^2)</m>.
+						Karena <m>2k^2</m> adalah bilangan bulat, <m>n^2</m> genap.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan: Untuk semua bilangan bulat <m>a</m>, <m>b</m>, dan <m>c</m>, jika <m>b</m> merupakan kelipatan <m>a</m> dan <m>c</m> merupakan kelipatan <m>b</m>, maka <m>c</m> merupakan kelipatan <m>a</m>.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Sekalipun kita tidak ingat persis arti <q>merupakan kelipatan dari</q>, kita dapat menyusun pembuktian langsung untuk pernyataan ini.
+					Bentuknya kira-kira seperti ini: Misalkan <m>a</m>, <m>b</m>, dan <m>c</m> adalah bilangan bulat sembarang.
+					Andaikan <m>b</m> merupakan kelipatan <m>a</m> dan <m>c</m> merupakan kelipatan <m>b</m>.
+					Dan seterusnya.
+					Oleh karena itu, <m>c</m> merupakan kelipatan <m>a</m>.
+				</p>
+
+				<p>
+					Bagaimana kita menghubungkan langkah-langkahnya? Kita nyatakan arti sebenarnya dari hipotesis kita dan mengapa hal itu memberikan arti sebenarnya dari kesimpulan.
+					Di sinilah kita memerlukan definisi <term><m>b</m> merupakan kelipatan <m>a</m></term>: Artinya, <m>b = ka</m> untuk suatu bilangan bulat <m>k</m>.
+					Apa yang ingin kita capai? Bahwa <m>c = la</m> untuk suatu bilangan bulat <m>l</m>.
+					Berikut pembuktian lengkapnya.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>a</m>, <m>b</m>, dan <m>c</m> adalah bilangan bulat.
+						Andaikan <m>b</m> merupakan kelipatan <m>a</m> dan <m>c</m> merupakan kelipatan <m>b</m>.
+						Jadi, terdapat bilangan bulat <m>k</m> dan <m>j</m> sedemikian rupa sehingga <m>b = ka</m> dan <m>c = jb</m>.
+						Dengan menggabungkan keduanya (melalui substitusi), kita memperoleh
+						<me>
+							c = j(ka) = (jk)a
+						</me>.
+						Namun, <m>jk</m> adalah bilangan bulat, sehingga persamaan ini menyatakan bahwa <m>c</m> merupakan kelipatan <m>a</m>.
+					</p>
+				</proof>
+			</solution>
+		</example>
+	</subsection>
+
+
+	<subsection label="ssec_contrapositive-proof">
+		<title>Pembuktian melalui Kontraposisi</title>
+
+		<idx> <h>kontraposisi</h> <h>pembuktian melalui</h> </idx>
+		<idx> <h>pembuktian</h> <h>melalui kontraposisi</h> </idx>
+		<!-- here -->
+		<p>
+			Ingat bahwa suatu implikasi <m>P \imp Q</m> ekuivalen secara logis dengan kontraposisinya, <m>\neg Q \imp \neg P</m>.
+			Ada banyak contoh pernyataan yang sulit dibuktikan secara langsung, tetapi kontraposisinya dapat dengan mudah dibuktikan menggunakan pembuktian langsung.
+			Itulah tepatnya yang dilakukan <term>pembuktian melalui kontraposisi</term>.
+			Metode ini memberikan pembuktian langsung atas kontraposisi suatu implikasi.
+			Hal tersebut memadai karena kontraposisi ekuivalen secara logis dengan implikasi semula.
+		</p>
+
+		<p>
+			Kerangka pembuktian <m>P \imp Q</m> melalui kontraposisi akan selalu berbentuk kurang lebih seperti berikut:
+		</p>
+
+		<blockquote>
+			<p>
+				Andaikan <m>\neg Q</m>.
+				Jelaskan, jelaskan, <ellipsis /> jelaskan.
+				Oleh karena itu, <m>\neg P</m>.
+			</p>
+		</blockquote>
+
+		<p>
+			Seperti sebelumnya, jika terdapat variabel dan kuantor, kita menetapkannya sebagai anggota sembarang dari semesta pembicaraan kita.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa jika sebuah teka-teki sudoku mini dapat diselesaikan secara unik, maka teka-teki tersebut valid.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ingat, sebuah teka-teki valid apabila tidak ada baris, kolom, atau kotak yang memuat digit berulang.
+					Sebuah teka-teki dapat diselesaikan secara unik jika terdapat tepat satu solusi, dengan solusi berupa teka-teki valid tanpa petak kosong (yang tidak mengubah petak mana pun yang telah diisi sebelumnya).
+				</p>
+
+				<p>
+					Jika kita mencoba pembuktian langsung, kita akan memulai dengan teka-teki sembarang dan mengandaikan bahwa teka-teki itu dapat diselesaikan secara unik.
+					Kemudian kita dapat <q>memperoleh</q> solusinya, tetapi harus menalar mundur ke keadaan awal teka-teki.
+					Hal ini tampak sulit.
+					Sering kali, ketika sebuah pembuktian tampak memerlukan penguraian sesuatu, mencoba kontraposisinya lebih mudah.
+					Itulah yang akan kita lakukan.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>P</m> adalah sebuah teka-teki sudoku mini sembarang dan andaikan teka-teki itu <em>tidak</em> valid.
+						Artinya, pada setidaknya satu baris, satu kolom, atau satu kotak, terdapat suatu digit yang muncul lebih dari sekali.
+					</p>
+
+					<p>
+						Sekarang misalkan kita telah mengisi petak-petak kosong tanpa mengubah petak mana pun yang sebelumnya sudah terisi.
+						Baris, kolom, atau kotak awal yang memuat digit ganda akan tetap memuat pengulangan tersebut, sehingga teka-teki lengkap yang dihasilkan tidak valid.
+						Dengan demikian, tidak ada solusi untuk <m>P</m>, sehingga <m>P</m> tidak dapat diselesaikan secara unik.
+					</p>
+				</proof>
+
+				<p>
+					Kita telah membuktikan bahwa jika sebuah teka-teki sudoku mini tidak valid, maka teka-teki itu tidak dapat diselesaikan secara unik. Ini merupakan kontraposisi dari pernyataan yang ingin kita buktikan, sehingga berfungsi sebagai pembuktian pernyataan semula.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Berikut beberapa contoh lain yang lebih bernuansa matematika.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Apakah pernyataan <q>Untuk semua bilangan bulat <m>n</m>, jika <m>n^2</m> genap, maka <m>n</m> genap</q> benar?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Ini adalah konvers dari pernyataan yang kita buktikan dengan pembuktian langsung dalam <xref ref="eg-logic-proofs-sqr-even-even"/> di atas.
+					Setelah mencoba beberapa contoh, pernyataan ini tampaknya benar.
+					Jadi, mari kita buktikan.
+				</p>
+
+				<p>
+					Pembuktian langsung atas pernyataan ini mengharuskan kita menetapkan <m>n</m> sembarang dan mengandaikan bahwa <m>n^2</m> genap.
+					Namun, sama sekali tidak jelas bagaimana hal tersebut memungkinkan kita menyimpulkan sesuatu tentang <m>n</m>.
+					Fakta bahwa <m>n^2 = 2k</m> saja tidak menunjukkan bagaimana kita dapat menuliskan <m>n</m> sebagai kelipatan 2.
+				</p>
+
+				<p>
+					Cobalah pendekatan lain: Tuliskan kontraposisi pernyataan tersebut.
+					Kita memperoleh: untuk semua bilangan bulat <m>n</m>, jika <m>n</m> ganjil, maka <m>n^2</m> ganjil.
+					Bentuk ini tampak jauh lebih menjanjikan.
+				</p>
+
+				<p>
+					Kita memerlukan definisi bilangan ganjil. Suatu bilangan bulat <m>n</m> disebut <term>ganjil</term> apabila <m>n = 2k+1</m> untuk suatu bilangan bulat <m>k</m>.
+					Pembuktian kita akan berbentuk kira-kira seperti berikut:
+				</p>
+
+				<p>
+					Misalkan <m>n</m> adalah bilangan bulat sembarang.
+					Andaikan <m>n</m> tidak genap.
+					Artinya, <ellipsis />.
+					Dengan kata lain, <ellipsis />.
+					Namun, ini sama dengan mengatakan <ellipsis />.
+					Oleh karena itu, <m>n^2</m> tidak genap.
+				</p>
+
+				<p>
+					Sekarang kita lengkapi perinciannya.
+				</p>
+
+
+				<proof>
+					<p>
+						Kita akan membuktikan kontraposisinya.
+						Misalkan <m> n</m> adalah bilangan bulat sembarang.
+						Andaikan <m>n</m> tidak genap, sehingga bilangan tersebut ganjil.
+						Maka <m>n= 2k+1</m> untuk suatu bilangan bulat <m>k</m>.
+						Sekarang <m>n^2 = (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1</m>.
+						Karena <m>2k^2 + 2k</m> adalah bilangan bulat, kita melihat bahwa <m>n^2</m> ganjil dan karenanya tidak genap.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa untuk semua bilangan bulat <m>a</m> dan <m>b</m>, jika <m>a + b</m> ganjil, maka <m>a</m> ganjil atau <m>b</m> ganjil.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Masalah ketika mencoba pembuktian langsung adalah bahwa akan sulit memisahkan <m>a</m> dan <m>b</m> hanya dari mengetahui sesuatu tentang <m>a+b</m>.
+					Sebaliknya, jika kita mengetahui sesuatu tentang <m>a</m> dan <m>b</m> secara terpisah, menggabungkannya mungkin memberi kita informasi tentang <m>a+b</m>.
+					Kontraposisi pernyataan yang ingin kita buktikan adalah: untuk semua bilangan bulat <m>a</m> dan <m>b</m>, jika <m>a</m> dan <m>b</m> genap, maka <m>a+b</m> genap.
+					Dengan demikian, pembuktian kita akan memiliki format berikut:
+				</p>
+
+				<p>
+					Misalkan <m>a</m> dan <m>b</m> adalah bilangan bulat.
+					Andaikan <m>a</m> dan <m>b</m> keduanya genap.
+					Dan seterusnya.
+					Oleh karena itu, <m>a+b</m> genap.
+				</p>
+
+				<p>
+					Berikut pembuktian lengkapnya.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>a</m> dan <m>b</m> adalah bilangan bulat.
+						Andaikan <m>a</m> dan <m>b</m> genap.
+						Maka <m>a = 2k</m> dan <m>b = 2l</m> untuk suatu bilangan bulat <m>k</m> dan <m>l</m>.
+						Sekarang <m>a + b = 2k + 2l = 2(k+l)</m>.
+						Karena <m>k + l</m> adalah bilangan bulat, kita melihat bahwa <m>a + b</m> genap, sehingga pembuktian selesai.
+					</p>
+				</proof>
+
+				<p>
+					Perhatikan bahwa asumsi kita bahwa <m>a</m> dan <m>b</m> genap merupakan negasi dari pernyataan <m>a</m> ganjil atau <m>b</m> ganjil.
+					Di sini kita menggunakan hukum De Morgan.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Pembuktian langsung dan pembuktian melalui kontraposisi dapat digunakan ketika membuktikan <em>implikasi</em>.
+			Ingat bahwa beberapa pernyataan yang tidak ditulis secara eksplisit sebagai implikasi dapat dirumuskan ulang menjadi implikasi.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Pertimbangkan pernyataan, <q>Untuk setiap bilangan prima <m>p</m>, berlaku <m>p = 2</m> atau <m>p</m> ganjil.</q>
+					Kita dapat merumuskannya kembali sebagai, <q>Untuk setiap bilangan prima <m>p</m>, jika <m>p \ne 2</m>, maka <m>p</m> ganjil.</q>
+					Sekarang cobalah membuktikannya.
+				</p>
+
+				<p>
+					Gunakan definisi bilangan prima berikut: Suatu bilangan bulat <m>p \gt 1</m> disebut <term>prima</term> apabila memiliki tepat dua faktor, yaitu <m>1</m> dan <m>p</m>.
+				</p>
+			</statement>
+
+			<solution>
+				<proof>
+					<p>
+						Misalkan <m>p</m> adalah bilangan prima sembarang.
+						Andaikan <m>p</m> tidak ganjil.
+						Jadi, <m>p</m> habis dibagi 2.
+						Karena <m>p</m> prima, bilangan tersebut harus memiliki tepat dua pembagi, dan karena 2 merupakan pembaginya, <m>p</m> hanya dapat dibagi oleh 1 dan 2.
+						Oleh karena itu, <m>p = 2</m>.
+						Dengan demikian, pembuktian selesai (melalui kontraposisi).
+					</p>
+				</proof>
+			</solution>
+		</example>
+	</subsection>
+
+
+	<subsection>
+		<title>Pembuktian dengan Kontradiksi</title>
+
+		<idx> <h>kontradiksi</h> </idx>
+		<idx> <h>pembuktian</h> <h>dengan kontradiksi</h> </idx>
+		<p>
+			Mari mundur sejenak dan pertimbangkan apa artinya jika kesimpulan suatu argumen salah.
+			Ada dua alasan mengapa hal ini dapat terjadi.
+			Logika dalam argumen tersebut keliru, atau setidaknya satu asumsi pasti salah.
+			<term>Pembuktian dengan kontradiksi</term> memanfaatkan kemungkinan kedua ini.
+			Kita memulai dengan satu asumsi dan menyusun pembuktian yang <em>valid</em> menuju kesimpulan yang salah; satu-satunya kemungkinan adalah bahwa asumsi tersebut salah.
+			Kesimpulan yang salah itu disebut <q>kontradiksi</q>, yang berarti pernyataan yang niscaya salah (secara teknis, pernyataan berbentuk <m>P \wedge \neg P</m>).
+		</p>
+
+		<p>
+			Bentuk umum pembuktian dengan kontradiksi untuk membuktikan pernyataan <m>P</m> adalah
+		</p>
+
+		<blockquote>
+			<p>
+				Andaikan <m>\neg P</m> (bahwa <m>P</m> tidak benar).
+				Ini berarti bahwa..., yang memberi tahu kita..., sehingga kita dapat mengatakan...
+				Namun, hal itu merupakan kontradiksi, sehingga <m>P</m> sebenarnya harus benar.
+			</p>
+		</blockquote>
+
+		<p>
+			Perhatikan bahwa jika gaya argumen ini kita pandang sebagai pembuktian langsung atas sesuatu, maka ini merupakan pembuktian langsung atas
+			<me>
+				\neg P \imp \text{ kontradiksi}
+			</me>.
+			Jadi, kita memiliki pembuktian yang valid atas implikasi ini.
+			Bagaimana mungkin suatu implikasi yang benar memiliki kesimpulan yang salah? Ingat kembali tabel kebenaran implikasi (<xref ref="fig-implication-tt"/>).
+			Satu-satunya baris ketika implikasi bernilai benar tetapi kesimpulannya salah adalah baris 4, dan pada baris ini hipotesisnya juga salah.
+			Jadi, <m>\neg P</m> salah, yang berarti <m>P</m> benar.
+		</p>
+
+		<p>
+			Setelah Anda mulai menulis pembuktian dengan kontradiksi, metode ini akan terasa sangat alami.
+			Mari kita lihat caranya melalui sebuah pembuktian sudoku.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa setiap solusi teka-teki sudoku mini di bawah ini harus memuat angka 3 di sudut kanan atas (r1c4).
+				</p>
+
+				<image width="25%">
+					<shortdescription>
+						Teka-teki sudoku 4x4.
+					</shortdescription>
+					<latex-image>
+						\begin{tikzpicture}
+							\sudokuFour{
+								~,2,~,~,
+								~,3,~,~,
+								3,~,~,~,
+								~,~,~,1
+							}
+						\end{tikzpicture}
+					</latex-image>
+				</image>
+			</statement>
+
+			<solution>
+				<p>
+					Ada beberapa cara untuk membuktikan hal ini, sebagaimana sering terjadi pada pembuktian dengan kontradiksi.
+					Walaupun kita selalu memulai dengan asumsi awal yang sama (lawan dari yang ingin kita buktikan), letak ditemukannya kontradiksi dapat berbeda-beda.
+				</p>
+
+
+				<proof>
+					<p>
+						Misalkan <m>S</m> adalah sebuah solusi teka-teki tersebut, tetapi andaikan <m>S</m> <em>tidak</em> memuat angka 3 di sudut kanan atas.
+						Maka baris teratas harus memuat angka 3 di tempat lain.
+						Angka itu tidak dapat berada di kolom 1 karena kolom tersebut sudah memuat angka 3.
+						Angka itu tidak dapat berada di kolom 2 karena petak tersebut sudah terisi (dengan angka 2).
+						Angka itu juga tidak dapat berada di kolom 3 karena jika demikian, tidak akan ada tempat untuk menaruh angka 3 pada baris terbawah.
+						Jadi, baris teratas tidak akan memuat angka 3, bertentangan dengan fakta bahwa <m>S</m> adalah sebuah solusi.
+					</p>
+
+					<p>
+						Oleh karena itu, <m>S</m> harus memuat angka 3 di sudut kanan atas.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa tidak ada solusi untuk teka-teki sudoku di bawah ini.
+				</p>
+				<image width="25%">
+					<shortdescription>Sebuah teka-teki sudoku mini</shortdescription>
+					<latex-image label="img-sudoku-counterexample">
+						\begin{tikzpicture}
+							\sudokuFour{
+								4, ~, ~, ~,
+								~, ~, ~, ~,
+								~, 1, ~, ~,
+								~, ~, ~, 4
+							}
+						\end{tikzpicture}
+					</latex-image>
+				</image>
+			</statement>
+			<solution>
+				<p>
+					Perhatikan bentuk logis pernyataan ini: <me>\neg \exists S (S \text{ adalah suatu solusi })</me>. Dengan menggunakan aturan negasi kuantor, bentuk ini sama dengan <me>\forall S (S \text{ bukan suatu solusi})</me>.
+					Jika kita membuktikannya secara langsung, kita perlu mempertimbangkan semua solusi yang mungkin dan menunjukkan bahwa semuanya tidak valid. Hal itu tampak cukup menantang.
+				</p>
+
+				<p>
+					Sebaliknya, jika kita mencoba pembuktian dengan kontradiksi, kita dapat mengandaikan negasi pernyataan yang diminta untuk dibuktikan. Artinya, kita dapat mengandaikan bahwa <em>terdapat</em> sebuah solusi. Itu adalah satu solusi yang dapat kita gunakan untuk bernalar. Jauh lebih mudah ditangani.
+				</p>
+
+				<proof>
+					<p>
+						Andaikan, demi memperoleh kontradiksi, bahwa memang <em>terdapat</em> sebuah solusi teka-teki tersebut. Solusi ini harus memiliki angka 4 pada kotak kiri bawah. Namun, satu-satunya petak yang dapat memuat angka 4 berada di baris 4 atau kolom 1 (atau keduanya). Dalam kedua kemungkinan tersebut, hal ini bertentangan dengan fakta bahwa sudah terdapat angka 4 di kolom 1 dan baris 4.  
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<p>
+			Berikut tiga contoh pembuktian dengan kontradiksi tentang bilangan:
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa <m>\sqrt{2}</m> irasional.
+				</p>
+			</statement>
+
+			<solution>
+				<proof>
+					<p>
+						Andaikan tidak demikian.
+						Maka <m>\sqrt 2</m> sama dengan pecahan <m> \frac{a}{b}</m>.
+						Tanpa mengurangi keumuman, andaikan <m>\frac{a}{b}</m> sudah dalam bentuk paling sederhana (jika tidak, sederhanakan pecahan tersebut).
+						Jadi,
+						<me>
+							2 = \frac{a^2}{b^2}
+						</me>
+						<me>
+							2b^2 = a^2
+						</me>.
+					</p>
+
+					<p>
+						Dengan demikian, <m>a^2</m> genap, sehingga <m>a</m> genap.
+						Jadi, <m>a = 2k</m> untuk suatu bilangan bulat <m>k</m>, dan <m>a^2 = 4k^2</m>.
+						Kemudian kita memperoleh,
+						<me>
+							2b^2 = 4k^2
+						</me>
+						<me>
+							b^2 = 2k^2
+						</me>.
+					</p>
+
+					<p>
+						Dengan demikian, <m>b^2</m> genap, sehingga <m>b</m> genap.
+						Karena <m>a</m> juga genap, kita melihat bahwa <m>\frac{a}{b}</m> tidak berada dalam bentuk paling sederhana, suatu kontradiksi.
+						Dengan demikian, <m>\sqrt 2</m> irasional.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan: Tidak ada bilangan bulat <m>x</m> dan <m>y</m> sedemikian rupa sehingga <m>x^2 = 4y + 2</m>.
+				</p>
+			</statement>
+
+			<solution>
+				<proof>
+					<p>
+						Kita menggunakan pembuktian dengan kontradiksi.
+						Jadi, andaikan memang <em>terdapat</em> bilangan bulat <m>x</m> dan <m>y</m> sedemikian rupa sehingga <m>x^2 = 4y + 2 = 2(2y + 1)</m>.
+						Maka <m>x^2</m> genap.
+						Kita telah melihat bahwa hal ini mengakibatkan <m>x</m> genap.
+						Jadi, <m>x = 2k</m> untuk suatu bilangan bulat <m>k</m>.
+						Maka <m>x^2 = 4k^2</m>.
+						Selanjutnya, hal ini memberikan <m>2k^2 = (2y + 1)</m>.
+						Namun, <m>2k^2</m> genap dan <m>2y + 1</m> ganjil, sehingga keduanya tidak mungkin sama.
+						Dengan demikian, kita memperoleh kontradiksi, sehingga tidak mungkin terdapat bilangan bulat <m>x</m> dan <m>y</m> sedemikian rupa sehingga <m>x^2 = 4y + 2</m>.
+					</p>
+				</proof>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					<term>Prinsip Sarang Merpati</term>:
+					<idx> <h>prinsip sarang merpati</h> </idx>
+					Jika lebih dari <m>n</m> merpati terbang memasuki <m>n</m> kandang, maka setidaknya satu kandang akan memuat sedikitnya dua merpati.
+					Buktikan pernyataan ini!
+				</p>
+			</statement>
+
+			<solution>
+				<proof>
+					<p>
+						Andaikan, berlawanan dengan ketentuan, bahwa setiap kandang memuat paling banyak satu merpati.
+						Maka paling banyak terdapat <m>n</m> merpati.
+						Namun, kita mengandaikan bahwa terdapat lebih dari <m>n</m> merpati, sehingga hal ini mustahil.
+						Dengan demikian, pasti ada sebuah kandang yang memuat lebih dari satu merpati.
+					</p>
+				</proof>
+
+				<p>
+					Walaupun kita merumuskan pembuktian ini sebagai pembuktian dengan kontradiksi, kita juga dapat menggunakan pembuktian melalui kontraposisi karena kontradiksi kita hanyalah negasi dari hipotesis.
+					Kadang-kadang hal ini terjadi; dalam kasus demikian, Anda dapat menggunakan salah satu gaya pembuktian.
+					Namun, ada pula contoh ketika kontradiksi muncul <q>jauh</q> dari pernyataan semula.
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+
+	<subsection xml:id="subsec-summary-of-proof-styles">
+		<title>Ringkasan Gaya Pembuktian</title>
+
+		<p>
+			Kita telah membahas tiga gaya pembuktian: pembuktian langsung, pembuktian melalui kontraposisi, dan pembuktian dengan kontradiksi.
+			Menentukan gaya pembuktian yang akan digunakan untuk suatu masalah dapat menjadi tantangan, dan tidak ada aturan yang selalu dapat memberi tahu kita apa yang harus dilakukan.
+			Sering kali terdapat beberapa cara untuk melanjutkan suatu pembuktian, dan inilah salah satu alasan matematika begitu menarik.
+		</p>
+
+		<p>
+			Titik awal yang baik ketika menulis pembuktian adalah mempertimbangkan asumsi awal untuk setiap gaya dan kesimpulan yang hendak dicapai.
+			Pembuktian agak menyerupai permainan labirin pada menu anak-anak.
+			Ada <em>MULAI</em> dan <em>KELUAR</em>, dan tujuan Anda adalah menemukan jalan dari satu titik ke titik lainnya.
+			Kadang-kadang, memulai dari kedua sisi dan berharap bertemu di tengah dapat membantu.
+		</p>
+
+		<assemblage xml:id="assemblage-proof-start-end">
+			<title>Awal dan Akhir Pembuktian</title>
+
+			<p>
+				Untuk membuktikan implikasi <m>P \imp Q</m>: <dl width="wide">
+				<li>
+					<title>Langsung</title>
+
+					<p>
+						Awal: Andaikan <m>P</m>.
+					</p>
+
+					<p>
+						Akhir: Oleh karena itu, <m>Q</m>.
+					</p>
+				</li>
+
+				<li>
+					<title>Kontraposisi</title>
+
+					<p>
+						Awal: Andaikan <m>\neg Q</m>.
+					</p>
+
+					<p>
+						Akhir: Oleh karena itu, <m>\neg P</m>.
+					</p>
+				</li>
+
+				<li>
+					<title>Kontradiksi</title>
+
+					<p>
+						Awal: Andaikan <m>\neg (P \imp Q)</m>.
+					</p>
+
+					<p>
+						Akhir: ...yang merupakan suatu kontradiksi.
+					</p>
+				</li>
+				</dl>
+			</p>
+		</assemblage>
+
+		<p>
+			Anda dapat menggunakan pembuktian dengan kontradiksi sekalipun tidak sedang mencoba membuktikan suatu implikasi. Namun, jika pernyataannya merupakan implikasi, mengandaikan <m>\neg (P \imp Q)</m> sangatlah ampuh.
+			Ingat, satu-satunya cara suatu implikasi bernilai salah adalah ketika <m>P</m> benar dan <m>Q</m> salah.
+			Jadi, sebenarnya kita mengandaikan <m>P \wedge \neg Q</m>.
+			Aha! <m>P</m> adalah yang kita andaikan dalam pembuktian langsung.
+			<m>\neg Q</m> adalah yang kita andaikan dalam pembuktian melalui kontraposisi.
+			Jadi, <em>pembuktian dengan kontradiksi seperti melakukan kedua pembuktian lainnya secara bersamaan, lalu bertemu di tengah!</em>
+		</p>
+
+		<p>
+			Untuk menggambarkan hal ini, mari kita buktikan fakta dari kegiatan <em>Selidiki!</em>.
+			Kita akan membuktikan bahwa jika sudut-sudut sebuah teka-teki sudoku mini berisi bilangan yang semuanya berbeda (ditandai dengan <m>a</m> sampai <m>d</m> di bawah), maka keempat petak tengahnya (ditandai dengan * di bawah) juga harus berisi bilangan yang berbeda-beda (dalam setiap solusi).
+		</p>
+
+		<image width="25%">
+			<shortdescription>
+				Sudoku 4x4 dengan digit yang telah diberikan.
+			</shortdescription>
+			<latex-image label="img-sudoku-invst-thm-2">
+				\begin{tikzpicture}
+					\sudokuFour{
+						$a$,~,~,$b$,
+						~,*,*,~,
+						~,*,*,~,
+						$c$, , ,$d$
+					}
+				\end{tikzpicture}
+			</latex-image>
+		</image>
+
+		<p>
+			Kita akan memberikan tiga pembuktian: pertama pembuktian langsung, kemudian pembuktian melalui kontraposisi, dan terakhir pembuktian dengan kontradiksi.
+		</p>
+
+
+		<proof>
+			<p>
+				Misalkan <m>P</m> adalah sebuah teka-teki sudoku dengan bilangan yang semuanya berbeda di sudut-sudutnya: <m>a</m> di kiri atas, <m>b</m> di kanan atas, <m>c</m> di kiri bawah, dan <m>d</m> di kanan bawah.
+				Misalkan <m>S</m> adalah sembarang solusi teka-teki tersebut.
+			</p>
+
+			<p>
+				Dalam <m>S</m>, digit apa pun yang dilambangkan oleh <m>a</m> harus muncul di baris 2.
+				Karena <m>a</m> sudah berada di kotak kiri atas, digit itu tidak dapat muncul di kolom 1 atau 2, sehingga harus muncul di kolom 3 atau 4.
+				Jika berada di kolom 3, maka <m>a</m> muncul di salah satu petak tengah.
+				Jika tidak, digit itu berada di kolom 4.
+				Dalam kasus terakhir ini, kita menanyakan tempat <m>a</m> muncul di baris 3: Digit itu tidak dapat berada di kolom 1 atau 4, sehingga harus berada di kolom 2 atau 3, dan dengan demikian berada di salah satu petak tengah.
+			</p>
+
+			<p>
+				Argumen yang sama kini dapat diterapkan pada masing-masing dari tiga petak luar lainnya.
+				Dengan demikian, dalam setiap solusi teka-teki tersebut, keempat petak tengah harus memuat digit <m>a</m> sampai <m>d</m>, yang semuanya berbeda.
+			</p>
+		</proof>
+
+		<p>
+			Sekarang kita akan membuktikan pernyataan yang sama melalui kontraposisi.
+		</p>
+
+
+		<proof>
+			<p>
+				Misalkan <m>P</m> adalah sebuah teka-teki sudoku mini dengan bilangan pada sudut-sudutnya.
+				Misalkan <m>S</m> adalah sembarang solusi teka-teki tersebut.
+				Andaikan keempat petak tengah dalam <m>S</m> tidak memuat bilangan yang semuanya berbeda.
+				Maka pasti ada suatu bilangan yang sama, misalkan <m>n</m>, pada dua petak tengah.
+			</p>
+
+			<p>
+				Karena <m>n</m> tidak dapat muncul dua kali dalam satu baris, <m>n</m> harus berada pada dua petak tengah yang saling berhadapan secara diagonal: di r2c2 dan r3c3, atau di r2c3 dan r3c2.
+				Dalam kedua kasus tersebut, di manakah <m>n</m> dapat berada pada baris 1 dan 4? Digit itu tidak dapat berada di kolom 2 atau 3, sehingga harus berada di kolom 1 dan 4.
+				Artinya, <m>n</m> akan berada pada sudut luar yang saling berhadapan, sehingga digit pada keempat sudut tidak semuanya berbeda.
+			</p>
+		</proof>
+
+		<p>
+			Terakhir, kita akan membuktikan pernyataan yang sama dengan kontradiksi.
+		</p>
+
+
+		<proof>
+			<p>
+				Misalkan <m>P</m> adalah sebuah teka-teki sudoku mini dan andaikan keempat sudut luarnya semuanya berbeda, tetapi dalam suatu solusi <m>S</m>, keempat petak tengahnya tidak semuanya berbeda.
+			</p>
+
+			<p>
+				Andaikan <m>a</m>, digit di sudut kiri atas, muncul dua kali dalam keempat petak tengah.
+				Satu-satunya cara hal ini dapat terjadi adalah jika <m>a</m> muncul di r3c2 dan r2c3, seperti ditunjukkan di bawah.
+			</p>
+
+			<image width="25%">
+				<shortdescription>
+					Sudoku mini yang terisi sebagian.
+				</shortdescription>
+				<latex-image>
+						\begin{tikzpicture}
+							\sudokuFour{
+								$a$,~,~,$b$,
+								~,*,$a$,~,
+								~,$a$,*,~,
+								$c$, , ,$d$
+							}
+						\end{tikzpicture}
+				</latex-image>
+			</image>
+
+			<p>
+				Namun sekarang, di mana kemunculan keempat <m>a</m> dapat ditempatkan dalam solusi? Digit itu harus berada di r4c4, bertentangan dengan fakta bahwa keempat sudut semuanya berbeda.
+				Argumen yang serupa menghasilkan kontradiksi untuk setiap kemungkinan digit sudut luar lainnya yang berulang di bagian tengah.
+				Dengan demikian, keempat petak tengah harus memuat bilangan yang semuanya berbeda.
+			</p>
+		</proof>
+	</subsection>
+	<!--
+	<subsection>
+		<title>Proof by (counter) Example</title>
+
+		<idx> <h>counterexample</h> </idx>
+		<p>
+			It is almost NEVER okay to prove a statement with just an example.
+			Certainly none of the statements proved above can be proved through an example.
+			This is because in each of those cases we are trying to prove that something holds of <u>all</u> integers.
+			We claim that <m>n^2</m> being even implies that <m>n</m> is even, <em>no matter what integer</em> <m>n</m> we pick.
+			Showing that this works for <m>n = 4</m> is not even close to enough.
+		</p>
+
+		<p>
+			This cannot be stressed enough.
+			If you are trying to prove a statement of the form <m>\forall x P(x)</m>, you absolutely CANNOT prove this with an example.<fn> This is not to say that looking at examples is a waste of time.
+			Doing so will often give you an idea of how to write a proof.
+			But the examples do not belong in the proof.
+			</fn>
+		</p>
+
+		<p>
+			However, existential statements can be proven this way.
+			If we want to prove that there is an integer <m>n</m> such that <m>n^2-n+41</m> is not prime, all we need to do is find one.
+			This might seem like a silly thing to want to prove until you try a few values for <m>n</m>.
+		</p>
+
+		<sidebyside>
+			<tabular halign="center">
+				<row bottom="minor">
+					<cell right="minor"> <m>n</m> </cell>
+					<cell> 1</cell>
+					<cell>2</cell>
+					<cell>3</cell>
+					<cell>4</cell>
+					<cell>5</cell>
+					<cell>6</cell>
+					<cell>7</cell>
+				</row>
+
+				<row>
+					<cell right="minor"> <m>n^2 - n + 41</m> </cell>
+					<cell> 41</cell>
+					<cell>43</cell>
+					<cell>47</cell>
+					<cell>53</cell>
+					<cell>61</cell>
+					<cell>71</cell>
+					<cell>83</cell>
+				</row>
+			</tabular>
+		</sidebyside>
+
+		<p>
+			So far we have gotten only primes.
+			You might be tempted to conjecture, <q>For all positive integers <m>n</m>, the number <m>n^2 - n + 41</m> is prime.</q> If you wanted to prove this, you would need to use a direct proof, a proof by contrapositive, or another style of proof, but certainly it is not enough to give even 7 examples.
+			In fact, we can prove this conjecture is <em> false</em> by proving its negation: <q>There is a positive integer <m>n</m> such that <m>n^2 - n + 41</m> is not prime.</q> Since this is an existential statement, it suffices to show that there does indeed exist such a number.
+		</p>
+
+		<p>
+			In fact, we can quickly see that <m>n = 41</m> will give <m>41^2</m> which is certainly not prime.
+			You might say that this is a counterexample to the conjecture that <m>n^2 - n + 41</m> is always prime.
+			Since so many statements in mathematics are universal, making their negations existential, we can often prove that a statement is false (if it is) by providing a counterexample.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Above we proved, <q>for all integers <m>a</m> and <m>b</m>, if <m>a+b</m> is odd, then <m>a</m> is odd or <m>b</m> is odd.</q> Is the converse true?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					The converse is the statement, <q>for all integers <m>a</m> and <m>b</m>, if <m>a</m> is odd or <m>b</m> is odd, then <m>a + b</m> is odd.</q> This is false! How do we prove it is false? We need to prove the negation of the converse.
+					Let's look at the symbols.
+					The converse is
+					<me>
+						\forall a \forall b ((O(a) \vee O(b)) \imp O(a+b))
+					</me>.
+				</p>
+
+				<p>
+					We want to prove the negation:
+					<me>
+						\neg \forall a \forall b ((O(a) \vee O(b)) \imp O(a+b))
+					</me>.
+				</p>
+
+				<p>
+					Simplify using the rules from the previous sections:
+					<me>
+						\exists a \exists b ((O(a) \vee O(b)) \wedge \neg O(a+b))
+					</me>.
+				</p>
+
+				<p>
+					As the negation passed by the quantifiers, they changed from <m>\forall</m> to <m>\exists</m>.
+					We then needed to take the negation of an implication, which is equivalent to asserting the if part and not the then part.
+				</p>
+
+				<p>
+					Now we know what to do.
+					To prove that the converse is false we need to find two integers <m>a</m> and <m>b</m> so that <m>a</m> is odd or <m>b</m> is odd, but <m>a+b</m> is not odd (so even).
+					That's easy: 1 and 3.
+					(remember, <q>or</q> means one or the other or both).
+					Both of these are odd, but <m>1+3 = 4</m> is not odd.
+				</p>
+			</solution>
+		</example>
+	</subsection>
+
+
+	<subsection>
+		<title>Proof by Cases</title>
+
+		<idx> <h>cases</h> </idx>
+		<idx> <h>proof</h> <h>by cases</h> </idx>
+		<p>
+			We could go on and on and on about different proof styles (we will discuss combinatorial proofs and proofs by induction in later sections), but instead we will end with one final useful technique: proof by cases.
+			The idea is to prove that <m>P</m> is true by proving that <m>Q \imp P</m> and <m>\neg Q \imp P</m> for some statement <m>Q</m>.
+			So no matter what, whether or not <m>Q</m> is true, we know that <m>P</m> is true.
+			In fact, we could generalize this.
+			Suppose we want to prove <m>P</m>.
+			We know that at least one of the statements <m>Q_1, Q_2, \ldots, Q_n</m> is true.
+			If we can show that <m>Q_1 \imp P</m> and <m>Q_2 \imp P</m> and so on all the way to <m>Q_n \imp P</m>, then we can conclude <m>P</m>.
+			The key thing is that we want to be sure that one of our cases (the <m>Q_i</m>'s) must be true no matter what.
+		</p>
+
+		<p>
+			If that last paragraph was confusing, perhaps an example will make things better.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Prove: For any integer <m>n</m>, the number <m>(n^3 -n)</m> is even.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					It is hard to know where to start this, because we don't know much of anything about <m>n</m>.
+					We might be able to prove that <m>n^3 - n</m> is even if we knew that <m>n</m> was even.
+					In fact, we could probably prove that <m>n^3-n</m> was even if <m>n</m> was odd.
+					But since <m>n</m> must either be even or odd, this will be enough.
+					Here's the proof.
+				</p>
+
+
+				<proof>
+					<p>
+						We consider two cases: if <m>n</m> is even or if <m>n</m> is odd.
+					</p>
+
+					<p>
+						<u>Case 1</u>: <m>n</m> is even. Then <m>n = 2k</m> for some integer <m>k</m>. This give
+						<md>
+							<mrow>n^3 - n \amp = 8k^3 - 2k</mrow>
+							<mrow>\amp = 2(4k^3 - k)</mrow>
+						</md>,
+						and since <m>4k^3 - k</m> is an integer, this says that <m>n^3-n</m> is even.
+					</p>
+
+					<p>
+						<u>Case 2</u>: <m> n</m> is odd. Then <m>n = 2k+1</m> for some integer <m>k</m>. This gives
+						<md>
+							<mrow>n^3 - n \amp = (2k+1)^3 - (2k+1)</mrow>
+							<mrow>\amp = 8k^3 + 12k^2 + 6k + 1 - 2k - 1</mrow>
+							<mrow>\amp = 2(4k^3 + 6k^2 + 2k)</mrow>
+						</md>,
+						and since <m>4k^3 + 6k^2 + 2k</m> is an integer, we see that <m>n^3 - n</m> is even again.
+					</p>
+
+					<p>
+						Since <m>n^3 - n</m> is even in both exhaustive cases, we see that <m>n^3 - n</m> is indeed always even.
+					</p>
+				</proof>
+			</solution>
+		</example>
+	</subsection>
+	-->
+	<reading-questions xml:id="rqs-logic-proof">
+		<exercise label="rq-logic-proofs-direct">
+			<statement>
+				<p>
+					Manakah di antara berikut ini yang merupakan baris pertama terbaik untuk suatu <em>pembuktian langsung</em> jika Anda ingin membuktikan pernyataan, <q>Untuk semua himpunan <m>A</m> yang beranggotakan bilangan satu digit, jika <m>|A| = 6</m>, maka <m>A</m> memuat suatu bilangan genap.</q>
+				</p>
+			</statement>
+
+
+			<choices randomize="yes">
+				<choice>
+					<statement>
+						<p>
+							Andaikan terdapat suatu himpunan <m>A</m> yang beranggotakan bilangan satu digit dengan <m>|A| = 6</m>, tetapi hanya memuat bilangan ganjil.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Pembuktian langsung dimulai dengan mengandaikan hipotesis dari implikasi yang ingin Anda buktikan.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice correct="yes">
+					<statement>
+						<p>
+							Tetapkan suatu himpunan sembarang <m>A</m> yang beranggotakan bilangan satu digit, dan andaikan <m>|A| = 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Benar! Pembuktian langsung dimulai dengan mengandaikan hipotesis dari implikasi yang ingin Anda buktikan.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Andaikan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dengan <m>|A| \ne 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Apa bagian <q>jika</q> dari pernyataan yang sedang Anda coba buktikan? Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dan memuat suatu bilangan genap.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit, dan andaikan <m>A</m> tidak memuat bilangan genap apa pun.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="rq-logic-proof-contrapositive">
+			<statement>
+				<p>
+					Manakah di antara berikut ini yang merupakan baris pertama terbaik untuk suatu <em>pembuktian melalui kontraposisi</em> jika Anda ingin membuktikan pernyataan, <q>Untuk semua himpunan <m>A</m> yang beranggotakan bilangan satu digit, jika <m>|A| = 6</m>, maka <m>A</m> memuat suatu bilangan genap.</q>
+				</p>
+			</statement>
+
+
+			<choices randomize="yes">
+				<choice>
+					<statement>
+						<p>
+							Andaikan terdapat suatu himpunan <m>A</m> yang beranggotakan bilangan satu digit dengan <m>|A| = 6</m>, tetapi hanya memuat bilangan ganjil.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Apa kontraposisi dari pernyataan yang sedang kita coba buktikan? Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Tetapkan suatu himpunan sembarang <m>A</m> yang beranggotakan bilangan satu digit, dan andaikan <m>|A| = 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Kita sedang mencoba membuktikan kontraposisi, jadi andaikan bagian jika dari kontraposisi tersebut.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Andaikan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dengan <m>|A| \ne 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Kontraposisi dari <m>P \imp Q</m> adalah <m>\neg Q \imp \neg P</m>.
+							Pembuktian melalui kontraposisi harus dimulai dengan mengandaikan <m>\neg Q</m>.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dan memuat suatu bilangan genap.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Kontraposisi dari <m>P \imp Q</m> adalah <m>\neg Q \imp \neg P</m>.
+							Pembuktian melalui kontraposisi harus dimulai dengan mengandaikan <m>\neg Q</m>.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice correct="yes">
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit, dan andaikan <m>A</m> tidak memuat bilangan genap apa pun.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Benar!
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="rq-logic-proof-contradiction">
+			<statement>
+				<p>
+					Manakah di antara berikut ini yang merupakan baris pertama terbaik untuk suatu <em>pembuktian dengan kontradiksi</em> jika Anda ingin membuktikan pernyataan, <q>Untuk semua himpunan <m>A</m> yang beranggotakan bilangan satu digit, jika <m>|A| = 6</m>, maka <m>A</m> memuat suatu bilangan genap.</q>
+				</p>
+			</statement>
+
+
+			<choices randomize="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Andaikan terdapat suatu himpunan <m>A</m> yang beranggotakan bilangan satu digit dengan <m>|A| = 6</m>, tetapi hanya memuat bilangan ganjil.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Benar! Ini merupakan negasi dari pernyataan yang sedang kita coba buktikan.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Tetapkan suatu himpunan sembarang <m>A</m> yang beranggotakan bilangan satu digit, dan andaikan <m>|A| = 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Pembuktian dengan kontradiksi harus dimulai dengan mengandaikan negasi dari pernyataan yang sedang kita coba buktikan.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Andaikan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dengan <m>|A| \ne 6</m>.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Pembuktian dengan kontradiksi harus dimulai dengan mengandaikan negasi dari pernyataan yang sedang kita coba buktikan.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit dan memuat suatu bilangan genap.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Pembuktian dengan kontradiksi harus dimulai dengan mengandaikan negasi dari pernyataan yang sedang kita coba buktikan.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Misalkan <m>A</m> adalah suatu himpunan yang beranggotakan bilangan satu digit, dan andaikan <m>A</m> tidak memuat bilangan genap apa pun.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Salah.
+							Pembuktian dengan kontradiksi harus dimulai dengan mengandaikan negasi dari pernyataan yang sedang kita coba buktikan.
+							Coba lagi.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="rq-logic-proof-q">
+			<statement>
+				<p>
+					Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu.
+				</p>
+			</statement>
+			<response />
+		</exercise>
+	</reading-questions>
+
+	<xi:include href="practice/logic-proofs.ptx" />
+	<xi:include href="exercises/logic-proofs.ptx" />
+</section>

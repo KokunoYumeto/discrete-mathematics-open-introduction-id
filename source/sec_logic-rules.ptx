@@ -1,0 +1,1614 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_logic-rules">
+	<title>Aturan Logika</title>
+
+	<objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+
+		<ol>
+			<li>
+				<p>
+					Menggunakan tabel kebenaran untuk menentukan apakah dua pernyataan ekuivalen secara logis.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menggunakan tabel kebenaran untuk menentukan apakah suatu aturan deduksi sahih.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menggunakan ekuivalensi logis dan aturan deduksi untuk menyederhanakan pernyataan dan membuat deduksi.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+	
+	<subsection>
+		<title>Pratinjau Bagian</title>
+
+		<investigation>
+			<p>
+				Holmes selalu mengenakan salah satu dari dua rompi miliknya: satu berbahan wol kasar dan satu berwarna hijau mint.
+				Ia selalu mengenakan rompi hijau atau sepatu merah.
+				Setiap kali mengenakan kemeja ungu dan rompi hijau, ia memilih untuk tidak memakai dasi kupu-kupu.
+				Ia tidak pernah mengenakan rompi hijau kecuali jika ia juga mengenakan kemeja ungu atau sepatu merah.
+				Setiap kali mengenakan sepatu merah, ia juga mengenakan kemeja ungu.
+				Hari ini, Holmes memakai dasi kupu-kupu.
+				Apa lagi yang ia kenakan?
+			</p>
+		</investigation>
+
+		<exercise label="ip_sec_logic-prop">
+			<statement>
+				<p>
+					Luangkan beberapa menit untuk memikirkan pertanyaan <em>Selidiki!</em> di atas.
+					Dari enam pernyataan dalam teka-teki tersebut, hanya satu yang atomik.
+					Gunakan pernyataan atomik ini dan satu pernyataan lain untuk menyimpulkan pernyataan baru tentang apa yang mungkin dikenakan (atau tidak dikenakan) Holmes.
+					Jelaskan mengapa menurut Anda pernyataan baru tersebut benar.
+				</p>
+			</statement>
+			<response />
+			<hint>
+				<p>
+					Pernyataan atomiknya adalah, <q>Holmes memakai dasi kupu-kupu.</q> Hanya satu pernyataan majemuk yang memuat pernyataan ini sebagai salah satu <em>atom</em>-nya.
+				</p>
+			</hint>
+		</exercise>
+
+		<p>
+			Logika mempelajari cara pernyataan-pernyataan saling berinteraksi.
+			Lebih tepatnya, kita menelaah bagaimana bentuk logis pernyataan dapat saling berinteraksi.
+			Kajian logika tidak mempersoalkan isi pernyataan atomik ataupun makna predikat.
+			Sebagai contoh, klaim <q>Jika laba-laba memiliki enam kaki, maka Sam berjalan pincang,</q> dan <q>Jika bulan terbuat dari keju, maka cheddar adalah sejenis keju,</q> identik dari sudut pandang logika.
+			Logika tidak mempersoalkan apakah Sam seekor laba-laba atau apa bahan penyusun bulan menurut ilmu kuliner.
+			Kedua pernyataan memiliki bentuk yang sama: keduanya merupakan implikasi, <m>P \imp Q</m>.
+		</p>
+
+		<p>
+			Tentu saja, dalam matematika kita sering kali <em>memang</em> mengetahui hubungan di antara berbagai pernyataan atomik.
+			Sebagai contoh, kita mengetahui hubungan antara sifat genap dan sifat kelipatan 10.
+			Hubungan itu memungkinkan kita membuat klaim seperti, <q>Jika bilangan yang sedang saya pikirkan merupakan kelipatan 10, maka bilangan itu genap.</q> Misalkan saya juga memberi tahu Anda bahwa sekarang saya sedang memikirkan suatu bilangan yang tidak genap.
+			Kita dapat menyimpulkan bahwa saya tidak sedang memikirkan kelipatan 10! Yang terpenting, jika kita menerima kebenaran pernyataan-pernyataan tersebut, kita dapat membuat deduksi ini tanpa memikirkan hakikat bilangan.
+			Kemampuan memisahkan isi argumen dari bentuk logisnya dapat terasa sangat membebaskan dan memberi kejernihan yang amat dibutuhkan ketika kita mencoba memahami penalaran yang rumit.
+		</p>
+
+		<p>
+			Tujuan kita dalam bagian ini adalah menetapkan beberapa prosedur untuk menganalisis bagaimana kebenaran atau kesalahan pernyataan saling berinteraksi berdasarkan bentuk logisnya.
+			Kita akan melihat bahwa beberapa pernyataan majemuk pasti benar tanpa bergantung pada benar atau salahnya bagian-bagian atomiknya, sedangkan beberapa pernyataan lain pasti selalu salah.
+			Untuk pernyataan lainnya, dua pernyataan dapat selalu benar atau salah secara bersamaan, atau setiap kali satu pernyataan benar, pernyataan lain juga harus benar.
+		</p>
+
+		<p>
+			Metode utama untuk menetapkan hubungan-hubungan ini adalah <term>tabel kebenaran</term>.
+			Ada prosedur yang sangat jelas untuk menyusun dan menganalisis tabel kebenaran, tetapi untuk argumen rumit yang memuat banyak pernyataan atomik, tabel kebenarannya menjadi sangat besar dan sukar ditangani.
+			Karena itu, kita akan menggunakan tabel kebenaran untuk memahami beberapa ekuivalensi dan deduksi dasar yang dapat diterapkan dalam suatu rangkaian penalaran guna membangun argumen yang lebih besar.
+		</p>
+
+
+
+		<worksheet xml:id="PA-logic-prop">
+		<title>Aktivitas Pratinjau</title>
+
+		<!-- <introduction>
+			<p>
+				Before reading on to the main content of the section, complete this preview activity to start thinking about the types of questions this section will address.
+			</p>
+		</introduction> -->
+
+		<exercise label="pa_logic-prop-translate">
+			<statement>
+				<p>
+					Perhatikan pernyataan, <q>Setiap kali Holmes mengenakan kemeja ungu dan rompi hijau, ia memilih untuk tidak memakai dasi kupu-kupu.</q> Misalkan <m>P</m> adalah pernyataan <q>Holmes mengenakan kemeja ungu,</q> <m>G</m> adalah pernyataan <q>Holmes mengenakan rompi hijau,</q> dan <m>B</m> adalah pernyataan <q>Holmes memakai dasi kupu-kupu.</q> Manakah di antara pilihan berikut yang merupakan terjemahan terbaik pernyataan tersebut ke dalam logika proposisional?
+				</p>
+			</statement>
+
+
+			<choices randomize="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							<m> (P \wedge G) \imp \neg B </m>
+						</p>
+					</statement>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> (P \wedge G) \imp B </m>
+						</p>
+					</statement>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> (P \vee G) \imp \neg B </m>
+						</p>
+					</statement>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> P \wedge (G \imp B) </m>
+						</p>
+					</statement>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa_logic-prop-translate-2">
+			<statement>
+				<p>
+					Perhatikan pernyataan, <q>Holmes tidak pernah mengenakan rompi hijau kecuali jika ia juga mengenakan kemeja ungu atau sepatu merah.</q> Dengan <m>P</m> dan <m>G</m> seperti pada pertanyaan sebelumnya, serta <m>R</m> sebagai pernyataan <q>Holmes mengenakan sepatu merah,</q> manakah di antara pilihan berikut yang merupakan terjemahan terbaik pernyataan tersebut ke dalam logika proposisional?
+				</p>
+			</statement>
+
+
+			<choices randomize="yes">
+				<choice correct="yes">
+					<statement>
+						<p>
+							<m> G \imp (P \vee R) </m>
+						</p>
+					</statement>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> \neg G \imp (P \vee R) </m>
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Perhatikan kasus ketika Holmes mengenakan rompi hijau tetapi tidak mengenakan kemeja ungu maupun sepatu merah.
+							Hal itu membuat <m>\neg G</m> salah dan <m>P \vee R</m> salah, sehingga implikasinya benar.
+							Namun, dalam situasi ini, pernyataan semula salah.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> (P \vee R) \imp G </m>
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Perhatikan kasus ketika Holmes tidak mengenakan kemeja ungu maupun sepatu merah, tetapi mengenakan rompi hijau.
+							Hal itu membuat <m>P \vee R</m> salah dan <m>G</m> benar, sehingga implikasinya benar.
+							Namun, dalam situasi ini, pernyataan semula salah.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							<m> (P \vee R) \imp \neg G </m>
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Perhatikan kasus ketika Holmes tidak mengenakan kemeja ungu maupun sepatu merah, tetapi mengenakan rompi hijau.
+							Hal itu membuat <m>P \vee R</m> salah dan <m>\neg G</m> salah, sehingga implikasinya benar.
+							Namun, dalam situasi ini, pernyataan semula salah.
+						</p>
+					</feedback>
+				</choice>
+			</choices>
+		</exercise>
+
+		<exercise label="pa_logic-prop-equiv">
+			<statement>
+				<p>
+					Perhatikan pernyataan <q>Jika Anda mengambil jurusan matematika, maka Anda akan mendapat pekerjaan bergaji tinggi,</q> dan pernyataan <q>Anda tidak mengambil jurusan matematika, atau Anda akan mendapat pekerjaan bergaji tinggi.</q> Dalam kasus manakah di antara pilihan berikut <em>kedua</em> pernyataan itu benar? Pilih semua yang sesuai.
+				</p>
+			</statement>
+
+
+			<choices randomize="no">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Anda mengambil jurusan matematika dan mendapat pekerjaan bergaji tinggi.
+						</p>
+					</statement>
+				</choice>
+
+				<choice>
+					<statement>
+						<p>
+							Anda mengambil jurusan matematika dan tidak mendapat pekerjaan bergaji tinggi.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Faktanya, dalam kasus ini kedua pernyataan tersebut salah.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice correct="yes">
+					<statement>
+						<p>
+							Anda tidak mengambil jurusan matematika dan mendapat pekerjaan bergaji tinggi.
+						</p>
+					</statement>
+
+					<feedback>
+						<p>
+							Hal ini membuat implikasinya benar karena bagian <em>jika</em> salah.
+							Disjungsinya benar karena bagian pertama benar.
+						</p>
+					</feedback>
+				</choice>
+
+				<choice correct="yes">
+					<statement>
+						<p>
+							Anda tidak mengambil jurusan matematika dan tidak mendapat pekerjaan bergaji tinggi.
+						</p>
+					</statement>
+				</choice>
+			</choices>
+		</exercise>
+	</worksheet>
+	</subsection>
+
+
+	<subsection>
+		<title>Tabel Kebenaran</title>
+
+		<idx><h>tabel kebenaran</h> </idx>
+		<p>
+			Berikut sebuah pertanyaan tentang permainan Monopoli:
+		</p>
+
+		<blockquote>
+			<p>
+				Jika Anda mendapat lebih banyak lemparan angka kembar daripada pemain lain, maka Anda akan kalah, atau jika Anda kalah, maka Anda pasti telah membeli properti terbanyak.
+			</p>
+		</blockquote>
+
+		<p>
+			Benar atau salah? Kita akan menjawab pertanyaan ini tanpa perlu mengetahui apa pun tentang Monopoli.
+			Sebagai gantinya, kita akan melihat <em>bentuk</em> logis pernyataan tersebut.
+		</p>
+
+		<p>
+			Kita perlu menentukan kapan pernyataan <m>(P \imp Q) \vee (Q \imp R)</m> benar.
+			Dengan menggunakan definisi konektif dalam <xref ref="def-connectives-truth" />, kita melihat bahwa agar pernyataan ini benar, <m>P \imp Q</m> harus benar atau <m>Q \imp R</m> harus benar (atau keduanya).
+			Pernyataan-pernyataan itu benar jika <m>P</m> salah atau <m>Q</m> benar (pada kasus pertama), dan <m>Q</m> salah atau <m>R</m> benar (pada kasus kedua).
+			Jadi<mdash />ya, ini menjadi agak rumit.
+			Untungnya, kita dapat membuat bagan untuk mencatat semua kemungkinan dengan sebuah <term>tabel kebenaran</term>.
+		</p>
+
+		<p>
+			Gagasannya demikian: Pada setiap baris, kita mencantumkan satu kemungkinan kombinasi B dan S (Benar dan Salah) untuk setiap variabel proposisional, lalu menandai apakah pernyataan (majemuk) yang dibahas benar atau salah dalam kasus tersebut.
+			Kita melakukan ini untuk setiap kemungkinan kombinasi B dan S.
+			Dengan demikian, kita dapat melihat dengan jelas kasus-kasus ketika pernyataan itu benar atau salah.
+			Untuk pernyataan yang rumit, pertama-tama kita akan mengisi nilai untuk setiap bagian pernyataan sebagai cara memecah tugas menjadi bagian-bagian yang lebih kecil dan lebih mudah ditangani.
+		</p>
+
+		<p>
+			Karena nilai kebenaran suatu pernyataan sepenuhnya ditentukan oleh nilai kebenaran bagian-bagiannya dan cara bagian-bagian itu dihubungkan, yang perlu Anda ketahui hanyalah tabel kebenaran untuk setiap konektif logis, yang telah kita lihat dalam <xref ref="fig-truth-tables"/>
+		</p>
+
+		<p>
+			Semua tabel kebenaran yang kita bahas di sini dibangun dari tabel-tabel dasar dengan menerapkan aturan dasar beberapa kali.
+		</p>
+
+		<example xml:id="ex-imp-disj">
+			<statement>
+				<p>
+					Buatlah tabel kebenaran untuk pernyataan <m>\neg P \vee Q</m>.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					<idx><h>konektif utama</h></idx>
+					Perhatikan bahwa pernyataan ini bukan <m>\neg(P \vee Q)</m>; negasi hanya berlaku pada <m>P</m>.
+					<term>Konektif utama</term> di sini adalah <m>\vee</m>, yang berarti kita akan menggunakan tabel kebenarannya <em>terakhir</em>.
+					Pertama, kita menerapkan tabel kebenaran untuk <m>\neg</m>, lalu menerapkan tabel kebenaran untuk <m>\vee</m> dengan menggunakan <q>masukan</q> dari <m>\neg P</m> dan <m>Q</m>.
+				</p>
+
+				<p>
+					Karena terdapat dua variabel, ada empat kemungkinan kombinasi B dan S.
+					Dengan menggabungkan semuanya, kita memperoleh tabel kebenaran berikut.
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="medium" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>\neg P</m> </cell>
+							<cell><m>\neg P \vee Q</m> </cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+					</tabular>
+
+				<p>
+					Kita menambahkan kolom untuk <m>\neg P</m> agar pengisian kolom terakhir lebih mudah.
+					Entri pada kolom <m>\neg P</m> ditentukan oleh entri pada kolom <m>P</m>.
+					Kemudian, untuk mengisi kolom terakhir, perhatikan hanya kolom <m>Q</m> dan kolom <m>\neg P</m>, lalu gunakan aturan untuk <m>\vee</m>.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Sekarang mari kita jawab pertanyaan kita tentang Monopoli.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Analisislah pernyataan <q>Jika Anda mendapat lebih banyak lemparan angka kembar daripada pemain lain, maka Anda akan kalah, atau jika Anda kalah, maka Anda pasti telah membeli properti terbanyak,</q> dengan menggunakan tabel kebenaran.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Nyatakan pernyataan tersebut dengan simbol sebagai <m>(P \imp Q) \vee (Q \imp R)</m>, dengan <m>P</m> sebagai pernyataan <q>Anda mendapat lebih banyak lemparan angka kembar daripada pemain lain,</q> <m>Q</m> sebagai pernyataan <q>Anda akan kalah,</q> dan <m>R</m> sebagai pernyataan <q>Anda pasti telah membeli properti terbanyak.</q> Sekarang buatlah tabel kebenaran.
+				</p>
+
+				<p>
+					Tabel kebenaran harus memuat 8 baris untuk mencakup setiap kemungkinan kombinasi benar dan salah di antara ketiga pernyataan.
+					Berikut tabel kebenaran lengkapnya:
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="minor" /> <col right="medium" /> <col right="minor" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>R</m> </cell>
+							<cell><m>P \imp Q</m> </cell>
+							<cell><m>Q \imp R</m> </cell>
+							<cell><m>(P \imp Q) \vee (Q \imp R)</m> </cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell> B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell> S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+					</tabular>
+
+				<p>
+					Tiga kolom pertama hanyalah daftar sistematis semua kemungkinan kombinasi B dan S untuk ketiga pernyataan (dapatkah Anda melihat bagaimana mencantumkan 16 kemungkinan kombinasi untuk empat pernyataan?).
+					Dua kolom berikutnya ditentukan oleh nilai <m>P</m>, <m>Q</m>, dan <m>R</m> serta definisi implikasi.
+					Kemudian, kolom terakhir ditentukan oleh nilai pada dua kolom sebelumnya dan definisi <m>\vee</m>.
+					Kolom terakhir inilah yang kita perhatikan.
+				</p>
+
+				<p>
+					Perhatikan bahwa dalam masing-masing dari delapan kemungkinan kasus, pernyataan yang dibahas bernilai benar.
+					Jadi, pernyataan kita tentang Monopoli benar (tanpa bergantung pada berapa banyak properti yang Anda miliki, berapa kali Anda melempar angka kembar, atau apakah Anda menang atau kalah).
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			<idx><h>tautologi</h> </idx>
+			Pernyataan tentang Monopoli adalah contoh <term>tautologi</term>,
+			yaitu pernyataan yang niscaya benar semata-mata berdasarkan bentuk logisnya.
+			Tautologi selalu benar, tetapi tidak banyak memberi tahu kita tentang dunia.
+			Kita tidak memerlukan pengetahuan tentang Monopoli untuk menentukan bahwa pernyataan tersebut benar; jadi, mengetahui bahwa pernyataan itu benar tidak memberi tahu kita apa pun tentang Monopoli.
+			Sama benarnya dengan pernyataan <q>jika bulan terbuat dari keju, maka Elvis masih hidup, atau jika Elvis masih hidup, maka unicorn memiliki 5 kaki.</q>
+		</p>
+	</subsection>
+
+
+	<subsection>
+		<title>Ekuivalensi Logis</title>
+
+		<p>
+			Anda mungkin telah memperhatikan dalam <xref ref="ex-imp-disj" /> bahwa kolom terakhir pada tabel kebenaran untuk <m>\neg P \vee Q</m> identik dengan kolom terakhir pada tabel kebenaran untuk <m>P \imp Q</m>:
+		</p>
+
+			<tabular halign="center">
+				<col right="minor" /> <col right="medium" /> <col right="minor" /> <col />
+				<row bottom="minor">
+					<cell><m>P</m> </cell>
+					<cell><m>Q</m> </cell>
+					<cell><m>P \imp Q</m> </cell>
+					<cell><m>\neg P \vee Q</m> </cell>
+				</row>
+
+				<row>
+					<cell>B</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+				</row>
+
+				<row>
+					<cell>B</cell>
+					<cell> S</cell>
+					<cell>S</cell>
+					<cell>S</cell>
+				</row>
+
+				<row>
+					<cell>S</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+				</row>
+
+				<row>
+					<cell>S</cell>
+					<cell> S</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+				</row>
+			</tabular>
+
+		<p>
+			Ini menunjukkan bahwa apa pun nilai <m>P</m> dan <m>Q</m>, pernyataan <m>\neg P \vee Q</m> dan <m>P \imp Q</m> selalu keduanya benar atau keduanya salah.
+			Karena itu, kita mengatakan bahwa pernyataan-pernyataan tersebut <term>ekuivalen secara logis</term>.
+		</p>
+
+		<definition>
+			<title>Ekuivalensi Logis</title>
+
+			<idx><h>ekuivalensi logis</h> </idx>
+			<statement>
+				<p>
+					Dua pernyataan (majemuk) <m>P</m> dan <m>Q</m> disebut <term>ekuivalen secara logis</term> jika <m>P</m> benar tepat ketika <m>Q</m> benar.
+					Artinya, <m> P</m> dan <m>Q</m> memiliki nilai kebenaran yang sama untuk setiap pemberian nilai kebenaran pada bagian-bagian atomiknya.
+				</p>
+
+				<p>
+					Kita menuliskannya sebagai <m>P \equiv Q</m>.
+				</p>
+			</statement>
+		</definition>
+
+		<p>
+			Untuk memverifikasi bahwa dua pernyataan ekuivalen secara logis, Anda dapat membuat tabel kebenaran untuk masing-masing pernyataan dan memeriksa apakah kolom untuk kedua pernyataan tersebut identik.
+		</p>
+
+		<p>
+			Dalam <xref ref="sec_logic-implications"/> kita menyatakan bahwa setiap kali suatu implikasi benar, kontraposisinya juga benar.
+			Sekarang kita dapat menyatakan klaim ini sebagai teorema berikut.
+		</p>
+
+		<theorem xml:id="thm-contrapositive">
+			<statement>
+				<p>
+					Suatu implikasi ekuivalen secara logis dengan kontraposisinya.
+					Artinya,
+					<me>
+						P \imp Q \equiv \neg Q \imp \neg P
+					</me>.
+				</p>
+			</statement>
+
+
+			<proof>
+				<p>
+					Kita cukup memeriksa tabel-tabel kebenarannya.
+				</p>
+
+				<sidebyside>
+					<tabular halign="center">
+						<col right="minor" /> <col right="medium" /> <col/>
+						<row bottom="minor">
+							<cell><m>P</m></cell>
+							<cell><m>Q</m></cell>
+							<cell><m>P \imp Q</m></cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+					</tabular>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="medium" /><col right="minor" /><col right="minor" /><col/>
+						<row bottom="minor">
+							<cell><m>P</m></cell>
+							<cell><m>Q</m></cell>
+							<cell><m>\neg Q</m></cell>
+							<cell><m>\neg P</m></cell>
+							<cell><m>\neg Q \imp \neg P</m></cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+					</tabular>
+				</sidebyside>
+				<p>
+					
+					(Perhatikan bahwa kombinasi nilai kebenaran dalam kedua tabel disusun dengan urutan yang sama, sehingga kita dapat dengan mudah melihat bahwa kolom terakhirnya identik.)
+				</p>
+			</proof>
+		</theorem>
+
+		<p>
+			Mengenali dua pernyataan sebagai ekuivalen secara logis dapat sangat membantu.
+			Merumuskan ulang suatu pernyataan matematika sering kali memberi wawasan tentang maknanya atau cara membuktikan maupun menyangkalnya.
+			Dengan menggunakan tabel kebenaran, kita dapat memverifikasi secara sistematis bahwa dua pernyataan memang ekuivalen secara logis.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Apakah pernyataan <q>Tidak akan turun hujan atau salju,</q> dan <q>Tidak akan turun hujan dan tidak akan turun salju,</q> ekuivalen secara logis?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Kita ingin mengetahui apakah <m>\neg(P \vee Q)</m> ekuivalen secara logis dengan <m>\neg P \wedge \neg Q</m>.
+					Buatlah tabel kebenaran yang memuat kedua pernyataan:
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="medium" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>\neg(P \vee Q)</m> </cell>
+							<cell><m>\neg P \wedge \neg Q</m> </cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell> S</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell> B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+					</tabular>
+
+				<p>
+					Karena nilai kebenaran kedua pernyataan sama pada setiap baris, kedua pernyataan tersebut ekuivalen secara logis.
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Perhatikan bahwa contoh ini memberi kita cara untuk <q>mendistribusikan</q> negasi terhadap disjungsi (<q>atau</q>).
+			Kita memiliki aturan serupa untuk mendistribusikan negasi terhadap konjungsi (<q>dan</q>):
+		</p>
+
+		<theorem>
+			<title>Hukum De Morgan</title>
+
+			<idx><h>hukum De Morgan</h> </idx>
+			<statement>
+				<p>
+					Negasi dari suatu disjungsi atau konjungsi masing-masing ekuivalen secara logis dengan konjungsi atau disjungsi dari negasi-negasinya.
+					Artinya,
+					<me>
+						\neg(P \wedge Q) \equiv \neg P \vee \neg Q
+					</me>
+					dan,
+					<me>
+						\neg(P \vee Q) \equiv \neg P \wedge \neg Q
+					</me>.
+				</p>
+			</statement>
+		</theorem>
+
+		<p>
+			Hal ini menunjukkan bahwa mungkin ada semacam <q>aljabar</q> yang dapat diterapkan pada pernyataan (memang ada: disebut <em>aljabar Boolean</em>) untuk mengubah satu pernyataan menjadi pernyataan lain.
+			Kita dapat mulai mengumpulkan contoh-contoh ekuivalensi logis yang berguna dan menerapkannya secara berturut-turut pada suatu pernyataan, alih-alih menuliskan tabel kebenaran yang rumit.
+		</p>
+
+		<p>
+			Hukum De Morgan tidak secara langsung membantu kita menangani implikasi, tetapi seperti yang kita lihat di atas, setiap implikasi dapat ditulis sebagai disjungsi:
+		</p>
+
+		<assemblage xml:id="assemblage-imp-disj">
+			<title>Implikasi adalah Disjungsi</title>
+
+			<idx><h>implikasi</h><h>disjungsi ekuivalen</h> </idx>
+			<idx><h>disjungsi</h><h>implikasi ekuivalen</h> </idx>
+			<p>
+				<me>
+					P \imp Q \equiv \neg P \vee Q
+				</me>.
+			</p>
+
+			<p>
+				Contoh: <q>Jika suatu bilangan merupakan kelipatan 4, maka bilangan itu genap</q> ekuivalen dengan <q>Suatu bilangan bukan kelipatan 4, atau (jika bukan demikian) bilangan itu genap.</q>
+			</p>
+		</assemblage>
+
+		<p>
+			Dengan hasil ini dan hukum De Morgan, Anda dapat mengambil pernyataan apa pun dan <em>menyederhanakannya</em> hingga negasi hanya diterapkan pada proposisi atomik.
+			Namun, mungkin saja beberapa negasi bertumpuk.
+			Hal ini dapat ditangani dengan mudah:
+		</p>
+
+		<assemblage>
+			<title>Negasi Ganda</title>
+
+			<p>
+				<idx><h>negasi ganda</h> </idx>
+				<me>
+					\neg \neg P \equiv P
+				</me>.
+			</p>
+
+			<p>
+				Contoh: <q>Tidak benar bahwa <m>c</m> tidak ganjil</q> berarti <q><m>c</m> ganjil.</q>
+			</p>
+		</assemblage>
+
+		<p>
+			Mari kita lihat bagaimana ekuivalensi-ekuivalensi yang telah kita jumpai dapat diterapkan.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Buktikan bahwa pernyataan <m>\neg(P \imp Q)</m> dan <m>P\wedge \neg Q</m> ekuivalen secara logis tanpa menggunakan tabel kebenaran.
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Kita akan memulai dengan salah satu pernyataan dan mengubahnya menjadi pernyataan yang lain melalui rangkaian pernyataan yang ekuivalen secara logis.
+					Mulailah dengan <m>\neg(P \imp Q)</m>.
+					Kita dapat menulis ulang implikasi sebagai disjungsi, sehingga pernyataan ini ekuivalen secara logis dengan
+					<me>
+						\neg(\neg P \vee Q)
+					</me>.
+					Sekarang terapkan hukum De Morgan untuk memperoleh
+					<me>
+						\neg\neg P \wedge \neg Q
+					</me>.
+					Terakhir, gunakan negasi ganda untuk memperoleh <m>P \wedge \neg Q</m>
+				</p>
+			</solution>
+		</example>
+
+		<p>
+			Perhatikan bahwa contoh di atas menunjukkan bahwa negasi suatu implikasi BUKANLAH implikasi: negasi tersebut adalah konjungsi! Kita telah melihat ini sebelumnya dalam <xref ref="sec_logic-statements" />, tetapi hasil ini begitu penting dan berguna sehingga layak dinyatakan sebagai teorema.
+		</p>
+
+		<theorem xml:id="thm-neg-imp">
+			<title>Negasi Implikasi</title>
+
+			<statement>
+				<p>
+					Negasi suatu implikasi adalah konjungsi:
+					<me>
+						\neg(P \imp Q) \equiv P \wedge \neg Q
+					</me>.
+					Artinya, satu-satunya cara suatu implikasi bernilai salah adalah ketika hipotesisnya benar <alert>DAN</alert> kesimpulannya salah.
+				</p>
+			</statement>
+		</theorem>
+
+		<p>
+			Untuk memverifikasi bahwa dua pernyataan ekuivalen secara logis, Anda dapat menggunakan tabel kebenaran atau rangkaian penggantian yang ekuivalen secara logis.
+			Metode tabel kebenaran, meskipun merepotkan, memiliki kelebihan karena dapat memverifikasi bahwa dua pernyataan TIDAK ekuivalen secara logis.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Apakah pernyataan <m>(P \vee Q) \imp R</m> dan <m>(P \imp R) \vee (Q \imp R)</m> ekuivalen secara logis?
+				</p>
+			</statement>
+
+			<solution>
+				<p>
+					Perhatikan bahwa meskipun kita dapat mulai menulis ulang pernyataan-pernyataan ini dengan penggantian yang ekuivalen secara logis sambil berharap dapat mengubah yang satu menjadi yang lain, kita tidak akan pernah yakin apakah kegagalan kita disebabkan oleh tidak adanya ekuivalensi logis atau oleh kurangnya kreativitas kita.
+					Karena itu, mari kita buat tabel kebenaran:
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="minor" /> <col right="medium" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>R</m> </cell>
+							<cell><m>(P\vee Q) \imp R</m> </cell>
+							<cell><m>(P\imp R) \vee (Q \imp R)</m> </cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell> S</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell> B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell> B</cell>
+						</row>
+
+						<row>
+							<cell />
+						</row>
+					</tabular>
+
+				<p>
+					Perhatikan baris keempat (atau keenam).
+					Dalam kasus ini, <m>(P \imp R) \vee (Q \imp R)</m> benar, tetapi <m>(P \vee Q) \imp R</m> salah.
+					Oleh karena itu, pernyataan-pernyataan tersebut tidak ekuivalen secara logis.
+				</p>
+
+				<p>
+					Meskipun tidak ada ekuivalensi logis, setiap kali <m>(P \vee Q) \imp R</m> benar, <m>(P \imp R) \vee (Q \imp R)</m> juga benar.
+					Hal ini memberi tahu kita bahwa kita dapat <em>mendeduksi</em> <m>(P \imp R) \vee (Q \imp R)</m> dari <m>(P \vee Q) \imp R</m>, tetapi tidak dalam arah sebaliknya.
+				</p>
+			</solution>
+		</example>
+
+	</subsection>
+		<subsection>
+			<title>Ekuivalensi untuk Pernyataan Berkuantor</title>
+
+			<p>
+				Semua contoh yang telah kita bahas sejauh ini hanya melibatkan logika <em>proposisional</em>, dengan satuan dasar logika berupa pernyataan yang benar atau salah.
+				Kita juga dapat mengatakan bahwa dua pernyataan yang melibatkan kuantor dan predikat ekuivalen secara logis.
+			</p>
+
+			<p>
+				Terkadang kuantor tidak berperan dalam ekuivalensi tersebut.
+				Sebagai contoh,
+				<me>
+					\forall x (P(x) \imp Q(x)) \equiv \forall x (\neg P(x) \vee Q(x))
+				</me>.
+				Begitu kita mengganti <m>x</m> dengan suatu konstanta, tersisa dua pernyataan yang ekuivalen secara logis berdasarkan bentuk proposisionalnya.
+			</p>
+
+			<p>
+				Pada kesempatan lain yang lebih menarik, justru logika kuantorlah yang membuat pernyataan-pernyataan itu ekuivalen secara logis.
+				Yang sangat menarik di sini adalah bahwa kita tidak dapat menggunakan tabel kebenaran untuk memverifikasi ekuivalensi-ekuivalensi ini!
+			</p>
+
+			<p>
+				Sebagai gantinya, kita perlu menalar tentang semesta pembicaraan sebagai suatu himpunan.
+				Sebagai contoh, mari kita perhatikan bagaimana negasi berinteraksi dengan kuantor.
+			</p>
+
+			<p>
+				Perhatikan klaim bahwa <q>semua bilangan ganjil adalah prima.</q> Kita dapat menyatakannya secara simbolis sebagai <m>\forall x (O(x) \imp P(x))</m>.
+				Pernyataan itu jelas tidak benar, sehingga yang <em>benar</em> adalah <q>tidak semua bilangan ganjil adalah prima</q> (yaitu, <m>\neg\forall x(O(x) \imp P(x))</m>).
+				Bagaimana kita mengetahuinya? Mudah: 9.
+				Ya, 9 ganjil tetapi bukan prima.
+				Namun, apakah cukup bahwa hanya satu bilangan ganjil bukan bilangan prima?
+			</p>
+
+			<p>
+				Untuk menyangkal klaim universal, Anda hanya memerlukan <em>satu</em> contoh penyangkal.
+				Anda hanya perlu menunjukkan bahwa <em>terdapat</em> suatu bilangan yang membuat klaim tersebut salah.
+				Dalam kasus kita, terdapat ekuivalensi
+				<me>
+					\neg\forall x (O(x) \imp P(x)) \equiv \exists x (O(x) \wedge \neg P(x))
+				</me>.
+				Jika sejenak kita mengabaikan kuantornya, kita memperoleh
+				<me>
+					\neg(O \imp P) \equiv O \wedge \neg P
+				</me>
+				yang tepat merupakan contoh dari <xref ref="thm-neg-imp"/>.
+				Bagian baru yang menarik adalah bahwa ketika kita menegasikan kuantor universal, kita memperoleh kuantor eksistensial.
+			</p>
+
+			<p>
+				Menegasikan kuantor eksistensial menghasilkan kuantor universal.
+				Hal ini masuk akal.
+				Jika tidak terdapat sesuatu yang memiliki suatu sifat, maka segala sesuatu tidak memiliki sifat tersebut.
+			</p>
+
+			<assemblage>
+				<title>Kuantor dan Negasi</title>
+
+				<idx><h>kuantor</h><h>interaksi dengan negasi</h></idx>
+				<idx><h>negasi</h><h>interaksi dengan kuantor</h></idx>
+				<blockquote>
+					<p>
+						<m>\neg \forall x P(x)</m> ekuivalen dengan <m>\exists x \neg P(x)</m>.
+					</p>
+
+					<p>
+						<m>\neg \exists x P(x)</m> ekuivalen dengan <m>\forall x \neg P(x) </m>.
+					</p>
+				</blockquote>
+			</assemblage>
+
+			<p>
+				Secara simbolis, kita dapat memindahkan simbol negasi melewati suatu kuantor, tetapi hal itu menyebabkan jenis kuantornya berubah.
+			</p>
+
+			<p>
+				Cara lain untuk memahami mengapa hal ini masuk akal: Kuantor universal menyerupai konjungsi (yang mungkin tak hingga), sebab kuantor ini menyatakan bahwa sifat tersebut benar untuk benda ini, dan benda itu, dan benda lainnya,... semua benda. Kuantor eksistensial menyerupai disjungsi (yang mungkin tak hingga): Sifat tersebut benar untuk sedikitnya satu benda, mungkin benda ini, atau benda itu, atau benda lainnya, atau....
+				Hukum De Morgan memberi tahu kita bahwa ketika menegasikan konjungsi, kita memperoleh disjungsi, dan ketika menegasikan disjungsi, kita memperoleh konjungsi.
+				Bukankah menyenangkan ketika semuanya berjalan sebagaimana mestinya?
+			</p>
+
+			<example>
+				<statement>
+					<p>
+						Misalkan kita menyatakan bahwa tidak ada bilangan terkecil.
+						Kita dapat menerjemahkan pernyataan ini ke dalam simbol sebagai
+						<me>
+							\neg \exists x \forall y (x \le y)
+						</me>.
+						(<q>Tidak benar bahwa terdapat bilangan <m>x</m> sedemikian sehingga untuk setiap bilangan <m>y</m>, <m>x</m> kurang dari atau sama dengan <m>y</m>.</q>)
+					</p>
+
+					<p>
+						Namun, kita mengetahui bagaimana negasi berinteraksi dengan kuantor: Kita dapat memindahkan negasi melewati suatu kuantor dengan mengubah jenis kuantornya (antara universal dan eksistensial).
+						Jadi, pernyataan di atas semestinya <em>ekuivalen secara logis</em> dengan
+						<me>
+							\forall x \exists y (y \lt x)
+						</me>.
+						Perhatikan bahwa <m>y \lt x</m> adalah negasi dari <m>x \le y</m>.
+						Pernyataan ini dibaca, <q>Untuk setiap bilangan <m>x</m>, terdapat bilangan <m> y</m> yang lebih kecil daripada <m>x</m>.</q> Kita melihat bahwa ini merupakan cara lain untuk menyatakan klaim semula.
+					</p>
+				</statement>
+			</example>
+
+			<p>
+				Penting untuk menegaskan bahwa logika predikat <em>memperluas</em> logika proposisional (seperti mekanika kuantum memperluas mekanika klasik).
+				Semua yang telah kita pelajari tentang ekuivalensi logis dan deduksi tetap berlaku.
+				Namun, logika predikat memungkinkan kita menganalisis pernyataan dengan tingkat perincian yang lebih tinggi, hingga menelaah proposisi individual <m>P</m>, <m>Q</m>, dan seterusnya.
+			</p>
+
+			<p>
+				Untuk melakukannya, kita perlu memahami bagaimana kuantor dan konektif berinteraksi.
+				Kita telah melihat sedikit tentang negasi dan kuantor.
+				Bagaimana dengan konektif lainnya? Mari kita lihat sebuah contoh yang menyelidiki bagaimana kuantor universal dan disjungsi dapat (atau tidak dapat) bekerja bersama.
+			</p>
+
+
+			<example>
+				<statement>
+					<p>
+						Perhatikan dua pernyataan berikut,
+						<me>
+							\forall x (P(x) \vee Q(x)) \qquad \qquad \forall x P(x) \vee \forall x Q(x)
+						</me>.
+						Apakah keduanya ekuivalen secara logis?
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Pernyataan-pernyataan ini TIDAK ekuivalen secara logis.
+						Secara intuitif, pernyataan di sebelah kiri menyatakan bahwa setiap objek merupakan objek-<m>P</m> atau objek-<m>Q</m>.
+						Pernyataan di sebelah kanan menyatakan bahwa setiap objek merupakan objek-<m>P</m>, atau setiap objek merupakan objek-<m>Q</m>.
+						Keduanya <em>terasa</em> berbeda.
+					</p>
+
+					<p>
+						Untuk memastikannya, kita ingin menentukan predikat <m>P(x)</m> dan <m>Q(x)</m> serta suatu semesta pembicaraan sedemikian sehingga salah satu pernyataan benar dan yang lain salah.
+						Misalkan <m>P(x)</m> adalah <q><m>x</m> genap</q> dan <m>Q(x)</m> adalah <q><m>x</m> ganjil.</q> Semesta pembicaraan kita adalah semua bilangan bulat (karena pada himpunan bilangan inilah sifat genap dan ganjil bermakna).
+					</p>
+
+					<p>
+						Pernyataan di sebelah kiri benar! Setiap bilangan genap atau ganjil.
+						Namun, apakah setiap bilangan genap? Tidak.
+						Apakah setiap bilangan ganjil? Tidak.
+						Jadi, pernyataan di sebelah kanan salah (pernyataan itu berbentuk <em>salah atau salah</em>).
+					</p>
+
+					<p>
+						Menariknya, pernyataan di sebelah kanan mengimplikasikan pernyataan di sebelah kiri.
+						Artinya,
+						<me>
+							(\forall x P(x) \vee \forall x Q(x)) \imp \forall x (P(x) \vee Q(x))
+						</me>
+						selalu benar.
+					</p>
+
+					<p>
+						Hal ini mirip dengan tautologi, meskipun istilah itu kita khususkan untuk kebenaran niscaya dalam logika proposisional.
+						Pernyataan dalam logika predikat yang niscaya benar mendapat sebutan yang lebih bergengsi, yaitu <term>hukum logika</term>
+						<idx>hukum logika</idx>
+						(atau terkadang <term>sahih secara logis</term>,
+						<idx><h>sahih secara logis</h><see>hukum logika</see> </idx>
+						tetapi sebutan itu kurang menarik).
+					</p>
+				</solution>
+			</example>
+
+			<p>
+				Kita juga dapat menelaah bagaimana kuantor saling berinteraksi.
+			</p>
+
+			<example>
+				<statement>
+					<p>
+						Dapatkah Anda menukar urutan kuantor? Sebagai contoh, perhatikan dua pernyataan berikut:
+						<me>
+							\forall x \exists y P(x,y) \qquad \text{ dan } \qquad \exists y \forall x P(x,y)
+						</me>.
+						Apakah keduanya ekuivalen secara logis?
+					</p>
+				</statement>
+
+				<solution>
+					<p>
+						Pernyataan-pernyataan ini TIDAK ekuivalen secara logis.
+						Untuk melihatnya, kita harus memberikan interpretasi atas predikat <m>P(x,y)</m> yang membuat salah satu pernyataan benar dan yang lain salah.
+					</p>
+
+					<p>
+						Misalkan <m>P(x,y)</m> adalah predikat <m>x \lt y</m>.
+						Dalam bilangan asli, benar bahwa untuk setiap <m>x</m> terdapat suatu <m>y</m> yang lebih besar daripada <m>x</m> tersebut (karena terdapat tak hingga banyak bilangan).
+						Namun, tidak ada bilangan asli <m>y</m> yang lebih besar daripada setiap bilangan <m>x</m>.
+						Jadi, mungkin saja <m>\forall x \exists y P(x,y)</m> benar sedangkan <m>\exists y \forall x P(x,y)</m> salah.
+					</p>
+
+					<p>
+						Namun, arah sebaliknya tidak mungkin terjadi.
+						Jika terdapat suatu <m>y</m> yang membuat setiap <m>x</m> memenuhi <m>P(x,y)</m>, maka tentu saja untuk setiap <m>x</m> terdapat suatu <m>y</m> yang memenuhi <m>P(x,y)</m>.
+						Pernyataan pertama mengatakan bahwa kita dapat menemukan satu <m>y</m> yang berlaku untuk setiap <m>x</m>.
+						Pernyataan kedua mengizinkan <m>y</m> yang berbeda berlaku untuk <m>x</m> yang berbeda, tetapi tidak ada yang menghalangi kita menggunakan <m>y</m> yang sama yang berlaku untuk setiap <m>x</m>.
+						Dengan kata lain, meskipun kedua pernyataan tidak ekuivalen secara logis, kita memiliki aturan deduksi yang sahih:
+					</p>
+
+						<tabular halign="center">
+							<row bottom="minor">
+								<cell />
+								<cell><m>\exists y \forall x P(x,y)</m> </cell>
+							</row>
+
+							<row>
+								<cell><m> \therefore</m> </cell>
+								<cell><m>\forall x \exists y P(x,y)</m> </cell>
+							</row>
+						</tabular>
+
+					<p>
+						Dengan ungkapan lain, hal ini mengatakan bahwa pernyataan tunggal
+						<me>
+							\exists y \forall x P(x,y) \imp \forall x \exists y P(x,y)
+						</me>
+						selalu benar; pernyataan tersebut adalah hukum logika.
+					</p>
+				</solution>
+			</example>
+	</subsection>
+
+
+	<subsection>
+		<title> Deduksi</title>
+
+		<p>
+			Sebelumnya, kita menyatakan bahwa argumen berikut sahih:
+		</p>
+
+		<blockquote>
+			<p>
+				Jika Edith memakan sayurannya, maka ia boleh mendapat kukis.
+				Edith memakan sayurannya.
+				Oleh karena itu, Edith mendapat kukis.
+			</p>
+		</blockquote>
+
+		<p>
+			Bagaimana kita mengetahui bahwa argumen ini sahih? Mari kita lihat bentuk pernyataan-pernyataannya.
+			Misalkan <m>P</m> menyatakan <q>Edith memakan sayurannya</q> dan <m>Q</m> menyatakan <q>Edith boleh mendapat kukis.</q> Dengan demikian, bentuk logis argumen tersebut adalah:
+		</p>
+
+			<tabular halign="center">
+				<row>
+					<cell />
+					<cell><m>P \imp Q</m> </cell>
+				</row>
+
+				<row bottom="minor">
+					<cell />
+					<cell><m>P</m> </cell>
+				</row>
+
+				<row>
+					<cell><m>\therefore</m> </cell>
+					<cell><m>Q</m> </cell>
+				</row>
+			</tabular>
+
+		<p>
+			Ini adalah contoh <term>aturan deduksi</term>,
+			<idx><h>aturan deduksi</h> </idx>
+			yaitu bentuk argumen yang selalu sahih.
+			Aturan ini sangat terkenal dan disebut <foreign>modus ponens</foreign>.
+			<idx><h sortby="modus ponens"><em>modus ponens</em> </h> </idx>
+			Apakah Anda yakin bahwa ini merupakan aturan deduksi yang sahih? Jika belum, perhatikan tabel kebenaran berikut:
+		</p>
+
+			<tabular halign="center">
+				<col right="minor" /> <col right="medium" /> <col />
+				<row bottom="minor">
+					<cell><m>P</m> </cell>
+					<cell><m>Q</m> </cell>
+					<cell><m>P\imp Q</m> </cell>
+				</row>
+
+				<row>
+					<cell> B</cell>
+					<cell>B</cell>
+					<cell>B</cell>
+				</row>
+
+				<row>
+					<cell>B</cell>
+					<cell>S</cell>
+					<cell>S</cell>
+				</row>
+
+				<row>
+					<cell>S</cell>
+					<cell>B</cell>
+					<cell> B</cell>
+				</row>
+
+				<row>
+					<cell>S</cell>
+					<cell>S</cell>
+					<cell>B</cell>
+				</row>
+			</tabular>
+
+		<p>
+			Ini hanyalah tabel kebenaran untuk <m>P \imp Q</m>, tetapi yang penting di sini adalah bahwa semua baris dalam aturan deduksi memiliki kolomnya sendiri pada tabel kebenaran.
+			Ingat bahwa suatu argumen sahih jika kesimpulannya harus benar ketika premis-premisnya benar.
+			Premis dalam kasus ini adalah <m>P \imp Q</m> dan <m>P</m>.
+			<em>Baris</em> mana pada tabel kebenaran yang menunjukkan bahwa keduanya benar? <m>P</m> benar pada dua baris pertama, dan di antara keduanya, hanya baris pertama yang juga membuat <m>P \imp Q</m> benar.
+			Dan ternyata, dalam satu-satunya kasus ini, <m>Q</m> juga benar.
+			Jadi, jika <m>P\imp Q</m> dan <m>P</m> keduanya benar, kita melihat bahwa <m>Q</m> juga harus benar.
+		</p>
+
+		<p>
+			Anggaplah aturan deduksi sebagai semacam bentuk ekuivalensi logis <em>satu arah</em>.
+			Dua pernyataan ekuivalen secara logis jika pada setiap baris tabel kebenaran ketika pernyataan pertama benar, pernyataan kedua juga benar, dan pada setiap baris ketika pernyataan kedua benar, pernyataan pertama juga benar.
+			Suatu deduksi hanya mensyaratkan bagian pertama dari kedua bagian tersebut.
+		</p>
+
+		<p>
+			Berikut beberapa contoh lainnya.
+		</p>
+
+		<example>
+			<statement>
+				<p>
+					Tunjukkan bahwa berikut ini merupakan aturan deduksi yang sahih.
+				</p>
+
+					<tabular halign="center">
+						<row>
+							<cell />
+							<cell><m>P \imp Q</m> </cell>
+						</row>
+
+						<row bottom="minor">
+							<cell />
+							<cell><m>\neg P \imp Q</m> </cell>
+						</row>
+
+						<row>
+							<cell><m>\therefore</m> </cell>
+							<cell><m> Q</m> </cell>
+						</row>
+					</tabular>
+			</statement>
+
+			<solution>
+				<p>
+					Kita membuat tabel kebenaran yang memuat semua baris bentuk argumen tersebut:
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="medium" /> <col right="minor" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>P\imp Q</m> </cell>
+							<cell><m>\neg P</m> </cell>
+							<cell><m>\neg P \imp Q</m> </cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell> B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+						</row>
+					</tabular>
+
+				<p>
+					(kita menyertakan kolom untuk <m>\neg P</m> sebagai langkah bantu untuk memperoleh kolom <m>\neg P \imp Q</m>).
+				</p>
+
+				<p>
+					Sekarang perhatikan semua baris yang membuat <m>P \imp Q</m> dan <m>\neg P \imp Q</m> keduanya benar.
+					Hal ini hanya terjadi pada baris 1 dan 3.
+					Lihat! Pada baris-baris tersebut <m>Q</m> juga benar, sehingga bentuk argumennya sahih (merupakan aturan deduksi yang sahih).
+				</p>
+			</solution>
+		</example>
+
+		<example>
+			<statement>
+				<p>
+					Tentukan apakah berikut ini merupakan aturan deduksi yang sahih.
+				</p>
+
+					<tabular halign="center">
+						<row>
+							<cell />
+							<cell><m>P \imp R</m> </cell>
+						</row>
+
+						<row>
+							<cell />
+							<cell><m>Q \imp R</m> </cell>
+						</row>
+
+						<row bottom="minor">
+							<cell />
+							<cell><m>R</m> </cell>
+						</row>
+
+						<row>
+							<cell><m>\therefore</m> </cell>
+							<cell><m>P \vee Q</m> </cell>
+						</row>
+					</tabular>
+			</statement>
+
+			<solution>
+				<p>
+					Mari kita buat tabel kebenaran yang memuat keempat pernyataan tersebut.
+				</p>
+
+					<tabular halign="center">
+						<col right="minor" /> <col right="minor" /> <col right="medium" /> <col right="minor" /> <col right="minor" /> <col />
+						<row bottom="minor">
+							<cell><m>P</m> </cell>
+							<cell><m>Q</m> </cell>
+							<cell><m>R</m> </cell>
+							<cell><m>P \imp R</m> </cell>
+							<cell><m>Q \imp R</m> </cell>
+							<cell><m>P \vee Q</m> </cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell> S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> B</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+						</row>
+
+						<row>
+							<cell> S</cell>
+							<cell>S</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+						</row>
+
+						<row>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell>S</cell>
+							<cell> B</cell>
+							<cell>B</cell>
+							<cell>S</cell>
+						</row>
+					</tabular>
+
+				<p>
+					Perhatikan baris kedua dari bawah.
+					Di sini ketiga premis argumen benar, tetapi kesimpulannya salah.
+					Jadi, ini bukan aturan deduksi yang sahih.
+				</p>
+
+				<p>
+					Selagi tabel kebenaran ada di hadapan kita, perhatikan baris 1, 3, dan 5.
+					Hanya pada baris-baris inilah semua pernyataan <m>P \imp R</m>, <m>Q \imp R</m>, dan <m>P\vee Q</m> benar.
+					Ternyata <m>R</m> juga benar pada baris-baris tersebut.
+					Jadi, kita telah menemukan aturan deduksi baru yang kita ketahui <em>memang</em> sahih:
+				</p>
+
+					<tabular halign="center">
+						<row>
+							<cell />
+							<cell><m>P \imp R</m> </cell>
+						</row>
+
+						<row>
+							<cell />
+							<cell><m>Q \imp R</m> </cell>
+						</row>
+
+						<row bottom="minor">
+							<cell />
+							<cell><m>P \vee Q</m> </cell>
+						</row>
+
+						<row>
+							<cell><m>\therefore</m> </cell>
+							<cell><m> R</m> </cell>
+						</row>
+					</tabular>
+			</solution>
+		</example>
+
+
+		<paragraphs>
+			<title>Deduksi kuantor</title>
+
+			<p>
+				Ada pula aturan deduksi yang dapat kita tuliskan untuk kuantor.
+				Sebagai contoh:
+			</p>
+
+			<tabular halign="center">
+				<row bottom="minor">
+					<cell />
+					<cell><m>\forall x P(x)</m> </cell>
+				</row>
+
+				<row>
+					<cell><m>\therefore</m> </cell>
+					<cell><m> \exists x P(x)</m> </cell>
+				</row>
+			</tabular>
+
+			<p>
+				Jika setiap objek merupakan objek-<m>P</m>, maka pasti terdapat sesuatu yang merupakan objek-<m>P</m>. Aturan-aturan ini tidak dapat diverifikasi dengan tabel kebenaran, dan pembahasan lengkap tentang jenis logika predikat ini berada di luar cakupan buku ini.
+			</p>
+		</paragraphs>
+	</subsection>
+	<!--
+	<subsection xml:id="subsec-applied-deductions">
+		<title>Applied Deductions</title>
+
+		<p>
+			To conclude this section, let's return to Holmes and his outfit.
+		</p>
+	</subsection>
+	-->
+	<reading-questions xml:id="rqs-logic-prop">
+		<exercise label="rq-logic-prop-equiv">
+			<statement>
+				<p>
+					Untuk memeriksa apakah dua pernyataan ekuivalen secara logis, Anda dapat menggunakan tabel kebenaran.
+					Jelaskan apa yang akan Anda cari dalam tabel kebenaran untuk menyimpulkan bahwa kedua pernyataan tersebut ekuivalen secara logis.
+					Apa yang menunjukkan bahwa keduanya <em>tidak</em> ekuivalen secara logis?
+				</p>
+			</statement>
+			<response />
+		</exercise>
+
+		<exercise label="rq-logic-prop-deduction">
+			<statement>
+				<p>
+					Untuk memeriksa apakah suatu aturan deduksi <em>sahih</em>, Anda dapat menggunakan tabel kebenaran.
+					Jelaskan apa yang akan Anda cari dalam tabel kebenaran yang telah dilengkapi untuk menyatakan bahwa aturan deduksi tersebut sahih, dan apa yang menunjukkan bahwa aturan deduksi tersebut <em>tidak</em> sahih.
+				</p>
+			</statement>
+			<response />
+		</exercise>
+
+		<exercise label="rq-logic-prop-q">
+			<statement>
+				<p>
+					Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang ingin Anda ketahui jawabannya.
+				</p>
+			</statement>
+			<response />
+		</exercise>
+	</reading-questions>
+
+	<xi:include href="practice/logic-rules.ptx"/>
+	<xi:include href="exercises/logic-rules.ptx"/>
+</section>

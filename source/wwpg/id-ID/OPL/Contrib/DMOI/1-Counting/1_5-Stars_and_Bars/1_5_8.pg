@@ -1,0 +1,72 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Stars and bars)
+## Level(4)
+## KEYWORDS('counting','stars and bars','combinations')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.5)
+## Problem1(8)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+$n = random(26,40);
+$a1 = random(1,6);
+$a2 = random(1,6);
+$a3 = random(1,6);
+$a4 = random(1,6);
+$first = $a1+$a2+$a3+$a4; #number to distribute first
+$s = $n - $first; #remaining stars after first distribution, still 3 bars
+$tsb = $s + 3; #total starts and bars
+$ans = Compute("C($tsb,$s)");
+
+####################
+# Body
+####################
+BEGIN_PGML
+Berapakah banyaknya solusi bilangan bulat untuk [`x_1 + x_2 + x_3 + x_4 = [$n]`] yang memenuhi [`x_1 \ge [$a1]\text{,}`] [`x_2 \ge [$a2]\text{,}`] [`x_3 \ge [$a3]\text{,}`] dan [`x_4\ge [$a4]\text{?}`]
+
+[_____]{$ans}
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+Terdapat [`{[$tsb] \choose [$s]}`] solusi. Pertama, kita memenuhi kendala pada variabel-variabel tersebut dengan membagikan [$first] satuan kepada mereka. Kemudian kita menentukan semua solusi untuk [`x_1' + x_2' + x_3' + x_4' = [$s]`] dalam bilangan bulat taknegatif.
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

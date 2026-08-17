@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<worksheet xmlns:xi="http://www.w3.org/2001/XInclude" margin="1in" bottom="1.25cm" xml:id="PA-logic-proofs">
+	<title>Kegiatan Pratinjau</title>
+	<introduction>
+		<p>
+			Perhatikan pernyataan berikut:
+		</p>
+
+		<blockquote>
+			<p>
+				Jika <m>a b</m> merupakan bilangan genap,
+				maka <m>a</m> atau <m>b</m> genap.
+			</p>
+		</blockquote>
+
+		<p>
+			Manakah di antara pembuktian berikut yang tampaknya merupakan pembuktian sahih bagi pernyataan tersebut? Catatan: Anda boleh mengasumsikan bahwa seluruh aljabar di bawah ini benar (karena memang demikian).
+		</p>
+	</introduction>
+
+	<exercise workspace=".1in">
+		<p>
+			Misalkan <m>a</m> dan <m>b</m> ganjil.
+			Artinya, <m>a=2k+1</m> dan <m>b=2m+1</m> untuk suatu bilangan bulat <m>k</m> dan <m>m</m>.
+			Maka
+			<md>
+				<mrow>ab \amp =(2k+1)(2m+1)</mrow>
+				<mrow>\amp =4km+2k+2m+1</mrow>
+				<mrow>\amp =2(2km+k+m)+1</mrow>
+			</md>.
+		</p>
+
+		<p>
+			Oleh karena itu, <m>ab</m> ganjil.
+		</p>
+	</exercise>
+
+	<exercise workspace=".1in">
+		<p>
+			Asumsikan bahwa <m>a</m> atau <m>b</m> genap—misalkan <m>a</m> yang genap
+			(kasus ketika <m>b</m> genap akan identik).
+			Artinya, <m>a=2k</m> untuk suatu bilangan bulat <m>k</m>.
+			Maka
+			<md>
+				<mrow>ab \amp =(2k)b</mrow>
+				<mrow>\amp =2(kb)</mrow>
+			</md>.
+		</p>
+
+		<p>
+			Dengan demikian, <m>ab</m> genap.
+		</p>
+	</exercise>
+
+	<exercise workspace=".1in">
+		<p>
+			Misalkan <m>ab</m> genap, tetapi <m>a</m> dan <m>b</m> keduanya ganjil.
+			Artinya, <m>ab = 2n</m>,
+			<m>a=2k+1</m>, dan <m>b=2j+1</m> untuk suatu bilangan bulat <m>n</m>,
+			<m>k</m>,
+			dan <m>j</m>.
+			Maka
+			<md>
+				<mrow>2n \amp =(2k+1)(2j+1)</mrow>
+				<mrow>2n \amp =4kj+2k+2j+1</mrow>
+				<mrow>n \amp = 2kj+k+j+\frac{1}{2}</mrow>
+			</md>.
+		</p>
+
+		<p>
+			Namun, karena <m>2kj+k+j</m> merupakan bilangan bulat,
+			persamaan ini menyatakan bahwa bilangan bulat <m>n</m> sama dengan bilangan yang bukan bulat,
+			yang mustahil.
+		</p>
+	</exercise>
+
+	<exercise workspace=".1in">
+		<p>
+			Misalkan <m>ab</m> merupakan bilangan genap,
+			yaitu <m>ab=2n</m>, dan <m>a</m> merupakan bilangan ganjil, yaitu <m>a=2k+1</m>.
+			<md>
+				<mrow>ab \amp =(2k+1)b</mrow>
+				<mrow>2n \amp =2kb+b</mrow>
+				<mrow>2n-2kb\amp =b</mrow>
+				<mrow>2(n-kb)\amp =b</mrow>
+			</md>.
+		</p>
+
+		<p>
+			Oleh karena itu, <m>b</m> pasti genap.
+		</p>
+	</exercise>
+
+	<exercise label="pa-logic-proofs" component="interactive">
+		<statement>
+			<p>
+				Manakah di antara pembuktian di atas yang merupakan pembuktian sahih bagi pernyataan tersebut?
+			</p>
+		</statement>
+			<choices randomize="no">
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pembuktian 1.
+						</p>
+					</statement>
+				</choice>
+				<choice>
+					<statement>
+						<p>
+							Pembuktian 2.
+						</p>
+					</statement>
+					<feedback>
+						<p>
+							Ini merupakan pembuktian yang sahih, tetapi bukan bagi pernyataan yang diberikan. Pembuktian ini membuktikan hal lain.
+						</p>
+					</feedback>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pembuktian 3.
+						</p>
+					</statement>
+				</choice>
+				<choice correct="yes">
+					<statement>
+						<p>
+							Pembuktian 4.
+						</p>
+					</statement>
+				</choice>
+			</choices>
+	</exercise>
+</worksheet>

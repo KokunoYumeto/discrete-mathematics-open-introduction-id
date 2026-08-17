@@ -1,0 +1,101 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:35:21+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Tuliskan semua fungsi [`f: \{1,2\} \to \{a,b,c,d\}`] (dalam notasi dua baris).
+
+Ada berapa banyak fungsi?
+
+[_]{16}{10}
+
+Berapa banyak yang surjektif?
+
+[_]{0}{10}
+
+Berapa banyak yang injektif?
+
+[_]{12}{10}
+
+Berapa banyak yang bijektif?
+
+[_]{0}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Terdapat 16 fungsi: tersedia empat pilihan keluaran bagi [`f(1)\text{,}`] dan untuk setiap pilihan tersebut tersedia empat pilihan keluaran bagi [`f(2)\text{.}`] Dari fungsi-fungsi ini, 12 bersifat injektif, 0 bersifat surjektif, dan 0 memiliki kedua sifat tersebut (yaitu, bijektif):
+
+[```\newcommand{\amp}{&}
+            f = \twoline{1 \amp 2}{a\amp a} \quad f = \twoline{1 \amp 2}{b \amp b} \quad f = \twoline{1 \amp 2}{c \amp c} \quad f = \twoline{1 \amp 2}{d \amp d}
+```]
+
+[```\newcommand{\amp}{&}
+             f = \twoline{1 \amp 2}{a\amp b} \quad f = \twoline{1 \amp 2}{a \amp c} \quad f = \twoline{1 \amp 2}{a \amp d} \quad f = \twoline{1 \amp 2}{b \amp c}
+```]
+
+[```\newcommand{\amp}{&}
+             f = \twoline{1 \amp 2}{b \amp a} \quad f = \twoline{1 \amp 2}{c \amp a} \quad f = \twoline{1 \amp 2}{d \amp a} \quad f = \twoline{1 \amp 2}{c \amp b}
+```]
+
+[```\newcommand{\amp}{&}
+             f = \twoline{1 \amp 2}{b \amp d} \quad f = \twoline{1 \amp 2}{d \amp b} \quad f = \twoline{1 \amp 2}{c \amp d} \quad f = \twoline{1 \amp 2}{d \amp c}
+```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

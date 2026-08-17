@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec_logic-structures" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Bukti tentang Struktur Diskret</title>
+
+  <objectives>
+    <introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda seharusnya mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+
+		<ul>
+			<li>
+				<p>
+					Membaca dan memahami definisi yang berkaitan dengan struktur diskret agar Anda dapat menerapkan definisi tersebut dengan benar.
+				</p>
+			</li>
+
+			<li>
+				<p>
+					Menulis bukti tentang struktur diskret.
+				</p>
+			</li>
+		</ul>
+  </objectives>
+  
+  
+  <subsection xml:id="subsec-logic-structures-intro" label="logic-structures-intro">
+    <title>Pratinjau Bagian</title>
+    <investigation>
+      <statement>
+        <p>
+          Misalkan ada 15 orang di sebuah pesta. Sebagian besar dari mereka sudah saling mengenal, tetapi beberapa orang tetap memutuskan untuk berjabat tangan. Mungkinkah setiap orang di pesta itu berjabat tangan dengan tepat tiga orang lainnya?
+        </p>
+      </statement>
+    </investigation>
+
+    <p>
+      Sejauh ini kita telah melihat bagaimana bentuk logis suatu pernyataan dapat membantu kita menyusun kerangka bukti. Namun, hal ini hanya membawa kita sampai pada batas tertentu: Untuk melengkapi kerangka bukti tersebut, kita perlu memahami objek dan struktur matematis yang dibahas dalam bukti. Sebagian pemahaman ini dapat diperoleh dengan membaca definisi secara cermat. Meskipun demikian, bekerja dengan objek dan struktur juga menumbuhkan pemahaman serta intuisi yang tidak selalu berwujud konkret; keduanya dapat memunculkan momen <q>aha!</q> yang memberi petunjuk tentang cara melanjutkan suatu bukti.
+    </p>
+
+    <aside>
+      <p>
+        Mengapa kita menulis bukti? Selain berlatih menjadi penalar yang lebih baik, mendalami bukti yang cermat tentang struktur diskret merupakan cara untuk mempelajari struktur itu sendiri dengan lebih baik. Struktur diskret menjadi wahana untuk menjelajahi matematika dan membantu kita membangun intuisi tentang struktur matematis. Jadi, kita mempelajari struktur agar dapat menulis bukti tentangnya, dan kita menulis bukti tentang struktur agar dapat memahaminya. Keduanya saling menguatkan!
+      </p>
+    </aside>
+
+    <p>
+      Alasan lain untuk mengalihkan perhatian kita kepada bukti tentang struktur diskret adalah bahwa hal ini memperlihatkan salah satu ciri penting matematika: abstraksi. Selama ini kita membuktikan fakta tertentu tentang masalah tertentu. Kita mungkin mulai melihat kemiripan di antara bukti beberapa pernyataan. Kemiripan tersebut dapat muncul karena struktur matematis yang mendasari masalah-masalah itu, meskipun tidak dinyatakan secara terang-terangan. Jika kita membuktikan fakta umum tentang struktur tersebut, kita dapat menerapkan <q>teorema</q> itu pada banyak masalah yang berbeda.
+    </p>
+
+    <p>
+      Beberapa struktur diskret cocok ditangani dengan gaya bukti tertentu, dan beberapa teknik pembuktian <q>baku</q> dapat diterapkan pada struktur tertentu. Kita akan melihat beberapa di antaranya di sini, tetapi terutama kita akan menggunakan kesempatan ini untuk mengingat kembali sejumlah definisi dan sifat dasar struktur diskret, lalu memanfaatkan bukti tentangnya agar kita semakin memahami struktur tersebut.
+    </p>
+    <worksheet xml:id="PA-logic-structures">
+      <title>Aktivitas Pratinjau</title>
+      <!-- Maybe some stuff with examples of particular structures that illustrate some facts, ask if they think these generalize? -->
+      <introduction>
+        <p>
+          Dalam aktivitas pratinjau ini, kita akan menjelajahi beberapa sifat dasar himpunan dan fungsi. Selanjutnya dalam bagian ini, kita akan menulis bukti tentang gagasan-gagasan tersebut.
+        </p>
+      </introduction>
+      <exercise label="pa-logic-structure-1">
+        <webwork>
+          <pg-code>
+            $B1 = Set(1,3,5,7,9);
+            $A1 = Set(1,3,5) -> cmp(
+              list_checker => sub {
+                my ($correct, $student, $ansHash, $value) = @_;
+                my $stSet = $ansHash->{student_value};
+                my $size = $stSet->length();
+                my $test = $stSet->isSubsetOf($B1);
+                Value->Error("Himpunan harus memiliki 3 elemen") if $size != 3;
+                Value->Error("Himpunan harus merupakan himpunan bagian dari B") if !$test;
+                return $size;
+              }
+            );
+            $twosets = MultiAnswer(Set(1,2,3),Set(1,2,3,4))->with(
+              singleResult => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                my $stSet1 = Set($student->[0]);
+                my $stSet2 = Set($student->[1]);
+                my $test = $stSet1->isSubsetOf($stSet2);
+                my $stSetUnion = Set($stSet1 + $stSet2);
+                Value->Error("Kedua himpunan harus berbeda") if $stSet1 == $stSet2;
+                $self->setMessage(2,"Gabungan \(A\) dan \(B\) adalah $stSetUnion, tetapi harus sama dengan \(B\)") if !$test;
+                return $test;
+              }
+            );
+            $twosets2 = MultiAnswer(Set(1,2,3),Set(1,2,3,4))->with(
+              singleResult => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                my $stSet1 = Set($student->[0]);
+                my $stSet2 = Set($student->[1]);
+                my $test = $stSet1->isSubsetOf($stSet2);
+                my $stSetUnion = Set($stSet1 + $stSet2);
+                Value->Error("Kedua himpunan harus berbeda") if $stSet1 == $stSet2;
+                $self->setMessage(2,"Gabungan \(A\) dan \(B\) adalah $stSetUnion, tetapi seharusnya tidak sama dengan \(B\)") if $test;
+                return !$test;
+              }
+            );
+            $yes = PopUp(["?", "ya", "tidak"], "ya");
+            $no = PopUp(["?", "ya", "tidak"], "tidak");
+          </pg-code>
+          <introduction>
+              <p>
+                Ingatlah bahwa himpunan hanyalah kumpulan elemen. Berikut dua definisi tentang himpunan:
+                <ol>
+                  <li>
+                    <p>
+                      Suatu himpunan <m>A</m> merupakan <term>himpunan bagian</term> dari himpunan <m>B</m>, ditulis <m>A \subseteq B</m>, jika setiap elemen <m>A</m> juga merupakan elemen <m>B</m>.
+                    </p>
+                  </li>
+                  <li>
+                    <p>
+                      Untuk himpunan <m>A</m> dan <m>B</m>, <term>gabungan</term> <m>A</m> dan <m>B</m>, ditulis <m>A \cup B</m>, adalah himpunan yang memuat setiap elemen yang terdapat dalam <m>A</m>, dalam <m>B</m>, atau dalam keduanya.
+                    </p>
+                  </li>
+                </ol>
+                Mari kita buat beberapa contoh.
+              </p>
+            </introduction>
+        
+
+          <task>
+            <statement>
+              <p>
+                Misalkan <m>B = \{1, 3, 5, 7, 9\}</m>. Berikan contoh himpunan <m>A</m> yang memiliki <m>3</m> elemen dan merupakan himpunan bagian dari <m>B</m>.
+              </p>
+              <p>
+                <var name="$A1" width="10" />
+              </p>
+              <p>
+                Berapakah <m>A \cup B</m> untuk himpunan <m>A</m> yang Anda berikan sebagai contoh?
+              </p>
+              <p>
+                <var name="$B1" width="20"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berikan contoh dua himpunan berbeda <m>A</m> dan <m>B</m> sedemikian sehingga <m>A \cup B = B</m>.
+              </p>
+              <p component="interactive">
+                <m>A = </m> <var name="$twosets" width="20"/>; <m>B = </m> <var name="$twosets" width="20"/>
+              </p>
+              <p>
+                Untuk contoh yang Anda berikan, apakah <m>A \subseteq B</m>? <var name="$yes" form="popup" component="interactive"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Carilah contoh, jika ada, berupa himpunan <m>A</m> dan <m>B</m> sedemikian sehingga <m>A \cup B \ne B</m>.
+              </p>
+              <p component="interactive">
+                <m>A = </m> <var name="$twosets2" width="20"/>; <m>B = </m> <var name="$twosets2" width="20"/>.
+              </p>
+              <instruction>(jika tidak ada himpunan semacam itu, masukkan DNE pada kedua kotak)</instruction>
+              <p>
+                Untuk contoh yang Anda berikan, apakah <m>A \subseteq B</m>? <var name="$no" form="popup" component="interactive"/>
+              </p>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+
+      <exercise label="pa-logic-structure-2">
+        <statement>
+          <p>
+            Manakah di antara pernyataan berikut yang selalu benar?
+          </p>
+        </statement>
+        <choices>
+          <choice>
+            <statement>
+              <p>
+                Untuk sembarang himpunan <m>A</m> dan <m>B</m>, <m>A \cup B \subseteq B</m>.
+              </p>
+            </statement>
+            <feedback>
+              <p>
+                Bagaimana jika <m>A = \{1,2,3\}</m> dan <m>B = \{1, 3, 5\}</m>?
+              </p>
+            </feedback>
+          </choice>
+          <choice correct="yes">
+            <statement>
+              <p>
+                Untuk sembarang himpunan <m>A</m> dan <m>B</m>, <m>B \subseteq A \cup B</m>.
+              </p>
+            </statement>
+            </choice>
+            <choice correct="yes">
+              <statement>
+                <p>
+                  Untuk sembarang himpunan <m>A</m> dan <m>B</m>, jika <m>A \subseteq B</m>, maka <m>A \cup B \subseteq B</m>.
+                </p>
+              </statement>
+            </choice>
+            <choice correct="yes">
+              <statement>
+                <p>
+                  Untuk sembarang himpunan <m>A</m> dan <m>B</m>, jika <m>A \cup B = B</m>, maka <m>A \subseteq B</m>.
+                </p>
+              </statement>
+            </choice>
+        </choices>
+      </exercise>
+
+      <exercise label="pa-logic-structure-3">
+        <webwork>
+                  <pg-code>
+            $fA = Set(6,8);
+            $fB = Set(6,12,26);
+            $fAuB = Set($fA + $fB);
+            $AuB = Set(1,2,3,4,6);
+            $twosets = MultiAnswer(Set(1,2,3),Set(1,2,3,4))->with(
+              singleResult => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                my $stSet1 = Set($student->[0]);
+                my $stSet2 = Set($student->[1]);
+                my $test = $stSet1->isSubsetOf($stSet2);
+                Value->Error("Kedua himpunan harus berbeda") if $stSet1 == $stSet2;
+                $self->setMessage(2,"\(A\) bukan himpunan bagian dari \(B\)") if !$test;
+                return $test;
+              }
+            );
+          </pg-code>
+        <introduction>
+          <p>
+            Untuk sembarang fungsi <m>f: \mathbb{N} \to \mathbb{N}</m> dan sembarang himpunan <m>A \subseteq \mathbb{N}</m>, kita dapat mendefinisikan <term>citra</term> <m>A</m> oleh <m>f</m> sebagai himpunan semua keluaran <m>f</m> ketika masukannya merupakan elemen <m>A</m>. Kita menuliskannya sebagai <m>f(A) = \{f(x) ~:~ x \in A\}</m>.
+          </p>
+          <p>
+            Untuk tugas-tugas berikut, mari kita telaah fungsi <m>f: \mathbb{N} \to \mathbb{N}</m> yang didefinisikan oleh <m>f(x) = x^2 - 3x + 8</m>.
+          </p>
+        </introduction>
+
+
+          <task>
+            <statement>
+              <p>
+                Misalkan <m>A = \{1,2,3\}</m> dan <m>B = \{2, 4, 6\}</m>. Tentukan <m>f(A)</m> dan <m>f(B)</m>. Kemudian tentukan <m>f(A) \cup f(B)</m>.
+              </p>
+              <p component="interactive">
+                <m>f(A) = </m> <var name="$fA" width="20"/>; <m>f(B) = </m> <var name="$fB" width="20"/>; <m>f(A) \cup f(B) = </m> <var name="$fAuB" width="20"/>.
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Sekarang tentukan <m>A \cup B</m> dan <m>f(A \cup B)</m>.
+              </p>
+              <p component="interactive">
+                <m>A \cup B = </m> <var name="$AuB" width="20"/>; <m>f(A \cup B) = </m> <var name="$fAuB" width="20"/>.
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                Berikan contoh, jika ada, berupa dua himpunan berbeda <m>A</m> dan <m>B</m> sedemikian sehingga <m>A \subseteq B</m> dan <m>f(A) \subseteq f(B)</m>.
+              </p>
+              <p component="interactive">
+                <m>A = </m><var name="$twosets" width="20"/>; <m>B = </m><var name="$twosets" width="20"/>.
+              </p>
+              <p>
+                Berikan contoh, jika ada, berupa dua himpunan berbeda <m>A</m> dan <m>B</m> sedemikian sehingga <m>A \subseteq B</m>, tetapi <m>f(A) \not\subseteq f(B)</m>.
+              </p>
+              <p component="interactive">
+                <m>A = </m><var name="String('DNE')" width="20"/>; <m>B = </m><var name="String('DNE')" width="20"/>.
+              </p>
+              <instruction>(jika tidak ada himpunan semacam itu, masukkan DNE pada kedua kotak)</instruction>
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+  <subsection>
+    <title>Bukti tentang Himpunan</title>
+    <p>
+      Ingatlah bahwa himpunan adalah kumpulan elemen yang tidak berurutan. Kita dapat mendeskripsikan suatu himpunan dengan mendaftarkan elemen-elemennya atau dengan menyatakan suatu sifat yang dipenuhi oleh semua elemen dalam himpunan tersebut. Sebagai contoh,
+      <me>
+        A = \{1,2,3,4,5\}
+      </me>,
+      atau
+      <me>
+        B = \{x \in \N \st x \lt 10 \}
+      </me>.
+      Himpunan kedua di sini adalah himpunan bilangan asli (<m>0, 1, 2, \ldots</m>) yang kurang dari 10. Perhatikan bahwa setiap elemen <m>A</m> juga merupakan elemen <m>B</m>. Definisi berikut menangkap gagasan tersebut.
+    </p>
+
+    <definition xml:id="def-subset" label="def-subset">
+      <statement>
+        <p>
+          Suatu himpunan <m>A</m> merupakan <term>himpunan bagian</term> dari himpunan <m>B</m>, ditulis <m>A \subseteq B</m>, jika setiap elemen <m>A</m> juga merupakan elemen <m>B</m>.
+        </p>
+        <p>
+          Himpunan <m>B</m> kadang-kadang disebut <term>superhimpunan</term> dari <m>A</m>.
+        </p>
+        <p>
+          Kita mengatakan bahwa <m>A</m> merupakan <term>himpunan bagian sejati</term> dari <m>B</m>, ditulis <m>A \subset B</m>, jika <m>A \subseteq B</m> dan <m>A \neq B</m>. Dengan kata lain, setiap elemen <m>A</m> merupakan elemen <m>B</m>, dan terdapat setidaknya satu elemen <m>B</m> yang <em>bukan</em> elemen <m>A</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{x \in \N \st x \lt 5\}</m> dan <m>B = \{ x \in \N \st x^2 \lt 10\}</m>. Apakah <m>B \subseteq A</m>? Apakah <m>B</m> merupakan himpunan bagian <em>sejati</em> dari <m>A</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita sedang menanyakan apakah setiap bilangan asli yang kuadratnya kurang dari 10 juga merupakan bilangan asli yang kurang dari 5. Kita dapat langsung menuliskan elemen-elemen himpunan tersebut: <m>A = \{0,1,2,3,4\}</m> dan <m>B = \{0,1,2,3\}</m> (karena <m>3^2 = 9</m> dan <m>4^2 = 16</m>). Jadi, <m>B \subseteq A</m>. Akan tetapi, <m>B \neq A</m>, sehingga sebenarnya <m>B \subset A</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Himpunan-himpunan dalam contoh di atas berukuran kecil sehingga elemen-elemennya cukup mudah dituliskan. Namun, kita juga dapat membuktikan hubungan himpunan bagian ketika menuliskan semua elemen tidak praktis atau bahkan tidak mungkin dilakukan (misalnya karena himpunannya tak hingga). Mari kita cermati bagaimana kita dapat menalar contoh di atas.
+    </p>
+
+    <p>
+      Kita mengklaim bahwa setiap elemen <m>B</m> juga merupakan elemen <m>A</m>. Dengan kata lain: Untuk semua bilangan <m>n</m>, <em>jika</em> <m>n</m> merupakan elemen <m>B</m>, <em>maka</em> <m>n</m> juga merupakan elemen <m>A</m>. Setelah mengenalinya sebagai pernyataan bersyarat, kita dapat memberikan bukti langsung, bukti dengan kontraposisi, atau bukti dengan kontradiksi. Dalam hal ini, bukti langsung sangat memadai. Mari kita coba:
+    </p>
+
+    <proof>
+      <p>
+        Misalkan <m>n</m> merupakan elemen himpunan <m>B</m>. Maka, <m>n^2 \lt 10</m> berdasarkan definisi <m>B</m>. Karena <m>4^2 = 16</m>, harus berlaku <m>n \lt 4</m>. Berdasarkan definisi <m>A</m> dan fakta bahwa <m>4 \lt 5</m>, kita memperoleh <m>n \in A</m>.
+      </p>
+    </proof>
+
+    <p>
+      Jelasnya, bukti ini <em>jauh</em> lebih panjang daripada yang biasanya kita perlukan untuk contoh tersebut, tetapi bentuknya memberi wawasan. Membuktikan bahwa suatu himpunan merupakan himpunan bagian dari himpunan lain sesungguhnya sama dengan membuktikan sebuah implikasi!
+    </p>
+
+    <p>
+      Sebagai contoh penerapan definisi <q>himpunan bagian</q> dalam konteks yang lebih umum, mari kita buktikan sebuah fakta dasar tentang himpunan bagian.
+    </p>
+
+    <proposition xml:id="prop-subset-transitive">
+      <statement>
+        <p>
+          Untuk sembarang himpunan <m>A</m>, <m>B</m>, dan <m>C</m>, jika <m>A \subseteq B</m> dan <m>B \subseteq C</m>, maka <m>A \subseteq C</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Kita akan memberikan bukti langsung. Misalkan <m>A</m>, <m>B</m>, dan <m>C</m> adalah himpunan, serta andaikan bahwa <m>A \subseteq B</m> dan <m>B \subseteq C</m>. Kita akan membuktikan bahwa <m>A \subseteq C</m>.
+        </p>
+
+        <p>
+          Misalkan <m>x</m> merupakan elemen <m>A</m>. Karena <m>A \subseteq B</m>, kita mengetahui bahwa <m>x \in B</m>. Karena <m>B \subseteq C</m>, kita mengetahui bahwa <m>x \in C</m>. Oleh karena itu, <m>A \subseteq C</m>.
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      Sekarang mari kita buktikan sebuah fakta tentang bilangan: Setiap kelipatan 9100 juga merupakan kelipatan 13. Kita dapat memfaktorkan 9100, tetapi ada cara yang lebih mudah. Himpunan kelipatan 9100 merupakan himpunan bagian dari himpunan kelipatan 91. Selanjutnya, himpunan kelipatan 91 merupakan himpunan bagian dari himpunan kelipatan 13. Sekarang terapkan proposisi di atas.
+    </p>
+
+    <p>
+      <idx><h>penelusuran elemen</h></idx>
+      Bukti pada <xref ref="prop-subset-transitive"/> kadang-kadang disebut bukti dengan <term>penelusuran elemen</term>. Berdasarkan definisi himpunan bagian, <m>A \subseteq B</m> berarti bahwa setiap elemen <m>A</m> merupakan elemen <m>B</m>, atau secara ekuivalen, untuk semua <m>x</m>, jika <m>x</m> merupakan elemen <m>A</m>, maka <m>x</m> merupakan elemen <m>B</m>. Salah satu cara membuktikannya adalah dengan <q>menelusuri</q> elemen <m>x</m> dari <m>A</m> ke <m>B</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Buktikan bahwa jika <m>A \subseteq B</m>, maka <m>A \cup B \subseteq B</m>.
+          Ingatlah bahwa <m>A \cup B</m> merupakan <term>gabungan</term> himpunan <m>A</m> dan <m>B</m>, serta memuat semua elemen yang terdapat dalam <m>A</m>, dalam <m>B</m>, atau dalam keduanya.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Kita akan menulis bukti langsung. Jadi, kita akan mengasumsikan bahwa <m>A \subseteq B</m> dan membuktikan bahwa <m>A \cup B \subseteq B</m>. Kesimpulan yang ingin kita peroleh merupakan pernyataan tentang himpunan bagian, sehingga mari kita gunakan bukti dengan penelusuran elemen.
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>A</m> dan <m>B</m> adalah himpunan dan andaikan <m>A \subseteq B</m>. Selanjutnya, misalkan <m>x</m> merupakan elemen <m>A \cup B</m>. Ini berarti bahwa <m>x</m> merupakan elemen <m>A</m>, atau <m>x</m> merupakan elemen <m>B</m>, atau elemen keduanya.<fn>Berdasarkan definisi <term>gabungan</term>.</fn>
+          </p>
+          <p>
+            Tinjau kedua kasus. Jika <m>x</m> merupakan elemen <m>A</m>, maka karena <m>A \subseteq B</m>, kita mengetahui bahwa <m>x</m> merupakan elemen <m>B</m>. Di sisi lain, jika <m>x</m> bukan elemen <m>A</m>, maka <m>x</m> harus merupakan elemen <m>B</m> (karena <m>x</m> berada dalam <m>A \cup B</m>). Dalam kedua kasus tersebut, <m>x</m> merupakan elemen <m>B</m>. Oleh karena itu, <m>A \cup B \subseteq B</m>.
+          </p>
+        </proof>
+        <p>
+          Sebenarnya kita dapat membuktikan pernyataan yang lebih kuat: <m>A \subseteq B</m> jika dan hanya jika <m>A \cup B = B</m>. Anda diminta membuktikannya dalam latihan.
+        </p>
+      </solution>
+    </example>
+
+  </subsection>
+  
+  <subsection xml:id="subsec-logic-proofs-functions">
+    <title>Bukti tentang Fungsi</title>
+    
+    <p>
+      Fungsi <m>f:A \to B</m> adalah aturan yang memasangkan setiap elemen himpunan <m>A</m> (domain) dengan tepat satu elemen himpunan <m>B</m> (kodomain). Aturannya dapat berupa apa saja: Tidak harus ada rumus atau alasan tertentu; kita hanya perlu memasangkan elemen-elemen <m>A</m> dengan elemen-elemen <m>B</m>. Sebagai contoh, misalkan <m>A</m> adalah himpunan mahasiswa yang mengikuti suatu mata kuliah Matematika Diskret dan <m>B</m> adalah himpunan bulan dalam setahun. Sekarang definisikan fungsi <m>f:A \to B</m> sebagai aturan yang memasangkan setiap mahasiswa dengan bulan kelahirannya. Karena setiap mahasiswa dipasangkan dengan satu bulan, dan tidak lebih dari satu bulan, aturan ini merupakan fungsi.
+    </p>
+
+    <p>
+      Berikut adalah definisi salah satu jenis fungsi tertentu.
+    </p>
+
+    <definition xml:id="def-func-inj">
+      <statement>
+        <p>
+          Fungsi <m>f:A \to B</m> bersifat <term>injektif</term> (atau <term>satu-satu</term>) jika setiap elemen <m>B</m> merupakan citra dari paling banyak satu elemen <m>A</m>. Dengan kata lain, tidak ada elemen <m>B</m> yang menjadi <em>keluaran</em> bagi lebih dari satu <em>masukan</em> dari <m>A</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <p>
+      Dalam contoh berikut, kita menggunakan <em>notasi dua baris</em> untuk mendeskripsikan fungsi. Baris atas memuat masukan, sedangkan baris bawah mencantumkan keluaran yang bersesuaian. Jadi, <m>f:\{1,2,3,4\} \to \{a,b,c,d\}</m> dapat didefinisikan sebagai
+      <me>
+        f = \twoline{1 \amp 2 \amp 3 \amp 4}{a \amp b \amp c \amp d}
+      </me>,
+      yang berarti bahwa <m>f(1) = a</m>, <m>f(2) = b</m>, <m>f(3) = c</m>, dan <m>f(4) = d</m>.
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{1,2,3\}</m> dan <m>B = \{2, 4, 6, 8\}</m>. Tinjau fungsi <m>f:A \to B</m> dan <m>g:A \to B</m> yang didefinisikan oleh
+          <me>
+            f = \twoline{1 \amp 2 \amp 3}{2 \amp 8 \amp 6}, \qquad g = \twoline{1 \amp 2 \amp 3}{4 \amp 6 \amp 4}.
+          </me>
+          Manakah di antara fungsi-fungsi ini yang bersifat injektif?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Fungsi <m>f</m> bersifat injektif: Setiap elemen <m>B</m> merupakan citra dari paling banyak satu elemen <m>A</m>. Fungsi <m>g</m> tidak bersifat injektif: Elemen 4 dalam <m>B</m> merupakan citra dari 1 dan 3 dalam <m>A</m>.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Tinjau kembali fungsi yang memetakan mahasiswa ke bulan kelahirannya. Mungkinkah fungsi ini bersifat injektif? Atau, dengan kata lain, apakah harus ada dua mahasiswa dalam mata kuliah tersebut yang lahir pada bulan yang sama (yang berarti bahwa fungsi itu <em>tidak</em> injektif)? Jawabannya tampaknya bergantung pada banyaknya mahasiswa di kelas.
+    </p>
+
+    <p>
+      Namun, mari kita berhenti sejenak dan memikirkan fakta yang lebih umum tentang fungsi dalam situasi ini. Mari kita buktikan fakta berikut. Ingatlah bahwa <m>|A|</m> menyatakan <term>kardinalitas</term> (ukuran) himpunan <m>A</m>, yaitu banyaknya elemen dalam <m>A</m>.
+    </p>
+
+    <proposition xml:id="prop-non-injective">
+      <statement>
+        <p>
+          Misalkan <m>f:A \to B</m> adalah fungsi dengan <m>A</m> dan <m>B</m> keduanya merupakan himpunan berhingga. Jika <m>|A| \gt |B|</m>, maka <m>f</m> <em>tidak</em> injektif.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Kita akan memberikan bukti melalui kontraposisi: Jika <m>f</m> injektif, maka <m>|A| \le |B|</m>. Misalkan <m>|B| = n</m>. Karena <m>f</m> injektif, setiap elemen <m>B</m> harus menjadi keluaran bagi <em>paling banyak</em> satu elemen <m>A</m>. Dengan demikian, terdapat paling banyak <m>n</m> elemen <m>A</m> yang dipetakan ke <m>B</m> oleh <m>f</m>. Namun, definisi fungsi mengharuskan setiap elemen domain dipetakan ke tepat satu elemen kodomain, sehingga terdapat paling banyak <m>n</m> elemen dalam <m>A</m>.
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      <idx><h>korolari</h></idx>
+      Apakah bukti ini mengingatkan Anda pada bukti-bukti kita yang menyerupai prinsip sarang merpati? Seharusnya demikian, karena inilah salah satu perumusan cermat prinsip sarang merpati. Kita dapat saja membuktikan fakta tentang mahasiswa yang lahir pada bulan yang sama, tetapi sekarang kita cukup menerapkan proposisi di atas. Ketika suatu teorema atau proposisi diterapkan untuk membuktikan hasil lain secara langsung, hasil yang terakhir itu disebut <term>korolari</term>.
+    </p>
+
+    <corollary xml:id="cor-birth-month">
+      <statement>
+        <p>
+          Misalkan suatu kelas memiliki 25 mahasiswa. Maka, setidaknya dua mahasiswa lahir pada bulan yang sama.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Tinjau fungsi yang memetakan setiap mahasiswa ke bulan kelahirannya. Karena domainnya memiliki 25 elemen dan kodomainnya memiliki 12 elemen, fungsi tersebut tidak injektif berdasarkan <xref ref="prop-non-injective"/>. Oleh karena itu, setidaknya dua mahasiswa lahir pada bulan yang sama.
+        </p>
+      </proof>
+    </corollary>
+
+    <p>
+      Masukan fungsi selalu berasal dari suatu <em>himpunan</em> (disebut <term>domain</term>), dan keluarannya juga berada dalam suatu himpunan (disebut <term>kodomain</term>). Hal ini secara alami mengarahkan kita pada berbagai fakta tentang interaksi antara himpunan dan fungsi.
+    </p>
+
+    <definition xml:id="def-function-image">
+      <statement>
+        <p>
+          Diberikan fungsi <m>f:X \to Y</m> dan himpunan <m>A \subseteq X</m>, kita mendefinisikan <term>citra <m>A</m> oleh <m>f</m></term> sebagai himpunan <m>f(A) = \{f(a) \in Y \st a \in A\}</m>. Artinya, <m>f(A)</m> adalah himpunan semua keluaran fungsi untuk masukan dalam <m>A</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>f: \N \to \N</m> didefinisikan oleh <m>f(n) = 2n</m>. Misalkan <m>A = \{1,2,3\}</m>. Tentukan <m>f(A)</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Hitung nilai setiap elemen <m>A</m> menggunakan <m>f</m>.
+          <me>
+            f(1) = 2;\qquad f(2) = 4; \qquad f(3) = 6
+          </me>.
+          Kita menginginkan himpunan keluaran tersebut. Jadi, <m>f(A) = \{2, 4, 6\}</m>.
+        </p>
+      </solution>
+    </example>
+    <p>
+      Sekarang mari kita buktikan sesuatu.
+    </p>
+
+    <proposition xml:id="prop-subset-image">
+      <statement>
+        <p>
+          Misalkan <m>f:X \to Y</m> adalah fungsi, dan misalkan <m>A</m> serta <m>B</m> merupakan himpunan bagian dari <m>X</m>. Jika <m>A \subseteq B</m>, maka <m>f(A) \subseteq f(B)</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Misalkan <m>f</m>, <m>A</m>, dan <m>B</m> seperti dalam proposisi. Andaikan bahwa <m>A \subseteq B</m>. Sekarang tinjau suatu elemen <m>y \in f(A)</m>. Berdasarkan definisi, ini berarti terdapat suatu <m>a \in A</m> sedemikian sehingga <m>f(a) = y</m>. Karena <m>a \in A</m> dan <m>A \subseteq B</m>, kita memperoleh <m>a \in B</m>. Dengan demikian, berdasarkan definisi, <me>y = f(a) \in f(B)</me>.
+          Karena <m>y</m> merupakan elemen sembarang dari <m>f(A)</m>, kita telah membuktikan bahwa <m>f(A) \subseteq f(B)</m>.
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      Perhatikan bahwa bukti di atas kembali merupakan bukti dengan penelusuran elemen. Hal ini masuk akal begitu Anda mengingat bahwa <m>f(A)</m> dan <m>f(B)</m> hanyalah nama himpunan. Untuk membuktikan bahwa suatu himpunan merupakan himpunan bagian dari himpunan lain, kita menelusuri elemen dari himpunan bagian ke superhimpunannya.
+    </p>
+
+  </subsection>
+
+  <subsection xml:id="subsec-proofs-about-relations">
+    <title>Bukti tentang Relasi</title>
+    <p>
+      Suatu <term>relasi</term> pada himpunan <m>A</m> adalah himpunan pasangan terurut dari elemen-elemen <m>A</m>. Kita dapat memandang relasi sebagai cara mendeskripsikan suatu jenis hubungan di antara elemen-elemen <m>A</m>. Sebagai contoh, kita dapat memiliki relasi pada himpunan orang di sebuah pesta yang mendeskripsikan siapa berteman dengan siapa. Kita juga dapat memiliki relasi pada himpunan bilangan asli yang mendeskripsikan pasangan bilangan mana saja yang dihubungkan oleh relasi <m>x \lt y</m>.
+    </p>
+
+    <p>
+      Relasi meresapi seluruh matematika, sering kali tanpa kita sadari. Setiap kali kita membuat pernyataan tentang dua elemen suatu himpunan, secara implisit kita sedang mendefinisikan relasi. Pernyataan tersebut benar apabila pasangannya berada dalam relasi. Sebagai contoh, pernyataan <q>3 kurang dari 5</q> benar karena pasangan <m>(3,5)</m> berada dalam relasi <m>\lt</m>. Bahkan, dengan menggunakan bahasa yang kita kembangkan dalam subbagian <xref ref="subsec_logic-statements-quant" text="title"/>, kita dapat mengatakan bahwa relasi hanyalah predikat yang variabel-variabelnya berasal dari himpunan yang sama.
+    </p>
+
+    <p>
+      Relasi sering memiliki simbol khusus seperti <q><m>=</m></q>, <q><m>\le</m></q>, atau <q><m>\perp</m></q>. Ketika membicarakan relasi secara umum, kita akan menggunakan <m>\sim</m> dan menulis <m>x \sim y</m>, atau menggunakan huruf kapital seperti <m>R</m> dan menulis <m>R(x,y)</m>, <m>xRy</m>, atau bahkan <m>(x,y) \in R</m> (semuanya memiliki arti yang sama).
+    </p>
+
+    <p>
+      Ketika mempelajari relasi, kita berusaha mengenali sifat-sifat yang mungkin dimiliki suatu relasi. Berikut adalah contoh sifat yang sangat umum.
+    </p>
+
+    <definition xml:id="def-transitive">
+      <statement>
+        <p>
+          Relasi <m>R</m> pada himpunan <m>A</m> bersifat <term>transitif</term> jika untuk semua <m>x,y,z \in A</m>, apabila <m>xRy</m> dan <m>yRz</m>, maka <m>xRz</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <example>
+      <statement>
+        <p>
+          Tinjau relasi <m>\sim</m> pada himpunan mahasiswa dalam mata kuliah Matematika Diskret Anda yang berlaku bagi dua mahasiswa jika mereka mengikuti mata kuliah lain yang sama. Apakah relasi ini bersifat transitif?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Tidak selalu (meskipun relasi ini dapat bersifat transitif untuk himpunan mahasiswa tertentu). Sebagai contoh, misalkan Alice mengikuti mata kuliah lain bersama Bruce, katakanlah Pengantar Pemrograman. Carlos tidak mengikuti Pengantar Pemrograman, tetapi ia dan Bruce sama-sama mengikuti Kimia Organik. Dengan demikian, Alice<m>\sim</m>Bruce dan Bruce<m>\sim</m>Carlos, tetapi belum tentu Alice<m>\sim</m>Carlos (karena Alice tidak harus mengikuti Kimia Organik bersama Carlos).
+        </p>
+      </solution>
+    </example>
+    <p>
+      Untuk membuktikan bahwa suatu relasi <em>tidak</em> transitif, kita cukup menemukan contoh penyangkal, yaitu tiga elemen <m>a</m>, <m>b</m>, dan <m>c</m> sedemikian sehingga <m>a \sim b</m> dan <m>b \sim c</m>, tetapi <m>a \not\sim c</m> (ingat, satu-satunya cara suatu implikasi bernilai salah adalah ketika premisnya benar dan kesimpulannya salah).
+    </p>
+
+    <p>
+      Membuktikan bahwa suatu relasi bersifat transitif barangkali sedikit lebih menarik.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Tinjau himpunan semua mahasiswa dalam kelas Matematika Diskret Anda, lalu definisikan relasi <m>\sim</m> yang berlaku bagi mahasiswa <m>a</m> dan <m>b</m> (sehingga <m>a \sim b</m> benar) jika <m>a</m> lebih tinggi daripada <m>b</m>. Buktikan bahwa relasi ini bersifat transitif.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Definisi transitif berbentuk implikasi, sehingga kita dapat mencoba bukti langsung.
+        </p>
+
+        <proof>
+          <p>
+            Misalkan <m>a</m>, <m>b</m>, dan <m>c</m> adalah sembarang mahasiswa dalam mata kuliah Matematika Diskret Anda. Andaikan <m>a \sim b</m> dan <m>b \sim c</m>. Artinya, <m>a</m> lebih tinggi daripada <m>b</m>, dan <m>b</m> lebih tinggi daripada <m>c</m>. Oleh karena itu, <m>a</m> tentu lebih tinggi daripada <m>c</m>, dengan <m>b</m> sebagai pembanding perantara, sehingga <m>a \sim c</m> juga benar. Jadi, <m>\sim</m> bersifat transitif pada himpunan ini.
+          </p>
+        </proof>
+      </solution>
+    </example>
+  </subsection>
+
+  
+  <subsection xml:id="subsec-proofs-about-graphs">
+    <title>Bukti tentang Graf</title>
+    
+    <p>
+      Kita akan menggunakan seluruh <xref ref="ch_graphtheory"/> untuk mempelajari bukti tentang graf karena bidang matematika ini begitu kaya. Sebagai pratinjau, berikut adalah contoh bagaimana bukti tentang graf dapat disusun.
+    </p>
+
+    <p>
+      Suatu <term>graf</term> terdiri atas himpunan <m>V</m> yang berisi <term>simpul</term> dan himpunan <m>E</m> yang berisi <term>sisi</term>. Sisi-sisinya merupakan himpunan bagian beranggota dua dari himpunan simpul, dan kita dapat memandangnya sebagai representasi hubungan antarsimpul. Perhatikan bahwa ini merupakan definisi abstrak graf dengan menggunakan himpunan. Namun, kita sering menggambar graf dengan titik sebagai simpul dan garis yang menghubungkan titik-titik tersebut sebagai sisi karena gambar semacam itu membantu kita melihat apa yang terjadi.
+    </p>
+
+    <p>
+      Karena graf merepresentasikan suatu jenis hubungan antarelemen (simpul), kita dapat menggunakan graf untuk merepresentasikan banyak masalah dunia nyata. Sebagai contoh, simpul-simpul suatu graf dapat merepresentasikan orang-orang di sebuah pesta. Setiap sisi dapat merepresentasikan jabat tangan antara dua orang. Jadi, ketika kita bertanya apakah 15 orang di sebuah pesta mungkin masing-masing berjabat tangan dengan tepat 3 orang lain, sebenarnya kita sedang bertanya apakah ada graf dengan 15 simpul yang setiap simpulnya termasuk dalam 3 sisi. (<q>Termasuk dalam</q>?? Ya, karena suatu sisi merupakan himpunan bagian beranggota dua dari himpunan simpul. Jadi, jika suatu sisi <q>menyentuh</q> atau <q>keluar dari</q> suatu simpul, artinya simpul tersebut termasuk dalam himpunan bagian beranggota dua itu.)
+    </p>
+
+    <p>
+      Berikut adalah definisi yang berkaitan dengan gagasan tersebut.
+    </p>
+
+    <definition xml:id="def-degree">
+      <statement>
+        <p>
+          Misalkan <m>v</m> adalah simpul dalam graf <m>G</m>. <term>Derajat</term> <m>v</m>, ditulis <m>d(v)</m>, adalah banyaknya sisi yang memuat <m>v</m>, yaitu banyaknya sisi yang <term>berinsiden</term> dengan <m>v</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <example>
+      <statement>
+        <p>
+          Tinjau graf <m>G</m> dengan himpunan simpul <m>V = \{1,2,3,4\}</m> dan himpunan sisi <m>E = \{\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}\}</m>. Berapakah derajat setiap simpul dalam <m>G</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Menggambarkan graf tersebut mungkin akan membantu:
+        </p>
+
+        <image width="20%">
+          <description>Sebuah graf dengan empat simpul berlabel 1 sampai 4. Terdapat sisi dari simpul 1 ke setiap simpul lainnya, serta satu sisi di antara simpul 2 dan 3.</description>
+          <latex-image label="graph-for-degrees">
+            \begin{tikzpicture}[scale=2]
+              \draw (0,1) \vl{1} -- (1,1) \vr{2} -- (1,0) \vr{3}  (0,0) \vl{4} -- (0,1) -- (1,0);
+            \end{tikzpicture}
+          </latex-image>
+        </image>
+        <p>
+          Kita memperoleh <m>d(1) = 3</m>, <m>d(2) = 2</m>, <m>d(3) = 2</m>, dan <m>d(4) = 1</m>. Anda dapat melihatnya dengan menghitung banyaknya sisi yang berinsiden dengan setiap simpul, atau dengan menghitung banyaknya sisi (himpunan bagian) yang memuat setiap simpul.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Jadi, mungkinkah 15 orang masing-masing berjabat tangan dengan tepat tiga orang dalam kelompoknya? Dengan kata lain, adakah graf dengan 15 simpul yang semuanya berderajat 3? Jawabannya tidak!
+    </p>
+    
+    <p>
+      Salah satu cara melihatnya adalah dengan menanyakan berapa banyak sisi yang akan dimiliki graf semacam itu. Setiap simpul berinsiden dengan tiga sisi, sehingga dengan menghitung insidensi kita memperoleh <m>15\cdot 3 = 45</m>. Namun, setiap sisi berinsiden dengan dua simpul, sehingga setiap sisi telah kita hitung dua kali. Jadi, banyaknya sisi pada graf tersebut seharusnya <m>45/2 = 22.5</m>. Akan tetapi, banyaknya sisi dalam graf harus berupa bilangan bulat, sehingga graf semacam itu tidak ada.
+    </p>
+
+    <p>
+      Hal ini menunjukkan bahwa kita dapat menyatakan sesuatu yang lebih umum. Proposisi berikut merupakan konsekuensi sederhana dari <xref ref="lem-handshake">Lemma Jabat Tangan</xref>, yang akan kita buktikan dalam <xref ref="sec_gt-intro" />. Di sini kita memberikan bukti lengkap untuk perumusan khusus berikut.
+    </p>
+
+    <proposition xml:id="prop-handshake-parity">
+      <statement>
+        <p>
+          Dalam sembarang graf, banyaknya simpul berderajat ganjil harus genap.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Kita akan membuktikannya dengan kontradiksi. Misalkan terdapat graf dengan banyaknya simpul berderajat ganjil yang ganjil. Tinjau jumlah derajat semua simpul. Jumlah derajat simpul-simpul berderajat ganjil akan bernilai ganjil (karena jumlah dari sebanyak ganjil bilangan ganjil adalah ganjil). Jumlah derajat simpul-simpul berderajat genap akan bernilai genap (setiap jumlah bilangan genap pasti genap). Jumlah bilangan ganjil dan bilangan genap adalah ganjil. Dengan demikian, jumlah semua derajat akan bernilai ganjil.
+        </p>
+        <p>
+          Namun, banyaknya sisi dalam graf sama dengan setengah jumlah derajat (berdasarkan <xref ref="lem-handshake"/>, atau cukup karena setiap sisi menyumbang satu pada perhitungan derajat masing-masing dari dua simpul). Karena banyaknya sisi merupakan bilangan bulat, kita melihat bahwa jumlah derajat harus genap. Hal ini bertentangan dengan hasil yang kita peroleh dalam paragraf sebelumnya.
+        </p>
+
+        <p>
+          Oleh karena itu, dalam sembarang graf, banyaknya simpul berderajat ganjil harus genap.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+<reading-questions xml:id="rqs-logic-structures">
+  <exercise label="rq-logic-structures-injective">
+    <statement>
+      <p>
+        Manakah di antara pilihan berikut yang merupakan definisi fungsi <m>f:A \to B</m> yang bersifat injektif?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Setiap elemen <m>B</m> merupakan citra dari paling banyak satu elemen <m>A</m>.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Domain <m>A</m> merupakan himpunan yang lebih besar daripada kodomain <m>B</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Tidak. Bahkan, hal ini tidak pernah dapat terjadi jika <m>f</m> injektif.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Setiap elemen <m>A</m> dipetakan ke paling banyak satu elemen <m>B</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Ini hanyalah bagian dari definisi fungsi.
+          </p>
+        </feedback>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Kodomain <m>B</m> tidak lebih kecil daripada domain <m>A</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Hal ini harus benar jika <m>f</m> injektif, tetapi bukan bagian dari definisi injektif.
+          </p>
+        </feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <exercise label="rq-logic-structures-chasing">
+    <statement>
+      <p>
+        Kapan Anda paling mungkin menggunakan penelusuran elemen sebagai bagian dari suatu bukti?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement>
+          <p>
+            Ketika membuktikan bahwa suatu himpunan merupakan himpunan bagian dari himpunan lain.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Ketika membuktikan bahwa suatu fungsi bersifat injektif.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Ketika membuktikan bahwa suatu relasi bersifat transitif.
+          </p>
+        </statement>
+      </choice>
+      <choice>
+        <statement>
+          <p>
+            Ketika membuktikan bahwa suatu graf memiliki banyak sisi yang ganjil.
+          </p>
+        </statement>
+      </choice>
+    </choices>
+  </exercise>
+
+
+  <exercise label="rq-logic-structures-q">
+    <statement>
+      <p>
+        Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan setidaknya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu lebih lanjut.
+      </p>
+    </statement>
+    <response />
+  </exercise>
+</reading-questions>
+
+<xi:include href="practice/logic-structures.ptx" />
+<xi:include href="exercises/logic-structures.ptx" />
+
+</section>

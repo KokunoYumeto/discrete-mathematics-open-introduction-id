@@ -1,0 +1,1264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_structures-sets">
+  <title>Himpunan</title>
+  <introduction>
+    <p>
+      Perhatikan bahwa bagian ini memuat banyak perincian tentang hal-hal yang dapat kita nyatakan mengenai himpunan. Jika Anda belum pernah mempelajari gabungan atau diagram Venn, bagian ini perlu dibaca dengan saksama.
+    </p>
+    <p>
+      Objek paling mendasar yang akan kita gunakan dalam pembelajaran ini
+      (dan sebenarnya dalam seluruh matematika)
+      adalah
+      <em>himpunan</em>.
+      Sebagian besar pembahasan berikut mungkin merupakan tinjauan ulang,
+      tetapi sangat penting bagi Anda untuk menguasai bahasa teori himpunan.
+      Sebagian besar notasi yang kita gunakan di bawah ini bersifat baku,
+      meskipun beberapa di antaranya mungkin sedikit berbeda dari yang pernah Anda jumpai.
+    </p>
+
+    <p>
+      Bagi kita, sebuah <term>himpunan</term> 
+          <idx><h>himpunan</h></idx>
+      hanyalah kumpulan objek yang tidak terurut.
+      Perhatikan dua contoh berikut.
+      Kita dapat meninjau himpunan semua aktor yang pernah memerankan
+      <em>The Doctor</em> dalam <em>Doctor Who</em>,
+          <idx><h>Doctor Who</h></idx>
+      atau himpunan bilangan asli dari 1 sampai dengan 10.
+      Dalam kasus pertama, Tom Baker merupakan elemen
+      (atau anggota)
+      himpunan tersebut, sedangkan Idris Elba,
+      di antara banyak orang lainnya, bukan merupakan elemennya.
+      Selain itu, kedua contoh tersebut merupakan himpunan yang berbeda.
+      Dua himpunan sama jika dan hanya jika keduanya memuat elemen-elemen yang persis sama.
+      Sebagai contoh,
+      himpunan yang memuat semua huruf vokal dalam Declaration of Independence sama persis dengan himpunan huruf vokal dalam kata
+      <q>questionably</q> (yaitu, semua huruf vokal);
+      urutan dan pengulangan tidak kita perhatikan,
+      yang penting hanyalah apakah suatu elemen terdapat dalam himpunan tersebut.
+    </p>
+  </introduction>
+
+  <subsection xml:id="subsec_notation">
+    <title>Notasi</title>
+    <idx><h>himpunan</h><h>notasi untuk</h></idx>
+    <p>
+      Kita memerlukan beberapa notasi agar lebih mudah membicarakan himpunan.
+      Perhatikan,
+      <me>
+        A = \{1, 2, 3\}
+      </me>.
+    </p>
+
+    <p>
+      Ini dibaca,
+      <q><m>A</m> adalah himpunan yang memuat elemen 1, 2, dan 3.</q>
+      Kita menggunakan kurung kurawal <q><m>\{,~~ \}</m></q>
+      untuk mengapit elemen-elemen suatu himpunan.
+      Berikut notasi lainnya:
+      <me>
+        a \in \{a, b, c\}
+      </me>.
+    </p>
+
+    <p>
+      Simbol <q><m>\in</m></q> dibaca <q>terdapat dalam</q> atau
+      <q>merupakan elemen dari.</q>
+      <idx><h>elemen suatu himpunan</h></idx>
+      Jadi, pernyataan di atas berarti bahwa <m>a</m> merupakan elemen himpunan yang memuat huruf <m>a</m>,
+      <m>b</m>,
+      dan <m>c</m>.
+      Perhatikan bahwa pernyataan ini benar.
+      Pernyataan bahwa <m>d</m> tidak terdapat dalam himpunan tersebut juga benar:
+      <me>
+        d \not\in \{a, b, c\}
+      </me>.
+    </p>
+
+    <p>
+      Perlu diperhatikan: Kita menulis <q><m>x \in A</m></q>
+      ketika ingin menyatakan bahwa salah satu elemen himpunan <m>A</m> adalah <m>x</m>.
+      Sebagai contoh, perhatikan himpunan
+      <me>
+        A = \{1, b, \{x, y, z\}, \emptyset\}
+      </me>.
+    </p>
+
+    <p>
+      Himpunan ini memang tidak biasa.
+      Himpunan tersebut memuat empat elemen:
+      bilangan 1, huruf b, himpunan <m>\{x,y,z\}</m>, dan himpunan kosong
+      <m>\emptyset = \{ \}</m>, yaitu himpunan yang tidak memuat elemen apa pun.
+      Apakah <m>x</m> terdapat dalam <m>A</m>?
+      Jawabannya tidak.
+      Tidak satu pun dari keempat elemen <m>A</m> merupakan huruf <m>x</m>,
+      sehingga harus kita simpulkan bahwa <m>x \notin A</m>.
+      Demikian pula, perhatikan himpunan <m>B = \{1,b\}</m>.
+      Meskipun elemen-elemen <m>B</m> merupakan elemen-elemen <m>A</m>,
+      kita tidak dapat mengatakan bahwa <em>himpunan</em>
+      <m>B</m> merupakan salah satu elemen <m>A</m>.
+      Oleh karena itu, <m>B \notin A</m>.
+      (Sebentar lagi kita akan melihat bahwa <m>B</m> merupakan
+      <em>himpunan bagian</em> dari <m>A</m>,
+      tetapi hal ini berbeda dengan menjadi
+      <em>elemen</em> dari <m>A</m>.)
+    </p>
+
+    <p>
+      Kita telah mendeskripsikan himpunan-himpunan di atas dengan mencantumkan elemen-elemennya.
+      Kadang-kadang hal ini sulit dilakukan,
+      terutama ketika suatu himpunan memiliki sangat banyak elemen
+      (mungkin tak berhingga banyaknya).
+      Sebagai contoh,
+      jika kita ingin <m>A</m> menjadi himpunan semua bilangan asli genap,
+      kita dapat menulis
+      <me>
+        A = \{0, 2, 4, 6, \ldots\}
+      </me>,
+      tetapi cara ini sedikit kurang tepat.
+      Cara yang lebih baik adalah
+      <me>
+        A = \{x \in \N \st \text{ terdapat }n \in \N \text{ sedemikian sehingga }  x = 2 n\}
+      </me>.
+    </p>
+
+    <p>
+      Mari kita telaah dengan saksama. Pertama, ada beberapa simbol baru yang perlu dipahami: <q><m>\N</m></q> merupakan simbol yang biasanya digunakan untuk menyatakan <term>bilangan asli</term>, yang kita definisikan sebagai himpunan <m>\{0, 1, 2, 3, \ldots\}</m>. Selanjutnya, tanda titik dua, <q>:</q>, dibaca <em>sedemikian sehingga</em>; tanda ini memisahkan elemen-elemen yang berada dalam himpunan dari syarat yang harus dipenuhi oleh elemen-elemen tersebut.
+      
+      Dengan menggabungkan semua keterangan tersebut, kita membaca himpunan itu sebagai, <q>himpunan semua <m>x</m> dalam bilangan asli, sedemikian sehingga terdapat suatu <m>n</m> dalam bilangan asli yang membuat <m>x</m> sama dengan dua kali <m>n</m>.</q> Dengan kata lain, himpunan semua bilangan asli genap. Berikut cara lain untuk menuliskan himpunan yang sama. 
+      
+      <me>
+        A = \{x \in \N \st x\text{ genap} \}
+      </me>.
+    </p>
+
+    <p>
+      Catatan: Kadang-kadang matematikawan menggunakan <m>|</m> atau
+      <m>\backepsilon</m> sebagai simbol <q>sedemikian sehingga</q>
+      sebagai pengganti tanda titik dua.
+      Selain itu, pendapat matematikawan cukup berimbang mengenai apakah <m>0</m> merupakan elemen bilangan asli, jadi berhati-hatilah mengenai hal ini.  
+    </p>
+
+    <p>
+      <idx><h>notasi pembentuk himpunan</h></idx>
+      Notasi ini biasanya disebut <term>notasi pembentuk himpunan</term>.
+      Notasi tersebut memberi tahu kita cara <em>membentuk</em> suatu himpunan dengan menyatakan secara tepat syarat yang harus dipenuhi elemen agar termasuk di dalamnya
+      (syarat itu merupakan pernyataan logis setelah simbol
+      <q><m>\st</m></q>). Membaca dan memahami himpunan yang ditulis dengan cara ini memerlukan latihan.
+      Berikut beberapa contoh lainnya:
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Deskripsikan setiap himpunan berikut dengan kata-kata dan dengan mencantumkan cukup banyak elemen untuk melihat polanya.
+        </p>
+
+        <p>
+          <ol>
+            <li><m>\{x \st x + 3 \in \N\}</m>.</li>
+
+            <li><m>\{x \in \N \st x + 3 \in \N\}</m>.</li>
+
+            <li><m>\{x \st x \in \N \text{ atau } -x \in \N\}</m>.</li>
+
+            <li><m>\{x \st x \in \N \text{ dan } -x \in \N\}</m>.</li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Ini merupakan himpunan semua bilangan yang nilainya 3 kurang dari suatu bilangan asli (yaitu, jika ditambah 3,
+                hasilnya merupakan bilangan asli).
+                Himpunan tersebut juga dapat ditulis sebagai <m>\{-3, -2, -1, 0, 1, 2, \ldots\}</m>
+                (perhatikan bahwa 0 merupakan bilangan asli, sehingga
+                <m>-3</m> berada dalam himpunan ini karena <m>-3 + 3 = 0</m>).
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Ini merupakan himpunan semua bilangan asli yang nilainya 3 kurang dari suatu bilangan asli.
+                Jadi, di sini kita hanya memperoleh <m>\{0, 1, 2, 3, \ldots\}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Ini merupakan himpunan semua bilangan bulat
+                    <idx><h>bilangan bulat, himpunan</h></idx>
+                    <idx><h>himpunan</h><h>bilangan bulat</h></idx>
+                (bilangan bulat positif, bilangan bulat negatif, dan nol, ditulis <m>\Z</m>).
+                Dengan kata lain, <m>\{\ldots, -2, -1, 0, 1, 2, \ldots\}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Di sini kita menginginkan semua bilangan <m>x</m> sedemikian sehingga <m>x</m> dan <m>-x</m> merupakan bilangan asli.
+                Hanya ada satu bilangan seperti itu: 0.
+                Jadi, kita memperoleh himpunan <m>\{0\}</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+    
+    <p>
+      Ada pula variasi halus dalam notasi pembentuk himpunan. Meskipun syarat umumnya diberikan setelah <q>sedemikian sehingga</q>, terkadang syarat tersebut tersirat dalam bagian pertama. Berikut contohnya.
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Cantumkan beberapa elemen dari himpunan-himpunan di bawah ini dan deskripsikan dengan kata-kata. Himpunan <m>\Z</m> merupakan himpunan <term>bilangan bulat</term>, yaitu bilangan bulat positif, bilangan bulat negatif, dan nol.
+          <ol>
+            <li>
+              <p>
+                <m>A = \{x \in \Z \st x^2 \in \N\}</m>
+              </p>
+            </li>
+            <li>
+              <p>
+                <m>B = \{x^2 \st x \in \N\}</m>
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Himpunan bilangan bulat yang memenuhi syarat bahwa kuadratnya merupakan bilangan asli. Setiap bilangan bulat, ketika dikuadratkan, menghasilkan bilangan bulat taknegatif, sehingga merupakan bilangan asli. Jadi, <m>A = \Z = \{\ldots, -2, -1, 0, 1, 2, 3, \ldots\}</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Di sini kita mencari himpunan semua <m>x^2</m> dengan <m>x</m> suatu bilangan asli. Jadi, himpunan ini tidak lain adalah himpunan kuadrat sempurna. <m>B = \{0, 1, 4, 9, 16, \ldots\}</m>.
+              </p>
+              
+              <p>
+                Dengan notasi pembentuk himpunan yang lebih ketat, himpunan ini juga dapat ditulis sebagai <m>B = \{x \in \N \st x = n^2 \text{ untuk suatu } n \in \N\}</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Kita sudah memiliki banyak notasi, dan masih ada lagi.
+      Di bawah ini terdapat tabel simbol yang berguna.
+      Beberapa simbol tersebut akan dibahas lebih terperinci dalam pembahasan selanjutnya.
+    </p>
+
+    <assemblage>
+      <title>Himpunan Khusus</title>
+      <p>
+        <dl width="narrow">
+          <li>
+            <title><m>\emptyset</m></title>
+            <p>
+              <term>Himpunan kosong</term> adalah himpunan yang tidak memuat elemen apa pun.
+
+              <notation>
+                <usage><m>\emptyset</m></usage>
+                <description>himpunan kosong</description>
+              </notation>
+
+                <idx><h>himpunan kosong</h></idx>
+            </p>
+          </li>
+
+          <!-- <li>
+            <title><m>\U</m></title>
+            <p>
+              The <term>universe set</term> is the set of all elements.
+
+              <notation>
+                <usage><m>\U</m></usage>
+                <description>universe set (domain of discourse)</description>
+              </notation>
+              <idx><h>universe set</h></idx>
+              <idx><h>domain of discourse</h><see>universe set</see></idx>
+            </p>
+          </li> -->
+
+          <li>
+            <title><m>\N</m></title>
+            <p>
+              Himpunan bilangan asli.
+              Yaitu, <m>\N = \{0, 1, 2, 3, \ldots\}</m>.
+
+              <notation>
+                <usage><m>\N</m></usage>
+                <description>himpunan bilangan asli</description>
+              </notation>
+
+              <idx><h>bilangan asli, himpunan</h></idx>
+              <idx><h>himpunan</h><h>bilangan asli</h></idx>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\Z</m></title>
+            <p>
+              Himpunan
+              bilangan bulat.
+              Yaitu, <m>\Z = \{\ldots, -2, -1, 0, 1, 2, 3, \ldots\}</m>.
+                <idx><h>bilangan bulat, himpunan</h></idx>
+                <idx><h>himpunan</h><h>bilangan bulat</h></idx>
+              <notation>
+                <usage><m>\Z</m></usage>
+                <description>himpunan bilangan bulat</description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\Q</m></title>
+            <p>
+              Himpunan bilangan rasional.
+
+              <notation>
+                <usage><m>\Q</m></usage>
+                <description>himpunan bilangan rasional</description>
+              </notation>
+
+                <idx><h>bilangan rasional, himpunan</h></idx>
+                <idx><h>himpunan</h><h>bilangan rasional</h></idx>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\R</m></title>
+            <p>
+              Himpunan bilangan real.
+              <notation>
+                <usage><m>\R</m></usage>
+                <description>himpunan bilangan real</description>
+              </notation>
+
+                <idx><h>bilangan real, himpunan</h></idx>
+                <idx><h>himpunan</h><h>bilangan real</h></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\pow(A)</m></title>
+            <p>
+              <term>Himpunan kuasa</term> dari sembarang himpunan <m>A</m> adalah himpunan semua himpunan bagian <m>A</m>.
+                  <idx><h>himpunan kuasa</h></idx>
+              <notation>
+                <usage><m>\pow(A)</m></usage>
+                <description>himpunan kuasa dari <m>A</m></description>
+              </notation>
+              <idx><h>himpunan kuasa</h></idx>
+              <idx><h>himpunan </h><h>semua himpunan bagian</h><see>himpunan kuasa</see></idx>
+            </p>
+          </li>
+        </dl>
+      </p>
+    </assemblage>
+
+    <assemblage>
+      <title>Notasi Teori Himpunan</title>
+      <p>
+        <dl width="narrow">
+          <li>
+            <title><m>\{, \}</m></title>
+            <p>
+              Kita menggunakan <term>kurung kurawal</term> ini untuk mengapit elemen-elemen suatu himpunan.
+              Jadi, <m>\{1,2,3\}</m> merupakan himpunan yang memuat 1, 2, dan 3.
+
+              <notation>
+                <usage><m>\{, \}</m></usage>
+                <description>kurung kurawal, untuk mengapit elemen himpunan.</description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\st</m></title>
+            <p>
+              <m>\{x \st x &gt; 2\}</m> merupakan himpunan semua <m>x</m> <term>sedemikian sehingga</term>
+              <m>x</m> lebih besar dari 2.
+
+              <notation>
+                <usage><m>\st</m></usage>
+                <description><q>sedemikian sehingga</q></description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\in</m></title>
+            <p>
+              <m>2 \in \{1,2,3\}</m> menyatakan bahwa 2
+              <term>merupakan elemen dari</term>
+              himpunan <m>\{1,2,3\}</m>.
+
+              <notation>
+                <usage><m>\in</m></usage>
+                <description><q>merupakan elemen dari</q></description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\not\in</m></title>
+            <p>
+              <m>4 \notin \{1,2,3\}</m> karena 4
+              <term>bukan merupakan elemen dari</term>
+              himpunan <m>\{1,2,3\}</m>.
+            </p>
+          </li>
+
+          <li>
+            <title><m>\subseteq</m></title>
+            <p>
+              <m>A \subseteq B</m> menyatakan bahwa
+              <term><m>A</m> merupakan himpunan bagian dari <m>B</m></term>:
+              Setiap elemen <m>A</m> juga merupakan elemen <m>B</m>.
+
+              <notation>
+                <usage><m>\subseteq</m></usage>
+                <description><q>merupakan himpunan bagian dari</q></description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\subset</m></title>
+            <p>
+              <m>A \subset B</m> menyatakan bahwa
+              <term><m>A</m> merupakan himpunan bagian sejati dari <m>B</m></term>:
+              Setiap elemen <m>A</m> juga merupakan elemen <m>B</m>,
+              tetapi <m>A \ne B</m>.
+
+              <notation>
+                <usage><m>\subset</m></usage>
+                <description><q>merupakan himpunan bagian sejati dari</q></description>
+              </notation>
+
+            </p>
+          </li>
+
+          <li>
+            <title><m>\cap</m></title>
+            <p>
+              <m>A \cap B</m> merupakan <term>irisan <m>A</m> dan <m>B</m></term>:
+              himpunan yang memuat semua elemen yang sekaligus merupakan elemen <m>A</m> dan <m>B</m>.
+
+              <notation>
+                <usage><m>\cap</m></usage>
+                <description>irisan himpunan</description>
+              </notation>
+
+                <idx><h>irisan himpunan</h></idx>
+                <idx><h>himpunan</h><h>irisan</h></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\cup</m></title>
+            <p>
+              <m>A \cup B</m> merupakan <term>gabungan <m>A</m> dan <m>B</m></term>:
+              himpunan yang memuat semua elemen yang merupakan elemen <m>A</m> atau <m>B</m>, atau keduanya.
+
+              <notation>
+                <usage><m>\cup</m></usage>
+                <description>gabungan himpunan</description>
+              </notation>
+
+                <idx><h>gabungan himpunan</h></idx>
+                <idx><h>himpunan</h><h>gabungan</h></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\times</m></title>
+            <p>
+              <m>A \times B</m> merupakan <term>hasil kali Kartesius <m>A</m> dan <m>B</m></term>:
+              himpunan semua pasangan terurut <m>(a,b)</m> dengan <m>a \in A</m> dan <m>b \in B</m>.
+
+              <notation>
+                <usage><m>\times</m></usage>
+                <description>hasil kali Kartesius</description>
+              </notation>
+              <idx><h>hasil kali Kartesius</h></idx>
+              <idx><h>himpunan</h><h>hasil kali</h><see>hasil kali Kartesius</see></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\setminus</m></title>
+            <p>
+							<m>A \setminus B</m> merupakan <term>selisih himpunan <m>A</m> dan <m>B</m></term>:
+              himpunan yang memuat semua elemen <m>A</m> yang bukan merupakan elemen <m>B</m>.
+
+              <notation>
+                <usage><m>\setminus</m></usage>
+                <description>selisih himpunan</description>
+              </notation>
+              <idx><h>himpunan</h><h>selisih</h></idx>
+              <idx><h>selisih himpunan</h></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\bar{A}</m></title>
+            <p>
+              <term>Komplemen <m>A</m></term>
+              adalah himpunan segala sesuatu yang bukan merupakan elemen <m>A</m>.
+
+              <notation>
+                <usage><m>\bar{A}</m></usage>
+                <description>komplemen <m>A</m></description>
+              </notation>
+              <idx><h>himpunan</h><h>komplemen</h></idx>
+              <idx><h>komplemen suatu himpunan</h></idx>
+            </p>
+          </li>
+
+          <li>
+            <title><m>\card{A}</m></title>
+            <p>
+              <term>Kardinalitas
+              (atau ukuran)
+              <m>A</m></term> adalah banyaknya elemen dalam <m>A</m>.
+
+              <notation>
+                <usage><m>\card{A}</m></usage>
+                <description>kardinalitas (ukuran) <m>A</m></description>
+              </notation>
+
+                <idx><h>kardinalitas</h><h>suatu himpunan</h></idx>
+                <idx><h>ukuran suatu himpunan</h><see>kardinalitas</see></idx>
+                <idx><h>himpunan</h><h>kardinalitas</h></idx>
+            </p>
+          </li>
+        </dl>
+      </p>
+    </assemblage>
+
+    <investigation>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Tentukan kardinalitas setiap himpunan di bawah ini.
+
+              <ol>
+                <li><m>A = \{3,4,\ldots, 15\}</m>.</li>
+
+                <li><m>B = \{n \in \N \st 2 \lt n \le 200\}</m>.</li>
+
+                <li>
+                  <m>C = \{n \in \N \st n \le 100 \text{ dan untuk suatu } m \in \N, (n = 2m+1)\}</m>.
+                </li>
+              </ol>
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Carilah dua himpunan <m>A</m> dan <m>B</m> yang memenuhi <m>|A| = 5</m>,
+              <m>|B| = 6</m>, dan <m>|A\cup B| = 9</m>.
+              Berapakah <m>|A \cap B|</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Carilah himpunan <m>A</m> dan <m>B</m> dengan <m>|A| = |B|</m> sedemikian sehingga
+              <m>|A\cup B| = 7</m> dan <m>|A \cap B| = 3</m>.
+              Berapakah <m>|A|</m>?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Misalkan <m>A = \{1,2,\ldots, 10\}</m>.
+              Definisikan <m>\mathcal{B}_2 = \{B \subseteq A \st |B| = 2\}</m>.
+              Tentukan <m>|\mathcal{B}_2|</m>.
+            </p>
+          </li>
+
+          <li>
+            Untuk sembarang himpunan <m>A</m> dan <m>B</m>,
+            definisikan <m>AB = \{ab \st a\in A \text{ dan } b \in B\}</m>.
+            Jika <m>A = \{1,2\}</m> dan <m>B = \{2,3,4\}</m>, berapakah <m>|AB|</m>?
+            Berapakah <m>|A \times B|</m>?
+          </li>
+        </ol>
+      </p>
+    </investigation>
+  </subsection>
+
+  <subsection>
+    <title>Hubungan Antarhimpunan</title>
+    <idx><h>himpunan</h><h>hubungan antarhimpunan</h></idx>
+    <p>
+      Kita telah menjelaskan arti kesamaan dua himpunan:
+      Keduanya memiliki elemen-elemen yang persis sama.
+      Jadi, sebagai contoh,
+      <me>
+        \{1, 2, 3\} = \{2, 1, 3\}
+      </me>.
+    </p>
+
+    <p>
+      (Ingatlah, urutan penulisan elemen-elemen tidaklah penting.) Selain itu,
+      <me>
+        \{1, 2, 3\} = \{1, 1+1, 1+1+1\} = \{I, II, III\} = \{1, 2, 3, 1+2\}
+      </me>
+      karena semua bentuk tersebut merupakan cara untuk menuliskan himpunan yang memuat tiga bilangan bulat positif pertama
+      (cara penulisannya tidak penting; yang penting adalah nilai elemen-elemennya).
+    </p>
+
+    <p>
+      Bagaimana dengan himpunan <m>A = \{1, 2, 3\}</m> dan <m>B = \{1, 2, 3, 4\}</m>?
+      Jelas bahwa <m>A \ne B</m>,
+      tetapi perhatikan bahwa setiap elemen <m>A</m> juga merupakan elemen <m>B</m>.
+      Karena itu, kita mengatakan bahwa <m>A</m> merupakan <em>himpunan bagian</em>
+          <idx><h>himpunan bagian</h></idx>
+      dari <m>B</m>, atau dalam simbol,
+      <m>A \subset B</m> atau <m>A \subseteq B</m>.
+      Kedua simbol tersebut dibaca <q>merupakan himpunan bagian dari.</q>
+      Perbedaannya adalah bahwa terkadang kita ingin menyatakan bahwa <m>A</m> sama dengan atau merupakan himpunan bagian dari <m>B</m>,
+      dan dalam kasus ini kita menggunakan <m>\subseteq</m>.
+      Hal ini serupa dengan perbedaan antara <m>\lt</m> dan <m>\le</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{1, 2, 3, 4, 5, 6\}</m>,
+          <m>B = \{2, 4, 6\}</m>, <m>C = \{1, 2, 3\}</m>, dan <m>D = \{7, 8, 9\}</m>.
+          Tentukan apakah masing-masing pernyataan berikut benar, salah, atau tidak bermakna.
+        </p>
+
+        <p>
+          <ol cols="3">
+            <li><m>A \subset B</m>.</li>
+
+            <li><m>B \subset A</m>.</li>
+
+            <li><m>B \in C</m>.</li>
+
+            <li><m>\emptyset \in A</m>.</li>
+
+            <li><m>\emptyset \subset A</m>.</li>
+
+            <li><m>A \lt D</m>.</li>
+
+            <li><m>3 \in C</m>.</li>
+
+            <li><m>3 \subset C</m>.</li>
+
+            <li><m>\{3\} \subset C</m>.</li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Salah.
+                Sebagai contoh, <m>1\in A</m>, tetapi <m>1 \notin B</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                Setiap elemen <m>B</m> merupakan elemen <m>A</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah.
+                Elemen-elemen <m>C</m> adalah 1, 2, dan 3.
+                <em>Himpunan</em> <m>B</m> tidak sama dengan 1, 2, ataupun 3.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Salah. <m>A</m> memiliki tepat 6 elemen,
+                dan tidak satu pun merupakan himpunan kosong.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar.
+                Semua yang berada dalam himpunan kosong (tidak ada) juga merupakan elemen <m>A</m>.
+                Perhatikan bahwa himpunan kosong merupakan himpunan bagian dari setiap himpunan.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Tidak bermakna.
+                Suatu himpunan tidak dapat bernilai kurang dari himpunan lain.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar. <m>3</m> merupakan salah satu elemen himpunan <m>C</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Tidak bermakna. <m>3</m> bukanlah suatu himpunan,
+                sehingga tidak mungkin merupakan himpunan bagian dari himpunan lain.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Benar. <m>3</m> merupakan satu-satunya elemen himpunan <m>\{3\}</m>
+                dan merupakan elemen <m>C</m>,
+                sehingga setiap elemen <m>\{3\}</m> merupakan elemen <m>C</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Dalam contoh di atas, <m>B</m> merupakan himpunan bagian dari <m>A</m>.
+      Anda mungkin bertanya-tanya himpunan lain apa saja yang merupakan himpunan bagian dari <m>A</m>.
+      Jika semua himpunan bagian <m>A</m> tersebut kita kumpulkan ke dalam suatu himpunan baru,
+      kita memperoleh suatu himpunan yang elemen-elemennya juga berupa himpunan.
+      Himpunan semua himpunan bagian <m>A</m> disebut <term>himpunan kuasa</term>
+          <idx><h>himpunan kuasa</h></idx>
+      dari <m>A</m>, dan ditulis <m>\pow(A)</m>.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{1,2,3\}</m>.
+          Tentukan <m>\pow(A)</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <m>\pow(A)</m> merupakan himpunan yang elemen-elemennya juga berupa himpunan,
+          dan semuanya merupakan himpunan bagian dari <m>A</m>.
+          Jadi,
+          <me>
+            \pow(A) = \{ \emptyset, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1, 3\}, \{2,3\}, \{1,2,3\}\}
+          </me>.
+        </p>
+
+        <p>
+          Perhatikan bahwa meskipun <m>2 \in A</m>,
+          penulisan <m>2 \in \pow(A)</m> salah karena tidak satu pun elemen <m>\pow(A)</m> berupa bilangan!
+          Di sisi lain, kita memang memiliki
+          <m>\{2\} \in \pow(A)</m> karena <m>\{2\} \subseteq A</m>.
+        </p>
+
+        <p>
+          Seperti apakah himpunan bagian dari <m>\pow(A)</m>?
+          Perhatikan bahwa <m>\{2\} \not\subseteq \pow(A)</m> karena tidak semua yang berada dalam <m>\{2\}</m> berada dalam <m>\pow(A)</m>.
+          Namun, kita memang memiliki <m>\{ \{2\} \} \subseteq \pow(A)</m>.
+          Satu-satunya elemen <m>\{\{2\}\}</m> adalah himpunan <m>\{2\}</m>, yang juga merupakan elemen <m>\pow(A)</m>.
+          Kita dapat mengambil kumpulan semua himpunan bagian <m>\pow(A)</m> dan menyebutnya <m>\pow(\pow(A))</m>.
+          Kita bahkan dapat mengambil himpunan kuasa dari himpunan yang elemen-elemennya berupa himpunan yang elemen-elemennya juga berupa himpunan.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Cara lain untuk membandingkan himpunan adalah berdasarkan <em>ukurannya</em>.
+      Perhatikan bahwa dalam contoh sebelumnya,
+      <m>A</m> memiliki 6 elemen, sedangkan <m>B</m>, <m>C</m>,
+      dan <m>D</m> masing-masing memiliki 3 elemen.
+      Ukuran suatu himpunan disebut
+      <term>kardinalitas</term> himpunan tersebut.
+          <idx><h>kardinalitas</h></idx>
+      Kita menulis <m>|A| = 6</m>,
+      <m>|B| = 3</m>, dan seterusnya.
+      Untuk himpunan yang memiliki elemen berhingga banyaknya,
+      kardinalitas himpunan tersebut tidak lain adalah banyaknya elemen di dalamnya.
+      Perhatikan bahwa kardinalitas <m>\{ 1, 2, 3, 2, 1\}</m> adalah 3.
+      Kita tidak menghitung pengulangan
+      (bahkan, <m>\{1, 2, 3, 2, 1\}</m> merupakan himpunan yang persis sama dengan <m>\{1, 2, 3\}</m>).
+      Ada himpunan-himpunan dengan kardinalitas tak berhingga,
+      seperti <m>\N</m>, himpunan bilangan rasional
+      (ditulis <m>\mathbb Q</m>),
+      himpunan bilangan asli genap,
+      dan himpunan bilangan real
+      (<m>\mathbb R</m>).
+      Kita dapat membedakan berbagai kardinalitas tak berhingga,
+      tetapi pembahasan itu berada di luar cakupan buku ini.
+      Bagi kita, suatu himpunan dapat bersifat tak berhingga atau berhingga;
+      jika berhingga,
+      kardinalitasnya dapat kita tentukan dengan menghitung elemen-elemennya.
+    </p>
+
+    <example>
+        <idx><h>himpunan kuasa</h><h>kardinalitas</h></idx>
+        <idx><h>kardinalitas</h><h>himpunan kuasa</h></idx>
+      <statement>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Tentukan kardinalitas <m>A = \{23, 24, \ldots, 37, 38\}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Tentukan kardinalitas <m>B = \{1, \{2, 3, 4\}, \emptyset\}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Jika <m>C = \{1,2,3\}</m>, berapakah kardinalitas <m>\pow(C)</m>?
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <p>
+                Karena <m>38 - 23 = 15</m>,
+                kita dapat menyimpulkan bahwa kardinalitas himpunan tersebut adalah <m>|A| = 16</m>
+                (Anda perlu menambahkan satu karena 23 juga disertakan).
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Di sini <m>|B| = 3</m>.
+                Ketiga elemennya adalah bilangan 1, himpunan <m>\{2,3,4\}</m>,
+                dan himpunan kosong.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Di atas kita telah mencantumkan elemen-elemen himpunan kuasa <m>\pow(C)</m>,
+                dan terdapat 8 elemen
+                (yang masing-masing merupakan suatu himpunan).
+                Jadi, <m>\card{\pow(C)} = 8</m>. (Anda mungkin bertanya-tanya apakah terdapat hubungan antara <m>\card{A}</m> dan
+                <m>\card{\pow(A)}</m> untuk semua himpunan <m>A</m>.
+                Pertanyaan ini menarik dan akan kita kaji dalam <xref ref="ch_counting"/>.)
+              </p>
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection>
+    <title>Operasi pada Himpunan</title>
+    <idx><h>himpunan</h><h>operasi</h></idx>
+    <idx><h>operasi pada himpunan</h></idx>
+    <p>
+      Dapatkah kita menjumlahkan dua himpunan?
+      Sebenarnya tidak, tetapi ada operasi yang serupa.
+      Jika kita ingin menggabungkan dua himpunan untuk memperoleh kumpulan objek yang terdapat dalam salah satu himpunan,
+      kita dapat mengambil <term>gabungan</term>
+          <idx><h>gabungan himpunan</h></idx>
+      kedua himpunan tersebut.
+      Secara simbolis,
+      <me>
+        C = A \cup B
+      </me>,
+      dibaca, <q><m>C</m> merupakan gabungan <m>A</m> dan <m>B</m>,</q>
+      berarti bahwa elemen-elemen <m>C</m> tepat merupakan elemen yang berada dalam <m>A</m> atau dalam <m>B</m>
+      (atau dalam keduanya).
+      Sebagai contoh,
+      jika <m>A = \{1, 2, 3\}</m> dan <m>B = \{2, 3, 4\}</m>,
+      maka <m>A \cup B = \{1, 2, 3, 4\}</m>.
+    </p>
+
+    <p>
+      Operasi umum lainnya pada himpunan adalah <term>irisan</term>.
+          <idx><h>irisan himpunan</h></idx>
+      Kita menulis,
+      <me>
+        C = A \cap B
+      </me>
+      dan mengatakan,
+      <q><m>C</m> merupakan irisan <m>A</m> dan <m>B</m>,</q>
+      apabila elemen-elemen <m>C</m> tepat merupakan elemen yang sekaligus berada dalam <m>A</m> dan <m>B</m>.
+      Jadi, jika <m>A = \{1, 2, 3\}</m> dan <m>B = \{2, 3, 4\}</m>,
+      maka <m>A \cap B = \{2, 3\}</m>.
+    </p>
+
+    <p>
+      Ketika membahas himpunan,
+      kita sering memiliki pemahaman tertentu mengenai apa yang dimaksud dengan <q>segala sesuatu</q>.
+      Mungkin kita hanya memperhatikan bilangan asli.
+      Dalam hal ini, kita mengatakan bahwa
+      <term>semesta</term> kita adalah <m>\N</m>.
+      <idx><h>himpunan semesta</h></idx>
+      Terkadang kita menyatakan semesta ini dengan <m>\U</m>.
+      Dalam konteks tersebut,
+      kita mungkin ingin membicarakan semua elemen yang
+      <em>tidak</em> berada dalam suatu himpunan tertentu.
+      Kita mengatakan bahwa <m>B</m> merupakan <term>komplemen</term>
+          <idx><h>komplemen suatu himpunan</h></idx>
+      dari <m>A</m>, dan menulis,
+      <me>
+        B = \bar A
+      </me>
+      apabila <m>B</m> memuat setiap elemen yang tidak termuat dalam <m>A</m>.
+      Jadi, jika semesta kita adalah <m>\{1, 2,\ldots, 9, 10\}</m>,
+      dan <m>A = \{2, 3, 5, 7\}</m>,
+      maka <m>\bar A = \{1, 4, 6, 8, 9,10\}</m>.
+    </p>
+
+    <p>
+      Tentu saja, kita dapat melakukan lebih dari satu operasi sekaligus.
+      Sebagai contoh, perhatikan
+      <me>
+        A \cap \bar B
+      </me>.
+    </p>
+
+    <p>
+      Ini merupakan himpunan semua elemen yang berada dalam <m>A</m> sekaligus tidak berada dalam <m>B</m>.
+      Apa yang telah kita lakukan?
+      Kita memulai dengan <m>A</m> lalu menghapus semua elemen yang berada dalam <m>B</m>.
+      Cara lain untuk menuliskan hal ini adalah menggunakan
+      <term>selisih himpunan</term>:
+          <idx><h>himpunan</h><h>selisih</h></idx>
+          <idx><h>selisih himpunan</h></idx>
+      <me>
+        A \cap \bar B = A \setminus B
+      </me>.
+    </p>
+
+    <p>
+      Penting untuk diingat bahwa operasi-operasi pada himpunan ini (gabungan,
+      irisan,
+      komplemen, dan selisih) menghasilkan himpunan lain.
+      Jangan mencampuradukkannya dengan simbol-simbol dari bagian sebelumnya
+      (elemen dari dan himpunan bagian dari). <m>A \cap B</m> merupakan suatu himpunan,
+      sedangkan <m>A \subseteq B</m> bernilai benar atau salah.
+      Perbedaan ini sama seperti perbedaan antara <m>3 + 2</m>
+      (yang merupakan suatu bilangan)
+      dan <m>3 \le 2</m>
+      (yang bernilai salah).
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{1, 2, 3, 4, 5, 6\}</m>,
+          <m>B = \{2, 4, 6\}</m>, <m>C = \{1, 2, 3\}</m>, dan <m>D = \{7, 8, 9\}</m>.
+          Jika semestanya adalah <m>\U = \{1, 2, \ldots, 10\}</m>, tentukan:
+
+          <ol cols="2">
+            <li><m>A \cup B</m>.</li>
+
+            <li><m>A \cap B</m>.</li>
+
+            <li><m>B \cap C</m>.</li>
+
+            <li><m>A \cap D</m>.</li>
+
+            <li><m>\bar{B \cup C}</m>.</li>
+
+            <li><m>A \setminus B</m>.</li>
+
+            <li><m>(D \cap \bar C) \cup \bar{A \cap B}</m>.</li>
+
+            <li><m>\emptyset \cup C</m>.</li>
+
+            <li><m>\emptyset \cap C</m>.</li>
+          </ol>
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <ol>
+            <li>
+              <m>A \cup B = \{1, 2, 3, 4, 5, 6\} = A</m> karena semua yang berada dalam <m>B</m> sudah berada dalam <m>A</m>.
+            </li>
+
+            <li>
+              <m>A \cap B = \{2, 4, 6\} = B</m> karena semua yang berada dalam <m>B</m> juga berada dalam <m>A</m>.
+            </li>
+
+            <li>
+              <m>B \cap C = \{2\}</m> karena satu-satunya elemen yang sekaligus berada dalam <m>B</m> dan <m>C</m> adalah 2.
+            </li>
+
+            <li>
+              <m>A \cap D = \emptyset</m> karena <m>A</m> dan <m>D</m> tidak memiliki elemen yang sama.
+            </li>
+
+            <li>
+              <m>\bar{B \cup C} = \{5, 7, 8, 9, 10\}</m>.
+              Pertama, kita memperoleh <m>B \cup C = \{1, 2, 3, 4, 6\}</m>, lalu
+              mengambil segala sesuatu yang tidak berada dalam himpunan tersebut.
+            </li>
+
+            <li>
+              <m>A \setminus B = \{1, 3, 5\}</m> karena elemen 1, 3, dan 5 berada dalam <m>A</m>, tetapi tidak dalam <m>B</m>.
+              Himpunan ini sama dengan <m>A \cap \bar B</m>.
+            </li>
+
+            <li>
+              <m>(D \cap \bar C) \cup \bar{A \cap B} = \{1, 3, 5, 7, 8, 9, 10\}</m>.
+              Himpunan tersebut memuat semua elemen yang berada dalam <m>D</m>, tetapi tidak dalam <m>C</m> (yaitu, <m>\{7,8,9\}</m>),
+              atau tidak sekaligus berada dalam <m>A</m> dan <m>B</m> (yaitu, <m>\{1,3,5,7,8,9,10\}</m>).
+            </li>
+
+            <li>
+              <m>\emptyset \cup C = C</m> karena himpunan kosong tidak menambahkan apa pun.
+            </li>
+
+            <li>
+              <m>\emptyset \cap C = \emptyset</m> karena tidak ada sesuatu yang sekaligus dapat berada dalam suatu himpunan dan dalam himpunan kosong.
+            </li>
+          </ol>
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Notasi seperti ini berguna. Kita akan sering ingin menambahkan atau menghapus elemen dari suatu himpunan, dan notasi kita memungkinkan hal tersebut dilakukan secara tepat.
+    </p>
+    
+    <example>
+      <statement>
+        <p>
+          Jika <m>A = \{1,2,3\}</m>, kita dapat mendeskripsikan himpunan yang diperoleh dengan menambahkan bilangan 4 sebagai <m>A \cup \{4\}</m>. Jika ingin menyatakan himpunan yang diperoleh dengan menghapus bilangan 2 dari <m>A</m>, kita dapat menulis <m>A \setminus \{2\}</m>.
+        </p>
+        
+        <p>
+          Namun, berhati-hatilah. Jika Anda menambahkan suatu elemen ke sebuah himpunan, Anda memperoleh himpunan baru! Jadi, Anda akan memiliki <m>B = A \cup \{4\}</m> dan dapat mengatakan dengan benar bahwa <m>B</m> memuat 4, tetapi <m>A</m> tidak.
+        </p>
+      </statement>
+    </example>
+
+    <p>
+      Ada satu cara lagi untuk menggabungkan himpunan yang akan berguna bagi kita:
+      <term>hasil kali Kartesius</term>,
+          <idx><h>hasil kali Kartesius</h></idx>
+      <m>A \times B</m>.
+
+      <notation>
+        <usage><m>A\times B</m></usage>
+        <description>hasil kali Kartesius <m>A</m> dan <m>B</m></description>
+      </notation>
+
+      Istilah ini terdengar rumit, tetapi konsepnya sudah pernah Anda jumpai.
+      Ketika menggambar grafik suatu fungsi dalam kalkulus,
+      Anda menggambarnya pada bidang Kartesius.
+      Bidang ini merupakan himpunan semua pasangan terurut bilangan real <m>(x,y)</m>.
+      Kita dapat melakukan hal yang sama untuk <em>sembarang</em> pasangan himpunan,
+      bukan hanya bilangan real dengan dirinya sendiri.
+    </p>
+
+    <p>
+      Dengan kata lain,
+      <m>A \times B = \{(a,b) \st a \in A \text{ dan } b \in B\}</m>.
+      Koordinat pertama berasal dari himpunan pertama, dan koordinat kedua berasal dari himpunan kedua.
+      Terkadang kita ingin mengambil hasil kali Kartesius suatu himpunan dengan dirinya sendiri,
+      dan hal ini tidak bermasalah:
+      <m>A \times A = \{(a,b) \st a, b \in A\}</m>
+      (kita juga dapat menulis <m>A^2</m> untuk himpunan ini).
+      Perhatikan bahwa dalam <m>A \times A</m>,
+      kita tetap menginginkan <em>semua</em> pasangan terurut,
+      bukan hanya pasangan dengan koordinat pertama dan kedua yang sama.
+      Kita juga dapat mengambil hasil kali 3 himpunan atau lebih,
+      sehingga memperoleh tripel terurut, kuadrupel terurut, dan seterusnya.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Misalkan <m>A = \{1,2\}</m> dan <m>B = \{3,4,5\}</m>.
+          Tentukan <m>A \times B</m> dan <m>A \times A</m>.
+          Menurut dugaan Anda, berapa banyak elemen dalam <m>B \times B</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          <m>A \times B = \{(1,3), (1,4), (1,5), (2,3), (2,4), (2,5)\}</m>.
+        </p>
+
+        <p>
+          <m>A \times A = A^2 = \{(1,1), (1,2), (2,1), (2,2)\}</m>.
+        </p>
+
+        <p>
+          <m>|B\times B| = 9</m>.
+          Terdapat 3 pasangan dengan koordinat pertama <m>3</m>,
+          tiga pasangan lagi dengan koordinat pertama <m>4</m>,
+          dan tiga pasangan terakhir dengan koordinat pertama <m>5</m>.
+        </p>
+      </solution>
+    </example>
+  </subsection>
+
+  <subsection>
+    <title>Diagram Venn</title>
+    <idx><h>diagram Venn</h></idx>
+    <idx><h>himpunan</h><h>diagram Venn</h></idx>
+    <p>
+    <idx><h>diagram Venn</h></idx>
+      Ada alat visual yang sangat baik untuk merepresentasikan operasi pada himpunan.
+      <term>Diagram Venn</term> menampilkan himpunan sebagai lingkaran-lingkaran yang beririsan.
+      Kita dapat mengarsir daerah yang sedang dibicarakan ketika menjalankan suatu operasi.
+      Kardinalitas suatu himpunan tertentu juga dapat direpresentasikan dengan menempatkan bilangannya pada daerah yang bersesuaian.
+    </p>
+
+    <sidebyside widths="34% 34%" margins="auto">
+      <!-- <figure> -->
+      <image xml:id="two-set-venn-empty">
+
+          <latex-image>
+            \begin{tikzpicture}[fill=gray!50,scale=0.85]
+ \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+\end{tikzpicture}
+          </latex-image>
+          <description>Dua lingkaran yang saling tumpang tindih di dalam sebuah kotak persegi panjang. Lingkaran-lingkaran tersebut berlabel A dan B.</description>
+      </image>
+      <!-- </figure> -->
+      <!-- <figure> -->
+      <image xml:id="three-set-empty">
+
+          <latex-image>
+            \begin{tikzpicture}[scale=.60, fill=gray!50]
+ \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel \threesetbox;
+\end{tikzpicture}
+          </latex-image>
+          <description>Tiga lingkaran yang saling tumpang tindih di dalam sebuah persegi panjang. Lingkaran berlabel A berada di kiri atas, lingkaran berlabel B berada di kanan atas, dan lingkaran berlabel C berada di tengah bawah. Lingkaran-lingkaran tersebut beririsan dan membentuk tujuh daerah interior: satu berada di dalam ketiga lingkaran, tiga masing-masing berada tepat di dalam sepasang lingkaran, dan tiga masing-masing berada di dalam satu lingkaran saja.</description>
+      </image>
+      <!-- </figure> -->
+    </sidebyside>
+
+    <p>
+      Setiap lingkaran merepresentasikan suatu himpunan.
+      Persegi panjang yang memuat lingkaran-lingkaran tersebut merepresentasikan semesta.
+      Untuk merepresentasikan kombinasi himpunan-himpunan ini,
+      kita mengarsir daerah yang bersesuaian.
+      Sebagai contoh, kita dapat menggambarkan <m>A \cap B</m> sebagai berikut:
+      <idx><h>diagram Venn</h><h>irisan</h></idx>
+    </p>
+
+    <sidebyside width="34%">
+      <image xml:id="two-set-cap">
+
+        <latex-image>
+          \begin{tikzpicture}[fill=gray!50,scale=0.85]
+  	\begin{scope}
+  	\clip \circleA;
+  	\fill \circleB;
+  	\end{scope}
+   \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+  \end{tikzpicture}
+        </latex-image>
+        <description>Dua lingkaran yang saling tumpang tindih di dalam sebuah kotak persegi panjang. Lingkaran-lingkaran tersebut berlabel A dan B. Daerah tumpang tindih yang berada di dalam kedua lingkaran diarsir abu-abu muda.</description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Berikut representasi <m>A \cap \bar B</m>,
+      atau secara ekuivalen <m>A \setminus B</m>:
+      <idx>
+        <h>diagram Venn</h>
+        <h>selisih himpunan</h>
+      </idx>
+    </p>
+
+    <sidebyside width="34%">
+
+      <image xml:id="two-set-a-minus-b">
+        <latex-image>
+          \begin{tikzpicture}[fill=gray!50,scale=0.85]
+  	\begin{scope}
+  	\clip \twosetbox \circleB;
+  	\fill \circleA;
+  	\end{scope}
+   \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \twosetbox;
+  \end{tikzpicture}
+        </latex-image>
+        <description>Dua lingkaran yang saling tumpang tindih di dalam sebuah kotak persegi panjang. Lingkaran-lingkaran tersebut berlabel A dan B. Daerah di dalam lingkaran A tetapi di luar lingkaran B diarsir abu-abu muda.</description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Contoh yang lebih rumit adalah <m>(B \cap C) \cup (C \cap \bar A)</m>,
+      seperti terlihat di bawah ini.
+    </p>
+
+    <sidebyside width="26%">
+
+      <image xml:id="three-set-complicated">
+
+        <latex-image>
+          \begin{tikzpicture}[fill=gray!50,scale=0.65]
+  	\fill \circleC;
+  	\begin{scope}
+  	    \clip \circleC;
+  	    \fill[white] \circleA \circleB;
+  	  \end{scope}
+  	  \begin{scope}
+  	  	\clip \circleC;
+  	  	\fill \circleB;
+  	  \end{scope}
+   \draw[thick] \circleA \circleAlabel \circleB \circleBlabel \circleC \circleClabel \threesetbox;
+  \end{tikzpicture}
+        </latex-image>
+        <description>
+          Tiga lingkaran yang saling tumpang tindih di dalam sebuah persegi panjang. Lingkaran berlabel A berada di kiri atas, lingkaran berlabel B berada di kanan atas, dan lingkaran berlabel C berada di tengah bawah. Lingkaran-lingkaran tersebut beririsan dan membentuk tujuh daerah interior: satu berada di dalam ketiga lingkaran, tiga masing-masing berada tepat di dalam sepasang lingkaran, dan tiga masing-masing berada di dalam satu lingkaran saja. Tiga dari ketujuh daerah tersebut diarsir abu-abu muda: daerah yang hanya berada dalam C, daerah yang hanya berada dalam C dan B, serta daerah tengah yang berada dalam ketiga lingkaran.
+        </description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Perhatikan bahwa daerah-daerah yang diarsir di atas juga dapat diperoleh dengan cara lain.
+      Kita dapat memulai dengan seluruh <m>C</m>, lalu
+      mengecualikan daerah tempat <m>C</m> dan <m>A</m> bertumpang tindih di luar <m>B</m>.
+      Daerah tersebut adalah <m>(A \cap C) \cap \bar B</m>.
+      Jadi, diagram Venn di atas juga merepresentasikan <m>C \cap \bar{\left((A\cap C)\cap \bar B\right)}</m>.
+      Dengan hanya menggunakan gambar, kita telah menentukan bahwa
+      <me>
+        (B \cap C) \cup (C \cap \bar A) = C \cap \bar{\left((A\cap C)\cap \bar B\right)}
+      </me>.
+    </p>
+  </subsection>
+<!-- <xi:include href="practice/intro-sets.ptx"/> -->
+  <xi:include href="exercises/intro-sets.ptx"/>
+</section>

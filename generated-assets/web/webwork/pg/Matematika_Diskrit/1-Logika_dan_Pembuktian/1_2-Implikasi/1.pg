@@ -1,0 +1,90 @@
+
+      
+## DBsubject('Set theory and logic')
+## DBchapter('Propositional logic')
+## DBsection('Operations on propositions')
+## Level(3)
+## KEYWORDS('proposition','statement','truth-value','implication')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(0.2)
+## Problem1(5)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "PGchoicemacros.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Randomized');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+$tf = new_pop_up_select_list();
+# Specify choices presented to students
+$tf -> ra_pop_up_list([No_answer => "?", 
+    "T" => "Benar", 
+    "F" => "Salah",
+    "NA" => "Tidak mungkin ditentukan",] );
+
+# Pick shapes and colors randomly.
+@shape = ('persegi', 'lingkaran', 'segitiga', 'belah ketupat', 'segi lima');
+@color = qw(merah hijau biru kuning ungu jingga);
+$s1i = random(0,4);
+do { $s2i = random(0,4); } until ($s1i != $s2i);
+$c1i = random(0,5);
+do { $c2i = random(0,5); } until ($c1i != $c2i);
+$s1 = $shape[$s1i];
+$s2 = $shape[$s2i];
+$c1 = $color[$c1i];
+$c2 = $color[$c2i];
+
+
+$tf -> qa(
+  "Bangun $s1 dan bangun $s2 sama-sama berwarna $c1.", "F",
+  "Bangun $s1 dan bangun $s2 sama-sama berwarna $c2.", "NA",
+  "Jika bangun $s2 tidak berwarna $c2, maka bangun $s1 tidak berwarna $c1.", "T",
+  "Jika bangun $s2 berwarna $c2, maka bangun $s1 berwarna $c1.", "NA",
+  "Bangun $s1 tidak berwarna $c1, atau bangun $s2 berwarna $c2.", "T",
+);
+
+$tf -> choose(5);
+
+####################
+# Body
+####################
+BEGIN_TEXT
+Di dalam brankas saya terdapat selembar kertas yang memuat dua bangun yang digambar dengan krayon berwarna. Bangun yang satu merupakan $s1 dan bangun yang lain merupakan $s2. Setiap bangun digambar dengan satu warna. Misalkan Anda memercayai pernyataan saya, "Jika bangun $s1 berwarna $c1, maka bangun $s2 berwarna $c2."
+
+$BR
+  Berdasarkan informasi tersebut, apa yang Anda ketahui tentang nilai kebenaran pernyataan-pernyataan berikut?
+$BR
+\{ $tf -> print_q \}
+
+END_TEXT
+
+ANS(str_cmp( $tf->ra_correct_ans )   ) ;
+
+BEGIN_SOLUTION
+Hal utama yang perlu disadari adalah bahwa kita tidak mengetahui warna kedua bangun tersebut, tetapi kita mengetahui bahwa salah satu dari tiga kasus berikut terjadi: bangun $s1 berwarna $c1 dan bangun $s2 berwarna $c2; bangun $s1 tidak berwarna $c1, tetapi bangun $s2 berwarna $c2; atau bangun $s1 tidak berwarna $c1 dan bangun $s2 tidak berwarna $c2. Kasus ketika bangun $s1 berwarna $c1 tetapi bangun $s2 tidak berwarna $c2 tidak mungkin terjadi karena kasus itu akan membuat pernyataan tersebut salah.
+END_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();
+
+    

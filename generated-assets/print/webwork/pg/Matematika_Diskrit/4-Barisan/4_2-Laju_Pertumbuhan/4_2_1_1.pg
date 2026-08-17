@@ -1,0 +1,126 @@
+#############################################
+###       Generated from PreTeXt source      
+###       on 2026-08-17T04:41:26+02:00       
+###   A recent stable commit (2022-07-01):   
+### 6c761d3dba23af92cba35001c852aac04ae99a5f 
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.1.1)
+## Author()
+## Institution()
+## Language(id-ID)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "scaffold.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserFunction.pl",
+  "parserPopUp.pl",
+  "contextForm.pl",
+  "PGcourse.pl",
+);
+COMMENT('[authored]');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+TEXT(beginproblem());
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Numeric")->variables->are(n=>"Real");
+parserFunction(a => "cos(pi^n)+e");
+$an = Formula("a(n-1) + 4");
+$popup = PopUp(["?", "tambahkan", "kalikan dengan"], "tambahkan",);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Selidiki barisan titik pertama dari kegiatan _Selidiki!_ Misalkan [`a_n`] menyatakan banyaknya titik pada gambar [`n\text{.}`] Barisan tersebut dimulai dengan [`1, 5, 9,\ldots`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => when_previous_correct,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Berapa banyak titik yang Anda perkirakan terdapat pada dua gambar berikutnya dalam barisan?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Bagaimana barisan ini bertumbuh? Berapa banyak titik yang perlu ditambahkan, atau dengan bilangan berapa banyaknya titik perlu dikalikan, untuk memperoleh gambar berikutnya?
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Misalkan [`a_n`] adalah banyaknya titik pada gambar [`n\text{.}`] Tuliskan definisi rekursif untuk [`a_n\text{.}`]
+
+[@KeyboardInstructions('Gunakan [|a(n-1)|]* untuk [`a_{n-1}\text{.}`]')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Dugalah rumus tertutup untuk banyaknya titik pada gambar ke-[`n\text{.}`]
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,81 @@
+## DBsubject(Combinatorics)
+## DBchapter(Counting)
+## DBsection(Permutations)
+## Level(4)
+## KEYWORDS('counting','permutations','functions','injective')
+## TitleText1(Matematika Diskret: Sebuah Pengantar Terbuka)
+## EditionText1(4)
+## AuthorText1(Oscar Levin)
+## Section1(1.3)
+## Problem1(12)
+## Author(Oscar Levin)
+## Institution(University of Northern Colorado)
+## Language(id-ID)
+
+DOCUMENT();
+
+####################
+# Load Macros
+####################
+loadMacros(
+  "PGstandard.pl",
+  "MathObjects.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextIntegerFunctions.pl",
+  "PGcourse.pl",
+);
+
+####################
+# Header
+####################
+COMMENT('Authored in PreTeXt');
+TEXT(beginproblem());
+
+####################
+# PG Setup
+####################
+Context("IntegerFunctions");
+do {$A = random(8,15);} until ($A !=10);
+do {$B = random(15,24);} until ($B > $A); 
+$ans1 = Compute("$B^$A");
+$ans2 = Compute("P($B,$A)");
+$B2=$B-1;
+$B3=$B2-1;
+$ba=$B-$A;
+
+####################
+# Body
+####################
+BEGIN_PGML
+Perhatikan himpunan [`A`] dan [`B`] dengan [`|A| = [$A]`] dan [`|B| = [$B]\text{.}`]
+a.  Ada berapa fungsi [`f: A \to B`]?
+
+    [_____]{$ans1}
+
+
+b.  Ada berapa fungsi [`f: A \to B`] yang injektif?
+
+    [_____]{$ans2}   
+
+
+
+END_PGML
+
+####################
+# Solution
+####################
+BEGIN_PGML_SOLUTION
+a.  Ada [`[$B]^{[$A]}`] fungsi. Untuk bayangan setiap elemen domain, tersedia [$B] pilihan.
+
+
+b.  Ada [`P([$B], [$A])=[$B]\cdot[$B2]\cdot[$B3]\cdot \dots \cdot [$ba]`] fungsi injektif. Tersedia [$B] pilihan untuk bayangan elemen pertama domain, lalu hanya [$B2] pilihan untuk elemen kedua, [$B3] untuk elemen ketiga, dan seterusnya.
+
+
+
+END_PGML_SOLUTION
+
+####################
+# End Problem
+####################
+ENDDOCUMENT();

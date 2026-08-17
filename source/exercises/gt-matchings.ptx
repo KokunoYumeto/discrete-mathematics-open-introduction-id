@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-matchings">
+
+  <exercise>
+    <statement>
+      <p>
+        Temukan suatu pencocokan pada setiap graf bipartit berikut atau jelaskan mengapa tidak terdapat pencocokan.
+      </p>
+
+      <sidebyside widths="20% 30% 40%" margins="auto" valign="bottom">
+
+        <image label="graph-bipartite33">
+          <latex-image>
+            \begin{tikzpicture}
+              \coordinate (a) at (0,0);
+              \coordinate (A) at (0,1);
+              \coordinate (b) at (1,0);
+              \coordinate (B) at (1,1);
+              \coordinate (c) at (2,0);
+              \coordinate (C) at (2,1);
+              \draw (a) \v -- (B) \v -- (c) \v -- (C) \v -- (a) \v -- (A)\v -- (b) \v;
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+          Sebuah graf bipartit dengan enam simpul yang terbagi ke dalam dua himpunan beranggotakan tiga simpul. Jika simpul-simpul atas dinamai a, b, c dan simpul-simpul bawah dinamai 1, 2, 3 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,2), (b,1), (b,3), (c,1), (c,3).
+        </description>
+        </image>
+
+        <image label="graph-bipartite44">
+
+            <latex-image>
+              \begin{tikzpicture}
+                \coordinate (a) at (0,0);
+                \coordinate (A) at (0,1);
+                \coordinate (b) at (1,0);
+                \coordinate (B) at (1,1);
+                \coordinate (c) at (2,0);
+                \coordinate (C) at (2,1);
+                \coordinate (d) at (3,0);
+                \coordinate (D) at (3,1);
+                \draw (a) \v -- (A) \v (b) \v -- (B) \v (c) \v -- (C) \v (d) \v (D)\v;
+                \draw (a) -- (C) -- (b) -- (D) (A) -- (c) (A) -- (d) -- (C);
+              \end{tikzpicture}
+            </latex-image>
+            <description>
+              Sebuah graf bipartit dengan delapan simpul yang terbagi ke dalam dua himpunan beranggotakan empat simpul. Jika simpul-simpul atas dinamai a, b, c, d dan simpul-simpul bawah dinamai 1, 2, 3, 4 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,3), (a,4), (b,2), (c,1), (c,2), (c,3), (c,4), (d,2).
+            </description>
+        </image>
+
+        <image label="graph-bipartite55">
+          <latex-image>
+            \begin{tikzpicture}
+              \coordinate (a) at (0,0);
+              \coordinate (A) at (0,1);
+              \coordinate (b) at (1,0);
+              \coordinate (B) at (1,1);
+              \coordinate (c) at (2,0);
+              \coordinate (C) at (2,1);
+              \coordinate (d) at (3,0);
+              \coordinate (D) at (3,1);
+              \coordinate (e) at (4,0);
+              \coordinate (E) at (4,1);
+              \draw (a) \v (A) \v (b) \v (B) \v (c) \v (C) \v (d) \v (D)\v (e)\v (E) \v;
+              \draw (a) -- (A) (a) -- (B) (A) -- (b) (A) -- (c) (b) -- (C) (B) -- (c) -- (D) (c) -- (E) (C) -- (d) -- (E) (D) -- (e) -- (E);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf bipartit dengan sepuluh simpul yang terbagi ke dalam dua himpunan beranggotakan lima simpul. Jika simpul-simpul atas dinamai a, b, c, d, e dan simpul-simpul bawah dinamai 1, 2, 3, 4, 5 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,2), (a,3), (b,1), (b,3), (c,2), (c,4), (d,3), (d,5), (e,3), (e,4), (e,5).
+          </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <solution>
+      <p>
+        Graf pertama dan ketiga memiliki pencocokan yang ditunjukkan dengan garis tebal
+        (terdapat pula pencocokan lainnya).
+        Graf tengah tidak memiliki pencocokan.
+        Jika Anda memperhatikan ketiga simpul yang dilingkari,
+        ketiganya hanya memiliki dua tetangga,
+        sehingga melanggar kondisi pencocokan <m>\card{N(S)} \ge \card{S}</m>
+        (ketiga simpul yang dilingkari tersebut membentuk himpunan <m>S</m>).
+      </p>
+
+      <sidebyside widths="20% 30% 40%" margins="auto" valign="bottom">
+
+        <image label="graph-bipartite33-matched">
+          <latex-image>
+            \begin{tikzpicture} \coordinate (a) at (0,0); \coordinate (A) at (0,1); \coordinate (b) at (1,0); \coordinate (B) at (1,1); \coordinate (c) at (2,0); \coordinate (C) at (2,1); \draw (a) \v -- (B) \v -- (c) \v -- (C) \v -- (a) \v -- (A)\v -- (b) \v; \draw[very thick] (a) -- (C) (A) -- (b) (c) -- (B); \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf bipartit dengan enam simpul yang terbagi ke dalam dua himpunan beranggotakan tiga simpul. Jika simpul-simpul atas dinamai a, b, c dan simpul-simpul bawah dinamai 1, 2, 3 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,2), (b,1), (b,3), (c,1), (c,3). Sisi (a,2), (b,3), dan (c,1) ditampilkan dengan garis tebal.
+          </description>
+        </image>
+
+        <image label="graph-bipartite44-nomatch">
+          <latex-image>
+            \begin{tikzpicture} \coordinate (a) at (0,0); \coordinate (A) at (0,1); \coordinate (b) at (1,0); \coordinate (B) at (1,1); \coordinate (c) at (2,0); \coordinate (C) at (2,1); \coordinate (d) at (3,0); \coordinate (D) at (3,1); \draw (a) \v -- (A) \v (b) \v -- (B) \v (c) \v -- (C) \v (d) \v (D)\v; \draw (a) -- (C) -- (b) -- (D) (A) -- (c) (A) -- (d) -- (C); \draw[dashed] (a) circle (7pt) (c) circle (7pt) (d) circle (7pt); \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf bipartit dengan delapan simpul yang terbagi ke dalam dua himpunan beranggotakan empat simpul. Jika simpul-simpul atas dinamai a, b, c, d dan simpul-simpul bawah dinamai 1, 2, 3, 4 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,3), (a,4), (b,2), (c,1), (c,2), (c,3), (c,4), (d,2). Simpul 1, 3, dan 4 dilingkari.
+          </description>
+        </image>
+
+        <image label="graph-bipartite55-matched">
+
+          <latex-image>
+            \begin{tikzpicture} 
+              \coordinate (a) at (0,0); \coordinate (A) at (0,1); \coordinate (b) at (1,0); \coordinate (B) at (1,1); \coordinate (c) at (2,0); \coordinate (C) at (2,1); \coordinate (d) at (3,0); \coordinate (D) at (3,1); \coordinate (e) at (4,0); \coordinate (E) at (4,1); \draw (a) \v (A) \v (b) \v (B) \v (c) \v (C) \v (d) \v (D)\v (e)\v (E) \v; \draw (a) -- (A) (a) -- (B) (A) -- (b) (A) -- (c) (b) -- (C) (B) -- (c) -- (D) (c) -- (E) (C) -- (d) -- (E) (D) -- (e) -- (E); \draw[very thick] (a) -- (A) (b) -- (C) (c) -- (B) (d) -- (E) (e) -- (D); 
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf bipartit dengan sepuluh simpul yang terbagi ke dalam dua himpunan beranggotakan lima simpul. Jika simpul-simpul atas dinamai a, b, c, d, e dan simpul-simpul bawah dinamai 1, 2, 3, 4, 5 (dari kiri ke kanan), graf tersebut memiliki sisi-sisi berikut: (a,1), (a,2), (a,3), (b,1), (b,3), (c,2), (c,4), (d,3), (d,5), (e,3), (e,4), (e,5). Di antaranya, sisi-sisi berikut ditampilkan dengan garis tebal: (a,1), (b,3), (c,2), (d,5), (e,4).
+          </description>
+        </image>
+
+      </sidebyside>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>pencocokan parsial</h></idx>
+    <idx><h>pencocokan</h><h>parsial</h></idx>
+    <statement>
+      <p>
+        Graf bipartit yang tidak memiliki pencocokan mungkin masih memiliki
+        <term>pencocokan parsial</term>.
+        Istilah ini berarti suatu himpunan <em>sisi</em>
+        sedemikian sehingga tidak ada simpul yang bersisian dengan lebih dari satu sisi
+        (tetapi mungkin tidak bersisian dengan sisi mana pun).
+        Setiap graf bipartit
+        (dengan setidaknya satu sisi)
+        memiliki pencocokan parsial,
+        sehingga kita dapat mencari pencocokan parsial maksimum dalam suatu graf.
+      </p>
+
+      <p>
+        <q>Teman</q> Anda menyatakan bahwa ia telah menemukan pencocokan parsial maksimum untuk graf berikut
+        (pencocokannya ditampilkan dengan garis tebal).
+        Ia menjelaskan bahwa tidak ada sisi lain yang dapat ditambahkan
+        karena semua sisi yang tidak digunakan dalam pencocokan parsialnya bersisian dengan simpul yang telah dicocokkan.
+        Apakah pernyataannya benar?
+      </p>
+
+      <image width="40%">
+        <latex-image>
+          \begin{tikzpicture}
+            \foreach \x in {0,...,4} {
+            \coordinate (a\x) at (\x,0);
+            \coordinate (b\x) at (\x,2);
+            \draw (a\x) \v (b\x) \v;
+            }
+            \draw[line width=2pt] (a0) -- (b0) (a1) -- (b1) (a3) -- (b2) (a4) -- (b4);
+            \draw[very thin] (a0) -- (b1) (a1) -- (b2) (a2)--(b0)  (a0)--(b2) (a3) -- (b4) (a4) -- (b3);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Sebuah graf bipartit dengan sepuluh simpul yang terbagi ke dalam dua himpunan beranggotakan lima simpul. Namai simpul-simpul atas a, b, c, d, e dan simpul-simpul bawah 1, 2, 3, 4, 5. Graf tersebut memiliki sisi-sisi berikut: a-1, a-3, b-1, b-2, c-1, c-2, c-4, d-5, e-4, dan e-5. Di antaranya, sisi a-1, b-2, c-4, dan e-5 ditampilkan dengan garis tebal.
+        </description>
+      </image>
+
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>lintasan berselang-seling</h></idx>
+    <idx><h>lintasan augmentasi</h></idx>
+    <idx><h>lintasan</h><h>berselang-seling</h></idx>
+    <idx><h>lintasan</h><h>augmentasi</h></idx>
+    <statement>
+      <p>
+        Salah satu cara untuk memeriksa apakah suatu pencocokan parsial sudah maksimum adalah dengan membentuk
+        <term>lintasan berselang-seling</term>.
+        Lintasan ini merupakan urutan sisi-sisi yang bertetangga,
+        yang secara bergantian terdiri atas sisi dalam pencocokan dan sisi di luar pencocokan
+        (tidak ada sisi yang boleh digunakan lebih dari satu kali).
+        Jika sebuah lintasan berselang-seling berawal dan berakhir dengan sisi yang
+        <em>tidak</em> berada dalam pencocokan,
+        lintasan itu disebut <term>lintasan augmentasi</term>.
+
+        <ol>
+          <li>
+            <p>
+              Temukan lintasan berselang-seling terpanjang yang mungkin untuk pencocokan parsial pada graf teman Anda.
+              Apakah lintasan tersebut merupakan lintasan augmentasi?
+              Bagaimana lintasan ini membantu Anda menemukan pencocokan yang lebih besar?
+            </p>
+
+            <image width="40%">
+              <latex-image>
+                \begin{tikzpicture}
+                \foreach \x in {0,...,4} {
+                \coordinate (a\x) at (\x,0);
+                \coordinate (b\x) at (\x,2);
+                \draw (a\x) \v (b\x) \v;
+                }
+                \draw[line width=2pt] (a0) -- (b0) (a1) -- (b1) (a3) -- (b2) (a4) -- (b4);
+                \draw[very thin] (a0) -- (b1) (a1) -- (b2) (a2)--(b0) (a0)--(b2) (a3) -- (b4) (a4) -- (b3);
+                \end{tikzpicture}
+              </latex-image>
+              <description>
+                Sebuah graf bipartit dengan sepuluh simpul yang terbagi ke dalam dua himpunan beranggotakan lima simpul. Namai simpul-simpul atas a, b, c, d, e dan simpul-simpul bawah 1, 2, 3, 4, 5. Graf tersebut memiliki sisi-sisi berikut: a-1, a-3, b-1, b-2, c-1, c-2, c-4, d-5, e-4, dan e-5. Di antaranya, sisi a-1, b-2, c-4, dan e-5 ditampilkan dengan garis tebal.
+              </description>
+            </image>
+
+          </li>
+
+          <li>
+            <p>
+              Temukan lintasan berselang-seling terpanjang yang mungkin untuk pencocokan parsial berikut.
+              Apakah terdapat lintasan augmentasi?
+              Apakah pencocokan parsial tersebut merupakan pencocokan parsial maksimum dalam graf ini?
+            </p>
+
+            <image width="50%">
+              <latex-image>
+                \begin{tikzpicture}
+                \foreach \x in {0,...,5} {
+                \coordinate (a\x) at (\x,0);
+                \coordinate (b\x) at (\x,2);
+                \draw (a\x) \v (b\x) \v;
+                }
+                \draw[line width=2pt] (a0) -- (b1) (a1) -- (b2) (a2) -- (b0) (a3) -- (b4) (a4) -- (b5);
+                \draw[very thin] (a0) -- (b2) (a1) -- (b0) (a2)--(b1) (a2) -- (b3) (a2) -- (b4) (a3) -- (b2) (a4) -- (b2) (a4)-- (b3) (a4) -- (b4) (a5) -- (b4) (a5)--(b5);
+                \end{tikzpicture}
+              </latex-image>
+              <description>
+                Sebuah graf bipartit dengan 12 simpul yang terbagi ke dalam dua himpunan beranggotakan enam simpul. Namai simpul-simpul atas a sampai f dan simpul-simpul bawah 1 sampai 6. Graf tersebut memiliki sisi-sisi berikut: a-2, a-3, b-1, b-3, c-1, c-2, c-4, c-5, d-3, d-5, e-3, e-4, e-5, e-6, f-5, dan f-6. Di antaranya, sisi a-3, b-1, c-2, e-4, dan f-5 ditampilkan dengan garis tebal.
+              </description>
+            </image>
+
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dua keluarga terkaya di Westeros memutuskan menjalin persekutuan melalui pernikahan.
+        Keluarga pertama memiliki 10 putra dan keluarga kedua memiliki 10 putri.
+        Usia anak-anak dalam kedua keluarga tersebut saling bersesuaian.
+        Untuk menghindari ketidakpatutan,
+        kedua keluarga menetapkan bahwa setiap anak harus menikah dengan seseorang yang seusia,
+        atau dengan seseorang yang satu tingkat lebih muda atau lebih tua.
+        Graf yang merepresentasikan pernikahan yang dapat diterima adalah sebagai berikut:
+      </p>
+
+        <image width="90%">
+          <latex-image>
+            \begin{tikzpicture}
+              \foreach \x in {0,...,9} {
+              \coordinate (a\x) at (\x,0);
+              \coordinate (b\x) at (\x,2);
+              \draw (a\x) \v -- (b\x) \v;
+              }
+              \draw (a0) -- (b1) -- (a2) -- (b3) -- (a4) -- (b5) -- (a6) -- (b7) -- (a8) -- (b9);
+              \draw (b0) -- (a1) -- (b2) -- (a3) -- (b4) -- (a5) -- (b6) -- (a7) -- (b8) -- (a9);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Sebuah graf bipartit dengan 20 simpul yang terbagi ke dalam dua himpunan beranggotakan sepuluh simpul. Setiap simpul pada baris atas bertetangga dengan simpul yang tepat berada di bawahnya, serta dengan simpul bawah yang berjarak satu posisi ke kiri atau ke kanan.
+          </description>
+        </image>
+
+      <p>
+        Pertanyaannya adalah:
+        berapa banyak susunan pernikahan berbeda yang dapat diterima untuk menikahkan seluruh 20 anak tersebut?
+
+        <ol>
+          <li>
+            <p>
+              Berapa banyak susunan pernikahan yang mungkin jika disyaratkan bahwa tepat 6 putra menikahi putri yang tidak seusia dengannya?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dapatkah Anda menggeneralisasi jawaban sebelumnya untuk memperoleh jumlah seluruh susunan pernikahan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bagaimana Anda mengetahui bahwa jawaban Anda benar?
+              Cobalah menghitung dengan cara lain.
+              Perhatikan ukuran keluarga yang lebih kecil dan peroleh suatu barisan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dapatkah Anda memberikan relasi rekurensi yang sesuai dengan masalah ini?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <idx><h>penutup simpul</h></idx>
+    <idx><h>penutup (simpul)</h></idx>
+    <statement>
+      <p>
+        Suatu himpunan simpul
+        <m>A \subseteq V</m> disebut <term>penutup simpul</term>
+        jika setiap sisi graf bersisian dengan suatu simpul dalam penutup tersebut
+        (jadi, penutup simpul menutupi <em>sisi-sisi</em>).
+        Karena <m>V</m> sendiri merupakan penutup simpul,
+        setiap graf memiliki penutup simpul.
+        Pertanyaan yang menarik adalah bagaimana menemukan
+        penutup simpul <term>minimum</term>,
+        yaitu penutup yang menggunakan sesedikit mungkin simpul.
+
+        <ol>
+          <li>
+            Misalkan Anda memiliki suatu pencocokan pada sebuah graf.
+            Bagaimana pencocokan itu dapat digunakan untuk memperoleh penutup simpul minimum?
+            Apakah metode Anda selalu berhasil?
+          </li>
+
+          <li>
+            Misalkan Anda memiliki penutup simpul minimum untuk suatu graf.
+            Bagaimana penutup tersebut dapat digunakan untuk memperoleh pencocokan parsial?
+            Apakah metode Anda selalu berhasil?
+          </li>
+
+          <li>
+            Apakah hubungan antara ukuran penutup simpul minimum dan ukuran pencocokan parsial maksimum dalam suatu graf?
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dalam banyak penerapan pencocokan,
+        penggunaan graf bipartit merupakan pilihan yang wajar.
+        Namun, Anda mungkin bertanya-tanya
+        apakah terdapat cara untuk menemukan pencocokan pada graf secara umum.
+
+        <ol>
+          <li>
+            Untuk nilai <m>n</m> manakah graf lengkap <m>K_n</m> memiliki pencocokan?
+          </li>
+
+          <li>
+            Buktikan bahwa jika suatu graf memiliki pencocokan,
+            maka <m>\card{V}</m> genap.
+          </li>
+
+          <li>
+            Apakah konversnya benar?
+            Dengan kata lain, apakah semua graf dengan
+            <m>\card{V}</m> genap memiliki pencocokan?
+          </li>
+
+          <li>
+            Bagaimana jika kita juga mensyaratkan kondisi pencocokan?
+            Buktikan atau bantah: Jika suatu graf dengan jumlah simpul genap memenuhi
+            <m>\card{N(S)} \ge \card{S}</m> untuk semua <m>S \subseteq V</m>,
+            maka graf tersebut memiliki pencocokan.
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+</exercises>

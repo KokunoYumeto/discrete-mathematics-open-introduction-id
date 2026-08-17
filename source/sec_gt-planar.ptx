@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec_gt-planar">
+  <title>Graf Planar</title>
+  <objectives>
+		<introduction>
+			<p>
+				Setelah menyelesaikan bagian ini, Anda diharapkan mampu melakukan hal-hal berikut.
+			</p>
+		</introduction>
+		<ol>
+			<li>
+				<p>
+          Membedakan graf planar dan graf nonplanar.
+				</p>
+			</li>
+
+			<li>
+				<p>
+          Menggunakan rumus Euler untuk membuktikan bahwa graf tertentu bersifat nonplanar.
+				</p>
+			</li> 
+			<li>
+				<p>
+          Menerapkan rumus Euler pada polihedron.
+				</p>
+			</li>
+		</ol>
+	</objectives>
+  <subsection>
+    <title>Pratinjau Bagian</title>
+    
+    
+    <investigation>
+    <idx><h>graf planar</h></idx>
+    <idx><h>muka (graf planar)</h></idx>
+      <p>
+        Jika suatu graf terhubung dapat digambar tanpa ada sisi yang berpotongan,
+        graf tersebut disebut <term>planar</term>.
+        Ketika graf planar digambar dengan cara ini,
+        graf tersebut membagi bidang menjadi wilayah-wilayah yang disebut <term>muka</term>.
+
+        <ol>
+          <li>
+            <p>
+              Jika mungkin, gambarkan
+              dua graf planar berbeda dengan jumlah simpul, sisi,
+              dan muka yang sama.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika mungkin, gambarkan
+              dua graf planar berbeda dengan jumlah simpul dan sisi yang sama,
+              tetapi jumlah muka yang berbeda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </investigation>
+    <p>
+      <idx><h>graf planar</h></idx>
+      Kapan suatu graf dapat digambar sehingga tidak ada sisi yang berpotongan?
+      Jika hal ini <em>memang</em> mungkin,
+      kita mengatakan bahwa graf tersebut <term>planar</term>
+      (karena dapat digambar pada suatu <em>bidang</em>).
+    </p>
+
+    <p>
+      Perhatikan bahwa definisi planar memuat frasa
+      <q>dapat digambar.</q>
+      Artinya, meskipun suatu graf tidak tampak planar,
+      graf tersebut mungkin tetap planar.
+      Barangkali graf itu dapat digambar ulang tanpa ada sisi yang berpotongan.
+      Sebagai contoh, berikut adalah graf planar:
+    </p>
+    <!-- 
+<figure>
+  <caption>Drag the vertices so that no edges cross.</caption>
+  <jsxgraph xml:id="jsx-k32">
+    <input>
+      var board = JXG.JSXGraph.initBoard('jsx-k32', {boundingbox: [-3, 2, 3, -2], axis:false, grid:false});
+      var p1 = board.create('point', [-2,-1], {name:'', size:4, color:'blue'});
+      var p2 = board.create('point', [0,-1], {name:'', size:4});
+      var p3 = board.create('point', [2,-1], {name:'', size:4});
+      var p4 = board.create('point', [-1,1], {name:'', size:4});
+      var p5 = board.create('point', [1,1], {name:'', size:4});
+      var e1 = board.create('line', [p1,p4], {straightFirst:false, straightLast:false, color:'black'});
+      var e2 = board.create('line', [p1,p5], {straightFirst:false, straightLast:false});
+      var e3 = board.create('line', [p2,p4], {straightFirst:false, straightLast:false});
+      var e4 = board.create('line', [p2,p5], {straightFirst:false, straightLast:false});
+      var e5 = board.create('line', [p3,p4], {straightFirst:false, straightLast:false});
+      var e6 = board.create('line', [p3,p5], {straightFirst:false, straightLast:false});
+    </input>
+  </jsxgraph>
+</figure> -->
+
+
+      <image width="20%">
+        <latex-image>
+          \begin{tikzpicture}[scale=.7, xscale=1.5]
+            \draw (-1, 0) \v -- (-.5,2) \v -- (0,0) \v -- (.5, 2) \v -- (1,0) \v -- (-.5,2) (.5,2) -- (-1,0);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar K2,3 dengan dua simpul pada baris atas; masing-masing bertetangga dengan ketiga simpul pada baris bawah.
+        </description>
+      </image>
+
+
+    <p>
+      Alasannya, graf tersebut dapat digambar ulang seperti berikut:
+    </p>
+
+
+      <image width="25%">
+        <latex-image>
+          \begin{tikzpicture}[scale=.7, xscale=1.5]
+            \draw (-1, 0) \v -- (-.5,2) \v -- (0,0) \v -- (1.5, -1) \v -- (1,0) \v -- (-.5,2) (1.5,-1) -- (-1,0);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar lain dari K2,3. Satu simpul pada baris atas bertetangga dengan tiga simpul yang berjajar di bawahnya. Masing-masing dari ketiga simpul tersebut bertetangga dengan satu simpul yang berada di bawah dan di sebelah kanannya.
+        </description>
+      </image>
+
+
+    <p>
+      <idx><h>representasi planar</h></idx>
+      Kedua graf tersebut sama, sehingga jika salah satunya planar, yang lain juga harus planar.
+      Namun, gambar awal graf tersebut bukan
+      <term>representasi planar</term> dari graf itu.
+    </p>
+
+    <p>
+      <idx><h>muka (graf planar)</h></idx>
+      <idx><h>wilayah planar</h><see>muka (graf planar)</see></idx>
+      <idx><h>wilayah (graf)</h><see>muka (graf planar)</see></idx>
+      Ketika graf planar digambar tanpa sisi yang berpotongan,
+      sisi dan simpul graf membagi bidang menjadi sejumlah wilayah.
+      Setiap wilayah ini kita sebut <term>muka</term>.
+      Graf di atas memiliki 3 muka
+      (ya, kita <em>juga</em> menghitung wilayah
+      <q>luar</q> sebagai muka).
+      Jumlah muka tidak berubah, bagaimanapun graf tersebut digambar
+      (selama tidak ada sisinya yang berpotongan),
+      sehingga wajar untuk menganggap jumlah muka sebagai sifat graf planar.
+    </p>
+
+    <p>
+      PERINGATAN: muka hanya dapat dihitung ketika graf digambar secara planar.
+      Sebagai contoh,
+      perhatikan dua representasi dari graf yang sama berikut:
+    </p>
+
+    <sidebyside widths="18% 23%" margins="auto" valign="bottom">
+
+      <image>
+        <latex-image>
+          \begin{tikzpicture}
+            \draw (45:1) \v -- (135:1) \v -- (225:1) \v -- (315:1) \v -- (45:1) -- (225:1) (135:1) -- (315:1);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar K4 dengan empat simpul yang tersusun membentuk persegi; sisi-sisinya membentuk keliling persegi, ditambah dua sisi yang berpotongan di tengah.
+        </description>
+      </image>
+
+      <image>
+        <latex-image>
+          \begin{tikzpicture}
+            \draw (45:1) \v -- (135:1) \v -- (225:1) \v -- (315:1) \v -- (45:1) -- (225:1);
+            \draw (135:1) .. controls (70:2) and (20:2) .. (315:1);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar K4 dengan empat simpul yang tersusun membentuk persegi dan sisi-sisi yang membentuk keliling persegi. Satu sisi lainnya membentang dari sudut kiri bawah ke sudut kanan atas. Sebuah sisi melengkung melewati bagian luar persegi dari simpul kiri atas ke simpul kanan bawah. Tidak ada sisi yang berpotongan.
+        </description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Jika Anda mencoba menghitung muka menggunakan graf di sebelah kiri,
+      Anda mungkin mengatakan bahwa terdapat 5 muka
+      (termasuk muka luar).
+      Namun, representasi planar graf tersebut menunjukkan bahwa sebenarnya hanya terdapat 4 muka.
+    </p>
+
+    <worksheet xml:id="PA-gt-planar">
+      <title>Kegiatan Pratinjau</title>
+      
+      
+      <exercise label="pa-gt-planar-1">
+        <webwork>
+        <task>
+          <statement>
+          <p>
+            Gambarkan graf planar terhubung dengan 5 simpul dan 5 sisi. Berapa banyak muka (termasuk muka <q>luar</q>) yang dimiliki graf Anda?
+          </p>
+          <p component="interactive">
+            Jumlah muka: <var name="2" width="5"/>
+          </p>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Sekarang tambahkan satu sisi pada graf Anda di antara dua simpul yang belum bertetangga. Dengan mengasumsikan graf yang dihasilkan tetap planar, tuliskan jumlah simpul, sisi, dan muka yang sekarang dimilikinya.
+            </p>
+            <p component="interactive">
+              Simpul: <var name="5" width="5"/>; Sisi: <var name="6" width="5"/>; Muka: <var name="3" width="5"/>
+            </p>
+            <instruction>(jika graf tidak lagi planar, masukkan "N/A" untuk jumlah muka)</instruction>
+          </statement>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Sekarang tambahkan satu sisi lagi pada graf, kali ini menuju simpul baru. Dengan mengasumsikan graf yang dihasilkan tetap planar, tuliskan jumlah simpul, sisi, dan muka yang sekarang dimilikinya.
+            </p>
+            <p component="interactive">
+              Simpul: <var name="6" width="5"/>; Sisi: <var name="7" width="5"/>; Muka: <var name="3" width="5"/>
+            </p>
+          </statement>
+        </task>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-planar-2">
+        <webwork>
+          <pg-code>
+            $ans1 = MultiAnswer(6, 6, 2) -> with(
+              singleResult => 1,
+              allowBlankAnswers => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                if ($student->[0] - $student->[1] + $student->[2] == 2) {
+                  $self->setMessage(3, "Bagus!");
+                  return 1;
+                } else {
+                  if ($student->[0] - $student->[1] + $student->[2] == 1) {
+                    $self->setMessage(2, "Apakah Anda lupa menghitung muka 'luar'?");
+                  }
+                return 0;
+                }
+              }
+            );
+            $ans2 = MultiAnswer(7, 10, 5) -> with(
+              singleResult => 1,
+              allowBlankAnswers => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                return ($student->[0] - $student->[1] + $student->[2] == 2);
+              }
+            );
+            $ans3 = MultiAnswer(6, 10, 6) -> with(
+              singleResult => 1,
+              allowBlankAnswers => 0,
+              checker => sub {
+                my ($correct, $student, $self) = @_;
+                if ($student->[0] - $student->[1] + $student->[2] == 2) {
+                  $self->setMessage(1, "Jawaban ini tampaknya valid.");
+                  return 1;
+                } 
+              }
+            );
+            </pg-code>
+        <statement>
+          <p>
+            Sekarang gambarkan sedikitnya tiga graf planar terhubung lainnya, masing-masing dengan sedikitnya enam simpul. Hitung jumlah simpul <m>v</m>, sisi <m>e</m>, dan muka <m>f</m> untuk setiap graf, lalu catat data Anda pada tabel di bawah ini.  
+          </p>
+          <tabular halign="center">
+            <col right="minor"/><col right="minor"/><col/>
+            <row bottom="minor" header="yes">
+              <cell><m>v</m></cell><cell><m>e</m></cell><cell><m>f</m></cell>
+            </row>
+            <row>
+              <cell><var name="$ans1" width="5"/></cell><cell><var name="$ans1" width="5"/></cell><cell><var name="$ans1" width="5"/></cell>
+            </row>
+            <row>
+              <cell><var name="$ans2" width="5"/></cell><cell><var name="$ans2" width="5"/></cell><cell><var name="$ans2" width="5"/></cell>
+            </row>
+            <row>
+              <cell><var name="$ans3" width="5"/></cell><cell><var name="$ans3" width="5"/></cell><cell><var name="$ans3" width="5"/></cell>
+            </row>
+          </tabular>
+
+        </statement>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-planar-3">
+        <webwork>
+          <pg-code>
+            Context()->variables->are(v => "Real", e => "Real", f => "Real");
+            $expr = Formula("v-e+f")->cmp(
+              checker=>sub {
+                my ($correct, $student, $self) = @_;
+                return ($student == $correct || $student == -1*$correct);
+              }
+            );
+
+          </pg-code>
+        
+          <statement>
+            <p>
+            Apakah Anda melihat suatu pola? Apa yang terjadi pada bilangan-bilangan tersebut jika Anda menambahkan sisi di antara dua simpul yang tidak bertetangga? Apa yang terjadi jika Anda menambahkan simpul baru dan menghubungkannya ke simpul yang sudah ada?
+          </p>
+            <p>
+              Buatlah konjektur berupa ekspresi yang melibatkan jumlah simpul <m>v</m>, jumlah sisi <m>e</m>, dan jumlah muka <m>f</m> yang tetap konstan untuk semua graf planar terhubung. Berapakah konstanta tersebut?
+            </p>
+            <p component="interactive">
+              Ekspresi yang dikonjekturkan: <var name="$expr" width="20"/>.
+            </p>
+          </statement>
+          
+          <hint>
+            <p>
+              Anda mungkin mengajukan konjektur berupa ekspresi seperti <m>\frac{v+e}{f}</m>. Namun, ekspresi ini tidak tepat karena terdapat graf planar yang menghasilkan <m>\frac{5+5}{2} = 5</m> dan graf planar lain yang menghasilkan <m>\frac{6+7}{3} \ne 5</m>.
+            </p>
+            <p>
+              Jenis ekspresi apa yang tetap konstan jika <m>v</m> dan <m>e</m> sama-sama bertambah 1? Dan juga tetap konstan jika <m>e</m> dan <m>f</m> sama-sama bertambah 1?
+            </p>
+          </hint>
+        </webwork>
+      </exercise>
+      <exercise label="pa-gt-planar-4">
+        <webwork>
+          <pg-code>
+            $choices = PopUp(["?","Ya","Tidak"], 1);
+          </pg-code>
+        
+          <introduction>
+            <p>
+               Kubus tersusun atas enam persegi, yang masing-masing berbagi sisi dengan setiap persegi tetangganya. Setiap simpul kubus mempertemukan tiga persegi.  
+            </p>
+          </introduction>
+          <task>
+            <statement>
+              <p>
+                 Berapa banyak simpul, sisi, dan muka yang dimiliki kubus?  
+              </p>
+              <p component="interactive">
+                 Simpul: <var name="8" width="5"/>; Sisi: <var name="12" width="5"/>; Muka: <var name="6" width="5"/>
+              </p>
+            </statement>
+          </task>
+          <task>
+            <statement>
+              <p>
+                 Apakah hasil ini sesuai dengan hubungan yang Anda konjekturkan di atas? <var name="$choices" form="popup" component="interactive"/>
+              </p>
+
+            </statement>
+          </task>
+        </webwork>
+      </exercise>
+    </worksheet>
+  </subsection>
+
+    <subsection>
+      <title>Rumus Euler untuk Graf Planar</title>
+      
+    <p>
+      Terdapat hubungan antara jumlah simpul (<m>v</m>),
+      jumlah sisi (<m>e</m>), dan jumlah muka (<m>f</m>) pada setiap graf planar terhubung.
+      Hubungan ini disebut rumus Euler.
+    </p>
+
+    <assemblage>
+      <title>Rumus Euler untuk Graf Planar</title>
+      <idx><h>rumus Euler untuk graf planar</h></idx>
+      <p>
+        Untuk setiap graf planar terhubung dengan <m>v</m> simpul,
+        <m>e</m> sisi, dan <m>f</m> muka, berlaku
+        <me>
+          v-e + f = 2
+        </me>.
+      </p>
+    </assemblage>
+
+    <p>
+      Mengapa rumus Euler benar?
+      Salah satu cara untuk meyakinkan diri akan kesahihannya adalah menggambar graf planar selangkah demi selangkah.
+      Mulailah dengan graf <m>P_2</m>:
+    </p>
+
+
+
+    <image width="10%">
+
+      <latex-image>
+        \begin{tikzpicture}
+          \draw (-.5,-.5) \v -- (.5,.5)\v;
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Dua simpul yang dihubungkan oleh satu sisi.
+      </description>
+    </image>
+
+
+    <p>
+      Setiap graf terhubung
+      (selain satu simpul terisolasi saja)
+      pasti memuat subgraf ini.
+      Sekarang kita membangun graf dengan menambahkan sisi dan simpul.
+      Setiap langkah berupa penambahan simpul baru yang dihubungkan oleh sisi baru ke suatu bagian graf
+      (sehingga membentuk <q>duri</q> baru)
+      atau penghubungan dua simpul yang sudah ada pada graf dengan sisi baru
+      (melengkapi suatu siklus).
+    </p>
+
+    <sidebyside widths="30% 20%" margins="auto" valign="bottom">
+
+      <image>
+        <latex-image>
+          \begin{tikzpicture}
+            \draw (-1, 0) \v -- (-1,2) \v -- (1,2) \v -- (1,0) \v -- (-1,2);
+            \draw[dashed] (1,2) -- (2,1) \v;
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf dengan empat simpul yang tersusun membentuk persegi. Simpul kiri atas bertetangga dengan ketiga simpul lainnya, dan simpul kanan atas juga bertetangga dengan simpul kanan bawah. Sebuah sisi putus-putus mengarah dari simpul kanan atas persegi ke simpul kelima di sebelah kanan bawahnya.
+        </description>
+      </image>
+
+      <image>
+        <latex-image>
+          \begin{tikzpicture}
+            \draw (-1, 0) \v -- (-1,2) \v -- (1,2) \v -- (1,0) \v -- (-1,2);
+            \draw[dashed] (1,0) -- (-1,0);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf dengan empat simpul yang tersusun membentuk persegi. Simpul kiri atas bertetangga dengan ketiga simpul lainnya, dan simpul kanan atas juga bertetangga dengan simpul kanan bawah. Sebuah sisi putus-putus menghubungkan kedua simpul bawah.
+        </description>
+      </image>
+
+    </sidebyside>
+
+    <p>
+      Apa akibat dari <q>langkah-langkah</q> ini?
+      Ketika duri ditambahkan,
+      jumlah sisi bertambah 1, jumlah simpul bertambah 1,
+      dan jumlah muka tetap sama.
+      Artinya, <m>v - e + f</m> tidak berubah.
+      Melengkapi suatu siklus menambahkan satu sisi,
+      menambahkan satu muka, dan mempertahankan jumlah simpul.
+      Jadi, sekali lagi, <m>v - e + f</m> tidak berubah.
+    </p>
+
+    <p>
+      Karena kita dapat membangun graf apa pun dengan menggabungkan kedua langkah ini,
+      dan langkah-langkah tersebut tidak pernah mengubah nilai <m>v - e + f</m>,
+      nilai itu akan sama untuk semua graf.
+      Namun, perhatikan bahwa graf awal <m>P_2</m> memiliki <m>v = 2</m>,
+      <m>e = 1</m>, dan <m>f = 1</m>, sehingga <m>v - e + f = 2</m>.
+    </p>
+
+    <p>
+      Argumen yang diuraikan di atas belum sepenuhnya tepat karena kita membuat asumsi tanpa pembenaran bahwa semua graf dapat dibangun dari <m>P_2</m> hanya dengan kedua langkah tersebut. Untuk menghindari masalah ini, kita dapat menggunakan argumen penyangkal minimal. Anda diminta melakukannya dalam latihan, tetapi gagasannya pada dasarnya sama dengan yang dibahas di sini. Kita mulai dengan graf planar terhubung minimal yang tidak memenuhi rumus, lalu <em>menghapus</em> suatu sisi atau suatu simpul (beserta sisinya) untuk memperoleh graf planar terhubung yang lebih kecil dan memenuhi rumus. Sama seperti langkah penambahan yang dijelaskan di atas, penghapusan sisi atau simpul tidak mengubah nilai <m>v - e + f</m>.
+    </p>
+  </subsection>
+
+  <subsection>
+    <title>Graf Nonplanar</title>
+    <idx><h>graf nonplanar</h></idx>
+    <idx><h>graf planar</h><h>graf nonplanar</h></idx>
+    <investigation>
+      <p>
+        Untuk graf lengkap <m>K_n</m>,
+        kita ingin mengetahui jumlah simpul,
+        sisi, dan
+        (jika grafnya planar)
+        muka.
+        Pertama, perhatikan <m>K_3</m>:
+
+        <ol>
+          <li>
+            <p>
+              Berapa banyak simpul yang dimiliki <m>K_3</m>?
+              Berapa banyak sisinya?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika <m>K_3</m> planar, berapa banyak muka yang seharusnya dimilikinya?
+            </p>
+          </li>
+        </ol>
+      </p>
+
+      <p>
+        Ulangi bagian (1) dan (2) untuk <m>K_4</m>,
+        <m>K_5</m>, dan <m>K_{23}</m>.
+      </p>
+
+      <p>
+        Bagaimana dengan graf bipartit lengkap?
+        Berapa banyak simpul, sisi, dan muka
+        (jika graf tersebut planar)
+        yang dimiliki <m>K_{7,4}</m>?
+        Untuk nilai <m>m</m> dan <m>n</m> manakah <m>K_n</m> dan <m>K_{m,n}</m> planar?
+      </p>
+    </investigation>
+    <p>
+      Tidak semua graf bersifat planar.
+      Jika terdapat terlalu banyak sisi dan terlalu sedikit simpul,
+      beberapa sisi harus berpotongan.
+      Graf terkecil yang mengalami hal ini adalah <m>K_5</m>.
+    </p>
+
+
+      <image width="20%">
+        <latex-image>
+          \begin{tikzpicture}
+            \foreach \x in {0,...,4}
+            \draw (\x*72+18:1) \v -- (\x*72+90:1) -- (\x*72-54:1);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Gambar K5: lima simpul tersusun membentuk segilima, dengan sisi-sisi yang menghubungkan setiap simpul ke setiap simpul lainnya.
+        </description>
+      </image>
+
+
+
+    <p>
+      Jika Anda mencoba menggambar ulang graf ini tanpa sisi yang berpotongan,
+      kesulitan segera muncul.
+      Tampaknya terdapat satu sisi terlalu banyak.
+      Bahkan, kita dapat membuktikan bahwa bagaimanapun graf tersebut digambar,
+      <m>K_5</m> akan selalu memiliki sisi yang berpotongan.
+    </p>
+
+    <theorem>
+      <statement>
+        <idx><h>graf nonplanar</h><h sortby="k5"><m>K_5</m></h></idx>
+        <idx><h>graf planar</h><h>graf nonplanar</h><h sortby="k5"><m>K_5</m></h></idx>
+        <p>
+          <m>K_5</m> tidak planar.
+        </p>
+      </statement>
+    </theorem>
+
+    <proof>
+      <p>
+        Pembuktian dilakukan dengan kontradiksi.
+        Jadi, asumsikan bahwa <m>K_5</m> planar.
+        Graf tersebut harus memenuhi rumus Euler untuk graf planar. <m>K_5</m> memiliki 5 simpul dan 10 sisi,
+        sehingga diperoleh
+        <me>
+          5 - 10 + f = 2
+        </me>,
+        yang menyatakan bahwa jika graf digambar tanpa sisi yang berpotongan,
+        akan terdapat <m>f = 7</m> muka.
+      </p>
+
+      <p>
+        Sekarang perhatikan banyaknya sisi yang mengelilingi setiap muka.
+        Setiap muka harus dikelilingi oleh sedikitnya 3 sisi.
+        Misalkan <m>B</m> adalah jumlah seluruh <em>batas</em>
+        di sekeliling semua muka pada graf.
+        Dengan demikian, <m>3f \le B</m>.
+        Selain itu, <m>B = 2e</m>
+        karena setiap sisi digunakan sebagai batas tepat dua kali.
+        Dengan menggabungkan keduanya, diperoleh
+        <me>
+          3f \le 2e
+        </me>.
+      </p>
+
+      <p>
+        Namun, hal ini mustahil
+        karena telah ditentukan bahwa <m>f = 7</m> dan <m>e = 10</m>,
+        sedangkan <m>21 \not\le 20</m>.
+        Ini merupakan kontradiksi, sehingga <m>K_5</m> sebenarnya tidak planar.
+      </p>
+    </proof>
+
+    <p>
+      Graf paling sederhana lainnya yang tidak planar adalah <m>K_{3,3}</m>
+    </p>
+
+
+    <image  width="20%">
+      <latex-image>
+        \begin{tikzpicture}[yscale=1.2]
+          \draw (-1,1) \v -- (-1,0)\v  -- (0,1) \v -- (0,0) \v -- (1,1) \v -- (1,0) \v -- (0,1) -- (-1,0) -- (1,1) (1,0) -- (-1,1) -- (0,0);
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Gambar K3,3 dengan tiga simpul berjajar di atas; masing-masing bertetangga dengan ketiga simpul yang berjajar tepat di bawahnya.
+      </description>
+    </image>
+
+
+    <p>
+      Pembuktian bahwa <m>K_{3,3}</m> tidak planar menjawab teka-teki klasik rumah dan layanan utilitas:
+      tidak mungkin menghubungkan masing-masing dari tiga rumah ke masing-masing dari tiga layanan utilitas tanpa garis yang berpotongan.
+    </p>
+
+    <theorem>
+      <idx>
+        <h>graf nonplanar</h>
+        <h sortby="k33">
+          <m>K_{3,3}</m>
+        </h>
+      </idx>
+      <idx>
+        <h>graf planar</h>
+        <h>graf nonplanar</h>
+        <h sortby="k33">
+          <m>K_{3,3}</m>
+        </h>
+      </idx>
+      <statement>
+        <p>
+          <m>K_{3,3}</m> tidak planar.
+        </p>
+      </statement>
+    </theorem>
+
+    <proof>
+      <p>
+        Sekali lagi, kita menggunakan pembuktian dengan kontradiksi.
+        Andaikan <m>K_{3,3}</m> planar.
+        Berdasarkan rumus Euler, akan terdapat 5 muka
+        karena <m>v = 6</m>, <m>e = 9</m>, dan <m>6 - 9 + f = 2</m>.
+      </p>
+
+      <p>
+        Berapa banyak batas yang mengelilingi kelima muka ini?
+        Misalkan <m>B</m> adalah jumlah tersebut.
+        Karena setiap sisi digunakan sebagai batas dua kali, berlaku <m>B = 2e</m>.
+        Selain itu, <m>B \ge 4f</m> karena setiap muka dikelilingi oleh 4 batas atau lebih.
+        Hal ini benar karena <m>K_{3,3}</m> bipartit,
+        sehingga tidak memuat siklus dengan 3 sisi.
+        Dengan demikian,
+        <me>
+          4f \le 2e
+        </me>.
+      </p>
+
+      <p>
+        Namun, ini akan menyatakan bahwa <m>20 \le 18</m>, yang jelas salah.
+        Jadi, <m>K_{3,3}</m> tidak planar.
+      </p>
+    </proof>
+
+    <p>
+      Perhatikan persamaan dan perbedaan kedua pembuktian ini.
+      Keduanya merupakan pembuktian dengan kontradiksi,
+      dan keduanya diawali dengan penggunaan rumus Euler untuk memperoleh jumlah muka yang semestinya pada graf.
+      Kemudian kita mencari hubungan antara jumlah muka dan jumlah sisi berdasarkan banyaknya sisi yang mengelilingi setiap muka.
+      Inilah satu-satunya perbedaannya.
+      Dalam pembuktian untuk <m>K_5</m>,
+      diperoleh <m>3f \le 2e</m>, sedangkan untuk <m>K_{3,3}</m> diperoleh <m>4f \le 2e</m>.
+      Koefisien <m>f</m> merupakan kuncinya.
+      Koefisien tersebut adalah jumlah sisi terkecil yang dapat mengelilingi suatu muka.
+      Jika sejumlah sisi mengelilingi suatu muka,
+      sisi-sisi tersebut membentuk siklus.
+      Jadi, jumlah itu adalah panjang siklus terpendek pada graf.
+    </p>
+
+    <p>
+      <idx><h>panjang siklus terpendek</h></idx>
+      <idx><h>graf</h><h>panjang siklus terpendek</h></idx>
+      Secara umum, misalkan <m>g</m> adalah panjang siklus terpendek pada suatu graf (<m>g</m> berasal dari istilah teknis bahasa Inggris <em>girth</em>) sehingga untuk setiap graf planar berlaku <m>gf \le 2e</m>.
+      Ketika pertidaksamaan ini tidak sesuai dengan rumus Euler,
+      kita mengetahui dengan pasti bahwa graf tersebut tidak mungkin planar.<fn>Perhatikan bahwa karena alasan teknis, panjang siklus terpendek pada graf tanpa siklus (hutan) didefinisikan sebagai tak hingga. Dalam kasus ini, <m>gf \le 2e</m> jelas tidak berlaku, meskipun semua pohon bersifat planar.</fn>
+    </p>
+  </subsection>
+
+  <subsection>
+    <title>Polihedron</title>
+    <investigation>
+      <p>
+        <idx><h>polihedron beraturan</h></idx>
+        <idx><h>polihedron</h><h>beraturan</h></idx>
+        <idx><h>bangun ruang Platonik</h><see>polihedron beraturan</see></idx>
+        Kubus
+            <idx><h>kubus</h></idx>
+        merupakan contoh polihedron konveks.
+        Kubus memiliki 6 persegi identik sebagai mukanya, 8 simpul,
+        dan 12 sisi.
+        Kubus merupakan <term>polihedron beraturan</term>
+        (juga dikenal sebagai <term>bangun ruang Platonik</term>)
+        karena setiap muka berupa poligon beraturan yang identik dan setiap simpul mempertemukan jumlah muka yang sama.
+      </p>
+
+      <p>
+        Terdapat tepat empat polihedron beraturan lainnya:
+        tetrahedron, oktahedron, dodekahedron,
+        dan ikosahedron, yang masing-masing memiliki 4, 8, 12, dan 20 muka.
+        Berapa banyak simpul dan sisi yang dimiliki masing-masing polihedron tersebut?
+      </p>
+    </investigation>
+    <p>
+      <idx><h>polihedron</h></idx>
+      <idx><h>polihedron</h></idx>
+      <idx><h>polihedron konveks</h></idx>
+      Cabang matematika lain yang menggunakan istilah
+      <q>simpul,</q> <q>sisi,</q>
+      dan <q>muka</q> adalah geometri.
+      <term>Polihedron</term>
+      adalah bangun ruang geometris yang tersusun atas muka-muka poligonal datar yang bertemu pada sisi dan simpul.
+      Kita terutama tertarik pada polihedron <term>konveks</term>,
+      yaitu polihedron yang setiap ruas garis penghubung dua titik di bagian dalamnya seluruhnya terletak di dalam polihedron tersebut.<fn>
+      Definisi alternatif untuk konveks adalah bahwa sudut dalam yang dibentuk oleh sembarang dua muka harus kurang dari <m>180\deg</m>.
+      </fn></p>
+
+    <p>
+      Perhatikan bahwa karena <m>8 - 12 + 6 = 2</m>, simpul,
+      sisi, dan muka kubus memenuhi rumus Euler untuk graf planar.
+      Hal ini bukan suatu kebetulan.
+      Kubus dapat direpresentasikan sebagai graf planar dengan memproyeksikan simpul dan sisinya ke bidang.
+      Salah satu proyeksi tersebut tampak seperti berikut:
+    </p>
+
+    <image width="20%" >
+      <latex-image>
+        \begin{tikzpicture}
+          \foreach \ang in {45, 135, 225, 315} {
+            \draw (\ang:.4) \v -- (\ang:1) \v -- (\ang+90:1) (\ang:.4) -- (\ang+90:.4);
+          }
+        \end{tikzpicture}
+      </latex-image>
+      <description>
+        Delapan simpul tersusun sebagai sebuah persegi kecil di dalam persegi yang lebih besar. Sisi-sisi membentuk keliling kedua persegi dan menghubungkan setiap simpul persegi kecil ke simpul terdekat pada persegi besar.
+      </description>
+    </image>
+
+
+    <p>
+      Bahkan, <em>setiap</em> polihedron konveks dapat diproyeksikan ke bidang tanpa sisi yang berpotongan.
+      Bayangkan polihedron ditempatkan di dalam sebuah bola,
+      dengan sumber cahaya di pusat bola.
+      Sisi dan simpul polihedron membentuk bayangan pada permukaan bagian dalam bola.
+      Kemudian, lubangi bola di tengah salah satu muka yang diproyeksikan dan <q>rentangkan</q>
+      bola hingga terhampar rata pada bidang.
+      Muka yang dilubangi menjadi muka
+      <q>luar</q> pada graf planar.
+    </p>
+
+    <p>
+      Intinya, pengetahuan kita tentang graf
+      (khususnya graf planar)
+      dapat diterapkan pada polihedron konveks.
+      Karena setiap polihedron konveks dapat direpresentasikan sebagai graf planar,
+      rumus Euler untuk graf planar juga berlaku bagi semua polihedron konveks.
+      Kita juga dapat menerapkan jenis penalaran yang digunakan untuk graf dalam konteks lain pada polihedron konveks.
+      Sebagai contoh,
+      tidak ada polihedron konveks dengan 11 simpul yang semuanya berderajat 3 karena hal itu akan menghasilkan 33/2 sisi.
+    </p>
+
+    <example>
+      <statement>
+        <p>
+          Adakah polihedron konveks yang terdiri atas tiga segitiga dan enam segilima?
+          Bagaimana dengan polihedron yang terdiri atas tiga segitiga,
+          enam segilima, dan lima segitujuh (poligon bersisi 7)?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Berapa banyak sisi yang akan dimiliki polihedron semacam itu?
+          Untuk polihedron pertama yang diusulkan,
+          segitiga-segitiganya menyumbangkan total 9 sisi,
+          sedangkan segilima-segilimanya menyumbangkan 30 sisi.
+          Namun, perhitungan ini menghitung setiap sisi dua kali
+          (karena setiap sisi membatasi tepat dua muka),
+          sehingga menghasilkan 39/2 sisi, yang mustahil.
+          Jadi, polihedron semacam itu tidak ada.
+        </p>
+
+        <p>
+          Polihedron kedua tidak menghadapi kendala ini.
+          Tambahan 35 sisi yang disumbangkan oleh segitujuh menghasilkan total 74/2 = 37 sisi.
+          Sejauh ini tidak ada masalah.
+          Sekarang, berapa banyak simpul yang dimiliki polihedron yang diandaikan tersebut?
+          Kita dapat menggunakan rumus Euler.
+          Terdapat 14 muka, sehingga diperoleh
+          <m>v - 37 + 14 = 2</m> atau secara ekuivalen <m>v = 25</m>.
+          Namun, sekarang gunakan simpul-simpulnya untuk menghitung sisi sekali lagi.
+          Setiap simpul harus berderajat <em>sedikitnya</em> tiga
+          (artinya, setiap simpul mempertemukan sedikitnya tiga muka karena sudut dalam semua poligon harus kurang dari <m>180^\circ</m>),
+          sehingga jumlah derajat simpul sedikitnya 75.
+          Karena jumlah derajat harus tepat dua kali jumlah sisi,
+          ini menyatakan bahwa terdapat lebih dari 37 sisi.
+          Sekali lagi, polihedron semacam itu tidak ada.
+        </p>
+      </solution>
+    </example>
+
+    <p>
+      Untuk mengakhiri penerapan graf planar ini,
+      perhatikan polihedron beraturan.
+      Kita menyatakan bahwa hanya terdapat lima polihedron semacam itu.
+      Bagaimana kita mengetahui bahwa pernyataan ini benar?
+      Kita dapat membuktikannya menggunakan teori graf.
+    </p>
+
+    <theorem>
+      <statement>
+        <p>
+          Terdapat tepat lima polihedron beraturan.
+        </p>
+      </statement>
+    </theorem>
+
+    <proof>
+      <p>
+        Ingatlah bahwa semua muka polihedron beraturan merupakan poligon beraturan yang identik dan setiap simpul memiliki derajat yang sama.
+        Perhatikan empat kasus berdasarkan jenis poligon beraturannya.
+      </p>
+
+      <p>
+        <b>Kasus 1</b>: Setiap muka merupakan segitiga.
+        Misalkan <m>f</m> adalah jumlah muka.
+        Dengan demikian, terdapat <m>3f/2</m> sisi.
+        Dengan menggunakan rumus Euler, diperoleh
+        <m>v - 3f/2 + f = 2</m>, sehingga <m>v = 2 + f/2</m>.
+        Setiap simpul memiliki derajat yang sama, misalkan <m>k</m>.
+        Jadi, jumlah sisi juga sama dengan <m>kv/2</m>.
+        Dengan menggabungkan hasil-hasil ini, diperoleh
+        <me>
+          e = \frac{3f}{2} = \frac{k(2+f/2)}{2}
+        </me>,
+        yang berarti
+        <me>
+          k = \frac{6f}{4+f}
+        </me>.
+      </p>
+
+      <p>
+        <m>k</m> dan <m>f</m> harus berupa bilangan bulat positif.
+        Perhatikan bahwa <m>\frac{6f}{4+f}</m> merupakan fungsi naik untuk <m>f</m> positif,
+        yang dibatasi dari atas oleh asimtot horizontal <m>k=6</m>.
+        Jadi, nilai <m>k</m> yang mungkin hanyalah 3, 4, dan 5.
+        Ketiga nilai tersebut dapat dicapai.
+        Untuk memperoleh <m>k = 3</m>, diperlukan <m>f = 4</m>
+        (polihedron ini adalah tetrahedron).
+            <idx><h>tetrahedron</h></idx>
+        Untuk <m>k = 4</m>, ambil <m>f = 8</m>
+        (oktahedron).
+            <idx><h>oktahedron</h></idx>
+        Untuk <m>k = 5</m>, ambil <m>f = 20</m>
+        (ikosahedron).
+            <idx><h>ikosahedron</h></idx>
+        Dengan demikian, terdapat tepat tiga polihedron beraturan bermuka segitiga.
+      </p>
+
+      <p>
+        <b>Kasus 2</b>: Setiap muka merupakan persegi.
+        Sekarang berlaku <m>e = 4f/2 = 2f</m>.
+        Dengan menggunakan rumus Euler, diperoleh <m>v = 2 + f</m>,
+        dan penghitungan sisi menggunakan derajat <m>k</m> setiap simpul menghasilkan
+        <me>
+          e = 2f = \frac{k(2+f)}{2}
+        </me>.
+      </p>
+
+      <p>
+        Penyelesaian untuk <m>k</m> memberikan
+        <me>
+          k = \frac{4f}{2+f} = \frac{8f}{4+2f}
+        </me>.
+      </p>
+
+      <p>
+        Sekali lagi, ini merupakan fungsi naik,
+        tetapi kali ini asimtot horizontalnya adalah <m>k = 4</m>,
+        sehingga satu-satunya nilai yang mungkin bagi <m>k</m> adalah 3.
+        Nilai ini menghasilkan 6 muka, sehingga diperoleh kubus.
+        Hanya terdapat satu polihedron beraturan bermuka persegi.
+      </p>
+
+      <p>
+        <b>Kasus 3</b>: Setiap muka merupakan segilima.
+        Lakukan perhitungan yang sama seperti di atas.
+        Kali ini diperoleh <m>e = 5f/2</m>, sehingga <m>v = 2 + 3f/2</m>.
+        Selanjutnya,
+        <me>
+          e = \frac{5f}{2} = \frac{k(2+3f/2)}{2}
+        </me>,
+        sehingga
+        <me>
+          k = \frac{10f}{4+3f}
+        </me>.
+      </p>
+
+      <p>
+        Sekarang asimtot horizontalnya adalah <m>\frac{10}{3}</m>.
+        Nilai ini kurang dari 4, sehingga satu-satunya kemungkinan adalah <m>k = 3</m>.
+        Nilai tersebut dapat dicapai dengan menggunakan 12 segilima, sehingga diperoleh dodekahedron.
+            <idx><h>dodekahedron</h></idx>
+        Inilah satu-satunya polihedron beraturan bermuka segilima.
+      </p>
+
+      <p>
+        <b>Kasus 4</b>: Setiap muka merupakan segi-<m>n</m> dengan <m>n \ge 6</m>.
+        Dengan mengikuti prosedur yang sama seperti di atas, diperoleh
+        <me>
+          k = \frac{2nf}{4+(n-2)f}
+        </me>,
+        yang merupakan fungsi naik menuju asimtot horizontal <m>\frac{2n}{n-2}</m>.
+        Ketika <m>n = 6</m>, asimtot ini berada pada <m>k = 3</m>.
+        Setiap nilai <m>n</m> yang lebih besar menghasilkan asimtot yang lebih kecil lagi.
+        Oleh karena itu, tidak ada polihedron beraturan dengan muka yang memiliki lebih dari lima sisi.<fn>
+        Perhatikan bahwa bidang dapat diubin dengan segienam.
+        Ini merupakan graf planar tak hingga;
+        setiap simpul berderajat 3.
+        Segienam yang jumlahnya tak hingga ini bersesuaian dengan limit ketika
+        <m>f \to \infty</m> sehingga <m>k = 3</m>.
+        </fn></p>
+    </proof>
+  </subsection>
+
+
+  <reading-questions xml:id="rqs-gt-planar">
+    <exercise label="rq-gt-planar-cross">
+      <statement>
+        <p>
+          Apakah graf yang ditunjukkan di bawah ini planar? Jelaskan jawaban Anda.
+        </p>
+        <image width="15%" xml:id="c4-cross">
+          <shortdescription>Graf dengan 4 simpul dan 4 sisi; dua sisinya berpotongan</shortdescription>
+          <latex-image>
+            \begin{tikzpicture}
+              \draw (0,0) -- (1,1) (0,1) -- (1,0);
+              \draw (0,0) \v -- (1,0) \v  (1,1) \v -- (0,1) \v;
+            \end{tikzpicture}
+          </latex-image>
+        </image>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-planar-euler">
+      <statement>
+        <p>
+          Misalkan Anda menggambar graf dengan 10 simpul dan 14 sisi sedemikian sehingga tidak ada sisi yang berpotongan. Berapa banyak muka yang mungkin dimiliki graf tersebut? Jelaskan jawaban Anda.
+        </p>
+      </statement>
+      <response/>
+    </exercise>
+
+    <exercise label="rq-gt-planar-q" component="runestone">
+      <statement>
+        <p> Pertanyaan apa yang Anda miliki setelah membaca bagian ini? Tuliskan sedikitnya satu pertanyaan tentang isi bagian ini yang membuat Anda ingin tahu lebih lanjut.
+        </p>
+      </statement>
+      <response />
+    </exercise>
+  </reading-questions>
+
+  <xi:include href="practice/gt-planar.ptx"/>
+  <xi:include href="exercises/gt-planar.ptx"/>
+</section>

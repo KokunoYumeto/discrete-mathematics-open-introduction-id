@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_seq_basics">
+  <title>Latihan Tambahan</title>
+  
+  
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan barisan <m>(a_n)_{n \ge 1}</m> yang dimulai dengan <m>1, 3, 5, 7, 9, \ldots</m> (yaitu bilangan-bilangan ganjil secara berurutan).
+        <ol>
+          <li>
+            <p>
+              Berikan definisi rekursif dan rumus tertutup untuk barisan tersebut.
+            </p>
+          </li>
+          <li>
+            <p>
+              Tuliskan barisan jumlah parsial <m>(b_n)_{n \ge 1}</m> dari <m>(a_n)</m>. Tuliskan definisi rekursif untuk <m>(b_n)</m> dan dugalah rumus tertutupnya. 
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Definisi rekursifnya adalah <m>a_n = a_{n-1} + 2</m> dengan <m>a_1 = 1</m>. Rumus tertutupnya adalah <m>a_n = 2n-1</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Barisan jumlah parsialnya adalah <m>1, 4, 9, 16, 25, 36, \ldots</m>. Definisi rekursifnya (seperti biasa) adalah <m>b_n = b_{n-1} + a_n</m>, yang dalam kasus ini menjadi <m>b_n = b_{n-1} + 2n-1</m>. Tampaknya rumus tertutupnya adalah <m>b_n = n^2</m>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+
+  <exercise>
+    <idx><h>barisan Fibonacci</h><h>jumlah parsial</h></idx>
+    <statement>
+      <notation>
+        <usage><m>F_n</m></usage>
+        <description>bilangan Fibonacci ke-<m>n</m></description>
+      </notation>
+      <p>
+        Barisan Fibonacci adalah <m>0, 1, 1, 2, 3, 5, 8, 13, \ldots</m>
+        (dengan <m>F_0 = 0</m>).
+        <ol>
+
+          <li>
+            <p>
+              Tuliskan beberapa suku pertama barisan jumlah parsial:
+              <m>0</m>, <m>0+1</m>, <m>0+1+1</m>,<ellipsis/>
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dugalah rumus untuk barisan jumlah parsial yang dinyatakan dalam satu bilangan Fibonacci. Sebagai contoh,
+              Anda mungkin menulis <m>F_0 + F_1 + \cdots + F_n = 3F_{n-1}^2 + n</m>,
+              meskipun rumus itu jelas tidak benar.
+	      <idx><h>barisan jumlah parsial</h><h>untuk barisan Fibonacci</h></idx>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><m>0, 1, 2, 4, 7, 12, 20, \ldots</m>.</li>
+
+          <li><m>F_0 + F_1 + \cdots + F_n = F_{n+2} - 1</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan tiga barisan berikut.
+        Untuk setiap barisan, tentukan definisi rekursifnya.
+        Bagaimana hubungan ketiga barisan ini?
+
+        <ol>
+          <li><m>2, 4, 6, 10, 16, 26, 42, \ldots</m>.</li>
+
+          <li><m>5, 6, 11, 17, 28, 45, 73, \ldots</m>.</li>
+
+          <li><m>0, 0 , 0 , 0 , 0 , 0 , 0 ,\ldots</m>.</li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Semua barisan mempunyai relasi rekurensi yang sama:
+        <m>a_n = a_{n-1} + a_{n-2}</m>
+        (sama seperti bilangan Fibonacci).
+        Satu-satunya perbedaan terletak pada syarat awalnya.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tuliskan beberapa suku pertama barisan yang diberikan oleh <m>a_1 = 3</m>;
+        <m>a_n = 2a_{n-1} + 4</m>.
+        Kemudian, tentukan definisi rekursif untuk barisan <m>10, 24, 52, 108, \ldots</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>3, 10, 24, 52, 108,\ldots</m>.
+        Definisi rekursif untuk <m>10, 24, 52, \ldots</m> adalah
+        <m>a_n = 2a_{n-1} + 4</m> dengan <m>a_1 = 10</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tuliskan beberapa suku pertama barisan yang diberikan oleh <m>a_n = n^2 - 3n + 1</m>.
+        Kemudian, tentukan rumus tertutup untuk barisan
+        (yang dimulai dengan <m>a_1</m>)
+        <m>0, 2, 6, 12, 20, \ldots</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>-1, -1, 1, 5, 11, 19,\ldots</m> Dengan demikian, barisan
+        <m>0, 2, 6, 12, 20,\ldots</m> mempunyai rumus tertutup <m>a_n = (n+1)^2 - 3(n+1) + 2</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tunjukkan bahwa <m>a_n = 3\cdot 2^n + 7\cdot 5^n</m> merupakan solusi relasi rekurensi <m>a_n = 7a_{n-1} - 10a_{n-2}</m>.
+        Syarat awal apa yang diperlukan agar rumus ini menjadi rumus tertutup barisan tersebut?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Dari rumus tertutup ini diperoleh
+        <m>a_{n-1} = 3\cdot 2^{n-1} + 7 \cdot 5^{n-1}</m> dan <m>a_{n-2} = 3\cdot 2^{n-2} + 7 \cdot 5^{n-2}</m>.
+        Kemudian kita memperoleh
+        <md>
+          <mrow>7a_{n-1} - 10a_{n-2} = \amp 7(3\cdot 2^{n-1} + 7 \cdot 5^{n-1}) - 10(3\cdot 2^{n-2} + 7 \cdot 5^{n-2})</mrow>
+          <mrow>= \amp 21\cdot 2^{n-1} + 49 \cdot 5^{n-1} - 30\cdot 2^{n-2} - 70 \cdot 5^{n-2}</mrow>
+          <mrow>= \amp 21\cdot 2^{n-1} + 49 \cdot 5^{n-1} - 15\cdot 2^{n-1} - 14 \cdot 5^{n-1}</mrow>
+          <mrow>= \amp 6\cdot 2^{n-1} + 35 \cdot 5^{n-1}</mrow>
+          <mrow>= \amp 3\cdot 2^{n} + 7 \cdot 5^{n} = a_n</mrow>
+        </md>.
+        Jadi, rumus tertutup tersebut sesuai dengan relasi rekurensi.
+        Rumus tertutup itu mempunyai suku awal <m>a_0 = 10</m> dan <m>a_1 = 41</m>.
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Tunjukkan bahwa <m>a_n = 2^n - 5^n</m> juga merupakan solusi relasi rekurensi <m>a_n = 7a_{n-1} - 10a_{n-2}</m>.
+        Syarat awal apa yang diperlukan agar rumus ini menjadi rumus tertutup barisan tersebut?
+      </p>
+    </statement>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan rumus tertutup untuk barisan dengan definisi rekursif
+        <m>a_n = 2a_{n-1} - a_{n-2}</m> dengan <m>a_1 = 1</m> dan <m>a_2 = 2</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Tuliskan barisannya, dugalah rumus tertutupnya, lalu verifikasi bahwa dugaan Anda benar.
+      </p>
+    </hint>
+    
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berikan dua definisi rekursif yang berbeda untuk barisan dengan rumus tertutup <m>a_n = 3 + 2n</m>. Buktikan bahwa jawaban Anda benar.
+        Sedikitnya satu definisi rekursif harus menggunakan dua suku sebelumnya tanpa konstanta.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Tuliskan barisannya, dugalah definisi rekursifnya, lalu verifikasi bahwa rumus tertutup tersebut merupakan solusi definisi rekursif itu.
+      </p>
+    </hint>
+    
+  </exercise>
+  
+  <exercise>
+    <idx><h>notasi penjumlahan</h></idx>
+    <idx><h>notasi perkalian</h></idx>
+    <statement>
+      <p>
+        Gunakan notasi penjumlahan (<m>\sum</m>) atau perkalian (<m>\prod</m>) untuk menulis ulang bentuk-bentuk berikut.
+
+        <ol cols="2">
+          <li><m>2 + 4 + 6 + 8 + \cdots + 2n</m>.</li>
+
+          <li><m>1 + 5 + 9 + 13 + \cdots + 425</m>.</li>
+
+          <li>
+            <m>1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots + \frac{1}{50}</m>.
+          </li>
+
+          <li><m>2 \cdot 4 \cdot 6 \cdot \cdots \cdot 2n</m>.</li>
+
+          <li>
+            <m>(\frac{1}{2})(\frac{2}{3})(\frac{3}{4})\cdots(\frac{100}{101})</m>.
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol cols="2">
+          <li><m>\d\sum_{k=1}^n 2k</m>.</li>
+
+          <li><m>\d\sum_{k=1}^{107} (1 + 4(k-1))</m>.</li>
+
+          <li><m>\d\sum_{k=1}^{50} \frac{1}{k}</m>.</li>
+
+          <li><m>\d\prod_{k=1}^n 2k</m>.</li>
+
+          <li><m>\d\prod_{k=1}^{100} \frac{k}{k+1}</m>.</li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <idx><h>notasi penjumlahan</h></idx>
+    <idx><h>notasi perkalian</h></idx>
+    <statement>
+      <p>
+        Uraikan penjumlahan dan perkalian berikut.
+        Dengan kata lain, tuliskan seluruh sukunya.
+
+        <ol cols="2">
+          <li><m>\d\sum_{k=1}^{100} (3+4k)</m>.</li>
+
+          <li><m>\d\sum_{k=0}^n 2^k</m>.</li>
+
+          <li><m>\d\sum_{k=2}^{50}\frac{1}{(k^2 - 1)}</m>.</li>
+
+          <li><m>\d\prod_{k=2}^{100}\frac{k^2}{(k^2-1)}</m>.</li>
+
+          <li><m>\d\prod_{k=0}^n (2+3k)</m>.</li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <m>\d\sum_{k=1}^{100} (3+4k) = 7 + 11 + 15 + \cdots + 403</m>.
+          </li>
+
+          <li>
+            <m>\d\sum_{k=0}^n 2^k = 1 + 2 + 4 + 8 + \cdots + 2^n</m>.
+          </li>
+
+          <li>
+            <m>\d\sum_{k=2}^{50}\frac{1}{(k^2 - 1)} = \frac{1}{3} + \frac{1}{8} + \frac{1}{15} + \cdots + \frac{1}{2499}</m>.
+          </li>
+
+          <li>
+            <m>\d\prod_{k=2}^{100}\frac{k^2}{(k^2-1)} = \frac{4}{3}\cdot\frac{9}{8}\cdot\frac{16}{15}\cdots\frac{10000}{9999}</m>.
+          </li>
+
+          <li>
+            <m>\d\prod_{k=0}^n (2+3k) = (2)(5)(8)(11)(14)\cdots(2+3n)</m>.
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  <!-- Inspired by AC -->
+  <exercise>
+    <statement>
+      <p>
+        Misalkan Anda menggambar <m>n</m> garis pada bidang sedemikian sehingga setiap pasangan garis berpotongan (tidak ada garis yang sejajar) dan tidak ada tiga garis yang berpotongan di titik yang sama. Garis-garis ini membentuk sejumlah daerah pada bidang, termasuk beberapa daerah tak terbatas. Nyatakan banyaknya daerah dengan <m>R_n</m>. Tentukan rumus rekursif untuk banyaknya daerah yang dibentuk oleh <m>n</m> garis dan berikan alasan mengapa rumus tersebut benar.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Cobalah sebuah contoh: ketika garis keempat digambar, garis tersebut memotong tiga garis lain sehingga terbagi menjadi empat ruas, dua di antaranya tak terbatas. Setiap ruas membagi satu daerah yang sudah ada menjadi dua.
+      </p>
+    </hint>
+  </exercise>
+  
+  <!-- From AC -->
+  <exercise>
+    <idx><h>string</h><h>terner</h></idx>
+    <idx><h>string terner</h></idx>
+    <statement>
+      <p>
+        String <term>terner</term> adalah barisan yang terdiri atas angka 0, 1, dan 2. String ini seperti string bit, tetapi menggunakan tiga simbol.  
+      </p>
+      
+      <p>
+        Sebut suatu string terner <em>baik</em> jika string itu tidak pernah memuat angka 2 yang langsung diikuti angka 0. Misalkan <m>G_n</m> adalah banyaknya string baik dengan panjang <m>n</m>. Sebagai contoh, <m>G_1 = 3</m> dan <m>G_2 = 8</m> (karena dari 9 string terner dengan panjang 2, hanya satu yang tidak baik).
+      </p>
+      
+      <p>
+        Tentukan, disertai alasan, rumus rekursif untuk <m>G_n</m>, lalu gunakan rumus itu untuk menghitung <m>G_5</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Pertimbangkan tiga kasus: angka terakhir adalah 0, 1, atau 2. Dua kasus mudah dicacah, tetapi string yang berakhir dengan 0 tidak boleh didahului oleh 2, sehingga kasus ini memerlukan sedikit usaha tambahan.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise>
+    <idx>string bit</idx>
+    <statement>
+      <p>
+        Perhatikan string bit dengan panjang <m>l</m> dan bobot <m>k</m>
+        (yakni string yang terdiri atas <m>l</m> angka 0 dan 1, termasuk <m>k</m> angka 1).
+        Kita mengetahui cara mencacah banyaknya string tersebut untuk <m>l</m> dan <m>k</m> yang tetap.
+        Sekarang kita akan mencacah banyaknya string yang <em>jumlah</em>
+        panjang dan bobotnya tetap.
+        Sebagai contoh,
+        mari cacah semua string bit yang memenuhi <m>l+k = 11</m>.
+
+        <ol>
+          <li>
+            <p>
+              Berikan contoh string-string tersebut dengan panjang yang berbeda-beda.
+              Berapa panjang string terpanjang yang mungkin?
+              Berapa panjang string terpendek?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapa banyak string untuk setiap panjang tersebut?
+              Gunakan hasil ini untuk mencacah jumlah total string
+              (dengan jumlah 11).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Pendekatan lain: biarkan <m>n = l+k</m> bervariasi.
+              Berapa banyak string yang mempunyai jumlah <m>n = 1</m>?
+              Berapa banyak yang mempunyai jumlah <m>n = 2</m>?
+              Dan seterusnya.
+              Tentukan dan jelaskan relasi rekurensi untuk barisan <m>(a_n)</m> yang menyatakan banyaknya string dengan jumlah <m>n</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Deskripsikan hasil yang Anda peroleh di atas dalam kaitannya dengan <xref ref="fig-pascal-large" text="custom">segitiga Pascal</xref>.
+              Pola apa yang Anda temukan?<idx><h>segitiga Pascal</h></idx>
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise>
+
+  
+
+
+  <exercise>
+    <statement>
+      <p>
+        Ketika lebah bermain catur,
+        mereka menggunakan papan heksagonal seperti yang ditunjukkan berikut.
+        Ratu lebah dapat bergerak satu petak setiap kali, baik langsung ke kanan, serong kanan atas, maupun serong kanan bawah
+        (tetapi tidak pernah dapat bergerak ke kiri).
+        Berapa banyak lintasan berbeda yang dapat ditempuh sang ratu dari heksagon kiri atas ke heksagon kanan bawah?
+        Jelaskan jawaban Anda dan kaitannya dengan pertanyaan sebelumnya.
+        (Sebagai contoh,
+        terdapat tiga lintasan menuju heksagon kedua pada baris bawah.)
+      </p>
+
+      <sidebyside width="70%">
+
+        <image xml:id="bee-chess">
+            <shortdescription>Kisi dua baris heksagon, masing-masing terdiri atas 6 heksagon, dengan baris atas sedikit bergeser ke kiri dari baris bawah. Sel kiri atas berlabel "mulai"; sel kanan bawah berlabel "selesai". Sel kedua dari kiri pada baris bawah memuat angka "3"</shortdescription>
+            <latex-image>
+              \def\r{1}
+              \newcommand{\hexagon}[3]{
+                \def\x{-cos{30}*\r*#1+cos{30}*#2*\r*2}
+                \def\y{-\r*#1-sin{30}*\r*#1}
+                \draw[thick] (\x,\y) +(90:\r) -- +(30:\r) -- +(-30:\r) -- +(-90:\r) -- +(-150:\r) -- +(150:\r) -- cycle;
+                \draw (\x,\y) node{#3};
+              }
+              \begin{tikzpicture}[scale=.75]
+              \hexagon{1}{0}{\tiny mulai};
+              \hexagon{2}{2}{3}
+              \foreach \i in {1,...,5} {
+                \foreach \j in {1,2} {
+                  \hexagon{\j}{\i}{};
+                }
+              }
+              \hexagon{2}{6}{\tiny selesai};
+              \end{tikzpicture}
+            </latex-image>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <hint>
+      <p>
+        Berpikirlah secara rekursif, seperti yang Anda lakukan pada segitiga Pascal.
+      </p>
+    </hint>
+  </exercise>
+
+
+<!-- From AC: -->
+<exercise>
+  <idx><h>papan catur</h><h>pengubinan</h></idx>
+  <idx><h>domino</h></idx>
+    <statement>
+      <p>
+        Misalkan <m>t_n</m> menyatakan banyaknya cara mengubin papan catur berukuran <m>2\times n</m> menggunakan domino berukuran <m>1\times 2</m>. Tuliskan beberapa suku pertama barisan <m>(t_n)_{n \ge 1}</m>, lalu berikan definisi rekursifnya. Jelaskan mengapa rumus rekursif Anda benar. 
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Hanya ada satu cara mengubin papan berukuran <m>2 \times 1</m> dan dua cara mengubin papan berukuran <m>2\times 2</m> (domino dapat diorientasikan dengan dua cara). Secara umum, pertimbangkan dua kemungkinan orientasi domino yang menutupi sudut kiri atas.
+      </p>
+    </hint>
+  </exercise>
+
+
+</exercises>

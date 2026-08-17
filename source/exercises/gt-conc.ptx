@@ -1,0 +1,1099 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exercises xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="exercises_gt-conc">
+  <title>Tinjauan Bab</title>
+  <exercise>
+    <statement>
+      <p>
+        Graf mana saja di bawah ini yang sama, jika ada?
+        Graf mana yang berbeda?
+        Jelaskan.
+      </p>
+
+      <sidebyside widths="28% 28% 20%" margins="auto" valign="bottom">
+
+        <image>
+          <latex-image>
+            \begin{tikzpicture}[yscale=.7]
+              \draw (-2,0) \v -- (0,0) \v -- (2,0) \v -- (-1,2) \v -- (1,2) \v -- (0,0) -- (-1,2) (1,2) -- (-2,0);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf dengan lima simpul; dua simpul berada pada baris atas dan tiga simpul pada baris bawah. Simpul kiri atas bertetangga dengan simpul kanan atas, simpul kanan bawah, dan simpul tengah bawah. Simpul kanan atas juga bertetangga dengan simpul tengah bawah dan simpul kiri bawah. Simpul tengah bawah bertetangga dengan kedua simpul bawah lainnya.
+          </description>
+        </image>
+
+        <image>
+          <latex-image>
+            \begin{tikzpicture}[yscale=.7]
+              \draw (-2,0) \v -- (0,0) \v -- (2,0) \v -- (0,1) \v -- (-2,0) -- (0,2) \v -- (2,0) (0,2) -- (0,1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf dengan lima simpul: tiga simpul dalam satu baris, dan di atas simpul tengah pada baris tersebut terdapat dua simpul lagi yang tersusun vertikal. Simpul-simpul terluar pada baris itu bertetangga dengan setiap simpul pada kolom tengah. Simpul paling atas dan simpul tengah pada kolom tersebut juga bertetangga.
+          </description>
+        </image>
+
+        <image>
+          <latex-image>
+            \begin{tikzpicture}[yscale=1]
+              \draw (-1, 0) \v -- (-1,1) \v -- (0,1) \v -- (1,1) \v -- (1,0) \v -- (0,1) -- (-1,0);
+              \draw (-1,1) to [out=60, in=120] (1,1);
+            \end{tikzpicture}
+          </latex-image>
+          <description>
+            Graf dengan lima simpul: tiga simpul tersusun pada baris atas, dan dua simpul lainnya berada tepat di bawah simpul kiri dan kanan pada baris atas. Simpul di tengah baris bertetangga dengan setiap simpul lainnya. Kedua simpul di sebelah kiri bertetangga, demikian pula kedua simpul di sebelah kanan. Terakhir, simpul kiri atas dan kanan atas bertetangga melalui sisi melengkung.
+          </description>
+        </image>
+
+      </sidebyside>
+    </statement>
+    <solution>
+      <p>
+        Graf pertama dan ketiga sama
+        (cobalah menggeser simpul-simpulnya agar kedua gambar berimpit),
+        tetapi graf di tengah berbeda
+        (hal ini dapat Anda lihat, misalnya,
+        dengan memperhatikan bahwa graf di tengah hanya memiliki satu simpul berderajat 2, sedangkan dua graf lainnya memiliki dua simpul semacam itu).
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Graf mana dalam soal sebelumnya yang memiliki jejak atau sirkuit Euler?
+        Graf mana yang planar?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Graf pertama (dan ketiga) memiliki jejak Euler.
+        Semua graf tersebut planar.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gambarkan graf yang memiliki sirkuit Euler tetapi tidak planar.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Sebagai contoh, <m>K_5</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Gambarkan graf yang tidak memiliki jejak Euler dan juga tidak planar.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Sebagai contoh, <m>K_{3,3}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan graf <m>G = (V, E)</m> dengan
+        <m>V = \{a,b,c,d,e,f,g\}</m> dan <m>E = \{ab, ac, af, bg,
+        cd, ce\}</m>
+        (di sini kita menggunakan notasi singkat untuk sisi:
+        sebagai contoh, <m>ab</m> sebenarnya berarti <m>\{a,b\}</m>).
+
+        <ol>
+          <li>
+            <p>
+              Apakah graf <m>G</m> isomorfik dengan <m>G' = (V', E')</m> dengan
+              <m>V' = \{t, u, v, w, x, y, z\}</m> dan <m>E' = \{tz, uv,
+              uy, uz, vw,
+              vx\}</m>?
+              Jika ya, berikan isomorfismenya.
+              Jika tidak, jelaskan bagaimana Anda mengetahuinya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan graf <m>G''</m> dengan 7 simpul dan 6 sisi yang TIDAK isomorfik dengan <m>G</m>,
+              atau jelaskan mengapa hal tersebut tidak mungkin.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan <em>barisan derajat</em> untuk <m>G</m>.
+              Artinya, tuliskan derajat semua simpul dalam urutan menurun.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Temukan graf terhubung <m>G'''</m> yang memiliki barisan derajat sama dengan <m>G</m> tetapi TIDAK isomorfik dengan <m>G</m>,
+              atau jelaskan mengapa hal tersebut tidak mungkin.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Graf jenis apakah <m>G</m>?
+              Apakah <m>G</m> lengkap?
+              Bipartit?
+              Pohon?
+              Siklus?
+              Lintasan?
+              Roda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah <m>G</m> planar?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapakah bilangan kromatik <m>G</m>?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah <m>G</m> memiliki jejak atau sirkuit Euler?
+              Jelaskan.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Ya, kedua graf tersebut isomorfik,
+              sebagaimana dapat dilihat dengan menggambarnya.
+              Salah satu isomorfismenya adalah:
+              <me>
+                f = \begin{pmatrix}
+                a \amp b \amp c \amp d \amp e \amp f \amp g \\
+                u \amp z \amp v \amp x \amp w \amp y \amp t
+                \end{pmatrix}
+              </me>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Hal ini mudah dilakukan jika Anda menggambar grafnya.
+              Berikut adalah salah satu graf semacam itu:
+            </p>
+
+
+            <image width="20%" >
+              <latex-image>
+                \begin{tikzpicture}
+                \draw (0,0) \v -- (-1, 1) \v -- (-1,2) \v (0,0) -- (0,1) \v -- (0,2) \v (0,0) -- (1,1) \v -- (1,2) \v;
+                \end{tikzpicture}
+              </latex-image>
+              <description>
+                Pohon dengan satu simpul bawah yang bertetangga dengan masing-masing dari tiga simpul pada baris di atasnya. Setiap simpul pada baris tersebut bertetangga dengan satu simpul lain yang berada tepat di atasnya.
+              </description>
+            </image>
+
+
+            <p>
+              Pelabelan apa pun pada graf ini akan menghasilkan graf yang tidak isomorfik dengan <m>G</m>.
+              Sebagai contoh,
+              kita dapat mengambil <m>V'' = \{a,b,c,d,e,f,g\}</m> dan <m>E'' = \{ab,
+              ac, ad, be, cf, dg\} </m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Barisan derajat <m>G</m> adalah <m>(3, 3, 2, 1, 1, 1, 1)</m>.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Secara umum, hal ini seharusnya mungkin:
+              barisan derajat tidak menentukan kelas isomorfisme graf.
+              Namun, dalam kasus ini, semula saya hampir yakin bahwa hal tersebut tidak mungkin.
+              Keyakinan itu berubah ketika saya menemukan graf berikut:
+            </p>
+
+
+              <image width="30%">
+
+              <latex-image>
+                \begin{tikzpicture}
+                  \draw (0,0) \v -- (-1, 1) \v -- (-1.5,2) \v  (-1,1) -- (-.5,2) \v (0,0) -- (1,1) \v -- (1.5,2) \v (1,1) -- (0.5, 2) \v;
+                \end{tikzpicture}
+              </latex-image>
+              <description>
+                Pohon dengan satu simpul tengah bawah yang bertetangga dengan dua simpul di atasnya. Masing-masing dari kedua simpul tersebut bertetangga dengan dua simpul di atasnya.
+              </description>
+              </image>
+
+          </li>
+
+          <li>
+            <p>
+              <m>G</m> adalah pohon
+              (tidak terdapat siklus)
+              sehingga juga merupakan graf bipartit.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ya, semua pohon bersifat planar.
+              Anda dapat menggambarnya pada bidang tanpa sisi yang berpotongan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bilangan kromatik <m>G</m> adalah 2.
+              Tidak sulit untuk memberikan pewarnaan dengan 2 warna
+              (sebagai contoh,
+              warnai <m>a, d, e, g</m> dengan merah dan <m>b, c, f</m> dengan biru),
+              tetapi kita juga mengetahui bahwa semua graf bipartit yang memiliki sisi mempunyai bilangan kromatik 2.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dari gambar terlihat jelas bahwa tidak terdapat jejak Euler,
+              apalagi sirkuit Euler.
+              Selain itu, karena terdapat lebih dari 2 simpul berderajat ganjil,
+              kita mengetahui dengan pasti bahwa tidak ada jejak Euler.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika suatu graf memiliki 10 simpul, 10 sisi, dan sebuah sirkuit Euler,
+        apakah graf tersebut harus planar?
+        Berapa banyak muka yang dimilikinya?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Ya.
+        Menurut rumus Euler, graf tersebut akan memiliki 2 muka.
+        Graf itu memang memiliki 2 muka.
+        Satu-satunya graf semacam itu adalah <m>C_{10}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>G</m> adalah graf dengan <m>n</m> simpul yang masing-masing berderajat 5.
+
+        <ol>
+          <li>
+            <p>
+              Untuk nilai <m>n</m> manakah kondisi ini mungkin?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk nilai <m>n</m> manakah graf tersebut memiliki jejak Euler?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapakah nilai <m>n</m> terkecil yang memungkinkan graf tersebut planar? (rumit)
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Hanya jika <m>n \ge 6</m> dan nilainya genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tidak ada.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              12.
+              Graf semacam itu akan memiliki <m>\frac{5n}{2}</m> sisi.
+              Jika graf tersebut planar, maka
+              <m>n - \frac{5n}{2} + f = 2</m>, sehingga terdapat <m>\frac{4+3n}{2}</m> muka.
+              Selain itu, harus berlaku <m>3f \le 2e</m>
+              karena graf tersebut sederhana.
+              Jadi, harus berlaku <m>3\left(\frac{4 + 3n}{2}\right) \le 5n</m>.
+              Penyelesaian terhadap <m>n</m> menghasilkan <m>n \ge 12</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Pada acara dansa sekolah, 6 siswi dan 4 siswa bergiliran berdansa
+        (secara berpasangan)
+        satu sama lain.
+
+        <ol>
+          <li>
+            <p>
+              Berapa banyak pasangan yang berdansa jika setiap siswi berdansa dengan setiap siswa?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapa banyak pasangan yang berdansa jika setiap orang berdansa dengan setiap orang lainnya (tanpa memandang gender)?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jelaskan graf apa yang dapat digunakan untuk merepresentasikan kedua situasi tersebut.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Terdapat 24 pasangan: 6 pilihan siswi dan 4 pilihan siswa.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Terdapat 45 pasangan:
+              <m>{10 \choose 2}</m> karena kita harus memilih dua dari 10 orang untuk berdansa bersama.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Untuk bagian (a),
+              kita menghitung banyaknya sisi dalam <m>K_{4,6}</m>.
+              Pada bagian (b), kita menghitung sisi-sisi <m>K_{10}</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dalam suatu kelompok yang terdiri atas <m>n</m> orang,
+        mungkinkah setiap orang berteman dengan sejumlah ganjil orang dalam kelompok tersebut?
+        Jika ya, apa yang dapat Anda simpulkan tentang <m>n</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Ya, selama <m>n</m> genap.
+        Jika <m>n</m> ganjil,
+        graf yang bersesuaian akan memiliki jumlah simpul berderajat ganjil yang ganjil,
+        dan hal ini tidak mungkin.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Teman Anda menantang Anda untuk membuat polihedron cembung yang terdiri atas 9 segitiga dan 6 segilima.
+
+        <ol>
+          <li>
+            <p>
+              Mungkinkah polihedron semacam itu dibuat dengan
+              <em>hanya</em> menggunakan bentuk-bentuk tersebut?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Anda memutuskan untuk menambahkan satu segitujuh
+              (poligon bersisi tujuh).
+              Berapa banyak simpul yang dimiliki polihedron cembung baru Anda?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dengan mengasumsikan bahwa Anda berhasil membuat polihedron baru bermuka 16,
+              mungkinkah setiap simpul menjadi pertemuan bagi jumlah muka yang sama?
+              Mungkinkah setiap simpul menjadi pertemuan bagi 3 atau 4 muka?
+              Jika ya, berapa banyak simpul dari masing-masing jenis tersebut?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Tidak.
+              Kesembilan segitiga masing-masing menyumbangkan 3 sisi,
+              dan keenam segilima masing-masing menyumbangkan 5 sisi.
+              Jumlahnya adalah 57,
+              yang harus sama dengan dua kali jumlah sisi
+              karena setiap sisi membatasi tepat 2 muka.
+              Namun, 57 ganjil, sehingga hal ini tidak mungkin.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Sekarang, penjumlahan seluruh sisi dari keenam belas poligon menghasilkan 64,
+              yang berarti polihedron tersebut memiliki 32 sisi.
+              Selanjutnya, kita dapat menggunakan rumus Euler
+              <m>v - e + f = 2</m> untuk menyimpulkan bahwa harus terdapat 18 simpul.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika kita menjumlahkan semua simpul dari setiap poligon secara terpisah,
+              jumlahnya adalah 64.
+              Bilangan ini tidak habis dibagi 3, sehingga tidak mungkin setiap simpul menjadi bagian dari tepat 3 muka.
+              Mungkinkah semuanya menjadi bagian dari 4 muka?
+              Hal itu berarti terdapat <m>64/4 = 16</m> simpul,
+              tetapi berdasarkan rumus Euler kita mengetahui bahwa harus terdapat 18 simpul.
+              Kita dapat menuliskan <m>64 = 3x + 4y</m> dan menyelesaikannya untuk <m>x</m> dan <m>y</m>
+              (sebagai bilangan bulat).
+              Kita memperoleh bahwa harus terdapat 10 simpul berderajat 4 dan 8 simpul berderajat 3. (Perhatikan bahwa jumlah muka yang bertemu pada suatu simpul sama dengan derajatnya dalam istilah teori graf.)
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Adakah polihedron cembung yang memerlukan 5 warna untuk mewarnai simpul-simpulnya secara tepat?
+        Jelaskan.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Tidak.
+        Setiap polihedron dapat direpresentasikan sebagai graf planar,
+        dan Teorema Empat Warna menyatakan bahwa setiap graf planar memiliki bilangan kromatik paling besar 4.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berapa banyak sisi yang dimiliki graf <m>K_{n,n}</m>?
+        Untuk nilai <m>n</m> manakah graf tersebut memiliki sirkuit Euler?
+        Untuk nilai <m>n</m> manakah graf tersebut planar?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>K_{n,n}</m> memiliki <m>n^2</m> sisi.
+        Graf tersebut memiliki sirkuit Euler ketika <m>n</m> genap.
+        Graf tersebut planar hanya ketika <m>n \lt 3</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Graf <m>G</m> memiliki 6 simpul dengan derajat <m>1, 2, 2, 3, 3, 5</m>.
+        Berapa banyak sisi yang dimiliki <m>G</m>?
+        Jika <m>G</m> planar, berapa banyak muka yang dimilikinya?
+        Apakah <m>G</m> memiliki jejak Euler?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>G</m> memiliki 8 sisi
+        (karena jumlah derajatnya adalah 16).
+        Jika <m>G</m> planar, graf tersebut akan memiliki 4 muka
+        (karena <m>6 - 8 + 4 = 2</m>). <m>G</m> tidak memiliki jejak Euler karena terdapat lebih dari 2 simpul berderajat ganjil.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berapa jumlah warna minimum yang Anda perlukan untuk mewarnai simpul-simpul <m>K_{7}</m> secara tepat?
+        Berdasarkan jawaban Anda, dapatkah Anda menentukan apakah <m>K_7</m> planar?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>7</m> warna.
+        Jadi, <m>K_7</m> tidak planar
+        (berdasarkan kontraposisi Teorema Empat Warna).
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Berapa jumlah warna minimum yang Anda perlukan untuk mewarnai simpul-simpul <m>K_{3,4}</m> secara tepat?
+        Berdasarkan jawaban Anda, dapatkah Anda menentukan apakah <m>K_{3,4}</m> planar?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Bilangan kromatik <m>K_{3,4}</m> adalah 2 karena graf tersebut bipartit.
+        Anda tidak dapat menentukan apakah graf tersebut planar berdasarkan pewarnaan ini
+        (konvers Teorema Empat Warna tidak benar).
+        Sebenarnya, graf tersebut <em>tidak</em> planar
+        karena memuat <m>K_{3,3}</m> sebagai subgraf.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Buktikan bahwa <m>K_{3,4}</m> tidak planar.
+        Gunakan rumus Euler,
+        bukan sekadar mengacu pada fakta bahwa <m>K_{3,3}</m> tidak planar.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Kita mengetahui bahwa <m>K_{3,4}</m> memiliki 7 simpul dan 12 sisi
+        (setiap simpul dalam kelompok beranggota 3 memiliki derajat 4).
+        Berdasarkan rumus Euler, berlaku
+        <m>7 - 12 + f = 2</m>, sehingga jika graf tersebut planar,
+        graf itu akan memiliki <m>f = 7</m> muka.
+        Namun, karena panjang siklus terpendek (girth) graf tersebut adalah 4
+        (tidak terdapat siklus dengan panjang 3),
+        kita memperoleh <m>4f \le 2e</m>.
+        Akan tetapi, hal ini berarti <m>28 \le 24</m>, suatu kontradiksi.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Dodekahedron adalah polihedron cembung beraturan yang tersusun atas 12 segilima beraturan.
+
+        <ol>
+          <li>
+            <p>
+              Misalkan Anda mewarnai setiap segilima dengan salah satu dari tiga warna.
+              Buktikan bahwa pasti terdapat dua segilima bertetangga yang diberi warna sama.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bagaimana jika Anda menggunakan empat warna?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bagaimana jika Anda mewarnai muka sebuah kubus alih-alih dodekahedron?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Dalam semua pertanyaan ini, sebenarnya kita mewarnai simpul-simpul suatu graf.
+        Graf tersebut diperoleh dengan terlebih dahulu menggambar representasi planar polihedron, lalu mengambil dual planarnya:
+        tempatkan sebuah simpul di tengah setiap muka
+        (termasuk muka luar),
+        dan hubungkan dua simpul apabila muka yang bersesuaian berbagi sisi.
+
+        <ol>
+          <li>
+            <p>
+              Karena dual planar dodekahedron memuat roda-5,
+              bilangan kromatiknya sedikitnya 4.
+              Sebagai alternatif,
+              andaikan Anda dapat mewarnai muka-mukanya dengan 3 warna tanpa ada dua muka bertetangga yang diberi warna sama.
+              Ambil sembarang muka dan warnai biru.
+              Kelima segilima yang berbatasan dengan segilima biru tersebut tidak dapat diwarnai biru.
+              Warnai segilima pertama dengan merah.
+              Kedua tetangganya
+              (yang bertetangga dengan segilima biru)
+              harus diwarnai hijau.
+              Dua segilima yang tersisa tidak dapat diwarnai biru atau hijau,
+              tetapi juga tidak dapat keduanya diwarnai merah karena keduanya saling bertetangga.
+              Jadi, diperlukan warna keempat.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Dual planar dodekahedron itu sendiri merupakan graf planar.
+              Jadi, berdasarkan Teorema Empat Warna,
+              graf tersebut dapat diwarnai hanya dengan 4 warna tanpa ada dua simpul bertetangga
+              (yang bersesuaian dengan muka polihedron)
+              diberi warna sama.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Muka-muka kubus dapat diwarnai secara tepat dengan 3 warna.
+              Warnai muka <q>atas</q> dan <q>bawah</q> dengan merah,
+              muka <q>depan</q> dan <q>belakang</q> dengan biru,
+              serta muka <q>kiri</q> dan <q>kanan</q> dengan hijau.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Tentukan apakah pernyataan-pernyataan berikut benar atau salah.
+        Buktikan jawaban Anda.
+
+        <ol>
+          <li>
+            <p>
+              Jika dua graf <m>G_1</m> dan <m>G_2</m> memiliki bilangan kromatik yang sama,
+              kedua graf tersebut isomorfik.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika dua graf <m>G_1</m> dan <m>G_2</m> memiliki jumlah simpul dan sisi yang sama serta bilangan kromatik yang sama,
+              kedua graf tersebut isomorfik.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika dua graf isomorfik,
+              kedua graf tersebut memiliki bilangan kromatik yang sama.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Salah.
+              Untuk membuktikannya,
+              kita dapat memberikan contoh sepasang graf yang memiliki bilangan kromatik sama tetapi tidak isomorfik.
+              Sebagai contoh,
+              <m>K_{3,3}</m> dan <m>K_{3,4}</m> sama-sama memiliki bilangan kromatik 2 tetapi tidak isomorfik.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah.
+              Contoh sebelumnya tidak dapat digunakan,
+              tetapi Anda dapat dengan mudah menggambar dua pohon yang memiliki jumlah simpul dan sisi sama tetapi tidak isomorfik.
+              Karena semua pohon yang memiliki sisi mempunyai bilangan kromatik 2, pasangan ini merupakan contoh penyangkal.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Benar.
+              Jika terdapat isomorfisme dari <m>G_1</m> ke <m>G_2</m>,
+              kita memiliki bijeksi yang menunjukkan pasangan simpul di antara kedua graf.
+              Setiap pewarnaan simpul yang tepat pada <m>G_1</m> menunjukkan cara mewarnai <m>G_2</m> secara tepat,
+              cukup dengan memberi <m>f(v_i)</m> warna yang sama dengan <m>v_i</m>
+              untuk setiap simpul <m>v_i \in V</m>.
+              Artinya, warnai simpul-simpul dalam <m>G_2</m> persis seperti simpul-simpul yang bersesuaian dalam <m>G_1</m>.
+              Demikian pula, setiap pewarnaan simpul yang tepat pada <m>G_2</m> bersesuaian dengan pewarnaan simpul yang tepat pada <m>G_1</m>.
+              Jadi, jumlah warna minimum yang diperlukan untuk mewarnai <m>G_1</m> secara tepat tidak mungkin lebih kecil daripada jumlah warna minimum yang diperlukan untuk mewarnai <m>G_2</m> secara tepat,
+              dan sebaliknya, sehingga bilangan kromatik keduanya harus sama.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Jika graf planar <m>G</m> dengan <m>7</m> simpul membagi bidang menjadi 8 muka,
+        berapa banyak sisi yang harus dimiliki <m>G</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>G</m> memiliki <m>13</m> sisi
+        karena harus berlaku <m>7 - e + 8 = 2</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan graf di bawah ini:
+      </p>
+
+
+      <image width="25%">
+        <latex-image>
+          \begin{tikzpicture}[scale=.8]
+            \draw (0,0) \v -- (-1.5, .5) \v -- (0,1.5) \v -- (1.5,.5) \v -- (0,0) -- (-1,2) \v -- (0,1.5) -- (1,2) \v -- (0,0) -- (0, 1.5);
+          \end{tikzpicture}
+        </latex-image>
+        <description>
+          Graf dengan enam simpul. Dua simpul tersusun pada kolom tengah dan saling bertetangga. Masing-masing juga bertetangga dengan keempat simpul lainnya.
+        </description>
+      </image>
+
+
+      <p>
+        <ol>
+          <li>
+            <p>
+              Apakah graf tersebut memiliki jejak atau sirkuit Euler?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah graf tersebut planar?
+              Jelaskan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah graf tersebut bipartit?
+              Lengkap?
+              Bipartit lengkap?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Berapakah bilangan kromatik graf tersebut?
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Graf tersebut memiliki jejak Euler, tetapi tidak memiliki sirkuit Euler.
+              Terdapat tepat dua simpul berderajat ganjil.
+              Jejak itu bermula pada salah satunya dan berakhir pada simpul lainnya.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Graf tersebut planar.
+              Meskipun gambar yang diberikan memiliki sisi-sisi yang berpotongan,
+              graf tersebut mudah digambar ulang tanpa sisi yang berpotongan.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Graf tersebut tidak bipartit
+              (terdapat siklus ganjil)
+              dan juga tidak lengkap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Bilangan kromatik graf tersebut adalah 3.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Untuk setiap bagian di bawah ini, tentukan apakah pernyataannya benar atau salah.
+        Jelaskan mengapa pernyataan yang benar memang benar,
+        dan berikan contoh penyangkal bagi pernyataan yang salah.
+
+        <ol>
+          <li>
+            <p>
+              Setiap graf bipartit bersifat planar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Setiap graf bipartit yang memiliki sedikitnya satu sisi mempunyai bilangan kromatik 2.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Setiap graf bipartit memiliki jejak Euler.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Setiap simpul pada graf bipartit berderajat genap.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Suatu graf bipartit jika dan hanya jika jumlah derajat semua simpulnya genap.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Salah.
+              Sebagai contoh, <m>K_{3,3}</m> tidak planar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Benar.
+              Graf tersebut bipartit, sehingga simpul-simpulnya dapat dibagi menjadi dua kelompok tanpa sisi di antara simpul-simpul dalam kelompok yang sama.
+              Jadi, kita dapat mewarnai semua simpul dalam satu kelompok dengan merah dan kelompok lainnya dengan biru.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah. <m>K_{3,3}</m> memiliki 6 simpul berderajat 3 sehingga tidak memiliki jejak Euler.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah. Sekali lagi, <m>K_{3,3}</m> merupakan contoh penyangkal.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah.
+              Jumlah derajat semua simpul bernilai genap untuk <em>setiap</em>
+              graf, sehingga sifat ini tidak mengakibatkan graf tersebut bipartit.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise>
+    <statement>
+      <p>
+        Perhatikan pernyataan, <q>Jika suatu graf planar,
+        graf tersebut memiliki jejak Euler.</q>
+
+        <ol>
+          <li>
+            <p>
+              Tuliskan konvers pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan kontraposisi pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Tuliskan negasi pernyataan tersebut.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mungkinkah kontraposisi tersebut salah?
+              Jika ya, apa yang dapat Anda simpulkan?
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah pernyataan semula benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Apakah konvers pernyataan tersebut benar atau salah?
+              Buktikan jawaban Anda.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li>
+            <p>
+              Jika suatu graf memiliki jejak Euler, graf tersebut planar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Jika suatu graf tidak memiliki jejak Euler, graf tersebut tidak planar.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Terdapat graf planar yang tidak memiliki jejak Euler.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Ya.
+              Dalam kasus ini, hal tersebut terjadi karena pernyataan semula salah.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah. <m>K_4</m> planar tetapi tidak memiliki jejak Euler.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Salah. <m>K_5</m> memiliki jejak Euler tetapi tidak planar.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </exercise>
+  
+  <exercise>
+    <statement>
+      <p>
+        Misalkan <m>G</m> adalah graf terhubung dengan <m>v</m> simpul dan <m>e</m> sisi. Gunakan induksi matematika untuk membuktikan bahwa jika <m>G</m> memuat tepat satu siklus (di antara sisi dan simpul lainnya), maka <m>v = e</m>.  
+      </p>
+      
+      <p>
+        Catatan: Anda diminta membuktikan kasus khusus rumus Euler untuk graf planar, jadi jangan gunakan rumus tersebut dalam bukti Anda.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Anda dapat membagi bukti menjadi dua bagian. Pertama, buktikan dengan induksi bahwa siklus <m>C_n</m> memenuhi <m>v=e</m>. Kemudian, tinjau apa yang terjadi jika graf tersebut tidak hanya terdiri atas siklus itu.
+      </p>
+    </hint>
+  </exercise>
+
+  <!-- <exercise>
+    <statement>
+      <p>
+        Remember that a <term>tree</term>
+        is a connected graph with no cycles.
+
+        <ol>
+          <li>
+            <p>
+              Conjecture a relationship between a tree graph's vertices and edges. (For instance,
+              can you have a tree with 5 vertices and 7 edges?)
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Explain why every tree with at least 3 vertices has a leaf (i.e., a vertex of degree 1).
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Prove your conjecture from part (a) by induction on the number of vertices.
+              Hint: For the inductive step,
+              you will assume that your conjecture is true for all trees with <m>k</m> vertices,
+              and show it is also true for an arbitrary tree with <m>k+1</m> vertices.
+              Consider what happens when you cut off a leaf and then let it regrow.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </statement>
+  </exercise> -->
+
+</exercises>

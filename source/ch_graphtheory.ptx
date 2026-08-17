@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ch_graphtheory">
+  <title>Teori Graf</title>
+  <introduction>
+    <p>
+      Teori graf baru menjadi cabang matematika dalam waktu yang relatif singkat; buku pertama tentang teori graf diterbitkan kurang dari 100 tahun yang lalu. Meskipun masalah pertama yang berkaitan dengan apa yang kini kita sebut teori graf berasal dari tahun 1735, kemunculan komputerlah yang memperlihatkan kegunaan sesungguhnya dari bidang ini. Teori graf memiliki keindahan yang sederhana sekaligus kedalaman yang mengejutkan. Banyak bidang utama teori graf dapat dipahami hampir tanpa prasyarat matematika, tetapi penelitian baru di bidang ini tetap menghasilkan ratusan artikel ilmiah yang ditelaah sejawat setiap tahun.
+    </p>
+
+    <p>
+      Dalam bab ini, kita akan menjelajahi beberapa cara menggunakan graf dan sifat-sifatnya untuk menyelesaikan masalah yang muncul dalam ilmu komputer, matematika, dan hampir setiap cabang ilmu terapan lainnya.
+    </p>
+  </introduction>
+
+  <xi:include href="sec_gt-intro.ptx"/>
+  <xi:include href="sec_gt-trees.ptx"/>
+  <xi:include href="sec_gt-planar.ptx"/>
+  <xi:include href="sec_gt-paths.ptx"/>
+  <xi:include href="sec_gt-coloring.ptx"/>
+  <xi:include href="sec_gt-relations.ptx" />
+  <xi:include href="sec_gt-matchings.ptx"/>
+  <xi:include href="sec_gt-conc.ptx"/>
+</chapter>
