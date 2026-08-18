@@ -7,6 +7,31 @@
   display: none !important;
 }
 
+/*
+ * Use the desktop reader region instead of PreTeXt's 600px prose column.
+ * The sidebar keeps its own width; the main region and its contents are
+ * centered in the remaining viewport.  The stock mobile layout remains in
+ * force below 801px.
+ */
+@media screen and (min-width: 801px) {
+  .pretext .ptx-page > .ptx-main {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .pretext .ptx-main > .ptx-content,
+  .pretext .ptx-main > .ptx-content-footer {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(28px, 4vw, 64px);
+    padding-right: clamp(28px, 4vw, 64px);
+  }
+}
+
 .ptx-runestone-container .runestone {
   border-style: none !important;
   border-radius: 0 !important;

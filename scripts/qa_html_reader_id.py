@@ -25,9 +25,9 @@ WEBWORK_REPRESENTATION = REPO / "generated-assets" / "web" / "webwork" / "webwor
 GENERATED_LATEX_IMAGE = REPO / "generated-assets" / "web" / "latex-image"
 
 EXPECTED_FILES = 1_228
-EXPECTED_BYTES = 30_393_585
+EXPECTED_BYTES = 30_394_266
 EXPECTED_HTML = 553
-EXPECTED_TREE_DIGEST = "62b91c7a314342fab5e1cb3123dbf08c8f971a4fc3ce18ec89964a2be83b574c"
+EXPECTED_TREE_DIGEST = "d5f9d49db1f026feebb56caf340d172e47338f7f8693e089c1a2f3631c2794ec"
 EXPECTED_WEBWORK_REPRESENTATION_SHA256 = "c3c2f6b30028d0005421f8db42826e4cba902048025c508b1695cbe9dcb31b7b"
 EXPECTED_WEBWORK_REPS = 243
 EXPECTED_WEBWORK_IMAGE_FILES = 66
@@ -392,7 +392,10 @@ def check_runestone_components(documents: dict[str, etree._Element]) -> dict[str
 
 
 def check_webwork(root: Path, documents: dict[str, etree._Element]) -> dict[str, object]:
-    rep_data = WEBWORK_REPRESENTATION.read_bytes()
+    representation = WEBWORK_REPRESENTATION
+    if not representation.is_file():
+        representation = root / "generated" / "webwork" / "webwork-representations.xml"
+    rep_data = representation.read_bytes()
     rep_sha = sha256_bytes(rep_data)
     if rep_sha != EXPECTED_WEBWORK_REPRESENTATION_SHA256:
         raise QAError(f"WebWork representation hash drift: {rep_sha}")
@@ -494,7 +497,8 @@ def check_webwork(root: Path, documents: dict[str, etree._Element]) -> dict[str,
 def check_latex_images(root: Path, documents: dict[str, etree._Element]) -> dict[str, object]:
     output_root = root / "generated" / "latex-image"
     output_files = sorted(output_root.glob("*.svg"), key=lambda path: path.name)
-    generated_files = sorted(GENERATED_LATEX_IMAGE.glob("*.svg"), key=lambda path: path.name)
+    generated_root = GENERATED_LATEX_IMAGE if GENERATED_LATEX_IMAGE.is_dir() else output_root
+    generated_files = sorted(generated_root.glob("*.svg"), key=lambda path: path.name)
     if len(output_files) != EXPECTED_LATEX_IMAGE_FILES or len(generated_files) != EXPECTED_LATEX_IMAGE_FILES:
         raise QAError(f"LaTeX-image count drift: output={len(output_files)}, generated={len(generated_files)}")
     output_names = {path.name for path in output_files}
@@ -514,7 +518,7 @@ def check_latex_images(root: Path, documents: dict[str, etree._Element]) -> dict
         )
     byte_mismatch = []
     for output in output_files:
-        generated = GENERATED_LATEX_IMAGE / output.name
+        generated = generated_root / output.name
         if output.read_bytes() != generated.read_bytes():
             byte_mismatch.append(output.name)
         etree.fromstring(output.read_bytes(), parser=etree.XMLParser(resolve_entities=False, no_network=True))

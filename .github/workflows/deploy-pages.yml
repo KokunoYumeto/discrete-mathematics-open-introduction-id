@@ -25,9 +25,14 @@ jobs:
       RELEASE_TAG: v2026.08.17
       READER_ASSET: MATEMATIKA_DISKRET_EDISI_KEEMPAT_ID_HTML.zip
       READER_PREFIX: matematika-diskret-id-html
+      BASE_FILES: "1228"
+      BASE_BYTES: "30393585"
+      BASE_TREE_SHA256: 62b91c7a314342fab5e1cb3123dbf08c8f971a4fc3ce18ec89964a2be83b574c
+      LAYOUT_CSS_BYTES: "4535"
+      LAYOUT_CSS_SHA256: 6bedb6d9996de2e47304ffc20924d5b30259a0530cf26849c08332e35afe624d
       EXPECTED_FILES: "1228"
-      EXPECTED_BYTES: "30393585"
-      EXPECTED_TREE_SHA256: 62b91c7a314342fab5e1cb3123dbf08c8f971a4fc3ce18ec89964a2be83b574c
+      EXPECTED_BYTES: "30394266"
+      EXPECTED_TREE_SHA256: d5f9d49db1f026feebb56caf340d172e47338f7f8693e089c1a2f3631c2794ec
 
     steps:
       - name: Download the immutable release reader and checksums
@@ -41,6 +46,12 @@ jobs:
             --pattern "$READER_ASSET" \
             --pattern SHA256SUMS \
             --dir incoming
+          curl --fail --location --retry 3 --retry-all-errors \
+            --output incoming/custom-styles.css \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/assets/custom-styles.css"
+          printf '%s  %s\n' "$LAYOUT_CSS_SHA256" incoming/custom-styles.css \
+            | sha256sum --check --strict
+          test "$(wc -c < incoming/custom-styles.css)" -eq "$LAYOUT_CSS_BYTES"
 
       - name: Verify and extract the exact reader
         run: |
@@ -95,25 +106,52 @@ jobs:
                   target.parent.mkdir(parents=True, exist_ok=True)
                   target.write_bytes(data)
 
-          files = sorted(
-              (path for path in site.rglob("*") if path.is_file()),
-              key=lambda path: path.relative_to(site).as_posix().casefold(),
+          def fingerprint():
+              files = sorted(
+                  (path for path in site.rglob("*") if path.is_file()),
+                  key=lambda path: path.relative_to(site).as_posix().casefold(),
+              )
+              total = sum(path.stat().st_size for path in files)
+              digest = hashlib.sha256()
+              for path in files:
+                  relative = path.relative_to(site).as_posix().encode("utf-8")
+                  data = path.read_bytes()
+                  digest.update(len(relative).to_bytes(8, "big"))
+                  digest.update(relative)
+                  digest.update(len(data).to_bytes(8, "big"))
+                  digest.update(hashlib.sha256(data).digest())
+              return len(files), total, digest.hexdigest()
+
+          base = fingerprint()
+          expected_base = (
+              int(os.environ["BASE_FILES"]),
+              int(os.environ["BASE_BYTES"]),
+              os.environ["BASE_TREE_SHA256"],
           )
-          total = sum(path.stat().st_size for path in files)
-          digest = hashlib.sha256()
-          for path in files:
-              relative = path.relative_to(site).as_posix().encode("utf-8")
-              data = path.read_bytes()
-              digest.update(len(relative).to_bytes(8, "big"))
-              digest.update(relative)
-              digest.update(len(data).to_bytes(8, "big"))
-              digest.update(hashlib.sha256(data).digest())
-          if len(files) != int(os.environ["EXPECTED_FILES"]):
-              raise SystemExit("reader file-count mismatch")
-          if total != int(os.environ["EXPECTED_BYTES"]):
-              raise SystemExit("reader byte-count mismatch")
-          if digest.hexdigest() != os.environ["EXPECTED_TREE_SHA256"]:
-              raise SystemExit("reader tree fingerprint mismatch")
+          if base != expected_base:
+              raise SystemExit(f"immutable reader base mismatch: {base}")
+
+          layout = incoming / "custom-styles.css"
+          layout_data = layout.read_bytes()
+          if len(layout_data) != int(os.environ["LAYOUT_CSS_BYTES"]):
+              raise SystemExit("layout CSS byte-count mismatch")
+          if hashlib.sha256(layout_data).hexdigest() != os.environ["LAYOUT_CSS_SHA256"]:
+              raise SystemExit("layout CSS checksum mismatch")
+          target = site / "external" / "custom-styles.css"
+          if len(target.read_bytes()) != 3854:
+              raise SystemExit("unexpected released custom stylesheet size")
+          if hashlib.sha256(target.read_bytes()).hexdigest() != "dd3a22484c902205bca3f231a564a2f6bfceec5138a3c60e397fa2fafabb75c3":
+              raise SystemExit("unexpected released custom stylesheet bytes")
+          target.write_bytes(layout_data)
+
+          final = fingerprint()
+          expected_final = (
+              int(os.environ["EXPECTED_FILES"]),
+              int(os.environ["EXPECTED_BYTES"]),
+              os.environ["EXPECTED_TREE_SHA256"],
+          )
+          if final != expected_final:
+              raise SystemExit(f"reflowed reader mismatch: {final}")
           PY
 
       - name: Configure Pages
