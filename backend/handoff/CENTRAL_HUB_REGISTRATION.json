@@ -1,0 +1,91 @@
+{
+  "schema_name": "bahasa-mathematics-curriculum-hub-registration",
+  "schema_version": "0.1.0",
+  "registration_id": "R004-id-ID-dmoi4-backend-v1",
+  "registration_status": "ready-local-unpublished",
+  "resource_key": "R004",
+  "course_keys": [
+    "B10"
+  ],
+  "resource_title": "Discrete Mathematics: An Open Introduction",
+  "edition_label": "Fourth edition — Bahasa Indonesia",
+  "language": "id-ID",
+  "creator": "Oscar Levin",
+  "translator_credit_policy": "See the existing Indonesian edition and release provenance; this backend does not replace reader attribution.",
+  "individual_mirror": {
+    "repository": "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id",
+    "existing_reader_release": "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id/releases/tag/v2026.08.17",
+    "pages_reader": "https://kokunoyumeto.github.io/discrete-mathematics-open-introduction-id/",
+    "backend_release_url": null,
+    "recommended_backend_tag": "backend-v1"
+  },
+  "archival_record": {
+    "existing_reader_doi": "10.5281/zenodo.21973438",
+    "existing_reader_record": "https://zenodo.org/records/21973438",
+    "backend_record": null,
+    "backend_doi": null
+  },
+  "backend": {
+    "dataset_id": "urn:uuid:55c3692d-b5f4-5dc8-9488-cb9857c2e94c",
+    "dataset_version": "r004-dmoi4-id-full-v1",
+    "record_count": 163583,
+    "table_count": 32,
+    "source_file_count": 263,
+    "source_include_edge_count": 262,
+    "semantic_unit_count": 3307,
+    "segment_count": 7337,
+    "segment_variant_count": 14657,
+    "interactive_count": 252,
+    "image_count": 230,
+    "curated_term_count": 106,
+    "correction_claim_count": 114,
+    "rights_rule_count": 7,
+    "canonical_package_sha256": "ebcea79ba19cdd0f08f1bf6444928fcf8bda8a5641535e59c20c9ee230763d20",
+    "canonical_backend_sha256": "f35bfed44232734157acf83d6d0f3c5e0c3a36c31bce4fc13573c6a1005e946e",
+    "canonical_checksum_manifest_sha256": "e52098ab7e9a72f31161552d42eb4d611b946b0120fd3ff3620f38abe5f8fe55",
+    "distribution_archive": "DMD_ID_MODULAR_BACKEND_V1.zip",
+    "distribution_archive_bytes": 58457037,
+    "distribution_archive_sha256": "0392c353b7bd3f69fd93c1e6ff82ddc53f44f2683a2febf421de63068cb637ef",
+    "distribution_member_count_excluding_manifest": 107,
+    "distribution_manifest_sha256": "094ab3c5c8187b5be4238dbd08f1f270c030f74d155d797bb4aec17eb4b91e55"
+  },
+  "selector": {
+    "implementation": "scripts/select_module.py",
+    "representative_unit_alias": "sec_gt-intro",
+    "representative_record_count": 5228,
+    "representative_manifest_sha256": "4fdfc4bf6aa56c98ff43a57d830f6c82a57cbd601f0d0ae61dcb2879b50ed86c",
+    "supports_stable_id_or_alias": true,
+    "supports_ancestors": true,
+    "supports_descendants": true,
+    "supports_dependency_closure": true,
+    "supports_explicit_xref_stubs": true
+  },
+  "rights_summary": {
+    "book_work": "CC BY-NC-SA 4.0 as asserted by the active fourth-edition work-level authority",
+    "opl_components": "Component notice controls; otherwise the frozen Open Problem Library repository default applies",
+    "generated_runtime": "Software/runtime notices remain distinct from book-content licensing",
+    "remote_services": "Dependency links only; service code is not claimed as bundled or owned"
+  },
+  "reader_integrity": {
+    "reader_retranslated_for_backend": false,
+    "reader_source_mutated_for_backend": false,
+    "existing_release_or_doi_mutated": false,
+    "backend_is_additive_sidecar": true
+  },
+  "validation": {
+    "installed_validator": "pass",
+    "double_generation_byte_identical": true,
+    "json_schema_draft_2020_12": true,
+    "all_modules_dependency_closed": true,
+    "extracted_archive_selector": "pass",
+    "csv_projection_count": 32,
+    "csv_artifact_runtime_import": "pass",
+    "independent_audit": "P1=0; P2=0; P3=0"
+  },
+  "publication_requirements": {
+    "exact_git_command_and_target_authorization_required": true,
+    "publish_backend_without_retagging_reader_release": true,
+    "verify_remote_bytes_before_marking_public": true,
+    "upstream_author_contact_planned": false
+  }
+}

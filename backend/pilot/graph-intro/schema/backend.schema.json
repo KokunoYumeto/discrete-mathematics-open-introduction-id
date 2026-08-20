@@ -1,0 +1,3011 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:math-modular-backend:schema:0.1.0",
+  "title": "Locale-neutral modular mathematics backend package",
+  "description": "Exact v0.1 DMOI interchange contract: fixed tables, table-specific record shapes, UUIDv5 identities, and typed fields.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schema_name",
+    "schema_version",
+    "dataset_id",
+    "dataset_version",
+    "tables"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "schema/backend.schema.json"
+    },
+    "schema_name": {
+      "const": "math-modular-backend"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tables": {
+      "type": "object",
+      "required": [
+        "accessibility",
+        "aliases",
+        "artifact_members",
+        "artifacts",
+        "asset_revisions",
+        "assets",
+        "concepts",
+        "corrections",
+        "courses",
+        "editions",
+        "file_revisions",
+        "files",
+        "interactives",
+        "module_members",
+        "modules",
+        "occurrences",
+        "placeholders",
+        "programs",
+        "qa_events",
+        "relations",
+        "resources",
+        "rights",
+        "rights_assignments",
+        "segment_variants",
+        "segments",
+        "term_variants",
+        "terms",
+        "units"
+      ],
+      "properties": {
+        "accessibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/accessibility_record"
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/alias_record"
+          }
+        },
+        "artifact_members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_member_record"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact_record"
+          }
+        },
+        "asset_revisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/asset_revision_record"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/asset_record"
+          }
+        },
+        "concepts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/concept_record"
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/correction_record"
+          }
+        },
+        "courses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/course_record"
+          }
+        },
+        "editions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/edition_record"
+          }
+        },
+        "file_revisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_revision_record"
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/file_record"
+          }
+        },
+        "interactives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/interactive_record"
+          }
+        },
+        "module_members": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/module_member_record"
+          }
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/module_record"
+          }
+        },
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/occurrence_record"
+          }
+        },
+        "placeholders": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/placeholder_record"
+          }
+        },
+        "programs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/program_record"
+          }
+        },
+        "qa_events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/qa_event_record"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/relation_record"
+          }
+        },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resource_record"
+          }
+        },
+        "rights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/rights_record"
+          }
+        },
+        "rights_assignments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/rights_assignment_record"
+          }
+        },
+        "segment_variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment_variant_record"
+          }
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment_record"
+          }
+        },
+        "term_variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/term_variant_record"
+          }
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/term_record"
+          }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/unit_record"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "accessibility_record": {
+      "type": "object",
+      "required": [
+        "correction_id",
+        "id",
+        "kind",
+        "locale",
+        "provenance",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "segment_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "target_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "correction_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "accessibility"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "segment_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "alias_record": {
+      "type": "object",
+      "required": [
+        "edition_id",
+        "entity_id",
+        "id",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "scheme",
+        "scope",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "unique_in_scope",
+        "value",
+        "workflow_id"
+      ],
+      "properties": {
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "record_type": {
+          "const": "alias"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "scheme": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unique_in_scope": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifact_member_record": {
+      "type": "object",
+      "required": [
+        "artifact_id",
+        "bytes",
+        "id",
+        "member_kind",
+        "member_path",
+        "ordinal",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "sha256",
+        "source_entity_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "member_kind": {
+          "type": "string"
+        },
+        "member_path": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "record_type": {
+          "const": "artifact_member"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_entity_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifact_record": {
+      "type": "object",
+      "required": [
+        "artifact_kind",
+        "build_receipt",
+        "bytes",
+        "edition_id",
+        "id",
+        "locale",
+        "manifest_sha256",
+        "public_uri",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "sha256",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "toolchain_id",
+        "tree_sha256",
+        "workflow_id"
+      ],
+      "properties": {
+        "artifact_kind": {
+          "type": "string"
+        },
+        "build_receipt": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_type": {
+          "const": "artifact"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolchain_id": {
+          "type": "string"
+        },
+        "tree_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "asset_revision_record": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "bytes",
+        "edition_id",
+        "file_revision_id",
+        "id",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "sha256",
+        "source_asset_revision_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "file_revision_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "record_type": {
+          "const": "asset_revision"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_asset_revision_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "asset_record": {
+      "type": "object",
+      "required": [
+        "asset_kind",
+        "canonical_path_or_uri",
+        "id",
+        "media_type",
+        "record_type",
+        "recorded_at",
+        "resource_id",
+        "rights_default_id",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "asset_kind": {
+          "type": "string"
+        },
+        "canonical_path_or_uri": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "asset"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "rights_default_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "concept_record": {
+      "type": "object",
+      "required": [
+        "concept_key",
+        "concept_scheme",
+        "definition_segment_id",
+        "id",
+        "parent_concept_id",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "concept_key": {
+          "type": "string"
+        },
+        "concept_scheme": {
+          "type": "string"
+        },
+        "definition_segment_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "parent_concept_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_type": {
+          "const": "concept"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "correction_record": {
+      "type": "object",
+      "required": [
+        "affected_id",
+        "category",
+        "evidence_locator",
+        "id",
+        "local_state",
+        "original_payload_sha256",
+        "rationale",
+        "record_type",
+        "recorded_at",
+        "replacement_payload_sha256",
+        "schema_name",
+        "schema_version",
+        "source_edition_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "upstream_disposition",
+        "upstream_url",
+        "workflow_id"
+      ],
+      "properties": {
+        "affected_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "category": {
+          "type": "string"
+        },
+        "evidence_locator": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "local_state": {
+          "type": "string"
+        },
+        "original_payload_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "correction"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "replacement_payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "source_edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upstream_disposition": {
+          "type": "string"
+        },
+        "upstream_url": {
+          "type": "null"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "course_record": {
+      "type": "object",
+      "required": [
+        "course_key",
+        "id",
+        "order_key",
+        "program_id",
+        "record_type",
+        "recorded_at",
+        "role",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "course_key": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "order_key": {
+          "type": "string"
+        },
+        "program_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "record_type": {
+          "const": "course"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "role": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "edition_record": {
+      "type": "object",
+      "required": [
+        "archive_sha256",
+        "commit_sha",
+        "edition_kind",
+        "id",
+        "locale",
+        "record_type",
+        "recorded_at",
+        "release_date",
+        "resource_id",
+        "rights_id",
+        "schema_name",
+        "schema_version",
+        "source_edition_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "tree_sha",
+        "vcs_ref",
+        "vcs_type",
+        "version_label",
+        "workflow_id"
+      ],
+      "properties": {
+        "archive_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "edition_kind": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "edition"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "release_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "rights_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "source_edition_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tree_sha": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vcs_ref": {
+          "type": "string"
+        },
+        "vcs_type": {
+          "type": "string"
+        },
+        "version_label": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "file_revision_record": {
+      "type": "object",
+      "required": [
+        "actual_path",
+        "bytes",
+        "edition_id",
+        "file_id",
+        "generated",
+        "git_blob_sha1",
+        "id",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "sha256",
+        "source_revision_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "actual_path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "file_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "generated": {
+          "type": "boolean"
+        },
+        "git_blob_sha1": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "record_type": {
+          "const": "file_revision"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_revision_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "file_record": {
+      "type": "object",
+      "required": [
+        "canonical_path",
+        "id",
+        "media_type",
+        "parse_mode",
+        "record_type",
+        "recorded_at",
+        "resource_id",
+        "role",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "canonical_path": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "parse_mode": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "file"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "role": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "interactive_record": {
+      "type": "object",
+      "required": [
+        "authoring_kind",
+        "engine",
+        "fallback_unit_id",
+        "generated_alias_id",
+        "id",
+        "live_runtime_state",
+        "offline_capable",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "service_dependency_id",
+        "source_asset_id",
+        "stable_key",
+        "static_qa_state",
+        "status",
+        "supersedes_id",
+        "unit_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "authoring_kind": {
+          "type": "string"
+        },
+        "engine": {
+          "type": "string"
+        },
+        "fallback_unit_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generated_alias_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "live_runtime_state": {
+          "type": "string"
+        },
+        "offline_capable": {
+          "type": "boolean"
+        },
+        "record_type": {
+          "const": "interactive"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "service_dependency_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_asset_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "static_qa_state": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "module_member_record": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "id",
+        "inclusion_reason",
+        "module_id",
+        "order_path",
+        "record_type",
+        "recorded_at",
+        "required",
+        "role",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "inclusion_reason": {
+          "type": "string"
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "order_path": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "module_member"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "module_record": {
+      "type": "object",
+      "required": [
+        "closure_profile",
+        "edition_id",
+        "id",
+        "locale",
+        "manifest_sha256",
+        "module_version",
+        "record_type",
+        "recorded_at",
+        "root_unit_id",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "closure_profile": {
+          "type": "string"
+        },
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "module_version": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "module"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "root_unit_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "occurrence_record": {
+      "type": "object",
+      "required": [
+        "edition_id",
+        "file_revision_id",
+        "id",
+        "locale",
+        "order_path",
+        "parent_occurrence_id",
+        "reader_visibility",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "sibling_ordinal",
+        "source_occurrence_id",
+        "stable_key",
+        "status",
+        "subtree_sha256",
+        "supersedes_id",
+        "translation_state",
+        "unit_id",
+        "workflow_id",
+        "xml_path"
+      ],
+      "properties": {
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "file_revision_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "order_path": {
+          "type": "string"
+        },
+        "parent_occurrence_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reader_visibility": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "occurrence"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "sibling_ordinal": {
+          "type": "integer"
+        },
+        "source_occurrence_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtree_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "translation_state": {
+          "type": "string"
+        },
+        "unit_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "xml_path": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "placeholder_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "ordinal",
+        "record_type",
+        "recorded_at",
+        "referenced_entity_id",
+        "schema_name",
+        "schema_version",
+        "segment_id",
+        "source_sha256",
+        "source_xml_c14n",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "target_sha256",
+        "target_xml_c14n",
+        "token",
+        "translation_policy",
+        "workflow_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "record_type": {
+          "const": "placeholder"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "referenced_entity_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "segment_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_xml_c14n": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target_xml_c14n": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "translation_policy": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "program_record": {
+      "type": "object",
+      "required": [
+        "curriculum_version",
+        "id",
+        "locale",
+        "program_key",
+        "record_type",
+        "recorded_at",
+        "rights_id",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "title",
+        "workflow_id"
+      ],
+      "properties": {
+        "curriculum_version": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "program_key": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "program"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "rights_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "qa_event_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "input_hash",
+        "method",
+        "qa_type",
+        "record_type",
+        "recorded_at",
+        "result",
+        "reviewer_kind",
+        "schema_name",
+        "schema_version",
+        "severity_p1",
+        "severity_p2",
+        "severity_p3",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "tool_name",
+        "tool_version",
+        "witness_locator",
+        "workflow_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "input_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "method": {
+          "type": "string"
+        },
+        "qa_type": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "qa_event"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "result": {
+          "type": "string"
+        },
+        "reviewer_kind": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "severity_p1": {
+          "type": "integer"
+        },
+        "severity_p2": {
+          "type": "integer"
+        },
+        "severity_p3": {
+          "type": "integer"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tool_name": {
+          "type": "string"
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "witness_locator": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation_record": {
+      "type": "object",
+      "required": [
+        "assertion_method",
+        "confidence",
+        "edition_id",
+        "from_id",
+        "id",
+        "ordinal",
+        "record_type",
+        "recorded_at",
+        "relation_type",
+        "schema_name",
+        "schema_version",
+        "source_locator",
+        "stable_key",
+        "status",
+        "strength",
+        "supersedes_id",
+        "to_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "assertion_method": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "edition_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "from_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "record_type": {
+          "const": "relation"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "relation_type": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "source_locator": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
+          "type": "string"
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "resource_record": {
+      "type": "object",
+      "required": [
+        "authority_policy",
+        "creator_name",
+        "id",
+        "official_reader",
+        "official_repository",
+        "original_title",
+        "record_type",
+        "recorded_at",
+        "resource_key",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "work_type",
+        "workflow_id"
+      ],
+      "properties": {
+        "authority_policy": {
+          "type": "string"
+        },
+        "creator_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "official_reader": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_repository": {
+          "type": "string"
+        },
+        "original_title": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "resource"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "resource_key": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "work_type": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rights_record": {
+      "type": "object",
+      "required": [
+        "assertion_status",
+        "attribution",
+        "authority",
+        "change_notice",
+        "id",
+        "license_expression",
+        "nonendorsement",
+        "notice_locator",
+        "notice_sha256",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "source_component_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "third_party_status",
+        "workflow_id"
+      ],
+      "properties": {
+        "assertion_status": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "authority": {
+          "type": "string"
+        },
+        "change_notice": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "license_expression": {
+          "type": "string"
+        },
+        "nonendorsement": {
+          "type": "string"
+        },
+        "notice_locator": {
+          "type": "string"
+        },
+        "notice_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_type": {
+          "const": "rights"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "source_component_id": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "third_party_status": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rights_assignment_record": {
+      "type": "object",
+      "required": [
+        "assignment_status",
+        "id",
+        "inheritance",
+        "precedence",
+        "record_type",
+        "recorded_at",
+        "rights_id",
+        "schema_name",
+        "schema_version",
+        "scope_role",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "target_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "assignment_status": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "inheritance": {
+          "type": "string"
+        },
+        "precedence": {
+          "type": "integer"
+        },
+        "record_type": {
+          "const": "rights_assignment"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "rights_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "scope_role": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "segment_variant_record": {
+      "type": "object",
+      "required": [
+        "edition_id",
+        "format",
+        "id",
+        "locale",
+        "payload",
+        "payload_sha256",
+        "record_type",
+        "recorded_at",
+        "rights_id",
+        "role",
+        "schema_name",
+        "schema_version",
+        "segment_id",
+        "source_variant_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "translation_state",
+        "workflow_id"
+      ],
+      "properties": {
+        "edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "format": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "string"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "record_type": {
+          "const": "segment_variant"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "rights_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "role": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "segment_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "source_variant_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "translation_state": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "segment_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "identity_anchor",
+        "ordinal",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "segment_kind",
+        "segmentation_profile",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "unit_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "identity_anchor": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "record_type": {
+          "const": "segment"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "segment_kind": {
+          "type": "string"
+        },
+        "segmentation_profile": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "term_variant_record": {
+      "type": "object",
+      "required": [
+        "form",
+        "id",
+        "locale",
+        "rationale",
+        "record_type",
+        "recorded_at",
+        "schema_name",
+        "schema_version",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "term_id",
+        "variant_kind",
+        "workflow_id"
+      ],
+      "properties": {
+        "form": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "term_variant"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "term_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "variant_kind": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "term_record": {
+      "type": "object",
+      "required": [
+        "concept_id",
+        "evidence",
+        "id",
+        "notes",
+        "preferred_form",
+        "record_type",
+        "recorded_at",
+        "register",
+        "schema_name",
+        "schema_version",
+        "scope_unit_id",
+        "source_form",
+        "source_locale",
+        "source_term_id",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "target_locale",
+        "term_status",
+        "workflow_id"
+      ],
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "preferred_form": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "term"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "register": {
+          "type": "string"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "scope_unit_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "source_form": {
+          "type": "string"
+        },
+        "source_locale": {
+          "type": "string"
+        },
+        "source_term_id": {
+          "type": "string"
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_locale": {
+          "type": "string"
+        },
+        "term_status": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "unit_record": {
+      "type": "object",
+      "required": [
+        "first_edition_id",
+        "id",
+        "identity_anchor",
+        "identity_basis",
+        "record_type",
+        "recorded_at",
+        "resource_id",
+        "rights_default_id",
+        "schema_name",
+        "schema_version",
+        "source_label",
+        "source_local_id",
+        "source_path",
+        "source_xml_path",
+        "stable_key",
+        "status",
+        "supersedes_id",
+        "unit_kind",
+        "workflow_id"
+      ],
+      "properties": {
+        "first_edition_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "identity_anchor": {
+          "type": "string"
+        },
+        "identity_basis": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "unit"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "rights_default_id": {
+          "type": "string",
+          "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "schema_name": {
+          "const": "math-modular-backend"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "source_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_local_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "source_xml_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stable_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit_kind": {
+          "type": "string"
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
+

@@ -1,0 +1,7 @@
+{
+  "algorithm": "UUIDv5",
+  "component_encoding": "NFC UTF-8; percent-encode %, |, control characters, and bytes outside RFC 3986 unreserved before pipe joining",
+  "namespace_uuid": "e810c566-4edf-5b5a-ad52-de3dc04e2083",
+  "schema_name": "math-modular-backend",
+  "schema_version": "0.1.0"
+}

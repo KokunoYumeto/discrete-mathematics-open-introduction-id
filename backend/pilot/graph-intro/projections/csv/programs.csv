@@ -1,0 +1,2 @@
+curriculum_version,id,locale,program_key,record_type,recorded_at,rights_id,schema_name,schema_version,stable_key,status,supersedes_id,title,workflow_id
+"""2026-08-20""","""urn:uuid:6d471ee8-881c-5a99-8a28-d6e85ba5b85f""","""id-ID""","""bahasa-mathematics-program""","""program""","""2026-08-20T00:00:00Z""","""urn:uuid:e0755bf2-962e-56bd-b074-77f941bc6273""","""math-modular-backend""","""0.1.0""","""bahasa-mathematics-program|2026-08-20|id-ID""","""active""",null,"""Program Matematika Bahasa Indonesia""","""DMD-ID-MB-0001"""

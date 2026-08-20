@@ -1,0 +1,2 @@
+course_key,id,order_key,program_id,record_type,recorded_at,role,schema_name,schema_version,stable_key,status,supersedes_id,workflow_id
+"""B10""","""urn:uuid:21c80292-6601-55bb-93a7-93fc1a0f8f36""","""B10""","""urn:uuid:6d471ee8-881c-5a99-8a28-d6e85ba5b85f""","""course""","""2026-08-20T00:00:00Z""","""discrete-mathematics""","""math-modular-backend""","""0.1.0""","""B10|R004""","""active""",null,"""DMD-ID-MB-0001"""

@@ -1,0 +1,5 @@
+# Full generated package is distributed as a release asset, not Git objects.
+full/
+releases/*/*.zip
+scripts/__pycache__/
+*.py[cod]

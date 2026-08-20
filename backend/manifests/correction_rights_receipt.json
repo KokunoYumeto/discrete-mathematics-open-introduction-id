@@ -1,0 +1,122 @@
+{
+  "schema": "dmoi4-id-correction-rights-receipt-v1",
+  "generated_at": "2026-08-20T17:31:02.5373622+02:00",
+  "corpus": {
+    "resource_id": "R004",
+    "title": "Discrete Mathematics: An Open Introduction, Fourth Edition — Bahasa Indonesia",
+    "book_authority_commit": "82336dc87d77c3f18d2cdbc8ec1e74eb3ba38799",
+    "opl_authority_commit": "521448225da9a2dc4ebf1ed6258f7afe2f1b5eac"
+  },
+  "normalization_map": {
+    "path": "repo/backend/manifests/correction_normalization_map.tsv",
+    "bytes": 58891,
+    "sha256": "9a41217035214e6a519b409d36237f2561d911ba28b363ea27c59fba18e5860f",
+    "rows": 114,
+    "columns": 17,
+    "unique_record_ids": 114,
+    "malformed_column_rows": 0,
+    "checkpoint_rows": {
+      "CP0001": 10,
+      "CP0002": 19,
+      "CP0003": 22,
+      "CP0004": 11,
+      "CP0005": 21,
+      "CP0006": 16,
+      "CP0007": 15
+    },
+    "backend_disposition_rows": {
+      "correction_record": 72,
+      "accessibility_record": 18,
+      "localization_override": 15,
+      "gap_only": 8,
+      "qa_event_only": 1
+    },
+    "status_rows": {
+      "bound_exact": 76,
+      "bound_file_scope": 5,
+      "target_addition_exact": 16,
+      "target_addition_bound_file": 1,
+      "partially_bound": 1,
+      "unresolved_segment_binding": 3,
+      "unresolved_file_binding": 12
+    },
+    "unresolved_or_partial_record_ids": [
+      "DMD-ID-CORR-0013",
+      "DMD-ID-CORR-0021",
+      "DMD-ID-CORR-0022",
+      "DMD-ID-CORR-0023",
+      "DMD-ID-CORR-0024",
+      "DMD-ID-CORR-0025",
+      "DMD-ID-CORR-0026",
+      "DMD-ID-CORR-0072",
+      "DMD-ID-CORR-0083",
+      "DMD-ID-CORR-0108",
+      "DMD-ID-CORR-0109",
+      "DMD-ID-CORR-0110",
+      "DMD-ID-CORR-0111",
+      "DMD-ID-CORR-0112",
+      "DMD-ID-CORR-0113",
+      "DMD-ID-CORR-0114"
+    ],
+    "payload_rule": "source_payload and target_payload hold the smallest exact fragment available from bounded evidence. File SHA-256 binds the full authority and target bytes. Aggregate or ambiguous checkpoint claims remain explicitly unresolved; no payload or locator is invented."
+  },
+  "rights_rules": {
+    "path": "repo/backend/manifests/rights_assignment_rules.tsv",
+    "bytes": 4317,
+    "sha256": "c0e9752e8cdb75c2a4f184ac1de99427ee160c43f54abc5e4b9ffa454a31819c",
+    "rows": 7,
+    "columns": 8,
+    "unique_rule_ids": 7,
+    "malformed_column_rows": 0,
+    "effective_membership": {
+      "book_ptx": 109,
+      "book_tex": 7,
+      "dmoi_local_pg": 3,
+      "opl_pg": 144,
+      "target_closure_total": 263,
+      "generated_runtime_artifacts": "dynamic composite assignment",
+      "external_service_code_bundled": 0
+    },
+    "precedence": [
+      "A file-local third-party or PG notice controls that component.",
+      "The active fourth-edition front matter controls the book work; the stale root LICENSE must not weaken its CC BY-NC-SA 4.0 terms.",
+      "OPL component notices control the 144 imported PG files; the general OPL default is not substituted for a component-specific alternative and book-level 4.0 is not flattened over OPL rights.",
+      "Generated readers and archives carry composite content, OPL, and runtime-software assignments rather than a single flattened license.",
+      "Remote services are dependency links only and are not bundled or represented as owned/runtime-available code."
+    ]
+  },
+  "evidence_inputs": [
+    {"path": "00_control/ADVERSE_LEDGER.jsonl", "bytes": 29069, "sha256": "f1cf9d047390e7f8e23cfcf2e4654c0378ab7d7855163871d36575ffd2dd3b82"},
+    {"path": "00_control/DECISION_LOG.jsonl", "bytes": 20670, "sha256": "a577c950640636a1618078d2fb6ed76481266b4d94500ab431240c619fcb7165"},
+    {"path": "00_control/TERMINOLOGY.csv", "bytes": 10026, "sha256": "b63ed16ce3c5f285037d7e5de7bb3fe74e6253efaf9f9cc6a506b117b6094e54"},
+    {"path": "00_control/COMPONENT_RIGHTS.csv", "bytes": 1866, "sha256": "15a814d231b7d1d315c324ce8ec52bfea74f5fab38b18ca3bc9c3945f8aa0868"},
+    {"path": "qa/TRANSLATION_CHECKPOINTS.csv", "bytes": 27938, "sha256": "005c7d3675484247fa5d5105089b88d070c55d9028bb02b1ed03a22f0031f01c"},
+    {"path": "qa/OPL_ID_TRANSLATION_MANIFEST.csv", "bytes": 83753, "sha256": "2c8392cff733490f106fec0d4c397181c48abb6baa8a5b20b6b741d3a2a672bc"},
+    {"path": "qa/CHECKPOINT_0001_ROOT_INTRO.md", "sha256": "e942ec1a3dae7c1cb4b9184b25dc003d1530458c1e05974208a7b30236472f19"},
+    {"path": "qa/CHECKPOINT_0002_LOGIC.md", "sha256": "08710af9d2429fe1a5c9f57c3969ccb87c5d0a5c79813d1863ee9f45ce702e61"},
+    {"path": "qa/CHECKPOINT_0003_GRAPH_THEORY.md", "sha256": "7f748f01d0a72b845688a3c9932127824cad732b905bdb128e43863a2c2b0da8"},
+    {"path": "qa/CHECKPOINT_0004_COUNTING.md", "sha256": "a5743051ae1b1f4032c460b56fff4bf090e57ec4cf2a719cb7bc1b929ed01a83"},
+    {"path": "qa/CHECKPOINT_0005_SEQUENCES.md", "sha256": "c695dbf35a46762f7a67c643fb21f9b374b581604633fd2a1c50105984423854"},
+    {"path": "qa/CHECKPOINT_0006_STRUCTURES.md", "sha256": "f0d4eb5edfbf645fd39beb9247247f37f92cb94a580df61c5cc113ba3fd0342c"},
+    {"path": "qa/CHECKPOINT_0007_OPL_TRANSLATION_EMBEDDING.md", "sha256": "c8fd4db6648e2c139c94a9a2d33d2748c78ead14cbd9c8dbe591b7750e1f1faf"}
+  ],
+  "classification_boundary": {
+    "reader_records": "Determined mathematical/source corrections, target-only accessibility descriptions, corrected source accessibility claims, semantic index fixes, and locale/runtime adaptations that must replay with the reader.",
+    "not_correction_records": [
+      "ordinary sentence-by-sentence translation",
+      "terminology harmonization already represented by the terminology backend",
+      "review-worker exhaustion or review-process status",
+      "build attempts, build failures, publication/outage/cleanup/transaction events",
+      "unresolved upstream claims preserved unchanged in the target",
+      "generated-artifact localization transformations unless separately modeled as runtime transforms"
+    ],
+    "qa_history_exception": "DMD-ID-CORR-0006 is intentionally retained as qa_event_only to show how a reader-text revision differs from a source correction."
+  },
+  "validation": {
+    "method": "bounded direct-file reads; TSV field-count and identifier replay; JSON parse; SHA-256 over current bytes",
+    "git_used": false,
+    "network_used": false,
+    "build_used": false,
+    "broad_scan_used": false
+  }
+}
