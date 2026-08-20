@@ -2,7 +2,8 @@
 
 This is the human-facing handoff for the DMOI4 Bahasa Indonesia modular
 backend. The machine registration beside it is the central-hub ingestion
-record. Neither file claims that the backend has already been published.
+record. The verified mirror-publication state is recorded in
+`GITHUB_PUBLICATION_RECEIPT.json` beside them.
 
 ## What should be reused across language lanes
 
@@ -65,10 +66,11 @@ record. Neither file claims that the backend has already been published.
   strengthens the generic record envelope with table-specific types and
   required fields.
 
-## Mirror handoff
+## Mirror publication
 
-Publish the backend as a new bounded backend release in the existing DMOI
-mirror, not by mutating or retagging `v2026.08.17`. Proposed release asset:
+The backend is published as the bounded [`backend-v1`](https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id/releases/tag/backend-v1) release in the
+existing DMOI mirror. The transaction did not mutate or retag `v2026.08.17`.
+Published release asset:
 
 - `DMD_ID_MODULAR_BACKEND_V1.zip`
 - 58,457,037 bytes
@@ -80,15 +82,15 @@ executed successfully from a disposable extraction containing no private
 authority, QA, control, or workspace paths. Full regeneration remains a
 maintenance operation requiring the separately preserved evidence lane.
 
-The source commit should include `repo/backend` implementation, schemas,
-manifests, README, handoffs, and receipts, while a release asset carries the
-deterministic compressed package. Record and verify the exact remote commit,
-tag, asset bytes, and URL before changing the registration status to public.
+The annotated tag points to immutable source commit `b1f46a7db6dc24710f01f8c33759e5135da46f11`. A
+forward child commit adds the verified public receipt and updates only the
+publication-state documentation and handoff checksums. The receipt binds the
+exact remote commit, tag, release ID, asset IDs/bytes/hashes, and URL.
 
 ## Central-hub handoff
 
-The hub should ingest `CENTRAL_HUB_REGISTRATION.json`, display the existing
-reader links and license summary, and expose unit/module selection by stable ID
-or alias. After mirror publication, replace only the currently null backend
-release locator; after any separate archival deposit, replace only the null
-backend record/DOI fields. Do not repoint the existing reader DOI.
+The hub should ingest the public `CENTRAL_HUB_REGISTRATION.json`, display
+the existing reader links and license summary, and expose unit/module selection
+by stable ID or alias. Its backend release locator is `https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id/releases/tag/backend-v1`. The
+backend archival-record/DOI fields remain null because no separate backend
+deposit was made. Do not repoint the existing reader DOI.

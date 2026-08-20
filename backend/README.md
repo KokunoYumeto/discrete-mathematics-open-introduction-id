@@ -106,9 +106,11 @@ segment or file revision.
 
 ## Publication boundary
 
-The backend is locally complete and admitted, but it has not been committed,
-pushed, released, deposited on Zenodo, or registered in the central curriculum
-hub. The existing `v2026.08.17` reader publication and DOI remain unchanged.
+The backend is published in this mirror at [`backend-v1`](https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id/releases/tag/backend-v1). The
+annotated tag is bound to source commit `b1f46a7db6dc24710f01f8c33759e5135da46f11`; the verified public
+receipt and central-hub registration are under `handoff/`. No backend Zenodo
+deposit was made. The existing `v2026.08.17` reader publication, Pages reader,
+and DOI remain unchanged.
 In the maintenance evidence lane, the deterministic release bundle is frozen at
 `releases/r004-dmoi4-id-backend-v1/DMD_ID_MODULAR_BACKEND_V1.zip`; its exact
 external identity is recorded in `release_receipt.json` beside it. The receipt
@@ -117,5 +119,5 @@ digest. The source publication additionally carries
 `handoff/CENTRAL_HUB_REGISTRATION.json` and
 `handoff/BACKEND_ENVELOPE_HANDOFF.md`; they provide the machine and human
 handoffs.
-Any Git operation requires separate authorization for the exact bounded
-command and target.
+The publication transaction was API-only and bounded to the exact backend
+paths, tag, release, and public-receipt child recorded in the handoff.
