@@ -5,6 +5,8 @@ Open Introduction*, edisi keempat, karya Oscar Levin. Edisi ini bukan terbitan
 resmi Oscar Levin atau University of Northern Colorado dan tidak menyiratkan
 dukungan mereka.
 
+Provenans terjemahan: **OpenAI Codex gpt-5.6-sol, Ultra.**
+
 - Pembaca HTML interaktif: <https://kokunoyumeto.github.io/discrete-mathematics-open-introduction-id/>
 - PDF, sumber rilis, dan provenance: <https://doi.org/10.5281/zenodo.21973438>
 - Sumber Inggris yang dibekukan: <https://github.com/oscarlevin/discrete-book/tree/82336dc87d77c3f18d2cdbc8ec1e74eb3ba38799>
@@ -46,4 +48,3 @@ penyedia masing-masing.
 Gunakan *Issues* repositori ini untuk masalah khusus edisi Bahasa Indonesia.
 Kesalahan yang juga terdapat dalam sumber Inggris akan diringkas dan dilaporkan
 secara terpisah ke repositori hulu dengan lokasi dan reproduksi yang tepat.
-

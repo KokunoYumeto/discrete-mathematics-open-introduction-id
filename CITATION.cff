@@ -15,7 +15,7 @@ abstract: >-
   Edisi lengkap Bahasa Indonesia yang dipelihara secara independen dari
   edisi keempat Discrete Mathematics: An Open Introduction karya Oscar Levin.
   Edisi ini bukan terbitan resmi dan tidak menyiratkan dukungan penulis atau
-  University of Northern Colorado.
+  University of Northern Colorado. Provenans terjemahan: OpenAI Codex gpt-5.6-sol, Ultra.
 keywords:
   - Bahasa Indonesia
   - id-ID
@@ -43,4 +43,3 @@ preferred-citation:
   year: 2026
   version: 2026.08.17
   doi: 10.5281/zenodo.21973438
-

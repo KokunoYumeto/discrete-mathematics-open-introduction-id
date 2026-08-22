@@ -2,7 +2,7 @@
   "title": "Matematika Diskret: Sebuah Pengantar Terbuka — Edisi Keempat, Bahasa Indonesia",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "Edisi lengkap Bahasa Indonesia (id-ID) yang dipelihara secara independen dari Oscar Levin, Discrete Mathematics: An Open Introduction, edisi keempat. Terjemahan ini mempertahankan struktur PreTeXt, matematika, latihan, petunjuk, solusi, WeBWorK, kode, dan permukaan aksesibilitas; disertai PDF, pembaca HTML interaktif, sumber yang dapat disunting, serta provenance dan log QA. Ini bukan edisi resmi dan tidak menyiratkan dukungan penulis atau University of Northern Colorado. Teks buku dilisensikan CC BY-NC-SA 4.0; komponen Open Problem Library mempertahankan pemberitahuan lisensi komponennya.",
+  "description": "Edisi lengkap Bahasa Indonesia (id-ID) yang dipelihara secara independen dari Oscar Levin, Discrete Mathematics: An Open Introduction, edisi keempat. Terjemahan ini mempertahankan struktur PreTeXt, matematika, latihan, petunjuk, solusi, WeBWorK, kode, dan permukaan aksesibilitas; disertai PDF, pembaca HTML interaktif, sumber yang dapat disunting, serta provenance dan log QA. Ini bukan edisi resmi dan tidak menyiratkan dukungan penulis atau University of Northern Colorado. Provenans terjemahan: OpenAI Codex gpt-5.6-sol, Ultra. Teks buku dilisensikan CC BY-NC-SA 4.0; komponen Open Problem Library mempertahankan pemberitahuan lisensi komponennya.",
   "creators": [
     {
       "name": "Levin, Oscar"
@@ -45,4 +45,3 @@
     }
   ]
 }
-

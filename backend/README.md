@@ -6,6 +6,8 @@ Open Introduction*. It indexes the existing reader; it does not replace,
 retranslate, or silently rewrite the PreTeXt, exercises, WeBWorK content,
 interactivity, or accessibility text.
 
+Translation provenance: **OpenAI Codex gpt-5.6-sol, Ultra.**
+
 ## Admitted packages
 
 `pilot/graph-intro` is the frozen v0.1 identity fixture. Its dependency-closed
