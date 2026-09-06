@@ -35,6 +35,9 @@ jobs:
       EXPECTED_TREE_SHA256: d5f9d49db1f026feebb56caf340d172e47338f7f8693e089c1a2f3631c2794ec
 
     steps:
+      - name: Check out the navigation transformation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
       - name: Download the immutable release reader and checksums
         env:
           GH_TOKEN: ${{ github.token }}
@@ -153,6 +156,17 @@ jobs:
           if final != expected_final:
               raise SystemExit(f"reflowed reader mismatch: {final}")
           PY
+
+      - name: Add and validate universal learner navigation
+        run: |
+          set -euo pipefail
+          python scripts/inject_program_navigation.py \
+            --site site \
+            --mode apply \
+            --receipt site/FEDERATED_NAVIGATION_RECEIPT.json
+          python scripts/inject_program_navigation.py \
+            --site site \
+            --mode check
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
