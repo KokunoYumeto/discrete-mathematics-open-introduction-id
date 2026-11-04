@@ -7,7 +7,6 @@ authors:
     given-names: Oscar
 version: 2026.08.17
 date-released: "2026-08-17"
-doi: 10.5281/zenodo.21973438
 url: "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id"
 repository-code: "https://github.com/KokunoYumeto/discrete-mathematics-open-introduction-id"
 license: CC-BY-NC-SA-4.0
@@ -28,9 +27,6 @@ keywords:
   - WeBWorK
   - AI translation
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21973438
-    description: DOI versi 2026.08.17
   - type: url
     value: "https://github.com/oscarlevin/discrete-book/tree/82336dc87d77c3f18d2cdbc8ec1e74eb3ba38799"
     description: Sumber bahasa Inggris yang dibekukan
@@ -42,4 +38,3 @@ preferred-citation:
       given-names: Oscar
   year: 2026
   version: 2026.08.17
-  doi: 10.5281/zenodo.21973438
